@@ -26,7 +26,7 @@ import numpy as np
 import pytest
 from fontTools.ttLib import TTFont
 
-from conftest import ROOT, static_path
+from conftest import ROOT, built_name, static_path
 from ink import Polyline, fast_distance
 from pairs import LOW, STEP, PairTable
 from test_accent_pairs import TOP_MARKS, cmap_characters
@@ -43,6 +43,11 @@ FEATURE_SETS = {
 # Each of these alone: with the four above together, a feature that another one swaps again never shows what it does alone.
 SINGLE_SETS = {"ss02-alone": {"ss02": True}, "ss03-alone": {"ss03": True}, "cv04-alone": {"cv04": True}, "case-alone": {"case": True}}
 ALL_SETS = {**FEATURE_SETS, **SINGLE_SETS}
+# `ss03` swaps the typed forms and the letters with a round dot for their square-dot twins, and the capitals `cv01 cv03 cv05` and the
+# `case` delimiters have their own exceptions against the round-dot forms; the square-dot twins need the same ones.
+# These sets run only for the rows that `ss03` swaps (`ss03_rows`), so the full test does not grow by two sets of every pair.
+COMBINED_SETS = {"ss03+case": {"ss03": True, "case": True}, "ss03+letters": {"ss03": True, "cv01": True, "cv03": True, "cv05": True}}
+LOOKUP = {**ALL_SETS, **COMBINED_SETS}
 # Characters the 0.9.0 review found within the floor of a typed or accented letter; they are columns of every set.
 EXTRA_COLUMNS = "ÌĪÝÎĴÈȈƒṟ€₣ȍħĵ"
 ROW_MARGIN = 6  # the rows hold ink at 4-unit steps
@@ -132,7 +137,7 @@ def font_violations(path, features, sh=None, rows=None, cols=None, both_orders=T
     `features`: a key of `ALL_SETS` or a feature dict. `rows` (default: every encoded letter and the typed forms) and `cols`
     (default: `SET` and `EXTRA_COLUMNS`) are lists of texts that shape to one glyph; each row is set before and, with `both_orders`, after each column."""
     if isinstance(features, str):
-        features = ALL_SETS[features]
+        features = LOOKUP[features]
     floor = font_floor(path)
     contours, bounds = glyph_contours(path)
     letters = row_texts(path) if rows is None else list(rows)
@@ -235,7 +240,7 @@ def test_the_typed_double_grave_forms_shape_as_one_glyph(weight, italic):
 # with a mark of their own are not in the column set of the main test, nor are most of these letters.
 TY_CAPITALS = "TŤŦŢȚṪṬṮYÝŶŸẎỴỲỶȲỸ"
 TY_MARKED_CAPITALS = "ÝŶŸȲẎỲỶỸŤṪ"
-FLOOR_CAPITALS = "TY" + TY_MARKED_CAPITALS  # `Ŧ Ţ Ț Ṭ Ṯ Ỵ` have a bar or a mark below: see the note at the test
+FLOOR_CAPITALS = TY_CAPITALS
 
 
 def lowercase_with_top_marks(path):
@@ -278,8 +283,7 @@ def short_pairs(weight, italic, features_name, lefts, rights, limit):
 @pytest.mark.parametrize("features_name", list(FEATURE_SETS))
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_t_and_y_capitals_clear_the_top_marks_of_lowercase_letters(weight, italic, features_name):
-    """`T Y Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ Ť Ṫ` before every lowercase letter with a top mark clear the floor. The other capitals of the two groups
-    (`Ŧ Ţ Ț Ṭ Ṯ Ỵ`) are held to floor + 10 at Black only, by the next test."""
+    """`T Y Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ Ť Ṫ Ŧ Ţ Ț Ṭ Ṯ Ỵ` before every lowercase letter with a top mark clear the floor."""
     path = static_path(weight, italic)
     tight = short_pairs(weight, italic, features_name, FLOOR_CAPITALS, lowercase_with_top_marks(path), font_floor(path))
     assert [t for t in tight if t[0] not in EXEMPT] == [], f"floor {font_floor(path):.1f}"
@@ -322,17 +326,23 @@ def test_typed_i_forms_clear_the_floor_against_every_encoded_letter(weight, ital
 
 def tvy_group_capitals(path):
     """The encoded capitals of the kern1 groups `T`, `V` (with `W`) and `Y`, read from the Regular master."""
-    from conftest import ROOT
     import plistlib
 
     groups = plistlib.loads((ROOT / "sources" / "OffentligSans-Regular.ufo" / "groups.plist").read_bytes())
     by_name = {n: chr(c) for c, n in TTFont(path).getBestCmap().items()}
-    members = [m for g in ("public.kern1.T", "public.kern1.V", "public.kern1.Y") for m in groups[g]]
+    # the groups hold source names, the cmap built names (`Tcommaaccent` is `uni0162`)
+    members = [built_name(m) for g in ("public.kern1.T", "public.kern1.V", "public.kern1.Y") for m in groups[g]]
     return [by_name[m] for m in members if m in by_name and unicodedata.category(by_name[m]) == "Lu"]
 
 
 def lowercase_letters(path):
     return [c for c in encoded_letters(path) if unicodedata.category(c) == "Ll"]
+
+
+def test_the_t_v_y_group_capitals_are_all_found():
+    """The group lists name glyphs by source name: a lookup by built name dropped `Ṯ Ṫ Ţ Ț Ṭ Ẇ Ẏ Ȳ Ỵ Ỷ Ỹ`."""
+    found = set(tvy_group_capitals(static_path("Regular", False)))
+    assert set("ṮṪŢȚṬẆẎȲỴỶỸŦ") <= found
 
 
 @pytest.mark.parametrize("features_name", list(ALL_SETS))
@@ -344,11 +354,65 @@ def test_t_v_y_group_capitals_clear_the_floor_before_every_lowercase_letter(weig
 
 
 SMALL_FIGURE_FEATURES = ("numr", "dnom", "subs", "sups")
+
+
+@pytest.mark.parametrize("features_name", list(COMBINED_SETS))
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_square_dot_forms_clear_the_floor_with_case_and_the_capital_alternates(weight, italic, features_name):
+    """`ss03` with `case` or with `cv01 cv03 cv05`: every row that `ss03` swaps (and the typed forms) against the characters of text."""
+    tight = outside_baseline("main", weight, italic, suite_found("main", weight, italic, features_name))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
+@pytest.mark.parametrize("features_name", list(COMBINED_SETS))
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_typed_forms_with_ss03_clear_the_floor_against_every_encoded_letter(weight, italic, features_name):
+    tight = outside_baseline("typed", weight, italic, suite_found("typed", weight, italic, features_name))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
+@pytest.mark.parametrize("features_name", list(LOOKUP))
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_typed_forms_clear_the_floor_against_each_other(weight, italic, features_name):
+    """`Î Î`, `Ĩ Ĩ`, `Í Ì` and the like: every typed form against every typed form, both orders."""
+    tight = outside_baseline("typed2", weight, italic, suite_found("typed2", weight, italic, features_name))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
+@pytest.mark.parametrize("features_name", list(LOOKUP))
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_typed_forms_clear_the_floor_against_symbols_and_superscripts(weight, italic, features_name):
+    """`√Î ∫Ī` and the like: every typed form against every symbol, superscript, fraction and modifier sign, both orders."""
+    tight = outside_baseline("sym", weight, italic, suite_found("sym", weight, italic, features_name))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
+@pytest.mark.parametrize("tag", SMALL_FIGURE_FEATURES)
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_typed_forms_clear_the_floor_against_small_figures(weight, italic, tag):
+    tight = outside_baseline("typedfig:" + tag, weight, italic, suite_found("typedfig:" + tag, weight, italic, None))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
 FIGURE_VARIANTS = ({}, {"cv06": True}, {"zero": True}, {"cv06": True, "zero": True})
 
 
 def symbol_characters(path):
     return [chr(c) for c in sorted(TTFont(path).getBestCmap()) if unicodedata.category(chr(c)) in ("Sc", "Sm", "Sk", "So") and c > 127]
+
+
+def sign_characters(path):
+    """Symbols, superscript and subscript figures and signs, fractions and the modifier letters and signs (the letters are in `encoded_letters`)."""
+    return [chr(c) for c in sorted(TTFont(path).getBestCmap()) if c > 127 and (
+        unicodedata.category(chr(c)) in ("Sc", "Sm", "Sk", "So", "No", "Lm"))]
+
+
+@lru_cache(maxsize=None)
+def ss03_rows(path):
+    """The encoded letters that `ss03` swaps for another glyph, and the typed forms."""
+    sh = Shaper(path)
+    swapped = [c for c in encoded_letters(path) if sh.shape(c) != sh.shape(c, {"ss03": True})]
+    return list(dict.fromkeys(swapped + typed_forms(path)))
 
 
 @pytest.mark.parametrize("tag", SMALL_FIGURE_FEATURES)
@@ -402,7 +466,14 @@ def suite_found(suite, weight, italic, key):
     path = static_path(weight, italic)
     sh = shaper(weight, italic)
     if suite == "main":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh)]
+        rows = ss03_rows(path) if key in COMBINED_SETS else None
+        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=rows)]
+    if suite == "typed2":
+        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=typed_forms(path), both_orders=True)]
+    if suite == "sym":
+        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=sign_characters(path))]
+    if suite.startswith("typedfig:"):
+        return [(t, d) for t, d, _, _ in font_violations(path, {suite[9:]: True}, sh, rows=typed_forms(path), cols=list("0123456789"))]
     if suite == "typed":
         return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=encoded_letters(path))]
     if suite == "tvy":
@@ -424,5 +495,7 @@ def suite_found(suite, weight, italic, key):
 
 def suites():
     """Every (suite, feature set key) the baseline covers."""
-    return ([("main", k) for k in ALL_SETS] + [("typed", k) for k in ALL_SETS] + [("tvy", k) for k in ALL_SETS]
+    return ([("main", k) for k in LOOKUP] + [("typed", k) for k in LOOKUP] + [("tvy", k) for k in ALL_SETS]
+            + [("typed2", k) for k in LOOKUP] + [("sym", k) for k in LOOKUP]
+            + [("typedfig:" + tag, None) for tag in SMALL_FIGURE_FEATURES]
             + [("fig:" + tag, None) for tag in SMALL_FIGURE_FEATURES] + [("frac", None)])
