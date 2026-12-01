@@ -6,12 +6,15 @@ whose kerning is more than 6 units above the smallest that clears the floor plus
 lowering it to that value would close a static between two masters under its floor plus 1.5 (the kerning of those statics is the
 interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the
 three masters of each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the
-pair (the same pair without them is within the limit).
+pair (the same pair without them is within the limit). It covers every positive kern, skips the quotes and the underscore (they have no
+ink at the x-height, where the white is measured), and leaves a pair alone when lowering it to its need would break the marked-letter
+rule of `test_marked_letter_gaps.py` at the master or at a static between two masters.
 """
 import pytest
 
+from body_gap import TOLERANCE, WEIGHTS, Body, marked_pair_data
 from conftest import static_path
-from open_pairs import ART_LIMIT, REAL_LIMIT, Font, Kerning, base_name, is_letter, is_real_pair, text_of
+from open_pairs import ART_LIMIT, REAL_LIMIT, Font, Kerning, base_name, has_no_ink_at_x_height, is_letter, is_real_pair, text_of
 from test_ink_floor import font_floor
 
 WEIGHT = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
@@ -58,8 +61,32 @@ def held_by_a_middle_weight(middles, x, y, a, b, lowered):
     return False
 
 
-@pytest.mark.parametrize("master", MASTER_FILES)
-def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(master):
+def held_by_the_marked_letter_rule(bodies, data, italic, master_weight, pair, kerning, statics, need):
+    """True when lowering a pair the marked-letter rule covers to `need` would close its body gap under the rule at this master or at a static
+    between two masters (`test_marked_letter_gaps.py`): the smaller of its gap before the fit and the gap of its base pair, less the tolerance.
+    The rule wins over the limit, as the floor does (K24). `statics` lists (weight, share of this master, share of the neighbour, neighbour kerning)."""
+    (x, y), (a, b) = pair
+    before = data.get((italic, a, b))
+    if before is None:
+        return False
+    body = bodies[master_weight]
+    base_a, base_b = body.base(a), body.base(b)
+    bx, by = kerning.source.get(base_a, base_a), kerning.source.get(base_b, base_b)
+    for weight, mine, theirs, neighbour in [(master_weight, 1.0, 0.0, None)] + statics:
+        other = (lambda p, q: neighbour.effective(p, q)) if neighbour else (lambda p, q: 0)
+        kern = mine * need + theirs * other(x, y)
+        base_kern = mine * kerning.effective(bx, by) + theirs * other(bx, by)
+        allowed = min(before[WEIGHTS.index(weight)], bodies[weight].gap(base_a, base_b, base_kern)) - TOLERANCE
+        if bodies[weight].gap(a, b, kern) < allowed:
+            return True
+    return False
+
+
+MINIMUM = 1  # every positive kern: a pair kerned 1 to 49 units past its need counts too
+
+
+def over_kerned_pairs(master, minimum=MINIMUM):
+    """(first, second, value, need, share of a word space, text) of each pair over its limit and kerned past the floor, at one master."""
     weight, italic = MASTER_FILES[master]
     path = static_path(weight, italic)
     font = Font(path)
@@ -67,16 +94,23 @@ def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(m
     aim = font_floor(path) + 10
     style = "Italic" if italic else ""
     root = master.replace("Italic", "")
+    data = marked_pair_data()
+    bodies = {weight: Body(path)}
+    statics = []   # (weight, share of this master, share of the neighbour, neighbour kerning) of each static between two masters
     middles = []   # (neighbouring master's kerning, middle static font, its path, weight of this master, weight of the neighbour)
     for other, weights in SIDES[root]:
         neighbour = Kerning(other + style)
         for w in weights:
             toward_other = (WEIGHT[w] - WEIGHT[root]) / (WEIGHT[other] - WEIGHT[root])
             middles.append((neighbour, Font(static_path(w, italic)), static_path(w, italic), 1 - toward_other, toward_other))
+            bodies[w] = Body(static_path(w, italic))
+            statics.append((w, 1 - toward_other, toward_other, neighbour))
     plain_cache = {}
-    over_kerned = []
-    for x, y, value in kerning.pairs_from(50):
+    found = []
+    for x, y, value in kerning.pairs_from(minimum):
         a, b = kerning.names.get(x, x), kerning.names.get(y, y)
+        if has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
+            continue
         if a not in font.order or b not in font.order:
             continue
         t1, t2 = text_of(a, font.rev, kerning.names), text_of(b, font.rev, kerning.names)
@@ -98,6 +132,12 @@ def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(m
             if plain_cache[(p1, p2)] is not None and plain_cache[(p1, p2)] > limit:
                 continue
         need = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], aim)
-        if need is not None and need + SLACK < value and not held_by_a_middle_weight(middles, x, y, a, b, need):
-            over_kerned.append(f"{t1}{t2} {value} (floor + 10 needs {need}, {white / font.word:.0%} of a word space)")
+        if need is not None and need + SLACK < value and not held_by_a_middle_weight(middles, x, y, a, b, need) and not held_by_the_marked_letter_rule(bodies, data, italic, weight, ((x, y), (a, b)), kerning, statics, need):
+            found.append((x, y, value, need, white / font.word, t1 + t2))
+    return found
+
+
+@pytest.mark.parametrize("master", MASTER_FILES)
+def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(master):
+    over_kerned = [f"{text} {value} (floor + 10 needs {need}, {share:.0%} of a word space)" for _, _, value, need, share, text in over_kerned_pairs(master)]
     assert not over_kerned, f"{len(over_kerned)} pairs over their limit and kerned past the floor: " + "; ".join(over_kerned[:10])

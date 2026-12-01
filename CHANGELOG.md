@@ -7,6 +7,7 @@
 - Added the superscript, subscript, numerator, denominator and `½ ¼ ⅛ ⅓` figures to `cv06` (`1` with a base) and `zero` (slashed `0`), so text with either on never mixes two forms.
 - Changed the kerning of pairs with the alternates `cv01 cv03 cv05 cv06 zero` that stood closer than the floor of their weight (most of all `Ĵ)` with `cv01`, up to 66 units wider in Thin and Regular), so every pair clears the floor with the alternates on too.
 - Changed the ogonek of `ą ę į ų Ą Ę Į Ų ǫ Ǫ`: it now ends at the `p` descender (-330 at `ą` in every weight, 75 – 95 units higher than before), so it no longer runs into the ring of `Å` on the next line.
+- Changed the kerning of letters with a mark (`ő ï ɨ̈ ǎ` and their typed forms) so that none sits closer to its neighbor than its base letter does, and loosened about a thousand pairs that were kerned more than 6 units past what the floor needs; letters before `‘ “ _ ‚ „` and beside the fraction slash `⁄` keep their gaps.
 
 ## [0.8.0] - 2026-11-23
 

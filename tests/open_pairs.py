@@ -27,6 +27,14 @@ ONE_MARK = {"lt_Latn": STRESS, "vi_Latn": STRESS | {"̉", "̣"}}
 OPEN = set("([{“‘„‚«‹\"'¿¡-‐–—/*#@0123456789")
 CLOSE = set(")]}”’»›\"'.,:;!?…-‐–—/*%0123456789")
 SOURCES = ROOT / "sources"
+# Quote marks and the underscore have no ink at the x-height (the quotes sit above it, the underscore below), so the white of a pair reads huge
+# there (K24): they stay out of the limit.
+NO_INK_AT_X_HEIGHT = {"quoteleft", "quotedblleft", "quoteright", "quotedblright", "quotesingle", "quotedbl", "underscore"}
+
+
+def has_no_ink_at_x_height(name):
+    """True for a quote mark above the x-height or the underscore, with any `.ss03` or `.case` suffix."""
+    return name.split(".")[0] in NO_INK_AT_X_HEIGHT
 
 
 @lru_cache(maxsize=None)

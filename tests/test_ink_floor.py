@@ -430,6 +430,13 @@ def test_fractions_clear_the_floor(weight, italic):
     assert tight == [], f"floor {static_floor(weight, italic):.1f}"
 
 
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_signs_beside_the_fraction_slash_clear_the_floor(weight, italic):
+    """Plus, minus, equal and parentheses (full size, superscript and subscript, with `sups subs numr dnom frac`) before and after `⁄`."""
+    tight = outside_baseline("signs", weight, italic, suite_found("signs", weight, italic, None))
+    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+
+
 def fraction_found(weight, italic):
     """[(text, distance)] of `1⁄2€`-style pairs (a denominator before a column, a column before a numerator) closer than the floor."""
     path = static_path(weight, italic)
@@ -461,6 +468,30 @@ def fraction_found(weight, italic):
     return tight
 
 
+FRACTION_SIGNS = "⁺⁻⁼⁽⁾₊₋₌₍₎+-−=()"
+SIGN_FEATURES = ({}, {"sups": True}, {"subs": True}, {"numr": True}, {"dnom": True}, {"frac": True})
+
+
+def sign_found(weight, italic):
+    """[(text, distance)] of the pairs of a sign (`⁺ ⁻ ⁼ ⁽ ⁾`, `₊ ₋ ₌ ₍ ₎`, `+ - − = ( )`, also as small forms) and the fraction slash, in both orders, closer than the floor."""
+    path = static_path(weight, italic)
+    floor = font_floor(path)
+    contours, _ = glyph_contours(path)
+    sh = shaper(weight, italic)
+    found = {}
+    for features in SIGN_FEATURES:
+        for sign in FRACTION_SIGNS:
+            for text in (sign + "⁄", "⁄" + sign):
+                shaped = sh.shape(text, features)
+                if len(shaped) != 2:
+                    continue
+                (g1, advance), (g2, _) = shaped
+                d = float(pair_distance(contours, g1, g2, advance, cap=floor + 1))
+                if d < floor:
+                    found[text] = min(d, found.get(text, d))
+    return sorted(found.items())
+
+
 def suite_found(suite, weight, italic, key):
     """[(text, distance)] of the pairs of one suite that are under the floor of this static. `key` is a feature set name (`None` for the figures)."""
     path = static_path(weight, italic)
@@ -485,6 +516,8 @@ def suite_found(suite, weight, italic, key):
             for t, d, _, _ in font_violations(path, {suite[4:]: True, **extra}, sh, rows=list("0123456789"), cols=cols):
                 found[t] = min(d, found.get(t, d))
         return sorted(found.items())
+    if suite == "signs":
+        return [(t, round(d, 1)) for t, d in sign_found(weight, italic)]
     if suite == "frac":
         found = {}
         for t, d in fraction_found(weight, italic):
@@ -498,4 +531,4 @@ def suites():
     return ([("main", k) for k in LOOKUP] + [("typed", k) for k in LOOKUP] + [("tvy", k) for k in ALL_SETS]
             + [("typed2", k) for k in LOOKUP] + [("sym", k) for k in LOOKUP]
             + [("typedfig:" + tag, None) for tag in SMALL_FIGURE_FEATURES]
-            + [("fig:" + tag, None) for tag in SMALL_FIGURE_FEATURES] + [("frac", None)])
+            + [("fig:" + tag, None) for tag in SMALL_FIGURE_FEATURES] + [("frac", None), ("signs", None)])
