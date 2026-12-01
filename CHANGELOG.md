@@ -1,13 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [0.9.0] - Unreleased
 
-- Fixed typed `į`, `ı` and `i̇` with an accent (Lithuanian `į́ į̀ į̃ i̇́`): each is one glyph like `ị` and `ɨ` (`ı́` is `í`), so the accent no longer touches the next letter, and `Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ Ť Ṫ` clear the marks of the lowercase letters after them. `Y` and `T` before accented lowercase letters keep at least the floor plus 10 units at Black and Black Italic, and the weights between lose the extra gap that change had added.
-- Changed `î` and every other `i` with a circumflex to the full circumflex of `â ê ô û`, and removed the shorter-arm `T` and `Y` that `calt` swapped in before letters with tall marks: each letter now keeps one shape in all text, and the pairs that came closer than the floor of their weight are kerned apart (at most 46 units, mostly `î` before `ʾ` and `Y` before `č ě ō ǒ`).
-- Added the superscript, subscript, numerator, denominator and `½ ¼ ⅛ ⅓` figures to `cv06` (`1` with a base) and `zero` (slashed `0`), so text with either on never mixes two forms.
-- Changed the kerning of pairs with the alternates `cv01 cv03 cv05 cv06 zero` that stood closer than the floor of their weight (most of all `Ĵ)` with `cv01`, up to 66 units wider in Thin and Regular), so every pair clears the floor with the alternates on too.
-- Changed the ogonek of `ą ę į ų Ą Ę Į Ų ǫ Ǫ`: it now ends at the `p` descender (-330 at `ą` in every weight, 75 – 95 units higher than before), so it no longer runs into the ring of `Å` on the next line.
-- Changed the kerning of letters with a mark (`ő ï ɨ̈ ǎ` and their typed forms) so that none sits closer to its neighbor than its base letter does, and loosened about a thousand pairs that were kerned more than 6 units past what the floor needs; letters before `‘ “ _ ‚ „` and beside the fraction slash `⁄` keep their gaps.
+- Changed the kerning so that letter pairs that touched or crowded, with the alternates on too, keep at least the minimum gap of their weight; pairs the old kerning had pushed far apart (such as `ő` before `ȉ` in Black) now open at most half a word space in words and 80 % elsewhere, a letter with a mark never sits closer to its neighbor than its plain letter does, and the small figures and `+ − = ( )` beside the fraction slash `⁄` keep the minimum gap too. `Ȉ` takes the narrow double grave.
+- Removed the shorter-arm `T` and `Y` that `calt` swapped in before letters with tall marks, so each letter keeps one shape, and kerned those pairs instead; typed Lithuanian `į́ į̀ į̃ i̇́` and the other typed `i` forms with a mark are one glyph each and kerned, so the accent no longer touches the next letter.
+- Changed the ogonek of `ą ę į ų Ą Ę Į Ų ǫ Ǫ` to end at the `p` descender, clear of `Å` on the next line, and added the superscript, subscript, numerator, denominator and `½ ¼ ⅛ ⅓` figures to `cv06` (`1` with a base) and `zero` (slashed `0`).
 
 ## [0.8.0] - 2026-11-23
 

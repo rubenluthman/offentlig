@@ -1,5 +1,5 @@
 #!/bin/sh
-# Pre-commit verification: tests (skipped when build/test-stamp shows a green `make test` on this exact tree), relative Markdown links and the shared commit checks (which include the house style check with Vale).
+# Pre-commit verification: tests (skipped when build/test-stamp shows a green `make test` on this exact tree) and the shared commit checks (relative Markdown links, the house style check with Vale, secrets and the rest).
 set -eu
 cd "$(dirname "$0")/.."
 fail=0

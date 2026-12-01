@@ -7,6 +7,11 @@
     "paths": ["*.md"],
     "except": ["ARCHITECTURE.md", "CHANGELOG.md"]
   },
+  "release": {
+    "source": {"type": "regex", "path": "sources/OffentligSans-Regular.ufo/fontinfo.plist", "pattern": "<key>openTypeNameVersion</key>\\s*<string>Version \\d+\\.\\d+; (\\d+\\.\\d+\\.\\d+)</string>"},
+    "changelog": "CHANGELOG.md",
+    "build": {"type": "regex", "path": "sources/OffentligSans-Regular.ufo/fontinfo.plist", "pattern": "(?s)<key>versionMajor</key>\\s*<integer>(\\d+)</integer>.*?<key>versionMinor</key>\\s*<integer>(\\d+)</integer>"}
+  },
   "vale": {
     "globs": ["*.md", "*.txt"],
     "exclude": ["LICENSE", "AUTHORS.txt", "CONTRIBUTORS.txt"]
