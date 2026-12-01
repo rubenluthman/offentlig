@@ -1,6 +1,6 @@
 # Decision records
 
-A record has `Status: Active | Retired · Date` and the headings Decision, Why, What we gave up, Revisit if. It is edited in place, and only decisions that would be costly to undo get one. `ARCHITECTURE.md` describes the current state; these records hold the reasons.
+A record has `Status: Active · Date` and the headings Decision, Why, What we gave up, Revisit if. It is edited in place, and only decisions that would be costly to undo get one. `ARCHITECTURE.md` describes the current state; these records hold the reasons.
 
 | # | Title | Status |
 | --- | --- | --- |
