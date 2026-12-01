@@ -333,7 +333,7 @@
     <key>Aacute</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-125</integer>
+      <integer>0</integer>
       <key>x</key>
       <integer>0</integer>
       <key>xdieresis.ss03</key>
@@ -1133,7 +1133,7 @@
     <key>Dcaron</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-149</integer>
+      <integer>0</integer>
       <key>Idblgrave.cv05</key>
       <integer>25</integer>
       <key>Igrave</key>
@@ -1249,7 +1249,7 @@
       <key>AEmacron</key>
       <integer>-50</integer>
       <key>Idblgrave</key>
-      <integer>-100</integer>
+      <integer>1</integer>
       <key>Idblgrave.cv05</key>
       <integer>74</integer>
       <key>Igrave</key>
@@ -2540,7 +2540,7 @@
       <key>AEmacron</key>
       <integer>-50</integer>
       <key>Idblgrave</key>
-      <integer>-110</integer>
+      <integer>1</integer>
       <key>Idblgrave.cv05</key>
       <integer>52</integer>
       <key>Igrave</key>
@@ -2629,7 +2629,7 @@
       <key>AEmacron</key>
       <integer>-50</integer>
       <key>Idblgrave</key>
-      <integer>-186</integer>
+      <integer>1</integer>
       <key>edblgrave</key>
       <integer>45</integer>
       <key>ibreve</key>
@@ -3321,7 +3321,7 @@
       <key>AEmacron</key>
       <integer>-50</integer>
       <key>Idblgrave</key>
-      <integer>-169</integer>
+      <integer>1</integer>
       <key>edblgrave</key>
       <integer>45</integer>
       <key>ibreve</key>
@@ -4412,6 +4412,24 @@
       <integer>3</integer>
       <key>istroke_dblgravecomb</key>
       <integer>3</integer>
+      <key>Idotaccent.cv05.ss03</key>
+      <integer>-197</integer>
+      <key>Iacute.cv05</key>
+      <integer>-197</integer>
+      <key>Iogonek.cv05</key>
+      <integer>-197</integer>
+      <key>Icircumflex.cv05</key>
+      <integer>-197</integer>
+      <key>Idotaccent.cv05</key>
+      <integer>-197</integer>
+      <key>I.cv05</key>
+      <integer>-198</integer>
+      <key>Imacron.cv05</key>
+      <integer>-197</integer>
+      <key>Idieresis.cv05.ss03</key>
+      <integer>-197</integer>
+      <key>Idieresis.cv05</key>
+      <integer>-197</integer>
     </dict>
     <key>H</key>
     <dict>
@@ -5176,6 +5194,10 @@
       <integer>67</integer>
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
     </dict>
     <key>IJ</key>
     <dict>
@@ -5665,7 +5687,7 @@
       <key>Edblgrave</key>
       <integer>75</integer>
       <key>Idblgrave.cv05</key>
-      <integer>-21</integer>
+      <integer>111</integer>
       <key>Igrave.cv05</key>
       <integer>140</integer>
       <key>edblgrave</key>
@@ -5800,6 +5822,10 @@
       <integer>171</integer>
       <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
       <integer>148</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
     </dict>
     <key>Ibreve</key>
     <dict>
@@ -6063,7 +6089,7 @@
       <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>61</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>idotless_dotaccentcomb_gravecomb.ss03</key>
       <integer>126</integer>
       <key>idotless_dotaccentcomb_brevecomb.ss03</key>
@@ -6584,6 +6610,10 @@
       <integer>101</integer>
       <key>idotless_dotaccentcomb_dieresiscomb.ss03</key>
       <integer>165</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
     </dict>
     <key>Idblgrave</key>
     <dict>
@@ -6829,7 +6859,7 @@
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>hcircumflex</key>
       <integer>94</integer>
       <key>idotless_dotaccentcomb_circumflexcomb</key>
@@ -6848,6 +6878,10 @@
       <integer>-42</integer>
       <key>idotless_dotaccentcomb_dieresiscomb</key>
       <integer>45</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
     </dict>
     <key>Idieresis.ss03</key>
     <dict>
@@ -7563,7 +7597,7 @@
       <key>iogonek_tildecomb</key>
       <integer>51</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>idotless_dotaccentcomb_gravecomb.ss03</key>
       <integer>182</integer>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
@@ -7686,7 +7720,7 @@
       <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>82</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
     </dict>
     <key>Idieresisacute</key>
     <dict>
@@ -7800,7 +7834,7 @@
     <key>Idotaccent.ss03</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-59</integer>
+      <integer>-1</integer>
       <key>Igrave</key>
       <integer>100</integer>
       <key>edblgrave</key>
@@ -7933,7 +7967,7 @@
       <key>iogonek_tildecomb</key>
       <integer>51</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
     </dict>
     <key>Idotaccent.cv05</key>
     <dict>
@@ -8016,7 +8050,7 @@
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
     </dict>
     <key>Idotaccent</key>
     <dict>
@@ -8480,11 +8514,15 @@
       <integer>67</integer>
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
     </dict>
     <key>Ihookabove</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-46</integer>
+      <integer>-1</integer>
       <key>Idieresis.ss03</key>
       <integer>38</integer>
       <key>Idieresisacute.ss03</key>
@@ -8667,7 +8705,7 @@
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
     </dict>
     <key>Iinvertedbreve</key>
     <dict>
@@ -8921,7 +8959,7 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>90</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
       <integer>121</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
@@ -9228,6 +9266,10 @@
       <integer>114</integer>
       <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
       <integer>104</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-80</integer>
+      <key>adblgrave</key>
+      <integer>-86</integer>
     </dict>
     <key>Iogonek</key>
     <dict>
@@ -9389,7 +9431,7 @@
       <key>iogonek_tildecomb</key>
       <integer>62</integer>
       <key>Istroke.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
     </dict>
     <key>Istroke</key>
     <dict>
@@ -9677,35 +9719,35 @@
       <key>Iacute</key>
       <integer>34</integer>
       <key>Ibreve.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Icircumflex</key>
       <integer>34</integer>
       <key>Idblgrave.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Idieresis</key>
       <integer>34</integer>
       <key>Idieresis.ss03</key>
       <integer>34</integer>
       <key>Idieresisacute.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Idieresisacute.cv05.ss03</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Idotaccent.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Idotaccent.cv05.ss03</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Idotbelow.ss03</key>
       <integer>34</integer>
       <key>Igrave</key>
       <integer>34</integer>
       <key>Ihookabove.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Iinvertedbreve.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Imacron</key>
       <integer>34</integer>
       <key>Iogonek.cv05</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>Istroke.cv05</key>
       <integer>110</integer>
       <key>Itilde</key>
@@ -9713,7 +9755,7 @@
       <key>J.cv01</key>
       <integer>34</integer>
       <key>Jcircumflex</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>K</key>
       <integer>34</integer>
       <key>L</key>
@@ -9741,43 +9783,43 @@
       <key>Rdotbelow.ss03</key>
       <integer>34</integer>
       <key>Wcircumflex</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.ss03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.tk01</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.tk02</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdieresis.tk03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Ycircumflex</key>
       <integer>34</integer>
       <key>Ycircumflex.tk01</key>
@@ -9859,13 +9901,13 @@
       <key>i.ss03</key>
       <integer>34</integer>
       <key>iacute</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>idotaccent.ss03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>idotbelow.dotless</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>idotbelow.dotless.ss03</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>idotbelow.ss03</key>
       <integer>34</integer>
       <key>istroke.dotless</key>
@@ -9873,7 +9915,7 @@
       <key>istroke.ss03</key>
       <integer>34</integer>
       <key>istroke_acutecomb</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>j</key>
       <integer>34</integer>
       <key>j.ss03</key>
@@ -9943,7 +9985,7 @@
       <key>rdotbelow</key>
       <integer>34</integer>
       <key>Wdotaccent</key>
-      <integer>34</integer>
+      <integer>35</integer>
       <key>Ydotaccent</key>
       <integer>34</integer>
       <key>Edotbelow</key>
@@ -9962,6 +10004,44 @@
       <integer>34</integer>
       <key>z</key>
       <integer>34</integer>
+      <key>adieresis.ss03</key>
+      <integer>34</integer>
+      <key>ae</key>
+      <integer>34</integer>
+      <key>acircumflex.cv04</key>
+      <integer>35</integer>
+      <key>acircumflex</key>
+      <integer>34</integer>
+      <key>adieresis.cv04</key>
+      <integer>35</integer>
+      <key>aacute</key>
+      <integer>34</integer>
+      <key>a</key>
+      <integer>34</integer>
+      <key>acaron</key>
+      <integer>34</integer>
+      <key>atilde.cv04</key>
+      <integer>35</integer>
+      <key>atilde</key>
+      <integer>34</integer>
+      <key>amacron</key>
+      <integer>34</integer>
+      <key>amacron.cv04</key>
+      <integer>35</integer>
+      <key>agrave</key>
+      <integer>34</integer>
+      <key>acaron.cv04</key>
+      <integer>35</integer>
+      <key>a.cv04</key>
+      <integer>34</integer>
+      <key>agrave.cv04</key>
+      <integer>34</integer>
+      <key>adieresis.cv04.ss03</key>
+      <integer>35</integer>
+      <key>adieresis</key>
+      <integer>34</integer>
+      <key>aacute.cv04</key>
+      <integer>35</integer>
     </dict>
     <key>Itilde</key>
     <dict>
@@ -12173,7 +12253,7 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>8</integer>
       <key>llinebelow</key>
-      <integer>-149</integer>
+      <integer>-39</integer>
     </dict>
     <key>OE</key>
     <dict>
@@ -12287,7 +12367,7 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>8</integer>
       <key>llinebelow</key>
-      <integer>-149</integer>
+      <integer>-39</integer>
     </dict>
     <key>Obreve</key>
     <dict>
@@ -12328,7 +12408,7 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>8</integer>
       <key>llinebelow</key>
-      <integer>-149</integer>
+      <integer>-39</integer>
     </dict>
     <key>Ocircumflexacute</key>
     <dict>
@@ -12512,7 +12592,7 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>8</integer>
       <key>llinebelow</key>
-      <integer>-149</integer>
+      <integer>-39</integer>
     </dict>
     <key>Ohm</key>
     <dict>
@@ -14154,7 +14234,7 @@
       <key>Idblgrave</key>
       <integer>174</integer>
       <key>Idblgrave.cv05</key>
-      <integer>-192</integer>
+      <integer>26</integer>
       <key>Igrave</key>
       <integer>35</integer>
       <key>hdieresis.ss03</key>
@@ -18121,61 +18201,61 @@
       <key>iogonek_acutecomb</key>
       <integer>-93</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhornacute</key>
     <dict>
@@ -18390,61 +18470,61 @@
       <key>iogonek_acutecomb</key>
       <integer>-93</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhorndotbelow.ss03</key>
     <dict>
@@ -18609,61 +18689,61 @@
       <key>iogonek_macroncomb</key>
       <integer>72</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhorndotbelow</key>
     <dict>
@@ -18830,61 +18910,61 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>-93</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhorngrave</key>
     <dict>
@@ -19099,61 +19179,61 @@
       <key>iogonek_acutecomb</key>
       <integer>-93</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhornhookabove</key>
     <dict>
@@ -19368,61 +19448,61 @@
       <key>iogonek_acutecomb</key>
       <integer>-93</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhorntilde</key>
     <dict>
@@ -19693,68 +19773,68 @@
       <key>iogonek_acutecomb</key>
       <integer>-81</integer>
       <key>Wacute</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wacute.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wcircumflex.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdieresis.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.ss03.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk01</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk02</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wgrave.tk03</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>Wdotaccent</key>
-      <integer>0</integer>
+      <integer>1</integer>
     </dict>
     <key>Uhungarumlaut</key>
     <dict>
       <key>Idblgrave</key>
       <integer>285</integer>
       <key>Idblgrave.cv05</key>
-      <integer>-77</integer>
+      <integer>95</integer>
       <key>Idieresis.ss03</key>
       <integer>41</integer>
       <key>Idieresisacute.ss03</key>
@@ -23418,6 +23498,10 @@
       <integer>77</integer>
       <key>iogonek_tildecomb</key>
       <integer>54</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-88</integer>
+      <key>adblgrave</key>
+      <integer>-94</integer>
     </dict>
     <key>Zacute</key>
     <dict>
@@ -24341,7 +24425,7 @@
     <key>aacute.cv04</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-49</integer>
+      <integer>-8</integer>
       <key>rdblgrave</key>
       <integer>54</integer>
       <key>idotbelow_dblgravecomb</key>
@@ -28998,7 +29082,7 @@
       <key>Ytilde.tk03</key>
       <integer>-157</integer>
       <key>idblgrave</key>
-      <integer>-30</integer>
+      <integer>-8</integer>
       <key>idieresis.ss03</key>
       <integer>57</integer>
       <key>idieresis</key>
@@ -29033,7 +29117,7 @@
     <key>amacron.cv04</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-118</integer>
+      <integer>-8</integer>
       <key>idotbelow_dblgravecomb</key>
       <integer>132</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
@@ -32726,7 +32810,7 @@
     <key>ddotaccent.ss03</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-25</integer>
+      <integer>-1</integer>
       <key>Idblgrave.cv05</key>
       <integer>137</integer>
       <key>Idieresis.ss03</key>
@@ -36687,7 +36771,7 @@
       <key>franc</key>
       <integer>33</integer>
       <key>idblgrave</key>
-      <integer>-56</integer>
+      <integer>0</integer>
       <key>rdblgrave</key>
       <integer>32</integer>
       <key>idotbelow_dblgravecomb</key>
@@ -36805,6 +36889,8 @@
       <integer>73</integer>
       <key>rlinebelow</key>
       <integer>59</integer>
+      <key>fraction</key>
+      <integer>326</integer>
     </dict>
     <key>eightsuperior</key>
     <dict>
@@ -37222,7 +37308,7 @@
       <key>franc</key>
       <integer>33</integer>
       <key>idblgrave</key>
-      <integer>-39</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>48</integer>
       <key>idieresis</key>
@@ -37575,6 +37661,8 @@
     <dict>
       <key>franc</key>
       <integer>27</integer>
+      <key>fraction</key>
+      <integer>315</integer>
     </dict>
     <key>equalsuperior</key>
     <dict>
@@ -38499,7 +38587,7 @@
     <key>fdotaccent.ss03</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-17</integer>
+      <integer>0</integer>
       <key>Idblgrave.cv05</key>
       <integer>145</integer>
       <key>Idieresis.ss03</key>
@@ -38702,11 +38790,13 @@
       <integer>17</integer>
       <key>Istroke.cv05</key>
       <integer>36</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-30</integer>
     </dict>
     <key>fdotaccent</key>
     <dict>
       <key>Idblgrave</key>
-      <integer>-59</integer>
+      <integer>0</integer>
       <key>Idblgrave.cv05</key>
       <integer>114</integer>
       <key>Igrave</key>
@@ -38891,6 +38981,8 @@
       <integer>29</integer>
       <key>Istroke.cv05</key>
       <integer>36</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-30</integer>
     </dict>
     <key>fi.ss03</key>
     <dict>
@@ -39067,6 +39159,8 @@
       <integer>73</integer>
       <key>rlinebelow</key>
       <integer>83</integer>
+      <key>fraction</key>
+      <integer>346</integer>
     </dict>
     <key>fiveeighths</key>
     <dict>
@@ -39306,6 +39400,8 @@
       <integer>-10</integer>
       <key>public.kern2.F</key>
       <integer>60</integer>
+      <key>fraction</key>
+      <integer>243</integer>
     </dict>
     <key>four.osf</key>
     <dict>
@@ -39326,6 +39422,8 @@
       <integer>54</integer>
       <key>jdotlesscaron</key>
       <integer>54</integer>
+      <key>fraction</key>
+      <integer>353</integer>
     </dict>
     <key>foursuperior</key>
     <dict>
@@ -39722,6 +39820,68 @@
       <integer>266</integer>
       <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
       <integer>276</integer>
+      <key>seven.numr</key>
+      <integer>352</integer>
+      <key>zero.slash.numr</key>
+      <integer>186</integer>
+      <key>zerosuperior.slash</key>
+      <integer>308</integer>
+      <key>one.cv06.numr</key>
+      <integer>263</integer>
+      <key>six.numr</key>
+      <integer>174</integer>
+      <key>sixsuperior</key>
+      <integer>301</integer>
+      <key>onesuperior.cv06</key>
+      <integer>346</integer>
+      <key>eightsuperior</key>
+      <integer>292</integer>
+      <key>fivesuperior</key>
+      <integer>261</integer>
+      <key>five.numr</key>
+      <integer>241</integer>
+      <key>one.numr</key>
+      <integer>271</integer>
+      <key>two.numr</key>
+      <integer>225</integer>
+      <key>eight.numr</key>
+      <integer>194</integer>
+      <key>foursuperior</key>
+      <integer>138</integer>
+      <key>ninesuperior</key>
+      <integer>335</integer>
+      <key>threesuperior</key>
+      <integer>327</integer>
+      <key>onesuperior</key>
+      <integer>354</integer>
+      <key>sevensuperior</key>
+      <integer>392</integer>
+      <key>nine.numr</key>
+      <integer>220</integer>
+      <key>twosuperior</key>
+      <integer>341</integer>
+      <key>zerosuperior</key>
+      <integer>308</integer>
+      <key>zero.numr</key>
+      <integer>186</integer>
+      <key>three.numr</key>
+      <integer>219</integer>
+      <key>equal</key>
+      <integer>11</integer>
+      <key>minussuperior</key>
+      <integer>250</integer>
+      <key>parenrightsuperior</key>
+      <integer>217</integer>
+      <key>equalsuperior</key>
+      <integer>321</integer>
+      <key>parenleftsuperior</key>
+      <integer>313</integer>
+      <key>parenright</key>
+      <integer>362</integer>
+      <key>plussuperior</key>
+      <integer>250</integer>
+      <key>parenleft</key>
+      <integer>0</integer>
     </dict>
     <key>franc</key>
     <dict>
@@ -40047,7 +40207,7 @@
       <key>Lslash</key>
       <integer>30</integer>
       <key>idblgrave</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>25</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -40063,13 +40223,13 @@
       <key>rdblgrave</key>
       <integer>74</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>25</integer>
       <key>jcircumflex</key>
@@ -40171,7 +40331,7 @@
       <key>Lslash</key>
       <integer>30</integer>
       <key>idblgrave</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>22</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -40187,13 +40347,13 @@
       <key>rdblgrave</key>
       <integer>70</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-31</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>22</integer>
       <key>jcircumflex</key>
@@ -40444,7 +40604,7 @@
       <key>Lslash</key>
       <integer>30</integer>
       <key>idblgrave</key>
-      <integer>-40</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>47</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -40460,13 +40620,13 @@
       <key>rdblgrave</key>
       <integer>18</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-40</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-40</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-40</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-40</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>47</integer>
       <key>jcircumflex</key>
@@ -66307,7 +66467,7 @@
       <key>b</key>
       <integer>78</integer>
       <key>eng</key>
-      <integer>-78</integer>
+      <integer>1</integer>
       <key>h</key>
       <integer>62</integer>
       <key>i</key>
@@ -66335,13 +66495,13 @@
       <key>lacute.ss02</key>
       <integer>38</integer>
       <key>m</key>
-      <integer>-80</integer>
+      <integer>1</integer>
       <key>n</key>
-      <integer>-80</integer>
+      <integer>1</integer>
       <key>p</key>
-      <integer>-75</integer>
+      <integer>1</integer>
       <key>r</key>
-      <integer>-75</integer>
+      <integer>1</integer>
       <key>istroke</key>
       <integer>95</integer>
     </dict>
@@ -69935,6 +70095,14 @@
       <integer>-10</integer>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
       <integer>-10</integer>
+      <key>comma.ss03</key>
+      <integer>-107</integer>
+      <key>comma</key>
+      <integer>-107</integer>
+      <key>period.ss03</key>
+      <integer>-107</integer>
+      <key>ellipsis.ss03</key>
+      <integer>-107</integer>
     </dict>
     <key>lcaron.ss02</key>
     <dict>
@@ -70176,6 +70344,76 @@
       <integer>114</integer>
       <key>iogonek_tildecomb</key>
       <integer>101</integer>
+      <key>idotaccent</key>
+      <integer>0</integer>
+      <key>iacute</key>
+      <integer>0</integer>
+      <key>n</key>
+      <integer>0</integer>
+      <key>m</key>
+      <integer>0</integer>
+      <key>ncommaaccent.ss03</key>
+      <integer>0</integer>
+      <key>iogonek.ss03</key>
+      <integer>0</integer>
+      <key>i</key>
+      <integer>0</integer>
+      <key>rcaron</key>
+      <integer>0</integer>
+      <key>thorn</key>
+      <integer>0</integer>
+      <key>racute</key>
+      <integer>0</integer>
+      <key>b</key>
+      <integer>0</integer>
+      <key>l</key>
+      <integer>0</integer>
+      <key>eng</key>
+      <integer>0</integer>
+      <key>lacute</key>
+      <integer>0</integer>
+      <key>nacute</key>
+      <integer>0</integer>
+      <key>idotaccent.ss03</key>
+      <integer>0</integer>
+      <key>germandbls</key>
+      <integer>0</integer>
+      <key>ncommaaccent</key>
+      <integer>0</integer>
+      <key>p</key>
+      <integer>0</integer>
+      <key>idotless</key>
+      <integer>0</integer>
+      <key>hcaron</key>
+      <integer>0</integer>
+      <key>lcaron</key>
+      <integer>0</integer>
+      <key>k</key>
+      <integer>0</integer>
+      <key>iogonek.dotless</key>
+      <integer>0</integer>
+      <key>r</key>
+      <integer>0</integer>
+      <key>kcommaaccent.ss03</key>
+      <integer>0</integer>
+      <key>ncaron</key>
+      <integer>0</integer>
+      <key>iogonek</key>
+      <integer>0</integer>
+      <key>kcaron</key>
+      <integer>0</integer>
+      <key>kcommaaccent</key>
+      <integer>0</integer>
+      <key>h</key>
+      <integer>0</integer>
+      <key>lcommaaccent.ss03</key>
+      <integer>0</integer>
+      <key>lcommaaccent</key>
+      <integer>0</integer>
+      <key>ntilde</key>
+      <integer>0</integer>
+      <key>i.ss03</key>
+      <integer>0</integer>
     </dict>
     <key>lcommaaccent.ss03</key>
     <dict>
@@ -71030,6 +71268,8 @@
     <dict>
       <key>franc</key>
       <integer>24</integer>
+      <key>fraction</key>
+      <integer>295</integer>
     </dict>
     <key>minussuperior</key>
     <dict>
@@ -71413,6 +71653,8 @@
       <integer>29</integer>
       <key>rlinebelow</key>
       <integer>17</integer>
+      <key>fraction</key>
+      <integer>338</integer>
     </dict>
     <key>ninesuperior</key>
     <dict>
@@ -72216,7 +72458,7 @@
       <key>Icircumflex.cv05</key>
       <integer>34</integer>
       <key>Idblgrave</key>
-      <integer>157</integer>
+      <integer>168</integer>
       <key>Idblgrave.cv05</key>
       <integer>240</integer>
       <key>Idieresis.ss03</key>
@@ -73864,7 +74106,7 @@
       <key>franc</key>
       <integer>29</integer>
       <key>idblgrave</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>rdblgrave</key>
       <integer>22</integer>
       <key>idotbelow_dblgravecomb</key>
@@ -74325,88 +74567,106 @@
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>fi.ss03</key>
+      <integer>-43</integer>
+      <key>fi</key>
+      <integer>-43</integer>
+      <key>fl</key>
+      <integer>-43</integer>
+      <key>tcedilla</key>
+      <integer>-43</integer>
+      <key>t</key>
+      <integer>-43</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
+      <key>fl.ss02</key>
+      <integer>-43</integer>
+      <key>x</key>
+      <integer>-69</integer>
     </dict>
     <key>ohornacute</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-110</integer>
+      <integer>0</integer>
       <key>periodcentered.ss03</key>
       <integer>-128</integer>
       <key>periodcentered</key>
       <integer>-125</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-110</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-110</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-110</integer>
+      <integer>0</integer>
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-110</integer>
+      <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohorndotbelow.ss03</key>
     <dict>
@@ -74415,43 +74675,45 @@
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohorndotbelow</key>
     <dict>
@@ -74460,43 +74722,45 @@
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohorngrave</key>
     <dict>
@@ -74507,43 +74771,45 @@
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohornhookabove</key>
     <dict>
@@ -74554,43 +74820,45 @@
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohorntilde</key>
     <dict>
@@ -74611,43 +74879,45 @@
       <key>iogonek_dblgravecomb</key>
       <integer>15</integer>
       <key>ymacron</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wdotaccent</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>ydotaccent</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>yhookabove</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ytilde</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>wacute</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wcircumflex</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdieresis.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wdotaccent.ss03</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>wgrave</key>
-      <integer>-19</integer>
+      <integer>60</integer>
       <key>yacute</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ycircumflex</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydieresis.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotaccent.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ydotbelow.ss03</key>
-      <integer>-18</integer>
+      <integer>60</integer>
       <key>ygrave</key>
-      <integer>-18</integer>
+      <integer>60</integer>
+      <key>tbar</key>
+      <integer>-53</integer>
     </dict>
     <key>ohungarumlaut</key>
     <dict>
@@ -75596,7 +75866,7 @@
       <key>idblgrave</key>
       <integer>260</integer>
       <key>idieresis.ss03</key>
-      <integer>317</integer>
+      <integer>319</integer>
       <key>idieresis</key>
       <integer>261</integer>
       <key>idotbelow.ss03</key>
@@ -75614,7 +75884,7 @@
       <key>idotbelow_circumflexcomb</key>
       <integer>38</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
-      <integer>317</integer>
+      <integer>319</integer>
       <key>idotbelow_dieresiscomb</key>
       <integer>261</integer>
       <key>idotbelow_gravecomb.ss03</key>
@@ -75624,17 +75894,17 @@
       <key>idotbelow_macroncomb.ss03</key>
       <integer>188</integer>
       <key>idotbelow_macroncomb</key>
-      <integer>188</integer>
+      <integer>206</integer>
       <key>idotbelow_tildecomb.ss03</key>
       <integer>154</integer>
       <key>idotbelow_tildecomb</key>
       <integer>154</integer>
       <key>idotlessdieresisacute.ss03</key>
-      <integer>317</integer>
+      <integer>319</integer>
       <key>idotlessdieresisacute</key>
       <integer>332</integer>
       <key>igrave</key>
-      <integer>293</integer>
+      <integer>295</integer>
       <key>iinvertedbreve</key>
       <integer>156</integer>
       <key>ij.ss03</key>
@@ -75656,17 +75926,17 @@
       <key>istroke_circumflexcomb</key>
       <integer>77</integer>
       <key>istroke_dieresiscomb.ss03</key>
-      <integer>317</integer>
+      <integer>319</integer>
       <key>istroke_dieresiscomb</key>
       <integer>261</integer>
       <key>istroke_gravecomb</key>
       <integer>290</integer>
       <key>istroke_macroncomb</key>
-      <integer>188</integer>
+      <integer>206</integer>
       <key>istroke_tildecomb</key>
       <integer>154</integer>
       <key>itilde</key>
-      <integer>170</integer>
+      <integer>182</integer>
       <key>j</key>
       <integer>28</integer>
       <key>jdotlesscaron</key>
@@ -75872,7 +76142,7 @@
       <key>rcaron</key>
       <integer>193</integer>
       <key>rdblgrave</key>
-      <integer>68</integer>
+      <integer>121</integer>
       <key>rightArrow</key>
       <integer>17</integer>
       <key>ring</key>
@@ -76002,11 +76272,11 @@
       <key>iogonek_dblgravecomb</key>
       <integer>260</integer>
       <key>iogonek_dieresiscomb.ss03</key>
-      <integer>317</integer>
+      <integer>319</integer>
       <key>iogonek_dieresiscomb</key>
       <integer>332</integer>
       <key>iogonek_gravecomb</key>
-      <integer>293</integer>
+      <integer>295</integer>
       <key>iogonek_macroncomb</key>
       <integer>298</integer>
       <key>iogonek_tildecomb</key>
@@ -76332,7 +76602,7 @@
       <key>franc</key>
       <integer>29</integer>
       <key>idblgrave</key>
-      <integer>-49</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>38</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -76613,6 +76883,8 @@
       <integer>59</integer>
       <key>rlinebelow</key>
       <integer>32</integer>
+      <key>fraction</key>
+      <integer>278</integer>
     </dict>
     <key>oneeighth</key>
     <dict>
@@ -77810,6 +78082,8 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_circumflexcomb</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>187</integer>
     </dict>
     <key>parenleft.case</key>
     <dict>
@@ -77940,6 +78214,8 @@
       <integer>61</integer>
       <key>rlinebelow</key>
       <integer>34</integer>
+      <key>fraction</key>
+      <integer>167</integer>
     </dict>
     <key>parenleftsuperior</key>
     <dict>
@@ -77984,6 +78260,8 @@
       <integer>0</integer>
       <key>iogonek_dieresiscomb</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>128</integer>
     </dict>
     <key>parenright.case</key>
     <dict>
@@ -78040,6 +78318,8 @@
       <integer>14</integer>
       <key>xdieresis</key>
       <integer>14</integer>
+      <key>fraction</key>
+      <integer>375</integer>
     </dict>
     <key>parenrightsuperior</key>
     <dict>
@@ -78272,6 +78552,8 @@
     <dict>
       <key>franc</key>
       <integer>24</integer>
+      <key>fraction</key>
+      <integer>295</integer>
     </dict>
     <key>plussuperior</key>
     <dict>
@@ -80985,11 +81267,11 @@
       <key>public.kern2.s</key>
       <integer>-70</integer>
       <key>public.kern2.t</key>
-      <integer>40</integer>
+      <integer>-42</integer>
       <key>public.kern2.v</key>
       <integer>60</integer>
       <key>public.kern2.x</key>
-      <integer>40</integer>
+      <integer>-68</integer>
       <key>public.kern2.z</key>
       <integer>-80</integer>
       <key>icircumflex</key>
@@ -81607,7 +81889,7 @@
       <key>public.kern2.s</key>
       <integer>-100</integer>
       <key>public.kern2.t</key>
-      <integer>30</integer>
+      <integer>-17</integer>
       <key>public.kern2.v</key>
       <integer>30</integer>
       <key>icircumflex</key>
@@ -82045,32 +82327,6 @@
       <integer>-31</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>24</integer>
-      <key>ymacron</key>
-      <integer>60</integer>
-      <key>wdotaccent</key>
-      <integer>60</integer>
-      <key>yhookabove</key>
-      <integer>60</integer>
-      <key>ytilde</key>
-      <integer>60</integer>
-      <key>wacute</key>
-      <integer>60</integer>
-      <key>wcircumflex</key>
-      <integer>60</integer>
-      <key>wdieresis</key>
-      <integer>60</integer>
-      <key>wdieresis.ss03</key>
-      <integer>60</integer>
-      <key>wdotaccent.ss03</key>
-      <integer>60</integer>
-      <key>wgrave</key>
-      <integer>60</integer>
-      <key>yacute</key>
-      <integer>60</integer>
-      <key>ydieresis</key>
-      <integer>60</integer>
-      <key>ydieresis.ss03</key>
-      <integer>60</integer>
     </dict>
     <key>quotedblleft</key>
     <dict>
@@ -82078,32 +82334,6 @@
       <integer>-38</integer>
       <key>odblgrave</key>
       <integer>-31</integer>
-      <key>ymacron</key>
-      <integer>60</integer>
-      <key>wdotaccent</key>
-      <integer>60</integer>
-      <key>yhookabove</key>
-      <integer>60</integer>
-      <key>ytilde</key>
-      <integer>60</integer>
-      <key>wacute</key>
-      <integer>60</integer>
-      <key>wcircumflex</key>
-      <integer>60</integer>
-      <key>wdieresis</key>
-      <integer>60</integer>
-      <key>wdieresis.ss03</key>
-      <integer>60</integer>
-      <key>wdotaccent.ss03</key>
-      <integer>60</integer>
-      <key>wgrave</key>
-      <integer>60</integer>
-      <key>yacute</key>
-      <integer>60</integer>
-      <key>ydieresis</key>
-      <integer>60</integer>
-      <key>ydieresis.ss03</key>
-      <integer>60</integer>
     </dict>
     <key>quotedblright.ss03</key>
     <dict>
@@ -82307,28 +82537,6 @@
       <integer>38</integer>
       <key>iogonek_gravecomb</key>
       <integer>13</integer>
-      <key>wdotaccent</key>
-      <integer>60</integer>
-      <key>yhookabove</key>
-      <integer>60</integer>
-      <key>wacute</key>
-      <integer>60</integer>
-      <key>wcircumflex</key>
-      <integer>60</integer>
-      <key>wdieresis</key>
-      <integer>60</integer>
-      <key>wdieresis.ss03</key>
-      <integer>60</integer>
-      <key>wdotaccent.ss03</key>
-      <integer>60</integer>
-      <key>wgrave</key>
-      <integer>60</integer>
-      <key>yacute</key>
-      <integer>60</integer>
-      <key>ydieresis</key>
-      <integer>60</integer>
-      <key>ydieresis.ss03</key>
-      <integer>60</integer>
     </dict>
     <key>quoteleft</key>
     <dict>
@@ -82354,32 +82562,6 @@
       <integer>11</integer>
       <key>iogonek_gravecomb</key>
       <integer>13</integer>
-      <key>ymacron</key>
-      <integer>60</integer>
-      <key>wdotaccent</key>
-      <integer>60</integer>
-      <key>yhookabove</key>
-      <integer>60</integer>
-      <key>ytilde</key>
-      <integer>60</integer>
-      <key>wacute</key>
-      <integer>60</integer>
-      <key>wcircumflex</key>
-      <integer>60</integer>
-      <key>wdieresis</key>
-      <integer>60</integer>
-      <key>wdieresis.ss03</key>
-      <integer>60</integer>
-      <key>wdotaccent.ss03</key>
-      <integer>60</integer>
-      <key>wgrave</key>
-      <integer>60</integer>
-      <key>yacute</key>
-      <integer>60</integer>
-      <key>ydieresis</key>
-      <integer>60</integer>
-      <key>ydieresis.ss03</key>
-      <integer>60</integer>
     </dict>
     <key>quoteright.ss03</key>
     <dict>
@@ -83234,7 +83416,7 @@
       <key>iogonek_acutecomb</key>
       <integer>19</integer>
       <key>iogonek_circumflexcomb</key>
-      <integer>19</integer>
+      <integer>12</integer>
       <key>seven.numr</key>
       <integer>79</integer>
     </dict>
@@ -83802,7 +83984,7 @@
       <key>product</key>
       <integer>24</integer>
       <key>rdblgrave</key>
-      <integer>-21</integer>
+      <integer>-1</integer>
       <key>ring</key>
       <integer>47</integer>
       <key>seveneighths</key>
@@ -84184,7 +84366,7 @@
       <key>Lslash</key>
       <integer>30</integer>
       <key>idblgrave</key>
-      <integer>-43</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>13</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -84196,15 +84378,15 @@
       <key>parenleftsuperior</key>
       <integer>15</integer>
       <key>rdblgrave</key>
-      <integer>-70</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-43</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-43</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
       <integer>12</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-43</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>13</integer>
     </dict>
@@ -84217,7 +84399,7 @@
       <key>Lslash</key>
       <integer>30</integer>
       <key>idblgrave</key>
-      <integer>-70</integer>
+      <integer>0</integer>
       <key>parenleftsuperior</key>
       <integer>15</integer>
       <key>periodcentered</key>
@@ -84225,13 +84407,13 @@
       <key>rdblgrave</key>
       <integer>22</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-70</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-70</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
       <integer>12</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-70</integer>
+      <integer>0</integer>
     </dict>
     <key>rdotbelow.ss03</key>
     <dict>
@@ -84814,7 +84996,7 @@
       <key>quotedblleft.ss03</key>
       <integer>17</integer>
       <key>rdblgrave</key>
-      <integer>-70</integer>
+      <integer>0</integer>
       <key>ring</key>
       <integer>21</integer>
       <key>rmod</key>
@@ -85200,6 +85382,8 @@
       <integer>-182</integer>
       <key>hyphen.case</key>
       <integer>-183</integer>
+      <key>guillemetright</key>
+      <integer>6</integer>
     </dict>
     <key>scaron</key>
     <dict>
@@ -85641,6 +85825,8 @@
       <integer>0</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>77</integer>
     </dict>
     <key>seven.numr</key>
     <dict>
@@ -85762,6 +85948,8 @@
       <integer>77</integer>
       <key>naira</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>155</integer>
     </dict>
     <key>seveneighths</key>
     <dict>
@@ -85969,6 +86157,8 @@
       <integer>68</integer>
       <key>rlinebelow</key>
       <integer>55</integer>
+      <key>fraction</key>
+      <integer>348</integer>
     </dict>
     <key>sixsuperior</key>
     <dict>
@@ -86463,7 +86653,7 @@
       <key>odblgrave</key>
       <integer>42</integer>
       <key>rdblgrave</key>
-      <integer>-149</integer>
+      <integer>-71</integer>
       <key>tdieresis.ss03</key>
       <integer>-9</integer>
       <key>udblgrave</key>
@@ -86502,6 +86692,12 @@
       <integer>36</integer>
       <key>emdash.case</key>
       <integer>-218</integer>
+      <key>jcircumflex</key>
+      <integer>-31</integer>
+      <key>jdotless</key>
+      <integer>-31</integer>
+      <key>jdotlesscaron</key>
+      <integer>16</integer>
     </dict>
     <key>tcedilla</key>
     <dict>
@@ -86594,7 +86790,7 @@
       <key>Icircumflex</key>
       <integer>47</integer>
       <key>Idblgrave</key>
-      <integer>-44</integer>
+      <integer>-1</integer>
       <key>Idblgrave.cv05</key>
       <integer>69</integer>
       <key>Idieresis</key>
@@ -86720,6 +86916,8 @@
       <integer>73</integer>
       <key>rlinebelow</key>
       <integer>59</integer>
+      <key>fraction</key>
+      <integer>333</integer>
     </dict>
     <key>threeeighths</key>
     <dict>
@@ -87374,6 +87572,8 @@
       <integer>45</integer>
       <key>rlinebelow</key>
       <integer>97</integer>
+      <key>fraction</key>
+      <integer>208</integer>
     </dict>
     <key>twosuperior</key>
     <dict>
@@ -87496,7 +87696,7 @@
     <key>uacute</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-17</integer>
+      <integer>-1</integer>
       <key>rdblgrave</key>
       <integer>86</integer>
       <key>idotbelow_dblgravecomb</key>
@@ -87543,7 +87743,7 @@
     <key>udieresis.ss03</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-27</integer>
+      <integer>1</integer>
       <key>rdblgrave</key>
       <integer>78</integer>
       <key>idotbelow_dblgravecomb</key>
@@ -87558,7 +87758,7 @@
     <key>udieresis</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-103</integer>
+      <integer>1</integer>
       <key>idotbelow_dblgravecomb</key>
       <integer>177</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
@@ -87751,6 +87951,46 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>fi</key>
+      <integer>-18</integer>
+      <key>t</key>
+      <integer>-18</integer>
+      <key>tbar</key>
+      <integer>-28</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>fl.ss02</key>
+      <integer>-18</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>fi.ss03</key>
+      <integer>-18</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>fl</key>
+      <integer>-18</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
     </dict>
     <key>uhornacute</key>
     <dict>
@@ -87774,6 +88014,58 @@
       <integer>-24</integer>
       <key>iogonek_dblgravecomb</key>
       <integer>-24</integer>
+      <key>wacute</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>fi.ss03</key>
+      <integer>-18</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>fi</key>
+      <integer>-18</integer>
+      <key>fl</key>
+      <integer>-18</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
+      <key>t</key>
+      <integer>-18</integer>
+      <key>tbar</key>
+      <integer>-28</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>fl.ss02</key>
+      <integer>-18</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
     </dict>
     <key>uhorndotbelow.ss03</key>
     <dict>
@@ -87789,6 +88081,48 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
     </dict>
     <key>uhorndotbelow</key>
     <dict>
@@ -87804,6 +88138,48 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
     </dict>
     <key>uhorngrave</key>
     <dict>
@@ -87823,6 +88199,48 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
     </dict>
     <key>uhornhookabove</key>
     <dict>
@@ -87842,6 +88260,48 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
     </dict>
     <key>uhorntilde</key>
     <dict>
@@ -87861,6 +88321,48 @@
       <integer>18</integer>
       <key>rupeeIndian</key>
       <integer>0</integer>
+      <key>ydotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent.ss03</key>
+      <integer>30</integer>
+      <key>wdotaccent</key>
+      <integer>30</integer>
+      <key>ydotbelow</key>
+      <integer>30</integer>
+      <key>wacute</key>
+      <integer>30</integer>
+      <key>yacute</key>
+      <integer>30</integer>
+      <key>tcedilla</key>
+      <integer>-18</integer>
+      <key>ydotbelow.ss03</key>
+      <integer>30</integer>
+      <key>ygrave</key>
+      <integer>30</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>ydotaccent</key>
+      <integer>30</integer>
+      <key>wcircumflex</key>
+      <integer>30</integer>
+      <key>yhookabove</key>
+      <integer>30</integer>
+      <key>wdieresis.ss03</key>
+      <integer>30</integer>
+      <key>ycircumflex</key>
+      <integer>30</integer>
+      <key>wdieresis</key>
+      <integer>30</integer>
+      <key>ydieresis</key>
+      <integer>30</integer>
+      <key>ytilde</key>
+      <integer>30</integer>
+      <key>wgrave</key>
+      <integer>30</integer>
+      <key>ymacron</key>
+      <integer>30</integer>
+      <key>ydieresis.ss03</key>
+      <integer>30</integer>
     </dict>
     <key>uhungarumlaut</key>
     <dict>
@@ -88318,7 +88820,7 @@
     <key>umacron</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-86</integer>
+      <integer>1</integer>
       <key>idotbelow_dblgravecomb</key>
       <integer>164</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
@@ -88338,20 +88840,6 @@
       <integer>52</integer>
       <key>rlinebelow</key>
       <integer>25</integer>
-      <key>Abrevedotbelow.ss03</key>
-      <integer>-640</integer>
-      <key>Acircumflexdotbelow.ss03</key>
-      <integer>-640</integer>
-      <key>Adotbelow.ss03</key>
-      <integer>-640</integer>
-      <key>Aogonek</key>
-      <integer>0</integer>
-      <key>Adotbelow</key>
-      <integer>-632</integer>
-      <key>Acircumflexdotbelow</key>
-      <integer>-632</integer>
-      <key>Abrevedotbelow</key>
-      <integer>-632</integer>
     </dict>
     <key>uogonek</key>
     <dict>
@@ -88533,17 +89021,17 @@
     <key>wacute</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-67</integer>
+      <integer>0</integer>
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-67</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-67</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-67</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-67</integer>
+      <integer>0</integer>
     </dict>
     <key>wcircumflex</key>
     <dict>
@@ -88722,7 +89210,7 @@
       <key>edblgrave</key>
       <integer>-35</integer>
       <key>idblgrave</key>
-      <integer>-29</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>27</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -88742,13 +89230,13 @@
       <key>xdieresis.ss03</key>
       <integer>20</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-29</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-29</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-29</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-29</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>27</integer>
     </dict>
@@ -88925,7 +89413,7 @@
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>rdblgrave</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb</key>
       <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
@@ -88953,7 +89441,7 @@
       <key>edblgrave</key>
       <integer>-16</integer>
       <key>idblgrave</key>
-      <integer>-10</integer>
+      <integer>-1</integer>
       <key>idieresis.ss03</key>
       <integer>46</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -88975,15 +89463,15 @@
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>rdblgrave</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-10</integer>
+      <integer>-1</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-10</integer>
+      <integer>-1</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-10</integer>
+      <integer>-1</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-10</integer>
+      <integer>-1</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>46</integer>
       <key>iogonek_gravecomb</key>
@@ -88992,19 +89480,19 @@
     <key>ydieresis</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-66</integer>
+      <integer>-1</integer>
       <key>naira</key>
       <integer>13</integer>
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>-1</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-66</integer>
+      <integer>-1</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>-1</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>-1</integer>
     </dict>
     <key>ydotaccent.ss03</key>
     <dict>
@@ -89527,7 +90015,7 @@
     <key>ymacron</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>idieresis.ss03</key>
       <integer>18</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -89541,37 +90029,39 @@
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>18</integer>
     </dict>
     <key>ytilde</key>
     <dict>
       <key>idblgrave</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>naira</key>
       <integer>13</integer>
       <key>parenleftsuperior</key>
       <integer>17</integer>
       <key>idotbelow_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>idotbelow_dblgravecomb.ss03</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>istroke_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
       <key>iogonek_dblgravecomb</key>
-      <integer>-66</integer>
+      <integer>0</integer>
     </dict>
     <key>z</key>
     <dict>
       <key>franc</key>
       <integer>49</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-124</integer>
     </dict>
     <key>zacute</key>
     <dict>
@@ -89601,6 +90091,20 @@
       <integer>11</integer>
       <key>emdash.case</key>
       <integer>-245</integer>
+      <key>tbar</key>
+      <integer>-80</integer>
+      <key>tcedilla</key>
+      <integer>-80</integer>
+      <key>tcommaaccent</key>
+      <integer>-80</integer>
+      <key>agrave.cv04</key>
+      <integer>-102</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-80</integer>
+      <key>tcaron</key>
+      <integer>-80</integer>
+      <key>t</key>
+      <integer>-80</integer>
     </dict>
     <key>zcaron</key>
     <dict>
@@ -89628,6 +90132,24 @@
       <integer>24</integer>
       <key>emdash.case</key>
       <integer>-192</integer>
+      <key>tdotbelow</key>
+      <integer>-27</integer>
+      <key>tcedilla</key>
+      <integer>-27</integer>
+      <key>tcommaaccent</key>
+      <integer>-27</integer>
+      <key>tcaron</key>
+      <integer>-27</integer>
+      <key>t</key>
+      <integer>-27</integer>
+      <key>tbar</key>
+      <integer>-27</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-27</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-27</integer>
+      <key>tlinebelow</key>
+      <integer>-27</integer>
     </dict>
     <key>zcircumflex</key>
     <dict>
@@ -89748,6 +90270,8 @@
       <integer>39</integer>
       <key>rlinebelow</key>
       <integer>24</integer>
+      <key>fraction</key>
+      <integer>341</integer>
     </dict>
     <key>zerosuperior</key>
     <dict>
@@ -92889,6 +93413,8 @@
       <integer>0</integer>
       <key>iogonek_tildecomb</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>191</integer>
     </dict>
     <key>onesuperior.cv06</key>
     <dict>
@@ -93023,6 +93549,8 @@
       <integer>39</integer>
       <key>rlinebelow</key>
       <integer>24</integer>
+      <key>fraction</key>
+      <integer>341</integer>
     </dict>
     <key>zerosuperior.slash</key>
     <dict>
@@ -103199,6 +103727,8 @@
     <dict>
       <key>public.kern2.F</key>
       <integer>55</integer>
+      <key>fraction</key>
+      <integer>227</integer>
     </dict>
     <key>five.numr</key>
     <dict>
@@ -103233,6 +103763,8 @@
       <integer>0</integer>
       <key>public.kern2.F</key>
       <integer>52</integer>
+      <key>fraction</key>
+      <integer>187</integer>
     </dict>
     <key>nine.numr</key>
     <dict>
@@ -103269,6 +103801,8 @@
       <integer>0</integer>
       <key>public.kern2.F</key>
       <integer>52</integer>
+      <key>fraction</key>
+      <integer>347</integer>
     </dict>
     <key>one.cv06.numr</key>
     <dict>
@@ -103385,11 +103919,15 @@
     <dict>
       <key>euro</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>341</integer>
     </dict>
     <key>zero.dnom</key>
     <dict>
       <key>euro</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>194</integer>
     </dict>
     <key>zero.numr</key>
     <dict>
@@ -103424,6 +103962,8 @@
     <dict>
       <key>euro</key>
       <integer>0</integer>
+      <key>fraction</key>
+      <integer>194</integer>
     </dict>
     <key>zero.slash.numr</key>
     <dict>
@@ -103482,6 +104022,36 @@
     <dict>
       <key>iogonek.dotless</key>
       <integer>270</integer>
+    </dict>
+    <key>six.dnom</key>
+    <dict>
+      <key>fraction</key>
+      <integer>221</integer>
+    </dict>
+    <key>eight.dnom</key>
+    <dict>
+      <key>fraction</key>
+      <integer>228</integer>
+    </dict>
+    <key>three.dnom</key>
+    <dict>
+      <key>fraction</key>
+      <integer>224</integer>
+    </dict>
+    <key>one.dnom</key>
+    <dict>
+      <key>fraction</key>
+      <integer>274</integer>
+    </dict>
+    <key>hyphen</key>
+    <dict>
+      <key>fraction</key>
+      <integer>29</integer>
+    </dict>
+    <key>equal</key>
+    <dict>
+      <key>fraction</key>
+      <integer>74</integer>
     </dict>
   </dict>
 </plist>
