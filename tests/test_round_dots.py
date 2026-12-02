@@ -41,6 +41,8 @@ DOT_ALTERNATES = """
     gcommaaccent.ss01 gdotaccent.ss01 lcommaaccent.ss02 ldotbelow.ss02
 """.split()
 DOT_GLYPHS += DOT_ALTERNATES
+# Typed `Ị̏ İ̏` are one glyph each, also with the serifed I.
+DOT_GLYPHS += [f"{base}_dblgravecomb{alternate}" for base in ("Idotaccent", "Idotbelow") for alternate in ("", ".cv05")]
 # Typed Lithuanian `i̇` + a top mark is one glyph per mark (the dot is round or square).
 DOT_GLYPHS += [
     f"idotless_dotaccentcomb_{mark}"
