@@ -1,13 +1,13 @@
 """Pair floor on the nearest ink (K3), per static.
 
-Every encoded letter, and the typed `ị ɨ į ı i̇` with a top mark, is set against the characters of text (`a-z A-Z åäöÅÄÖéèüïîôçñ 0-9`
+Every encoded letter, the typed `ị ɨ į ı i̇` with a top mark and the typed `Ị̏ Į̏ Ɨ̏ İ̏`, is set against the characters of text (`a-z A-Z åäöÅÄÖéèüïîôçñ 0-9`
 and the usual punctuation), in both orders with kerning on, and the distance between the two outlines (not the gap along one row)
 must be at least a quarter of the `oo` distance of the same static: 55 units at Thin down to 30 at Black. The distance is measured to
 the nearest ink in any direction, so corners that meet at an angle count. The test runs with no feature, with `ss01 ss02 ss03 cv04`
 on together, with `cv01 cv03 cv05` on together and with `cv06 zero` on together (each swaps different glyphs), and again with `ss02`,
 `ss03`, `cv04` and `case` each alone (a feature that swaps a glyph in a pair with a second feature hides what it does alone).
 The column set also holds the characters the 0.9.0 review found tight (`Ì Ī Ý Î Ĵ È Ȉ ƒ ṟ € ₣ ȍ ħ ĵ`). Further tests set the typed `ị ɨ į ı i̇`
-with a mark against every encoded letter, every capital of the `T`, `V` and `Y` kern groups against every lowercase letter, and the
+with a mark and the typed capitals against every encoded letter, every capital of the `T`, `V` and `Y` kern groups against every lowercase letter, and the
 small figures (`numr dnom subs sups frac`, with and without `cv06 zero`) against every letter and symbol.
 
 `tests/data/floor-baseline.json.gz` lists the pairs that were already under the floor in 0.8.0 and that 0.9.0 left alone (`scripts/write_floor_baseline.py`
@@ -110,11 +110,13 @@ def static_floor(weight, italic):
 
 TYPED_BASES = ("ị", "ɨ", "į", "ı", "i\u0307")  # the typed `i̇` (Lithuanian) is `i` + U+0307
 DOUBLE_GRAVE = "\u030f"
+# the capitals `Ị Į Ɨ İ` with a double grave, which no codepoint holds: one glyph each, kerned like `Ȉ`
+TYPED_CAPITALS = tuple(c + DOUBLE_GRAVE for c in "\u1eca\u012e\u0197\u0130")
 
 
 def row_texts(path):
     letters = [chr(c) for c in sorted(TTFont(path).getBestCmap()) if unicodedata.category(chr(c))[0] == "L"]
-    return letters + [base + mark for base in TYPED_BASES for mark in TOP_MARKS + DOUBLE_GRAVE]
+    return letters + typed_rows(path)
 
 
 def dilate(rows, steps):
@@ -231,9 +233,9 @@ def test_the_floor_follows_the_weight(weight):
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_the_typed_double_grave_forms_shape_as_one_glyph(weight, italic):
     s = shaper(weight, italic)
-    for base in TYPED_BASES:
-        assert len(s.shape(base + "̏")) == 1, base
-        assert len(s.shape(base + "̏", {"ss03": True})) == 1, base
+    for text in [base + DOUBLE_GRAVE for base in TYPED_BASES] + list(TYPED_CAPITALS):
+        for features in ({}, {"ss03": True}, {"cv05": True}, {"cv05": True, "ss03": True}):
+            assert len(s.shape(text, features)) == 1, (text, features)
 
 
 # T- and Y-group capitals before the lowercase letters with a top mark (`Ýá Ŷĕ Ÿê`, `Tš`, `Yî`, and the typed `ı́ i̇́ į́ ị́`). The capitals
@@ -312,14 +314,19 @@ def encoded_letters(path):
 
 
 def typed_forms(path):
-    """The typed `ị ɨ į ı i̇` with each top mark and the double grave (the rows of the main test that are not one codepoint)."""
+    """The typed `ị ɨ į ı i̇` with each top mark and the double grave."""
     return [base + mark for base in TYPED_BASES for mark in TOP_MARKS + DOUBLE_GRAVE]
+
+
+def typed_rows(path):
+    """The rows of the main test that are not one codepoint: the typed lowercase forms and the typed capitals."""
+    return typed_forms(path) + list(TYPED_CAPITALS)
 
 
 @pytest.mark.parametrize("features_name", list(ALL_SETS))
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_typed_i_forms_clear_the_floor_against_every_encoded_letter(weight, italic, features_name):
-    """`i̇́ į́ ị́ ɨ́ ı́` and the rest, in both orders, against every encoded letter (`i̇́Ì i̇́Ï i̇̂Î Ĵi̇̂` were 0 – 30 apart at Black)."""
+    """`i̇́ į́ ị́ ɨ́ ı́` and the rest, and the typed capitals, in both orders, against every encoded letter and the typed capitals (`i̇́Ì i̇́Ï i̇̂Î Ĵi̇̂` were 0 – 30 apart at Black)."""
     tight = outside_baseline("typed", weight, italic, suite_found("typed", weight, italic, features_name))
     assert tight == [], f"floor {static_floor(weight, italic):.1f}"
 
@@ -409,10 +416,10 @@ def sign_characters(path):
 
 @lru_cache(maxsize=None)
 def ss03_rows(path):
-    """The encoded letters that `ss03` swaps for another glyph, and the typed forms."""
+    """The encoded letters that `ss03` swaps for another glyph, and the typed forms and capitals."""
     sh = Shaper(path)
     swapped = [c for c in encoded_letters(path) if sh.shape(c) != sh.shape(c, {"ss03": True})]
-    return list(dict.fromkeys(swapped + typed_forms(path)))
+    return list(dict.fromkeys(swapped + typed_rows(path)))
 
 
 @pytest.mark.parametrize("tag", SMALL_FIGURE_FEATURES)
@@ -506,7 +513,7 @@ def suite_found(suite, weight, italic, key):
     if suite.startswith("typedfig:"):
         return [(t, d) for t, d, _, _ in font_violations(path, {suite[9:]: True}, sh, rows=typed_forms(path), cols=list("0123456789"))]
     if suite == "typed":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=encoded_letters(path))]
+        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_rows(path), cols=encoded_letters(path) + list(TYPED_CAPITALS))]
     if suite == "tvy":
         return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=tvy_group_capitals(path), cols=lowercase_letters(path), both_orders=False)]
     if suite.startswith("fig:"):

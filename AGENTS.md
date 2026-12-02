@@ -9,7 +9,7 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 - `make test` runs `pytest -n 4 --dist worksteal` locally (`PYTEST_JOBS=auto` in CI) against the built fonts. Build first. A worker peaks below 0.4 GB, so four fit in memory with other work running (see `CONTRIBUTING.md`). A green run writes `build/test-stamp`; `make verify` skips pytest when the stamp matches the tree exactly, and runs it after any change.
 - `make qa` runs Fontspector (`venv/bin/fontspector`, universal and opentype profiles). `make proof` runs Diffenator2.
 - `make verify` is the pre-commit check (`scripts/verify_commit.sh`).
-- Docs-only fast path: when every changed file is a doc (`docs_only` in `.commit-checks.json`), `make verify` skips the build checks and the tests. Every doc a test or script reads (`ARCHITECTURE.md`, `CHANGELOG.md`) must sit under `docs_only.except`.
+- Docs-only fast path: when every changed file is a doc (`docs_only` in `.commit-checks.json`), `make verify` skips the build checks and the tests. Every doc a test or script reads (`ARCHITECTURE.md`, `CHANGELOG.md`) must sit under `docs_only.except` and in `TRACKED` in `scripts/test_stamp.py`.
 - Run `scripts/install-hooks.sh` once after cloning (needs `gitleaks`). Generic commit checks (secrets, home paths, emails, private names, conflict markers) come from the shared commit-checks package at the release pinned in `.commit-checks.json`; CI runs them too.
 
 ## Boundaries

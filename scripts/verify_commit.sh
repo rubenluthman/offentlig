@@ -23,7 +23,7 @@ elif [ -n "$(git ls-files -z --cached --others --exclude-standard sources | xarg
   echo "fonts/ is older than sources/: run 'make build' first" >&2
   fail=1
 elif [ -z "${CI:-}" ] && python3 scripts/test_stamp.py check; then
-  # `make test` passed on exactly this tree (sources, tests, requirements, Makefile, ARCHITECTURE.md, proof text and built fonts).
+  # `make test` passed on exactly this tree (sources, tests, requirements, Makefile, ARCHITECTURE.md, CHANGELOG.md, proof text and built fonts).
   echo "Skipped pytest: build/test-stamp matches this tree, so the last green 'make test' covers it."
 else
   PATH="$PWD/venv/bin:$PATH" heavy pytest -q -n "${PYTEST_JOBS:-4}" --dist worksteal tests || fail=1

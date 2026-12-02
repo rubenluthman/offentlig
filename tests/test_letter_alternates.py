@@ -17,7 +17,7 @@ FEATURES = {
     "cv01": ("J", 3, 3),
     "cv03": ("G", 9, 9),
     "cv04": ("a", 28, 28),
-    "cv05": ("I", 19, 18),
+    "cv05": ("I", 23, 18),
 }
 LIGATURE = "\u0132"
 SHAPED = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]
