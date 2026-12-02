@@ -1,9 +1,10 @@
-"""The narrow double grave on `ȉ ȑ` and on typed `i ı r` + U+030F, also on the bases with a mark below.
+"""The narrow double grave on `ȉ ȑ Ȉ` and on typed `i ı r` + U+030F, also on the bases with a mark below.
 
 `ȉ ȑ` use `dblgravecomb.narrow`, drawn in the six masters to overhang the stem by no more than the breve of `ĭ`
 (the full-width mark made pairs with `ȉ` need over 300 units of kerning). Typed `i ı r` + U+030F swap to the narrow mark in `ccmp`,
-so they set exactly like `ȉ ȑ`; every other base keeps the full-width mark. `ị į ɨ ṛ ṟ ŗ` (precomposed or typed with the
-mark below) take the narrow mark too, and no more overhang than they have with a breve.
+so they set exactly like `ȉ ȑ`. `ị į ɨ ṛ ṟ ŗ` (precomposed or typed with the mark below) take the narrow mark too, and no
+more overhang than they have with a breve. The capital I has it as well: `Ȉ`, and `Ị Į Ɨ` (precomposed or typed with the
+mark below). Every other base keeps the full-width mark.
 """
 import pytest
 import uharfbuzz as hb
@@ -56,7 +57,7 @@ def test_the_double_grave_on_i_reaches_no_further_than_the_breve_of_i(weight, it
 
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_other_letters_keep_the_full_width_double_grave(weight, italic):
-    """`ȁ ȅ ȍ ȕ` and the capitals keep the mark they had: the typed `a` + U+030F is as wide as the precomposed `ȁ`."""
+    """`ȁ ȅ ȍ ȕ` keep the full-width mark: the typed `a` + U+030F is as wide as the precomposed `ȁ`, and wider than `ȉ`."""
     typed = ink(weight, italic, "a" + DOUBLE_GRAVE)
     assert max(abs(x - y) for x, y in zip(typed, ink(weight, italic, "ȁ"))) <= 1
     narrow = ink(weight, italic, "ȉ")
@@ -81,6 +82,31 @@ def test_the_double_grave_on_a_base_with_a_mark_below_is_the_narrow_one(weight, 
         # `ị`, `ɨ` and `į` shape to one glyph that has the narrow mark drawn in (`idotbelow_dblgravecomb`, `istroke_dblgravecomb`, `iogonek_dblgravecomb`)
         if "dblgravecomb.narrow" not in names and not any(n.startswith(("idotbelow_dblgravecomb", "istroke_dblgravecomb", "iogonek_dblgravecomb")) for n in names):
             wide.append(base)
+    assert wide == []
+
+
+CAPITALS_BELOW = ["\u1eca", "I\u0323", "\u012e", "I\u0328", "\u0197", "\u1eca\u0331"]
+
+
+@pytest.mark.parametrize("features", [{}, {"cv05": True}, {"ss03": True}, {"cv05": True, "ss03": True}], ids=["default", "cv05", "ss03", "cv05-ss03"])
+@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
+def test_the_double_grave_on_the_capital_i_is_the_narrow_one(weight, italic, features):
+    """`I` + U+030F composes to `Ȉ`, which has the narrow mark drawn in; `I` with a mark below keeps the mark glyph, swapped by `ccmp`."""
+    path = static_path(weight, italic)
+    order = TTFont(path).getGlyphOrder()
+    face = hb.Font(hb.Face(path.read_bytes()))
+
+    def shape(text):
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(face, buf, features)
+        return [order[i.codepoint] for i in buf.glyph_infos]
+
+    assert shape("I" + DOUBLE_GRAVE) == shape("\u0208")
+    # a mark below with no precomposed capital leaves `I` free to compose with the double grave
+    assert shape("I\u0331" + DOUBLE_GRAVE) == shape("\u0208\u0331")
+    wide = [(base, names) for base in CAPITALS_BELOW if (names := shape(base + DOUBLE_GRAVE))[-1] != "dblgravecomb.narrow"]
     assert wide == []
 
 
