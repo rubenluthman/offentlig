@@ -93,7 +93,7 @@ def _contour_cache(path):
 
         def _closePath(self):
             if self._cur:
-                self.contours.append(self._cur)
+                self.contours.append(self._cur + self._cur[:1])  # the closing edge is ink too
                 self._cur = []
 
         def _endPath(self):

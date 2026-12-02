@@ -2,8 +2,10 @@
 
 The white of a pair is measured at the x-height, where a caron, an acute or an underscore has no ink, so a fit by that white pulls the next
 glyph in under the mark (Black `ľ.` came out at 40 units against 185 for `l.`; it read as "L."). The rule compares the body gaps: the nearest
-ink with every mark component (GDEF class 3) left out of both glyphs. A pair with a marked glyph keeps a body gap of at least the smaller of
-its gap before the fit and the gap of the base pair (each marked glyph replaced by its base component, with its own kerning), less 1 unit.
+ink with every mark component (GDEF class 3) left out of both glyphs. In letter pairs, and beside quotes and underscores, a pair with a marked
+glyph keeps a body gap of at least the smaller of its gap before the fit and the gap of the base pair (each marked glyph replaced by its base
+component, with its own kerning), less 1 unit. Dashes after a marked letter and `.case` delimiters beside one are fitted to the floor like other
+punctuation, not by body gap.
 
 `data/marked-letter-gaps.json.gz` holds the pairs the fit changed and their body gaps before it at the 18 statics. The source kerning is
 interpolated between the masters the way the build does it, and compiled kerning is rounded, so the test allows 1 more unit.
