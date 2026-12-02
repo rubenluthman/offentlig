@@ -34,7 +34,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Brackets `( ) [ ] { }`, guillemets `« » ‹ ›`, `¡ ¿` and the slash in all-capital text (`(HEJ)`, `«HEJ»`, `¿QUÉ?`, `A/B`) | At lowercase height (the slash hangs below the baseline), so they look low | Raised to the capital center (`¡ ¿` to the baseline, the slash fitted between baseline and cap height) by the `case` feature (turn it on for capital text); by default they stay as they were, so a pair never mismatches |
 | Em dash | Built-in space of 371 per side at Regular, narrowed by a `calt` rule when spaces are typed around it, so both look the same ([#146](https://github.com/uswds/public-sans/issues/146)); in Safari the rule fails when the dash or a space around it is in another element, such as a link ([#151](https://github.com/uswds/public-sans/issues/151)) | Side bearings of the en dash (124) in every context; no `calt` rule narrows it |
 | Spaced en dash | Kerning removes most of the space in every weight except Black | Spaces kept |
-| Double grave on `ȉ ȑ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least 30 units |
+| Double grave on `ȉ ȑ Ȉ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least 30 units |
 | Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least 30 units of space at every weight |
 | `A` before `m n r p h b` | Not kerned | Kerned, never tighter than before `o` |
 | Pinyin and DIN 91379 | Pinyin tone letters, many Latin Extended letters and several combining marks missing | 20 pinyin tone letters, 108 composite letters, drawn Ƈ ƈ Ɨ ɨ Ǥ ǥ Ʒ ʒ and the combining marks they need; stacked marks land where the precomposed letter puts them |
@@ -65,7 +65,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 
 An app that uses the variable font without choosing a weight, or that cannot vary it, shows the default weight. In Public Sans that is Thin, so the text comes out as hairlines; in Offentlig Sans it is Regular, as in Inter, Noto Sans, IBM Plex Sans and Atkinson Hyperlegible Next. Web browsers are not affected: they apply the page's weight, 400 unless set.
 
-The fixes for italic `å`, the subscript digits and the spaced en dash went to Public Sans as pull requests [#396](https://github.com/uswds/public-sans/pull/396), [#397](https://github.com/uswds/public-sans/pull/397) and [#398](https://github.com/uswds/public-sans/pull/398). The `Ǔ` addition is noted on issue [#258](https://github.com/uswds/public-sans/issues/258).
+The fixes for italic `å`, the subscript digits and the spaced en dash went to Public Sans as pull requests [#396](https://github.com/uswds/public-sans/pull/396), [#397](https://github.com/uswds/public-sans/pull/397) and [#398](https://github.com/uswds/public-sans/pull/398). The `Ǔ` addition is noted on issue [#258](https://github.com/uswds/public-sans/issues/258), and the typed accents on `į` on issue [#399](https://github.com/uswds/public-sans/issues/399).
 
 ## Install on macOS
 
