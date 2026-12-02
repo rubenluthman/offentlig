@@ -31,6 +31,7 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 
 - Measure every claim on the built fonts before acting on it or writing it down, including the reason for each entry in a test's exemption list. A review's verdict or an approval is not a measurement.
 - Apply and test every fix in all six masters, upright and italic, and with the alternate forms on.
+- When a change narrows, moves or swaps a mark, scan the pairs on both sides of every base that uses it before showing the change for approval: a narrower mark changes which ink is nearest, so pairs kerned for the old mark can touch.
 - Check that nothing became worse than Public Sans `e40fcf567` by accident: Diffenator2 for outlines, widths, kerning and marks, plus measured counters, stroke weights and mark gaps.
 - Public Sans is the starting point, not a standard to keep (P7 in `docs/design-decisions.md`). Its docs and issue history explain why a shape was drawn as it is. They inform a decision but never rule out an alternate, an improvement or a change of character.
 - Added slashes and bars (`zero.slash`, `Ǥ ǥ Ɨ ɨ`, currency bars) stay lighter than the main stems in Bold and Black.
