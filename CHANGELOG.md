@@ -1,5 +1,7 @@
 # Changelog
 
+## [1.0.0] - Unreleased
+
 ## [0.9.0] - 2026-12-02
 
 - Changed the kerning so that letter pairs that touched or crowded, with the alternates on too, keep at least the minimum gap of their weight; pairs the old kerning had pushed far apart (such as `ő` before `ȉ` in Black) now open at most half a word space in words and 80 % elsewhere, a letter with a mark never sits closer to a neighboring letter than its plain letter does, and the small figures and `+ − = ( )` beside the fraction slash `⁄` keep the minimum gap too. `Ȉ`, and `Ị Į Ɨ İ` with a double grave, take the narrow mark.
