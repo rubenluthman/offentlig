@@ -5,12 +5,15 @@ combinations below) is measured against every encoded character, on both sides, 
 `test_accent_pairs.py`: plain pairs keep 30 units, and a pair with an accented letter keeps the smaller of the gap of the same
 pair with the base letters and 30 units, less 2. Only pairs where a glyph changes under the features are measured; the other
 pairs are the default pairs, which those two files hold. Each feature is tested alone, and `cv04+ss03`, `salt+ss03`,
-`onum+zero+cv06`, all features together and all but `onum` (lining figures) are the combinations in which two alternates meet
+`onum+zero+cv06`, `tnum+onum`, all features together and all but `onum` (lining figures) are the combinations in which two alternates meet
 in one pair. Both tests run every set of `ALTERNATE_SETS` (`tests/feature_pairs.py`).
 
 Two or more alternates without `ss03` are tested at the end of the file: every pair of features that can put two alternates side
 by side, and all of them together. Those tests measure only the pairs with a swapped glyph on both sides, and list the pairs that
 fail in `EXEMPT_RULES` and `EXEMPT_BELOW_DEFAULT` (see there).
+
+With `tnum` on, a pair listed under the nearest-ink floor of that static for a `tnum` set is left out (`listed_with_tnum`): the
+tabular figures and signs were measured by no pair test before, and the list has to be empty at 1.0.0.
 """
 import itertools
 from functools import lru_cache
@@ -20,14 +23,26 @@ import pytest
 
 from feature_pairs import ALTERNATE_SETS, FeaturePairs, combination_texts
 from test_accent_pairs import FLOOR, diaeresis_pair
+from test_ink_floor import baseline, static_id
 from test_spacing import ALL_FONTS, ALL_IDS, MASTERS, source
+
+
+def listed_with_tnum(weight, italic, features):
+    """With `tnum` on, the texts the nearest-ink floor lists for this static under a `tnum` set (a pair under 28 units on a row
+    is under the floor of every static as well); empty without `tnum`, and once the list is empty."""
+    if "tnum" not in features:
+        return frozenset()
+    held = baseline(static_id(weight, italic))
+    return frozenset(t for (suite, name), texts in held.items() if suite == "pairs" and "tnum" in name.split("+") for t in texts)
 
 
 @pytest.mark.parametrize("features_name", list(ALTERNATE_SETS))
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_pairs_with_an_alternate_keep_the_gap_of_the_rules(weight, italic, features_name):
-    found = FeaturePairs(weight, italic, ALTERNATE_SETS[features_name]).violations()
-    assert [(text, gap, ref, rule) for _, _, text, gap, ref, rule in found] == []
+    features = ALTERNATE_SETS[features_name]
+    found = FeaturePairs(weight, italic, features).violations()
+    listed = listed_with_tnum(weight, italic, features)
+    assert [(text, gap, ref, rule) for _, _, text, gap, ref, rule in found if text not in listed] == []
 
 
 def closed_below_default(weight, italic, features_name):
@@ -62,7 +77,8 @@ def test_an_alternate_never_closes_a_pair_below_the_default_pair(weight, italic,
     """A pair with an alternate keeps at least the smaller of the gap of the same characters without the feature and 30 units,
     less 2. This is the outcome the kerning groups of the alternates serve: an alternate that shares the groups of its default
     form but not its glyph-to-glyph exceptions would close the pair."""
-    assert closed_below_default(weight, italic, features_name) == []
+    listed = listed_with_tnum(weight, italic, ALTERNATE_SETS[features_name])
+    assert [t for t in closed_below_default(weight, italic, features_name) if t[0] not in listed] == []
 
 
 @pytest.mark.parametrize("master", MASTERS)
@@ -76,7 +92,7 @@ def test_y_before_the_ss01_g_with_a_mark_takes_the_value_of_its_group(master):
 # swaps meets a glyph that another swaps, so each combination is measured over those pairs only (`combination_texts`), not over
 # every encoded text. Any two of these features can meet (each swaps at least one glyph the others do not), so every pair of
 # features is a combination; `salt` is `ss01` with `ss02` and adds nothing. The last two put all of them on, as `all` does with `ss03`.
-COMBINATION_FEATURES = ("ss01", "ss02", "cv01", "cv03", "cv04", "cv05", "cv06", "zero", "onum", "case")
+COMBINATION_FEATURES = ("ss01", "ss02", "cv01", "cv03", "cv04", "cv05", "cv06", "zero", "onum", "tnum", "case")
 COMBINATIONS = {
     **{f"{a}+{b}": (a, b) for a, b in itertools.combinations(COMBINATION_FEATURES, 2)},
     "all but ss03": COMBINATION_FEATURES,
@@ -145,6 +161,8 @@ def test_pairs_of_alternates_without_ss03_keep_the_gap_of_the_rules(weight, ital
     """Where two alternates without `ss03` meet, the pair keeps the plain and accent rule (30 units; the smaller of the base
     letters' gap and 30, less 2). The pairs that fail today are in `EXEMPT_RULES`."""
     found, _ = combination_result(weight, italic, combination)
+    listed = listed_with_tnum(weight, italic, COMBINATIONS[combination])
+    found = {text: gaps for text, gaps in found.items() if text not in listed}
     key = (combination, ALL_IDS[ALL_FONTS.index((weight, italic))])
     assert exemption_mismatch(found, EXEMPT_RULES.get(key, {})) == []
 
@@ -155,5 +173,7 @@ def test_two_alternates_without_ss03_never_close_a_pair_below_the_default_pair(w
     """Where two alternates without `ss03` meet, the pair keeps at least the smaller of the gap of the same characters with no
     feature and 30 units, less 2. The pairs that fail today are in `EXEMPT_BELOW_DEFAULT`."""
     _, closed = combination_result(weight, italic, combination)
+    listed = listed_with_tnum(weight, italic, COMBINATIONS[combination])
+    closed = {text: gaps for text, gaps in closed.items() if text not in listed}
     key = (combination, ALL_IDS[ALL_FONTS.index((weight, italic))])
     assert exemption_mismatch(closed, EXEMPT_BELOW_DEFAULT.get(key, {})) == []

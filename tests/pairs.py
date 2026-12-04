@@ -15,7 +15,7 @@ ROWS = np.arange(LOW, HIGH, STEP)
 
 class PairTable:
     def __init__(self, path, features, texts, shaper=None):
-        """`texts`: strings that shape alone to one glyph; the others are dropped (`self.texts` keeps the survivors).
+        """`texts`: strings that shape alone to one glyph; any other fails, so no text leaves a test unseen.
         `shaper`: a `Shaper` of the same font to share, so the outline rows of a glyph are measured once."""
         self.shaper = shaper or Shaper(path)
         self.features = dict(features or {}, kern=True)
@@ -23,11 +23,15 @@ class PairTable:
         order = TTFont(path).getGlyphOrder()
         self.names = order
         self.texts, self.gids = [], []
+        split = []
         for text in texts:
             shaped = self.shaper.shape(text, features)
             if len(shaped) == 1:
                 self.texts.append(text)
                 self.gids.append(shaped[0][0])
+            else:
+                split.append(text)
+        assert not split, f"not one glyph with {features or 'no features'}: {split[:20]}"
         self.index = {t: i for i, t in enumerate(self.texts)}
         # (left, right) -> glyph id `calt` or `rclt` put in place of the first glyph, set by `kerning_pairs`
         self.first_shaped = {}

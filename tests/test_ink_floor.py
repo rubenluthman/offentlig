@@ -1,77 +1,94 @@
-"""Pair floor on the nearest ink (K3), per static.
+"""Pair floor on the nearest ink (K3): at every static and across both variable fonts.
 
-Every encoded letter, the typed `ị ɨ į ı i̇` with a top mark and the typed `Ị̏ Į̏ Ɨ̏ İ̏`, is set against the characters of text (`a-z A-Z åäöÅÄÖéèüïîôçñ 0-9`
-and the usual punctuation), in both orders with kerning on, and the distance between the two outlines (not the gap along one row)
-must be at least a quarter of the `oo` distance of the same static: 55 units at Thin down to 30 at Black. The distance is measured to
-the nearest ink in any direction, so corners that meet at an angle count. The test runs with no feature, with `ss01 ss02 ss03 cv04`
-on together, with `cv01 cv03 cv05` on together and with `cv06 zero` on together (each swaps different glyphs), and again with `ss02`,
-`ss03`, `cv04` and `case` each alone (a feature that swaps a glyph in a pair with a second feature hides what it does alone).
-The column set also holds the characters the 0.9.0 review found tight (`Ì Ī Ý Î Ĵ È Ȉ ƒ ṟ € ₣ ȍ ħ ĵ`). Further tests set the typed `ị ɨ į ı i̇`
-with a mark and the typed capitals against every encoded letter, every capital of the `T`, `V` and `Y` kern groups against every lowercase letter, and the
-small figures (`numr dnom subs sups frac`, with and without `cv06 zero`) against every letter and symbol.
+Every pair of the texts of `pair_texts`, both orders, kerning on, keeps the distance between its two outlines (not the gap along
+one row) at least a quarter of the `oo` distance of the same font: 55 units at Thin down to 30 at Black. The distance is measured to
+the nearest ink in any direction, so corners that meet at an angle count. The texts are every encoded letter, figure, punctuation
+mark and symbol (superscripts, fractions and modifier letters included), the typed `ị ɨ į ı i̇` with each top mark and the double
+grave, the typed capitals `Ị̏ Į̏ Ɨ̏ İ̏`, the typed DIN 91379 sequences (`test_din91379.py`) and the typed `ṛ̏ ṟ̏ ŗ̏`.
 
-`tests/data/floor-baseline.json.gz` lists the pairs that were already under the floor in 0.8.0 and that 0.9.0 left alone (`scripts/write_floor_baseline.py`
-writes it from the built fonts). A pair under the floor that is not in the baseline fails the test, and so does a baseline pair that sits more than
-`BASELINE_SLACK` units closer than the file says. Fixing a baseline pair means rerunning the script; the list is meant to shrink to nothing before 1.0.0.
+`PAIR_SETS` lists the feature sets. The default set measures every pair; every other set measures the pairs with a text that
+the features change, and `test_a_feature_set_leaves_the_other_pairs_as_the_default_shapes_them` holds that the rest shape as
+by default. The fraction slash overlaps the figures and letters beside it (E3), so a pair with `⁄` counts only when the other
+side is a typed form, or a figure in one of the small-figure sets; `frac` and the signs beside `⁄` have suites of their own,
+because they depend on the glyphs around the pair. The variable fonts run the default set, `frac` and the signs at the nine named
+instances and midway between them.
 
-A pair is first screened with the bounding boxes of its glyphs and with 4-unit rows (dilated by the floor), which can only rule out
-pairs that are farther apart than the floor; `ink.fast_distance` then measures the rest.
+`tests/data/floor-baseline.tsv.gz` lists the pairs under the floor, by font, suite, feature set and text, and
+`floor-baseline-counts.tsv` beside it counts them in readable form (`scripts/write_floor_baseline.py` writes both). A test fails on
+a pair under the floor that is not listed, on a listed pair more than `BASELINE_SLACK` units closer than listed and on a listed pair
+that clears the floor. The list only shrinks: the script drops cleared pairs and adds one only with `--accept-new`, which records
+its reason in the counts file. Once the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the list must be empty.
+
+`floor_pairs.py` holds the engine and its screens; `ink.fast_distance` measures.
 """
 import gzip
-import json
+import re
 import unicodedata
+from collections import Counter
 from functools import lru_cache
+from itertools import groupby
 
 import numpy as np
 import pytest
 from fontTools.ttLib import TTFont
 
-from conftest import ROOT, built_name, static_path
+from conftest import BUILD, ROOT, static_path
+from floor_pairs import Font, Units, all_pairs, changed_pairs, encoded_characters
 from ink import Polyline, fast_distance
-from pairs import LOW, STEP, PairTable
-from test_accent_pairs import TOP_MARKS, cmap_characters
-from test_spacing import ALL_FONTS, ALL_IDS, Shaper, shaper
+from test_accent_pairs import TOP_MARKS
+from test_din91379 import ATTACHING, STACKED
+from test_spacing import ALL_FONTS, ALL_IDS, shaper
 
-FLOOR_SHARE = 0.25  # of the `oo` distance
-SET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZåäöÅÄÖéèüïîôçñ0123456789.,:;!?'\"‘’“”()[]{}-–/&"
+# The feature sets of the K20 tests below.
 FEATURE_SETS = {
     "default": {},
     "alternates": {"ss01": True, "ss02": True, "ss03": True, "cv04": True},
     "letters": {"cv01": True, "cv03": True, "cv05": True},
     "figures": {"cv06": True, "zero": True},
 }
-# Each of these alone: with the four above together, a feature that another one swaps again never shows what it does alone.
-SINGLE_SETS = {"ss02-alone": {"ss02": True}, "ss03-alone": {"ss03": True}, "cv04-alone": {"cv04": True}, "case-alone": {"case": True}}
-ALL_SETS = {**FEATURE_SETS, **SINGLE_SETS}
-# `ss03` swaps the typed forms and the letters with a round dot for their square-dot twins, and the capitals `cv01 cv03 cv05` and the
-# `case` delimiters have their own exceptions against the round-dot forms; the square-dot twins need the same ones.
-# These sets run only for the rows that `ss03` swaps (`ss03_rows`), so the full test does not grow by two sets of every pair.
-COMBINED_SETS = {"ss03+case": {"ss03": True, "case": True}, "ss03+letters": {"ss03": True, "cv01": True, "cv03": True, "cv05": True}}
-LOOKUP = {**ALL_SETS, **COMBINED_SETS}
-# Characters the 0.9.0 review found within the floor of a typed or accented letter; they are columns of every set.
-EXTRA_COLUMNS = "ÌĪÝÎĴÈȈƒṟ€₣ȍħĵ"
-ROW_MARGIN = 6  # the rows hold ink at 4-unit steps
+SMALL_FIGURE_FEATURES = ("numr", "dnom", "subs", "sups")
+FIGURE_VARIANTS = ("", "+cv06", "+zero", "+cv06+zero")
+SMALL_SETS = tuple(tag + extra for tag in SMALL_FIGURE_FEATURES for extra in FIGURE_VARIANTS)
+# A set is named by its features. Single features are here too: with several on together, a feature that another one swaps
+# again never shows what it does alone.
+PAIR_SETS = (
+    "default", "ss01+ss02+ss03+cv04", "cv01+cv03+cv05", "cv06+zero",
+    "ss01", "ss02", "ss03", "cv04", "cv01", "cv05", "case", "onum", "tnum", "tnum+onum", "ss02+cv05", "ss01+tnum",
+    "ss03+case", "ss03+cv01+cv03+cv05", "ss03+tnum", "ss03+tnum+onum", "case+cv01+cv03+cv05", "case+ss01+ss02+ss03+cv04",
+) + SMALL_SETS
+FRACTION_SETS = tuple("frac" + extra for extra in FIGURE_VARIANTS)
+FRACTION_SIGNS = "⁺⁻⁼⁽⁾₊₋₌₍₎+-−=()"
+SIGN_SETS = ("default", "sups", "subs", "numr", "dnom", "frac")
+CASES = [("pairs", s) for s in PAIR_SETS] + [("frac", s) for s in FRACTION_SETS] + [("signs", s) for s in SIGN_SETS]
+# Variable fonts: the default pairs, `frac` and the signs, at the named instances and the midpoints between them.
+VARIABLE_CASES = [c for c in CASES if c[0] != "pairs" or c[1] == "default"]
+VARIABLE_WEIGHTS = tuple(range(100, 901, 50))
 # Pairs left out, each with the measured reason. None yet.
 EXEMPT = {}
-BASELINE = ROOT / "tests" / "data" / "floor-baseline.json.gz"
+BASELINE = ROOT / "tests" / "data" / "floor-baseline.tsv.gz"
+COUNTS = ROOT / "tests" / "data" / "floor-baseline-counts.tsv"
 BASELINE_SLACK = 1.0  # units a baseline pair may move closer before the test fails
 
 
-@lru_cache(maxsize=None)
-def baseline():
-    """{static: {suite: {text: nearest-ink distance}}} of the pairs under the floor that 0.9.0 left for the 1.0.0 review."""
-    with gzip.open(BASELINE, "rt", encoding="utf-8") as f:
-        return json.load(f)
+def features_of(name):
+    return {} if name == "default" else {tag: True for tag in name.split("+")}
 
 
 def static_id(weight, italic):
     return weight + ("-italic" if italic else "")
 
 
-def outside_baseline(suite, weight, italic, found):
-    """The pairs of `found` ([(text, distance, ...)]) that the baseline does not hold: not listed, or closer than listed by more than the slack."""
-    held = baseline().get(static_id(weight, italic), {}).get(suite, {})
-    return [f for f in found if f[0] not in EXEMPT and (f[0] not in held or f[1] < held[f[0]] - BASELINE_SLACK)]
+def targets():
+    """{id: (path, wght or None)} of every font the floor is held in: the 18 statics, then the variable fonts."""
+    out = {static_id(w, i): (static_path(w, i), None) for w, i in ALL_FONTS}
+    for italic, name in ((False, "OffentligSans[wght].ttf"), (True, "OffentligSans-Italic[wght].ttf")):
+        out.update({f"variable-{wght}" + ("-italic" if italic else ""): (BUILD / "variable" / name, wght) for wght in VARIABLE_WEIGHTS})
+    return out
+
+
+def cases():
+    """Every (target, suite, feature set) the floor is held in, the cases of one font together."""
+    return [(t, suite, name) for t, (_, wght) in targets().items() for suite, name in (VARIABLE_CASES if wght else CASES)]
 
 
 @lru_cache(maxsize=None)
@@ -99,9 +116,7 @@ def pair_distance(contours, first, second, offset, cap=300.0):
 @lru_cache(maxsize=None)
 def font_floor(path):
     """A quarter of the nearest-ink distance of `oo` in this font, kerning on."""
-    contours, _ = glyph_contours(path)
-    (g1, advance), (g2, _) = Shaper(path).shape("oo")
-    return FLOOR_SHARE * pair_distance(contours, g1, g2, advance)
+    return Font(path).floor()
 
 
 def static_floor(weight, italic):
@@ -112,78 +127,273 @@ TYPED_BASES = ("ị", "ɨ", "į", "ı", "i\u0307")  # the typed `i̇` (Lithuania
 DOUBLE_GRAVE = "\u030f"
 # the capitals `Ị Į Ɨ İ` with a double grave, which no codepoint holds: one glyph each, kerned like `Ȉ`
 TYPED_CAPITALS = tuple(c + DOUBLE_GRAVE for c in "\u1eca\u012e\u0197\u0130")
+# `r` with a mark below and the double grave, typed: `ccmp` swaps in the narrow double grave
+TYPED_R = tuple("r" + below + DOUBLE_GRAVE for below in "\u0323\u0331\u0327")
 
 
-def row_texts(path):
-    letters = [chr(c) for c in sorted(TTFont(path).getBestCmap()) if unicodedata.category(chr(c))[0] == "L"]
-    return letters + typed_rows(path)
+def typed_forms():
+    """The typed `ị ɨ į ı i̇` with each top mark and the double grave."""
+    return [base + mark for base in TYPED_BASES for mark in TOP_MARKS + DOUBLE_GRAVE]
 
 
-def dilate(rows, steps):
-    """Smallest value within `steps` rows above or below, per row."""
-    out = rows.copy()
-    for k in range(1, steps + 1):
-        out[:, k:] = np.minimum(out[:, k:], rows[:, :-k])
-        out[:, :-k] = np.minimum(out[:, :-k], rows[:, k:])
-    return out
+def typed_rows():
+    """The typed forms that shape to one glyph and are not one codepoint."""
+    return typed_forms() + list(TYPED_CAPITALS)
 
 
-def violations(weight, italic, features_name, **kwargs):
-    """[(text, distance)] of the pairs closer than the floor of this static (distance in font units)."""
-    return [(t, d) for t, d, _, _ in font_violations(static_path(weight, italic), features_name, shaper(weight, italic), **kwargs)]
+def sequences():
+    """The typed letters with marks that may shape to several glyphs."""
+    return ATTACHING + STACKED + list(TYPED_R)
 
 
-def font_violations(path, features, sh=None, rows=None, cols=None, both_orders=True):
-    """[(text, distance, first glyph name, second glyph name)] of the pairs closer than the floor of this font, as shaped.
+def pair_texts(path):
+    return list(dict.fromkeys(encoded_characters(path) + typed_rows() + sequences()))
 
-    `features`: a key of `ALL_SETS` or a feature dict. `rows` (default: every encoded letter and the typed forms) and `cols`
-    (default: `SET` and `EXTRA_COLUMNS`) are lists of texts that shape to one glyph; each row is set before and, with `both_orders`, after each column."""
-    if isinstance(features, str):
-        features = LOOKUP[features]
-    floor = font_floor(path)
-    contours, bounds = glyph_contours(path)
-    letters = row_texts(path) if rows is None else list(rows)
-    columns = list(SET + EXTRA_COLUMNS) if cols is None else list(cols)
-    texts = list(dict.fromkeys(letters + columns))
-    table = PairTable(path, features, texts, shaper=sh or Shaper(path))
-    rows = np.array([table.index[t] for t in letters if t in table.index], dtype=int)
-    cols = np.array([table.index[t] for t in columns if t in table.index], dtype=int)
-    gids = np.array(table.gids)
+
+@lru_cache(maxsize=2)
+def font_of(path, wght=None):
+    return Font(path, wght)
+
+
+@lru_cache(maxsize=2)
+def default_units(path, wght=None):
+    return Units(font_of(path, wght), pair_texts(path))
+
+
+def units_of(path, wght, name):
+    """The units of the feature set, with every encoded character and typed form checked to be one glyph."""
+    if name == "default":
+        units = default_units(path, wght)
+    else:
+        units = Units(font_of(path, wght), pair_texts(path), features_of(name))
+    singles = encoded_characters(path) + typed_rows()
+    split = [t for t in singles if units.length[units.index[t]] != 1]
+    assert split == [], f"{name}: not one glyph"
+    return units
+
+
+# Letters a feature changes only after another glyph: `sups` raises `h r s d t n` after a superscript.
+CHANGED_IN_CONTEXT = {"sups": "hrsdtn"}
+
+
+def changed_units(path, wght, name, units):
+    """The units the feature set changes, alone or after another unit."""
+    default = default_units(path, wght)
+    letters = "".join(CHANGED_IN_CONTEXT.get(tag, "") for tag in name.split("+"))
+    first = {default.keys[default.index[c]][0][0] for c in letters}
+    return [i for i, key in enumerate(units.keys) if key != default.keys[i] or default.keys[i][0][0] in first]
+
+
+def slash_left_out(name, first, second):
+    """E3: a pair with the fraction slash counts only beside a typed form, or beside a figure in a small-figure set."""
+    for slash, other in ((first, second), (second, first)):
+        if slash == "\u2044":
+            return not (other in typed_rows() or (name in SMALL_SETS and other in "0123456789"))
+    return False
+
+
+def pair_found(path, wght, name):
+    """{text: distance} of the pairs under the floor in one feature set."""
+    units = units_of(path, wght, name)
+    n = len(units.texts)
+    left, right = all_pairs(n) if name == "default" else changed_pairs(n, changed_units(path, wght, name, units))
     found = {}
-    r_dil = dilate(table.rmin, int(np.ceil((floor + ROW_MARGIN) / STEP)))
-    for first, second in ((rows, cols), (cols, rows)) if both_orders else ((rows, cols),):
-        kern = table.kerning(first, second)
-        b = bounds[gids]
-        adv = table.advance
-        # box distance between the first glyph and the second placed after it
-        x_lo2 = b[second, 0][None, :] + adv[first][:, None] + kern
-        x_hi2 = b[second, 2][None, :] + adv[first][:, None] + kern
-        gap_x = np.maximum(0.0, np.maximum(x_lo2 - b[first, 2][:, None], b[first, 0][:, None] - x_hi2))
-        gap_y = np.maximum(0.0, np.maximum(b[second, 1][None, :] - b[first, 3][:, None], b[first, 1][:, None] - b[second, 3][None, :]))
-        near = ((gap_x**2 + gap_y**2) < floor**2) & ~np.isnan(kern)
-        # a first glyph that `calt` swapped has other bounds: screen it by its rows only
-        at_first, at_second = {int(i): n for n, i in enumerate(first)}, {int(i): n for n, i in enumerate(second)}
-        for (a, c) in table.first_shaped:
-            if a in at_first and c in at_second:
-                near[at_first[a], at_second[c]] = not np.isnan(kern[at_first[a], at_second[c]])
-        xs, ys = np.nonzero(near)
-        for x, y in zip(xs, ys):
-            a, c = int(first[x]), int(second[y])
-            rows_a, advance = table.first_rows(a, c)
-            if (r_dil[c] + advance + kern[x, y] - rows_a).min() >= floor + ROW_MARGIN:
-                continue
-            text = table.texts[a] + table.texts[c]
-            d = pair_distance(contours, table.first_shaped.get((a, c), gids[a]), gids[c], advance + kern[x, y])
-            if d < floor:
-                found[text] = (round(float(d), 1), table.names[table.first_shaped.get((a, c), gids[a])], table.names[gids[c]])
-    return [(t, d, f, g) for t, (d, f, g) in sorted(found.items())]
+    for a, b, d, _, _ in units.below(left, right):
+        first, second = units.texts[a], units.texts[b]
+        if not slash_left_out(name, first, second):
+            found[first + second] = min(d, found.get(first + second, d))
+    return found
 
 
-@pytest.mark.parametrize("features_name", list(ALL_SETS))
+def glyph_box(font, gid):
+    contours = font.contours(gid)
+    if not contours:
+        return None
+    points = np.concatenate(contours)
+    return (*points.min(axis=0), *points.max(axis=0))
+
+
+def glyphs_below(font, shaped, at, floor):
+    """The nearest-ink distance of glyph `at` and the one after it in a shaped run, or None where it is `floor` or more."""
+    (g1, advance, x1, y1), (g2, _, x2, y2) = shaped[at], shaped[at + 1]
+    b1, b2 = glyph_box(font, g1), glyph_box(font, g2)
+    if b1 is None or b2 is None:
+        return None
+    dx, dy = advance + x2 - x1, y2 - y1
+    gap_x = max(0.0, b2[0] + dx - b1[2], b1[0] - b2[2] - dx)
+    gap_y = max(0.0, b2[1] + dy - b1[3], b1[1] - b2[3] - dy)
+    if gap_x**2 + gap_y**2 >= floor**2:
+        return None
+    d = float(fast_distance(font.contours(g1), [c + (dx, dy) for c in font.contours(g2)], cap=floor + 1))
+    return d if d < floor else None
+
+
+def fraction_found(path, wght, name):
+    """{text: distance} of `1⁄2€`-style pairs (a denominator before a column, a column before a numerator) under the floor."""
+    font = font_of(path, wght)
+    floor, features = font.floor(), features_of(name)
+    cols = [c for c in encoded_characters(path) + typed_rows() if c != "\u2044"]
+    found = {}
+    for digit in "0123456789":
+        for col in cols:
+            # (text, index of the first glyph of the pair): the denominator before the column, the column before the numerator
+            for text, at in ((f"1\u2044{digit}{col}", 2), (f"{col}{digit}\u20441", 0)):
+                shaped = font.shape(text, features)
+                if len(shaped) != 4:
+                    continue  # the column merged with a figure beside it
+                d = glyphs_below(font, shaped, at, floor)
+                if d is not None:
+                    found[text] = d
+    return found
+
+
+def sign_found(path, wght, name):
+    """{text: distance} of the pairs of a sign (`⁺ ⁻ ⁼ ⁽ ⁾`, `₊ ₋ ₌ ₍ ₎`, `+ - − = ( )`) and the fraction slash, in both orders, under the floor."""
+    font = font_of(path, wght)
+    floor, features = font.floor(), features_of(name)
+    found = {}
+    for sign in FRACTION_SIGNS:
+        for text in (sign + "\u2044", "\u2044" + sign):
+            shaped = font.shape(text, features)
+            assert len(shaped) == 2, (text, name)
+            d = glyphs_below(font, shaped, 0, floor)
+            if d is not None:
+                found[text] = d
+    return found
+
+
+SUITES = {"pairs": pair_found, "frac": fraction_found, "signs": sign_found}
+
+
+def suite_found(target, suite, name):
+    """{text: distance, rounded to 0.1} of the pairs of one case that are under the floor of its font."""
+    path, wght = targets()[target]
+    return {t: round(float(d), 1) for t, d in sorted(SUITES[suite](path, wght, name).items())}
+
+
+def baseline_lines():
+    """(case, text, distance) of every listed pair, the pairs of one font together: `case` is (target, suite, feature set)."""
+    with gzip.open(BASELINE, "rt", encoding="utf-8", newline="\n") as f:
+        for line in f:
+            target, suite, name, text, d = line.rstrip("\n").split("\t")
+            yield (target, suite, name), text, float(d)
+
+
+@lru_cache(maxsize=2)
+def baseline(target):
+    """{(suite, feature set): {text: nearest-ink distance}} of the pairs of one font listed under the floor."""
+    held, seen = {}, False
+    for case, text, d in baseline_lines():
+        if case[0] == target:
+            held.setdefault(case[1:], {})[text] = d
+            seen = True
+        elif seen:
+            break
+    return held
+
+
+def baseline_sizes():
+    """{case: number of listed pairs}."""
+    return Counter(case for case, _, _ in baseline_lines())
+
+
+def compare(held, found):
+    """(new, closer, cleared): the pairs of `found` not in `held`, those closer than listed by more than the slack, and the listed
+    pairs no longer under the floor. `held` and `found` are {text: distance}."""
+    new = [(t, d) for t, d in found.items() if t not in held and t not in EXEMPT]
+    closer = [(t, held[t], d) for t, d in found.items() if t in held and d < held[t] - BASELINE_SLACK]
+    cleared = [t for t in held if t not in found]
+    return new, closer, cleared
+
+
+@pytest.mark.parametrize("target,suite,name", cases(), ids=["-".join(c) for c in cases()])
+def test_every_pair_clears_the_nearest_ink_floor(target, suite, name):
+    path, wght = targets()[target]
+    new, closer, cleared = compare(baseline(target).get((suite, name), {}), suite_found(target, suite, name))
+    problems = []
+    if new:
+        problems.append(f"{len(new)} pairs under the floor and not listed: {new[:15]}")
+    if closer:
+        problems.append(f"{len(closer)} listed pairs moved closer (text, listed, now): {closer[:15]}")
+    if cleared:
+        problems.append(f"{len(cleared)} listed pairs clear the floor, so run scripts/write_floor_baseline.py: {cleared[:15]}")
+    assert not problems, f"floor {font_of(path, wght).floor():.1f}\n" + "\n".join(problems)
+
+
+@pytest.mark.parametrize("italic", [False, True], ids=["Regular", "Regular-italic"])
+@pytest.mark.parametrize("name", PAIR_SETS[1:])
+def test_a_feature_set_leaves_the_other_pairs_as_the_default_shapes_them(name, italic):
+    """A set measures only the pairs with a text its features change. Every other pair has to shape as with no feature:
+    the same glyphs at the same places. A contextual rule that broke this would leave pairs unmeasured."""
+    path = static_path("Regular", italic)
+    default, units = default_units(path), units_of(path, None, name)
+    same = np.setdiff1d(np.arange(len(units.texts)), changed_units(path, None, name, units))
+    left, right = np.repeat(same, len(same)), np.tile(same, len(same))
+    results = []
+    for table in (default, units):
+        a, b, sa, sb, offset = table.shaped_pairs(left, right)
+        # a shape beyond the units' own is compared by its glyphs, not by its number
+        swapped = {(int(a[n]), int(b[n])): (table.shapes[sa[n]], table.shapes[sb[n]]) for n in np.nonzero((sa != a) | (sb != b))[0]}
+        results.append((a, b, offset, swapped))
+    (a1, b1, o1, s1), (a2, b2, o2, s2) = results
+    assert np.array_equal(a1, a2) and np.array_equal(b1, b2), "a feature merges pairs of texts it leaves alone"
+    differ = [default.texts[a1[n]] + default.texts[b1[n]] for n in np.nonzero(o1 != o2)[0]]
+    differ += [default.texts[a] + default.texts[b] for a, b in set(s1) | set(s2) if s1.get((a, b)) != s2.get((a, b))]
+    assert differ == [], differ[:20]
+
+
+def test_the_baseline_names_only_cases_that_run():
+    """A listed pair of a case no test runs would never be checked, and the pairs of one font have to stand together."""
+    assert sorted(set(baseline_sizes()) - set(cases())) == []
+    order = [target for target, _ in groupby(case[0] for case, _, _ in baseline_lines())]
+    assert len(order) == len(set(order))
+
+
+def count_lines(sizes):
+    """The lines `target, suite, feature set, number of pairs` of a baseline, and the total."""
+    return ["\t".join((*case, str(n))) for case, n in sorted(sizes.items())] + [f"total\t{sum(sizes.values())}"]
+
+
+def test_the_counts_file_matches_the_baseline():
+    """The list is binary, so a change to it shows in review through the counts file."""
+    written = [line for line in COUNTS.read_text(encoding="utf-8").splitlines() if not line.startswith(("#", "accepted"))]
+    assert written == count_lines(baseline_sizes()), "run scripts/write_floor_baseline.py"
+
+
+RELEASE_HEADING = re.compile(r"^## \[(\d+)\.\d+\.\d+\] - \d{4}-\d{2}-\d{2}")
+
+
+def release_needs_empty_baseline(changelog):
+    """True when the topmost CHANGELOG heading is a dated release of 1.0.0 or later."""
+    top = next((line for line in changelog.splitlines() if line.startswith("## ")), "")
+    found = RELEASE_HEADING.match(top)
+    return bool(found) and int(found.group(1)) >= 1
+
+
+@pytest.mark.parametrize("changelog,needed", [
+    ("# Changelog\n\n## [1.0.0] - 2026-12-24\n\n## [0.9.0] - 2026-12-02\n", True),
+    ("## [1.2.3] - 2027-01-01\n", True),
+    ("## [2.0.0] - 2027-01-01\n", True),
+    ("## [1.0.0] - Unreleased\n\n## [0.9.0] - 2026-12-02\n", False),
+    ("## [Unreleased]\n\n## [1.0.0] - 2026-12-24\n", False),
+    ("## [0.9.0] - 2026-12-02\n", False),
+])
+def test_the_release_rule_reads_the_topmost_heading(changelog, needed):
+    assert release_needs_empty_baseline(changelog) is needed
+
+
+def test_a_release_of_1_0_0_or_later_has_an_empty_baseline():
+    if release_needs_empty_baseline((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")):
+        left = sum(baseline_sizes().values())
+        assert left == 0, f"{left} pairs still listed under the floor"
+
+
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_every_pair_clears_the_nearest_ink_floor(weight, italic, features_name):
-    tight = outside_baseline("main", weight, italic, suite_found("main", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
+def test_the_typed_double_grave_forms_shape_as_one_glyph(weight, italic):
+    s = shaper(weight, italic)
+    for text in [base + DOUBLE_GRAVE for base in TYPED_BASES] + list(TYPED_CAPITALS):
+        for features in ({}, {"ss03": True}, {"cv05": True}, {"cv05": True, "ss03": True}):
+            assert len(s.shape(text, features)) == 1, (text, features)
 
 
 # The neighbors of the ogonek hook that the 98-character set above leaves out: `ę` before `ƒ`, `ḻ`, `ṟ`, before the other forms of `g` and
@@ -230,14 +440,6 @@ def test_the_floor_follows_the_weight(weight):
     assert static_floor(weight, False) == pytest.approx(FLOORS[(weight, False)], abs=0.6)
 
 
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_the_typed_double_grave_forms_shape_as_one_glyph(weight, italic):
-    s = shaper(weight, italic)
-    for text in [base + DOUBLE_GRAVE for base in TYPED_BASES] + list(TYPED_CAPITALS):
-        for features in ({}, {"ss03": True}, {"cv05": True}, {"cv05": True, "ss03": True}):
-            assert len(s.shape(text, features)) == 1, (text, features)
-
-
 # T- and Y-group capitals before the lowercase letters with a top mark (`Ýá Ŷĕ Ÿê`, `Tš`, `Yî`, and the typed `ı́ i̇́ į́ ị́`). The capitals
 # with a mark of their own are not in the column set of the main test, nor are most of these letters.
 TY_CAPITALS = "TŤŦŢȚṪṬṮYÝŶŸẎỴỲỶȲỸ"
@@ -251,7 +453,7 @@ def lowercase_with_top_marks(path):
         chr(c) for c in sorted(TTFont(path).getBestCmap())
         if unicodedata.category(chr(c)) == "Ll" and any(unicodedata.combining(x) == 230 for x in unicodedata.normalize("NFD", chr(c)))
     ]
-    return letters + [base + mark for base in TYPED_BASES for mark in TOP_MARKS + DOUBLE_GRAVE]
+    return letters + typed_forms()
 
 
 def short_pairs(weight, italic, features_name, lefts, rights, limit):
@@ -308,234 +510,3 @@ def test_t_and_y_capitals_clear_tall_marks_by_the_floor_plus_10_at_black(italic,
     assert tight == [], f"floor + {AIM_AT_BLACK} = {limit:.1f}"
 
 
-# 0.9.0 review: the typed forms, the capitals of three kern groups and the small figures are set against every letter, not only the 98 of `SET`.
-def encoded_letters(path):
-    return [chr(c) for c in sorted(TTFont(path).getBestCmap()) if unicodedata.category(chr(c))[0] == "L"]
-
-
-def typed_forms(path):
-    """The typed `ị ɨ į ı i̇` with each top mark and the double grave."""
-    return [base + mark for base in TYPED_BASES for mark in TOP_MARKS + DOUBLE_GRAVE]
-
-
-def typed_rows(path):
-    """The rows of the main test that are not one codepoint: the typed lowercase forms and the typed capitals."""
-    return typed_forms(path) + list(TYPED_CAPITALS)
-
-
-@pytest.mark.parametrize("features_name", list(ALL_SETS))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_typed_i_forms_clear_the_floor_against_every_encoded_letter(weight, italic, features_name):
-    """`i̇́ į́ ị́ ɨ́ ı́` and the rest, and the typed capitals, in both orders, against every encoded letter and the typed capitals (`i̇́Ì i̇́Ï i̇̂Î Ĵi̇̂` were 0 – 30 apart at Black)."""
-    tight = outside_baseline("typed", weight, italic, suite_found("typed", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-def tvy_group_capitals(path):
-    """The encoded capitals of the kern1 groups `T`, `V` (with `W`) and `Y`, read from the Regular master."""
-    import plistlib
-
-    groups = plistlib.loads((ROOT / "sources" / "OffentligSans-Regular.ufo" / "groups.plist").read_bytes())
-    by_name = {n: chr(c) for c, n in TTFont(path).getBestCmap().items()}
-    # the groups hold source names, the cmap built names (`Tcommaaccent` is `uni0162`)
-    members = [built_name(m) for g in ("public.kern1.T", "public.kern1.V", "public.kern1.Y") for m in groups[g]]
-    return [by_name[m] for m in members if m in by_name and unicodedata.category(by_name[m]) == "Lu"]
-
-
-def lowercase_letters(path):
-    return [c for c in encoded_letters(path) if unicodedata.category(c) == "Ll"]
-
-
-def test_the_t_v_y_group_capitals_are_all_found():
-    """The group lists name glyphs by source name: a lookup by built name dropped `Ṯ Ṫ Ţ Ț Ṭ Ẇ Ẏ Ȳ Ỵ Ỷ Ỹ`."""
-    found = set(tvy_group_capitals(static_path("Regular", False)))
-    assert set("ṮṪŢȚṬẆẎȲỴỶỸŦ") <= found
-
-
-@pytest.mark.parametrize("features_name", list(ALL_SETS))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_t_v_y_group_capitals_clear_the_floor_before_every_lowercase_letter(weight, italic, features_name):
-    """`Ŧȇ Ŧħ Ŧǐ Ỵĭ Ẃȗ Ŵǐ Ẃǐ` and the like: every capital of the groups before every lowercase letter (not only those with a top mark)."""
-    tight = outside_baseline("tvy", weight, italic, suite_found("tvy", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-SMALL_FIGURE_FEATURES = ("numr", "dnom", "subs", "sups")
-
-
-@pytest.mark.parametrize("features_name", list(COMBINED_SETS))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_square_dot_forms_clear_the_floor_with_case_and_the_capital_alternates(weight, italic, features_name):
-    """`ss03` with `case` or with `cv01 cv03 cv05`: every row that `ss03` swaps (and the typed forms) against the characters of text."""
-    tight = outside_baseline("main", weight, italic, suite_found("main", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("features_name", list(COMBINED_SETS))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_typed_forms_with_ss03_clear_the_floor_against_every_encoded_letter(weight, italic, features_name):
-    tight = outside_baseline("typed", weight, italic, suite_found("typed", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("features_name", list(LOOKUP))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_typed_forms_clear_the_floor_against_each_other(weight, italic, features_name):
-    """`Î Î`, `Ĩ Ĩ`, `Í Ì` and the like: every typed form against every typed form, both orders."""
-    tight = outside_baseline("typed2", weight, italic, suite_found("typed2", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("features_name", list(LOOKUP))
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_typed_forms_clear_the_floor_against_symbols_and_superscripts(weight, italic, features_name):
-    """`√Î ∫Ī` and the like: every typed form against every symbol, superscript, fraction and modifier sign, both orders."""
-    tight = outside_baseline("sym", weight, italic, suite_found("sym", weight, italic, features_name))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("tag", SMALL_FIGURE_FEATURES)
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_typed_forms_clear_the_floor_against_small_figures(weight, italic, tag):
-    tight = outside_baseline("typedfig:" + tag, weight, italic, suite_found("typedfig:" + tag, weight, italic, None))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-FIGURE_VARIANTS = ({}, {"cv06": True}, {"zero": True}, {"cv06": True, "zero": True})
-
-
-def symbol_characters(path):
-    return [chr(c) for c in sorted(TTFont(path).getBestCmap()) if unicodedata.category(chr(c)) in ("Sc", "Sm", "Sk", "So") and c > 127]
-
-
-def sign_characters(path):
-    """Symbols, superscript and subscript figures and signs, fractions and the modifier letters and signs (the letters are in `encoded_letters`)."""
-    return [chr(c) for c in sorted(TTFont(path).getBestCmap()) if c > 127 and (
-        unicodedata.category(chr(c)) in ("Sc", "Sm", "Sk", "So", "No", "Lm"))]
-
-
-@lru_cache(maxsize=None)
-def ss03_rows(path):
-    """The encoded letters that `ss03` swaps for another glyph, and the typed forms and capitals."""
-    sh = Shaper(path)
-    swapped = [c for c in encoded_letters(path) if sh.shape(c) != sh.shape(c, {"ss03": True})]
-    return list(dict.fromkeys(swapped + typed_rows(path)))
-
-
-@pytest.mark.parametrize("tag", SMALL_FIGURE_FEATURES)
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_small_figures_clear_the_floor(weight, italic, tag):
-    """Figures with `numr`, `dnom`, `subs` or `sups`, with and without `cv06` and `zero`, against every letter, symbol and punctuation mark."""
-    tight = outside_baseline("fig:" + tag, weight, italic, suite_found("fig:" + tag, weight, italic, None))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_fractions_clear_the_floor(weight, italic):
-    """`1⁄2€` and `€1⁄2`: with `frac` the numerator and denominator are small figures, set beside the letters and symbols around them."""
-    tight = outside_baseline("frac", weight, italic, suite_found("frac", weight, italic, None))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-@pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-def test_signs_beside_the_fraction_slash_clear_the_floor(weight, italic):
-    """Plus, minus, equal and parentheses (full size, superscript and subscript, with `sups subs numr dnom frac`) before and after `⁄`."""
-    tight = outside_baseline("signs", weight, italic, suite_found("signs", weight, italic, None))
-    assert tight == [], f"floor {static_floor(weight, italic):.1f}"
-
-
-def fraction_found(weight, italic):
-    """[(text, distance)] of `1⁄2€`-style pairs (a denominator before a column, a column before a numerator) closer than the floor."""
-    path = static_path(weight, italic)
-    floor = font_floor(path)
-    contours, bounds = glyph_contours(path)
-    sh = shaper(weight, italic)
-    cols = [c for c in dict.fromkeys(encoded_letters(path) + list(SET + EXTRA_COLUMNS) + symbol_characters(path)) if c != "⁄"]
-    tight = []
-    for extra in FIGURE_VARIANTS:
-        features = {"frac": True, **extra}
-        for digit in "0123456789":
-            for col in cols:
-                # (text, index of the first glyph of the pair): the denominator before the column, the column before the numerator
-                for text, at in ((f"1⁄{digit}{col}", 2), (f"{col}{digit}⁄1", 0)):
-                    shaped = sh.shape(text, features)
-                    if len(shaped) != 4:
-                        continue
-                    (g1, advance), (g2, _) = shaped[at], shaped[at + 1]
-                    b1, b2 = bounds[g1], bounds[g2]
-                    if np.isnan(b1[0]) or np.isnan(b2[0]):
-                        continue
-                    gap_x = max(0.0, b2[0] + advance - b1[2], b1[0] - (b2[2] + advance))
-                    gap_y = max(0.0, b2[1] - b1[3], b1[1] - b2[3])
-                    if gap_x**2 + gap_y**2 >= floor**2:
-                        continue
-                    d = pair_distance(contours, g1, g2, advance, cap=floor + 1)
-                    if d < floor:
-                        tight.append((text, round(float(d), 1)))
-    return tight
-
-
-FRACTION_SIGNS = "⁺⁻⁼⁽⁾₊₋₌₍₎+-−=()"
-SIGN_FEATURES = ({}, {"sups": True}, {"subs": True}, {"numr": True}, {"dnom": True}, {"frac": True})
-
-
-def sign_found(weight, italic):
-    """[(text, distance)] of the pairs of a sign (`⁺ ⁻ ⁼ ⁽ ⁾`, `₊ ₋ ₌ ₍ ₎`, `+ - − = ( )`, also as small forms) and the fraction slash, in both orders, closer than the floor."""
-    path = static_path(weight, italic)
-    floor = font_floor(path)
-    contours, _ = glyph_contours(path)
-    sh = shaper(weight, italic)
-    found = {}
-    for features in SIGN_FEATURES:
-        for sign in FRACTION_SIGNS:
-            for text in (sign + "⁄", "⁄" + sign):
-                shaped = sh.shape(text, features)
-                if len(shaped) != 2:
-                    continue
-                (g1, advance), (g2, _) = shaped
-                d = float(pair_distance(contours, g1, g2, advance, cap=floor + 1))
-                if d < floor:
-                    found[text] = min(d, found.get(text, d))
-    return sorted(found.items())
-
-
-def suite_found(suite, weight, italic, key):
-    """[(text, distance)] of the pairs of one suite that are under the floor of this static. `key` is a feature set name (`None` for the figures)."""
-    path = static_path(weight, italic)
-    sh = shaper(weight, italic)
-    if suite == "main":
-        rows = ss03_rows(path) if key in COMBINED_SETS else None
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=rows)]
-    if suite == "typed2":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=typed_forms(path), both_orders=True)]
-    if suite == "sym":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_forms(path), cols=sign_characters(path))]
-    if suite.startswith("typedfig:"):
-        return [(t, d) for t, d, _, _ in font_violations(path, {suite[9:]: True}, sh, rows=typed_forms(path), cols=list("0123456789"))]
-    if suite == "typed":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=typed_rows(path), cols=encoded_letters(path) + list(TYPED_CAPITALS))]
-    if suite == "tvy":
-        return [(t, d) for t, d, _, _ in font_violations(path, key, sh, rows=tvy_group_capitals(path), cols=lowercase_letters(path), both_orders=False)]
-    if suite.startswith("fig:"):
-        cols = encoded_letters(path) + list(SET + EXTRA_COLUMNS) + symbol_characters(path)
-        found = {}
-        for extra in FIGURE_VARIANTS:
-            for t, d, _, _ in font_violations(path, {suite[4:]: True, **extra}, sh, rows=list("0123456789"), cols=cols):
-                found[t] = min(d, found.get(t, d))
-        return sorted(found.items())
-    if suite == "signs":
-        return [(t, round(d, 1)) for t, d in sign_found(weight, italic)]
-    if suite == "frac":
-        found = {}
-        for t, d in fraction_found(weight, italic):
-            found[t] = min(d, found.get(t, d))
-        return sorted(found.items())
-    raise ValueError(suite)
-
-
-def suites():
-    """Every (suite, feature set key) the baseline covers."""
-    return ([("main", k) for k in LOOKUP] + [("typed", k) for k in LOOKUP] + [("tvy", k) for k in ALL_SETS]
-            + [("typed2", k) for k in LOOKUP] + [("sym", k) for k in LOOKUP]
-            + [("typedfig:" + tag, None) for tag in SMALL_FIGURE_FEATURES]
-            + [("fig:" + tag, None) for tag in SMALL_FIGURE_FEATURES] + [("frac", None), ("signs", None)])
