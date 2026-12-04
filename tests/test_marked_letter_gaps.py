@@ -3,52 +3,32 @@
 The white of a pair is measured at the x-height, where a caron, an acute or an underscore has no ink, so a fit by that white pulls the next
 glyph in under the mark (Black `ľ.` came out at 40 units against 185 for `l.`; it read as "L."). The rule compares the body gaps: the nearest
 ink with every mark component (GDEF class 3) left out of both glyphs. In letter pairs, and beside quotes and underscores, a pair with a marked
-glyph keeps a body gap of at least the smaller of its gap before the fit and the gap of the base pair (each marked glyph replaced by its base
-component, with its own kerning), less 1 unit. Dashes after a marked letter and `.case` delimiters beside one are fitted to the floor like other
-punctuation, not by body gap.
+glyph keeps a body gap of at least that of the base pair (each marked glyph replaced by its base component, with its own kerning), less 1
+unit; where the 0.9.0 marked-letter fit changed the pair, the smaller of that and its gap before the fit (`data/marked-letter-gaps.json.gz`,
+written once). Dashes after a marked letter and `.case` delimiters beside one are fitted to the floor like other punctuation, not by body
+gap. The kerning is the compiled GPOS as HarfBuzz shapes it, at all 18 statics, over every marked letter in every form the feature sets
+shape (`tests/body_gap.py`), and compiled kerning is rounded, so the test allows 1 more unit.
 
-`data/marked-letter-gaps.json.gz` holds the pairs the fit changed and their body gaps before it at the 18 statics. The source kerning is
-interpolated between the masters the way the build does it, and compiled kerning is rounded, so the test allows 1 more unit.
+`data/marked-letter-baseline.tsv.xz` lists the pairs under the rule that are left for the 1.0.0 refit, with their body gaps
+(`scripts/write_pair_baselines.py marked`). A pair under the rule that is not listed, or more than a unit closer than listed, fails, and so
+does a listed pair that holds the rule: the list only shrinks, and a pair is added only with `--accept-new`, which
+`data/pair-baseline-counts.tsv` counts per static and records.
 """
 import pytest
 
-from body_gap import TOLERANCE, WEIGHTS, Body, marked_pair_data
-from conftest import STATICS, STATIC_IDS, static_path
-from open_pairs import Kerning
-
-DATA = marked_pair_data()
-USER = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
-MASTERS = ("Thin", "Regular", "Black")
-
-
-def kerning_at(masters, source, first, second, weight):
-    values = {m: masters[m].effective(source.get(first, first), source.get(second, second)) for m in MASTERS}
-    if weight in MASTERS:
-        return values[weight]
-    low, high = ("Thin", "Regular") if USER[weight] < USER["Regular"] else ("Regular", "Black")
-    t = (USER[weight] - USER[low]) / (USER[high] - USER[low])
-    return (1 - t) * values[low] + t * values[high]
+from body_gap import marked_violations
+from conftest import STATIC_IDS, STATICS
+from open_pairs import MARKED_BASELINE, baseline_failure, file_counts, load_listed, read_counts
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_marked_pairs_keep_the_body_gap_of_their_base_pair(weight, italic):
-    body = Body(static_path(weight, italic))
-    style = "Italic" if italic else ""
-    masters = {m: Kerning(m + style) for m in MASTERS}
-    source = masters["Thin"].source
-    column = WEIGHTS.index(weight)
-    found = []
-    for (slant, first, second), before in DATA.items():
-        if slant != italic:
-            continue
-        if first not in body.order or second not in body.order:
-            continue
-        base_first, base_second = body.base(first), body.base(second)
-        assert base_first is not None and base_second is not None, f"{first} {second} has no base glyph"
-        gap = body.gap(first, second, kerning_at(masters, source, first, second, weight))
-        base = body.gap(base_first, base_second, kerning_at(masters, source, base_first, base_second, weight))
-        need = min(before[column], base) - TOLERANCE
-        if gap < need:
-            found.append((need - gap, f"{first} {second} {gap:.0f} (before {before[column]:.0f}, base pair {base:.0f})"))
-    found.sort(reverse=True)
-    assert not found, f"{len(found)} marked pairs closer than their base pair: " + "; ".join(text for _, text in found[:10])
+    found, measured = marked_violations(weight, italic)
+    static = STATIC_IDS[STATICS.index((weight, italic))]
+    assert len(measured) > 500_000, f"only {len(measured)} marked pairs measured"
+    failure = baseline_failure("marked", found, load_listed(MARKED_BASELINE, static), -1)
+    assert not failure, failure
+
+
+def test_the_marked_letter_baseline_is_counted():
+    assert file_counts(MARKED_BASELINE) == read_counts()[1]["marked"], "run scripts/write_pair_baselines.py marked"

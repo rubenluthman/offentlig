@@ -11,7 +11,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import static_path
+from conftest import STATIC_IDS, STATICS, static_path
 
 TOLERANCE = 1.5  # font units (2000 per em); source offsets are rounded to 0.001
 
@@ -44,11 +44,9 @@ def components(tt, name):
     return [(args[0], args[1]) for op, args in pen.value if op == "addComponent"]
 
 
-CASES = [(w, i) for i in (False, True) for w in ("Thin", "Regular", "Black")]
-CASE_IDS = [f"{w}{'-italic' if i else ''}" for w, i in CASES]
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_typed_stacks_match_precomposed_stacks(weight, italic):
     path = static_path(weight, italic)
     tt = TTFont(path)

@@ -8,17 +8,27 @@ languages in `gflanguages` (CLDR and Hyperglot). Lithuanian and Vietnamese spell
 two marked letters are not a real pair there.
 """
 import collections
+import io
 import itertools
+import json
+import lzma
 import plistlib
 import unicodedata as ud
 from functools import lru_cache
 
 import numpy as np
+import uharfbuzz as hb
 from fontTools import agl
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
-from conftest import ROOT
-from ink import fast_distance  # noqa: F401  (imported for the callers' convenience)
+from conftest import ROOT, static_path
+from feature_pairs import ALTERNATE_SETS
+from pairs import PairTable
+from test_accent_pairs import encoded_texts
+from test_ink_floor import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TOP_MARKS, TYPED_BASES, TYPED_CAPITALS, glyph_contours
+from test_spacing import Shaper
+from test_typed_accent_kerning import CAPS, SCOPE
 
 REAL_LIMIT, ART_LIMIT = 0.5, 0.8
 PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -92,17 +102,23 @@ def xs_at(contours, y):
     return out
 
 
+@lru_cache(maxsize=1)
+def shaper(weight, italic):
+    """The `Shaper` of one static, only the last one kept: the shapers of `test_spacing.shaper` stay for the whole run, and the measures
+    here read the outline rows of most glyphs of 18 statics."""
+    return Shaper(static_path(weight, italic))
+
+
 class Font:
     """One built static: the white of a pair and the word space."""
 
     def __init__(self, path):
-        from test_ink_floor import glyph_contours
         self.tt = TTFont(path)
         self.order = {n: k for k, n in enumerate(self.tt.getGlyphOrder())}
         self.hm = self.tt["hmtx"].metrics
         self.cmap = self.tt.getBestCmap()
         self.rev = {n: chr(c) for c, n in self.cmap.items()}
-        self.contours, self.bounds = glyph_contours(path)
+        self.contours, self.bounds = glyph_contours.__wrapped__(path)  # uncached: 18 statics would fill a test worker
         i, space = self.cmap[ord("i")], self.cmap[ord(" ")]
         self.word = self.white(i, i, self.hm[i][0] + self.hm[space][0], True)[0]
 
@@ -188,3 +204,309 @@ def base_name(font, name, text):
             if candidate in font.order:
                 return candidate
     return plain
+
+
+# The feature sets the pair measures run over: each alternate and the combinations of `feature_pairs.py`, the square dots, and the
+# small figures. A pair of glyphs is measured once, the first time a set shapes it.
+PAIR_SETS = {"default": {}, "ss03": {"ss03": True}, **ALTERNATE_SETS, "alternates": FLOOR_SETS["alternates"], "letters": FLOOR_SETS["letters"],
+             **{f: {f: True} for f in ("numr", "dnom", "subs", "sups", "frac")},
+             # the combinations of every alternate hold `tnum`, which hides the proportional figures that meet the other alternates there
+             **{f"{name}, proportional": {f: v for f, v in ALTERNATE_SETS[name].items() if f != "tnum"} for name in ("all", "all, lining figures")}}
+
+
+def pair_texts(weight, italic):
+    """Every encoded letter, digit, punctuation mark and symbol, and the typed forms that shape to one glyph: `ị ɨ į ı` with a top mark,
+    `i̇` with a top mark or U+030F, and the typed bases and capitals with U+030F."""
+    typed = ["i\u0307" + m for m in TOP_MARKS + DOUBLE_GRAVE] + [b + DOUBLE_GRAVE for b in TYPED_BASES] + list(TYPED_CAPITALS)
+    return list(dict.fromkeys(encoded_texts(weight, italic) + typed))
+
+
+def table_of(weight, italic, features, texts):
+    """A `PairTable` of the texts that shape alone to one glyph with `features`. With no feature every text does, because `PairTable` fails
+    on one that does not: a typed form that stops composing must not leave the measure. A feature set may split a typed form."""
+    sh = shaper(weight, italic)
+    if features:
+        texts = [t for t in texts if len(sh.shape(t, features)) == 1]
+    return PairTable(static_path(weight, italic), features, texts, shaper=sh)
+
+
+class GlyphKerning:
+    """The compiled kerning (GPOS, shaped with HarfBuzz) of any two glyphs, also of two that no text shapes together, such as the base
+    pair of a marked pair: a copy of the font in memory encodes every glyph in the private use area, and substitution is off."""
+
+    START = 0xF0000
+    OFF = {"ccmp": False, "locl": False, "calt": False, "rclt": False, "liga": False, "clig": False}
+
+    def __init__(self, path):
+        tt = TTFont(path)
+        order = tt.getGlyphOrder()
+        table = CmapSubtable.newSubtable(12)
+        table.platformID, table.platEncID, table.language = 3, 10, 0
+        table.cmap = dict(tt.getBestCmap())
+        table.cmap.update({self.START + gid: name for gid, name in enumerate(order)})
+        tt["cmap"].tables = [table]
+        data = io.BytesIO()
+        tt.save(data)
+        self.font = hb.Font(hb.Face(hb.Blob(data.getvalue())))
+        self.names = order
+        self.advance = [tt["hmtx"][name][0] for name in order]
+
+    def pairs(self, pairs, chunk=2000):
+        """The kerning of the first glyph of each (first, second) pair of glyph ids."""
+        out = []
+        for start in range(0, len(pairs), chunk):
+            part = pairs[start : start + chunk]
+            buf = hb.Buffer()
+            buf.add_codepoints([c for a, b in part for c in (self.START + a, self.START + b, 32)])
+            buf.direction, buf.script, buf.language = "ltr", "Latn", "en"
+            hb.shape(self.font, buf, dict(self.OFF, kern=True))
+            infos, positions = buf.glyph_infos, buf.glyph_positions
+            assert len(infos) == 3 * len(part)
+            for n, (a, b) in enumerate(part):
+                assert (infos[3 * n].codepoint, infos[3 * n + 1].codepoint) == (a, b)
+                out.append(positions[3 * n].x_advance - self.advance[a])
+        return out
+
+
+@lru_cache(maxsize=None)
+def _source_pairs(italic):
+    style = "Italic" if italic else ""
+    found = set()
+    for master in ("Thin", "Regular", "Black"):
+        kerning = Kerning(master + style)
+        found.update((kerning.names.get(x, x), kerning.names.get(y, y)) for x, y, _ in kerning.pairs_from(-10**6))
+    return frozenset(found)
+
+
+def source_pairs(italic, order):
+    """The (first, second) built glyph names of every pair the three masters of a slant kern, by group or by exception, whose glyphs the
+    font has. The pair texts do not shape all of them (a square dot on one letter of the pair only), so the measures add them by glyph."""
+    return sorted((a, b) for a, b in _source_pairs(italic) if a in order and b in order)
+
+
+class Measure:
+    """The white of every pair of glyphs of one static that is wider than its word-space limit (K24), as `over`:
+    {(first glyph name, second glyph name): white in units}. The kerning is the compiled GPOS as HarfBuzz shapes it. `measured` holds the
+    glyph id pairs seen."""
+
+    def __init__(self, weight, italic, sets=PAIR_SETS):
+        self.font = Font(static_path(weight, italic))
+        self.names = plistlib.loads((SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+        count = len(self.font.order)
+        self.measured = np.zeros((count, count), dtype=bool)
+        self.over = {}
+        self._x250 = np.full((2, count), np.nan)
+        self._read = np.zeros(count, dtype=bool)
+        texts = pair_texts(weight, italic)
+        sh = shaper(weight, italic)
+        default = {t: sh.shape(t) for t in texts}
+        for name, features in sets.items():
+            table = table_of(weight, italic, features, texts)
+            n = len(table.texts)
+            if not features:
+                everything = np.arange(n)
+                for start in range(0, n, 100):  # a block of first glyphs at a time keeps a test worker small
+                    left = everything[start : start + 100]
+                    kern = table.kerning(left, everything)
+                    gap = table.gaps(left, everything, kern)
+                    ia, ib = np.repeat(left, n), np.tile(everything, len(left))
+                    self._add(table, ia, ib, kern.ravel(), gap.ravel())
+                continue
+            changed = np.array([len(default[t]) != 1 or default[t][0][0] != g for t, g in zip(table.texts, table.gids)])
+            gids = np.array(table.gids)
+            ia, ib = np.nonzero((changed[:, None] | changed[None, :]) & ~self.measured[np.ix_(gids, gids)])
+            self._pairs(table, ia, ib)
+        self._helper_sequences(weight, italic)
+        self._kerned(weight, italic)
+
+    def _kerned(self, weight, italic):
+        """The pairs the source kerns apart that no pair text shaped, measured from their glyphs."""
+        font = self.font
+        rest = [(font.order[a], font.order[b]) for a, b in source_pairs(italic, font.order)]
+        rest = [(a, b) for a, b in rest if not self.measured[a, b]]
+        kerning = GlyphKerning(static_path(weight, italic)).pairs(rest)
+        rest = [(pair, k) for pair, k in zip(rest, kerning) if k > 0]
+        if not rest:
+            return
+        first, second = np.array([a for (a, _), _ in rest]), np.array([b for (_, b), _ in rest])
+        kern = np.array([k for _, k in rest], dtype=float)
+        sh = shaper(weight, italic)
+        rows = {int(g): sh.spans(int(g)) for g in np.unique(np.concatenate([first, second]))}
+        advance = np.array([font.hm[font.tt.getGlyphName(g)][0] for g in first], dtype=float)
+        gap = np.empty(len(rest))
+        for start in range(0, len(rest), 5000):
+            part = slice(start, start + 5000)
+            gap[part] = (np.array([rows[int(g)].lo for g in second[part]]) - np.array([rows[int(g)].hi for g in first[part]])).min(axis=1)
+        gap = gap + advance + kern
+        names = [font.tt.getGlyphName(g) for g in range(len(font.order))]
+        letter = np.zeros(len(font.order), dtype=bool)
+        for g in np.unique(np.concatenate([first, second])):
+            letter[g] = is_letter(text_of(names[g], font.rev, self.names))
+        self.measured[first, second] = True
+        right_of_first, left_of_second = self._x_height(first)[1], self._x_height(second)[0]
+        at_250 = letter[first] & letter[second] & ~np.isnan(right_of_first) & ~np.isnan(left_of_second)
+        white = np.where(at_250, advance + kern + left_of_second - right_of_first, gap)
+        for k in np.nonzero(np.isfinite(white) & (white > REAL_LIMIT * font.word))[0]:
+            a, b = names[first[k]], names[second[k]]
+            if has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
+                continue
+            t1, t2 = text_of(a, font.rev, self.names), text_of(b, font.rev, self.names)
+            if t1 is None or t2 is None:
+                continue
+            if white[k] > (REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT) * font.word:
+                self.over[(a, b)] = float(white[k])
+
+    def _pairs(self, table, ia, ib):
+        pairs = list(zip(ia.tolist(), ib.tolist()))
+        if not pairs:
+            return
+        kern = np.array(table.kerning_pairs(pairs))
+        self._add(table, ia, ib, kern, np.array(table.gaps_pairs(pairs, kern)))
+
+    def _x_height(self, gids):
+        """(leftmost, rightmost) ink at y = 250 of each glyph id, NaN where the glyph has none."""
+        for g in np.unique(gids[~self._read[gids]]):
+            xs = xs_at(self.font.contours[int(g)], 250.0)
+            if xs:
+                self._x250[:, g] = min(xs), max(xs)
+            self._read[g] = True
+        return self._x250[0, gids], self._x250[1, gids]
+
+    def _add(self, table, ia, ib, kern, gap):
+        """Record the pairs (`ia`, `ib`: rows of `table`) with their kerning and narrowest row gap (NaN kerning: not two glyphs)."""
+        gids = np.array(table.gids)
+        first, second = gids[ia], gids[ib]
+        if table.first_shaped:  # `calt` or `rclt` swapped the first glyph
+            where = {(a, b): g for (a, b), g in table.first_shaped.items()}
+            first = np.array([where.get((a, b), g) for a, b, g in zip(ia.tolist(), ib.tolist(), first.tolist())])
+        advance = np.array([self.font.hm[table.names[g]][0] for g in first], dtype=float)
+        letter = np.array([is_letter(t) for t in table.texts])
+        right_of_first = self._x_height(first)[1]
+        left_of_second = self._x_height(second)[0]
+        # two letters are measured at y = 250 where both have ink there; every other pair at the narrowest white of the heights they share
+        at_250 = letter[ia] & letter[ib] & ~np.isnan(right_of_first) & ~np.isnan(left_of_second)
+        white = np.where(at_250, advance + kern + left_of_second - right_of_first, gap)
+        shaped = ~np.isnan(kern)
+        new = shaped & ~self.measured[first, second]
+        self.measured[first[shaped], second[shaped]] = True
+        for k in np.nonzero(new & np.isfinite(white) & (white > REAL_LIMIT * self.font.word))[0]:
+            a, b = table.names[first[k]], table.names[second[k]]
+            if (a, b) in self.over or has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
+                continue
+            t1 = text_of(a, self.font.rev, self.names) or table.texts[ia[k]]
+            t2 = text_of(b, self.font.rev, self.names) or table.texts[ib[k]]
+            limit = REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT
+            if white[k] > limit * self.font.word:
+                self.over[(a, b)] = float(white[k])
+
+    def _helper_sequences(self, weight, italic):
+        """The helper capitals that `rclt` puts before a typed accent that does not compose (`T.tk01` and the others) with the base after them."""
+        sh = shaper(weight, italic)
+        for features in ({}, {"cv04": True}, {"ss03": True}):
+            for text in (c + s for s in SCOPE for c in CAPS):
+                shaped = sh.shape(text, features)
+                if len(shaped) < 3:
+                    continue  # composed: the pair texts hold it
+                (first, advance), (second, _) = shaped[0], shaped[1]
+                if self.measured[first, second]:
+                    continue
+                self.measured[first, second] = True
+                a, b = self.font.tt.getGlyphName(first), self.font.tt.getGlyphName(second)
+                t1, t2 = text_of(a, self.font.rev, self.names), text_of(b, self.font.rev, self.names)
+                assert t1 and t2, f"{a} {b}: no text"
+                white, _ = self.font.white(a, b, advance, is_letter(t1) and is_letter(t2))
+                limit = REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT
+                if white is not None and white > limit * self.font.word:
+                    self.over[(a, b)] = float(white)
+
+
+def _lines(path, only=None):
+    """(static, {(first glyph, second glyph): value}) for each line of a baseline file, or for the static `only`. A line holds one static:
+    its name, a tab, and per first glyph each value with the second glyphs that have it."""
+    with lzma.open(path, "rt", encoding="utf-8") as f:
+        for line in f:
+            static, text = line.split("\t", 1)
+            if only is None or static == only:
+                yield static, {(first, second): int(value) for first, values in json.loads(text).items()
+                               for value, seconds in values.items() for second in seconds.split(" ")}
+
+
+def load_baseline(path):
+    """{static: {(first glyph, second glyph): value}} of a whole file that `scripts/write_pair_baselines.py` wrote. The word-space list of all
+    statics takes about 0.7 GB, so a test reads one static with `load_listed`."""
+    return dict(_lines(path))
+
+
+def load_listed(path, static):
+    """The listed pairs of one static."""
+    return next((pairs for _, pairs in _lines(path, static)), {})
+
+
+def file_counts(path):
+    """{static: number of listed pairs}, one static in memory at a time."""
+    return {static: len(pairs) for static, pairs in _lines(path)}
+
+
+def dump_baseline(path, listed):
+    """Write {static: {(first, second): int value}} to `path`, byte for byte the same for the same content."""
+    lines = []
+    for static in sorted(listed):
+        grouped = collections.defaultdict(lambda: collections.defaultdict(list))
+        for (first, second), value in listed[static].items():
+            grouped[first][value].append(second)
+        data = {first: {str(v): " ".join(sorted(s)) for v, s in sorted(values.items())} for first, values in sorted(grouped.items())}
+        lines.append(f"{static}\t{json.dumps(data, separators=(',', ':'))}\n")
+    path.write_bytes(lzma.compress("".join(lines).encode("utf-8"), preset=9))
+
+
+DATA = ROOT / "tests" / "data"
+LIMIT_BASELINE = DATA / "limit-baseline.tsv.xz"
+MARKED_BASELINE = DATA / "marked-letter-baseline.tsv.xz"
+# How many pairs each baseline lists per static, and the reason of every run that added pairs or made listed ones worse: readable in a diff.
+BASELINE_COUNTS = DATA / "pair-baseline-counts.tsv"
+COUNTS_HEADER = ("# Pairs listed in limit-baseline.tsv.xz and marked-letter-baseline.tsv.xz: list, static, pairs. Written by scripts/write_pair_baselines.py.\n"
+                 "# An `accepted` line records a run that added pairs or made listed ones worse.\n")
+BASELINE_SLACK = 1.0  # units a listed pair may get worse before the test fails
+
+
+def baseline_counts(listed):
+    return {static: len(pairs) for static, pairs in sorted(listed.items())}
+
+
+def read_counts():
+    """(the `accepted` lines, {list: {static: pairs}}) of the counts file."""
+    accepted, counts = [], collections.defaultdict(dict)
+    if BASELINE_COUNTS.exists():
+        for line in BASELINE_COUNTS.read_text(encoding="utf-8").splitlines():
+            if line.startswith("accepted\t"):
+                accepted.append(line)
+            elif line and not line.startswith("#"):
+                kind, static, pairs = line.split("\t")
+                counts[kind][static] = int(pairs)
+    return accepted, dict(counts)
+
+
+def write_counts(accepted, counts):
+    lines = accepted + [f"{kind}\t{static}\t{pairs}" for kind in sorted(counts) for static, pairs in sorted(counts[kind].items())]
+    BASELINE_COUNTS.write_text(COUNTS_HEADER + "".join(line + "\n" for line in lines), encoding="utf-8")
+
+
+def against_baseline(found, listed, worse):
+    """(pairs of `found` that are not listed or worse than listed by more than the slack, listed pairs that no longer fail). `worse` is
+    1 where a larger value is worse (a white) and -1 where a smaller one is (a gap)."""
+    new = sorted(((pair, value) for pair, value in found.items() if pair not in listed or worse * (value - listed[pair]) > BASELINE_SLACK),
+                 key=lambda item: -worse * item[1])
+    return new, sorted(set(listed) - set(found))
+
+
+def baseline_failure(kind, found, listed, worse):
+    """The failure message for one static against its baseline, empty when the static holds."""
+    new, gone = against_baseline(found, listed, worse)
+    lines = []
+    if new:
+        shown = "; ".join(f"{a} {b} {value:.0f} (listed {listed.get((a, b), 'not at all')})" for (a, b), value in new[:10])
+        lines.append(f"{len(new)} pairs not in the baseline or worse than listed: {shown}")
+    if gone:
+        lines.append(f"{len(gone)} listed pairs no longer fail, so the list must shrink (`scripts/write_pair_baselines.py {kind}`): "
+                     + "; ".join(f"{a} {b}" for a, b in gone[:10]))
+    return "\n".join(lines)

@@ -1,5 +1,6 @@
 """DIN 91379 coverage added for uswds/public-sans#277: precomposed letters, new combining marks and mark stacking."""
 import unicodedata
+from functools import lru_cache
 
 import pytest
 import uharfbuzz as hb
@@ -29,14 +30,17 @@ def bounds(gs, name):
     return bp.bounds
 
 
+@lru_cache(maxsize=4)
+def loaded(path):
+    return hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), TTFont(path).getGlyphOrder()
+
+
 def shaped(path, text, features=None):
-    tt = TTFont(path)
-    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+    font, order = loaded(path)
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
     hb.shape(font, buf, features or {})
-    order = tt.getGlyphOrder()
     return [(order[i.codepoint], p.x_advance, p.x_offset, p.y_offset) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
 
@@ -57,17 +61,22 @@ def test_variable_fonts_map_din_letters(variable_ttf):
     assert [c for c in PRECOMPOSED if ord(c) not in cmap] == []
 
 
-@pytest.mark.parametrize("letter", PRECOMPOSED)
-def test_precomposed_letter_keeps_base_advance(letter):
-    tt = TTFont(static_path("Regular", False))
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_precomposed_letters_keep_the_base_advance(weight, italic):
+    tt = TTFont(static_path(weight, italic))
     cmap = tt.getBestCmap()
-    nfd = unicodedata.normalize("NFD", letter)
-    if len(nfd) == 1:
-        pytest.skip("ligature")
-    # the dot is dropped under a mark, so i and j are compared with their dotless forms
-    base = {"i": "ı", "j": "ȷ"}.get(nfd[0], nfd[0])
-    assert ord(base) in cmap, base
-    assert tt["hmtx"][cmap[ord(letter)]][0] == tt["hmtx"][cmap[ord(base)]][0], letter
+    wrong, checked = [], 0
+    for letter in PRECOMPOSED:
+        nfd = unicodedata.normalize("NFD", letter)
+        if len(nfd) == 1:
+            continue  # a ligature: no base letter
+        # the dot is dropped under a mark, so i and j are compared with their dotless forms
+        base = {"i": "ı", "j": "ȷ"}.get(nfd[0], nfd[0])
+        assert ord(base) in cmap, base
+        checked += 1
+        if tt["hmtx"][cmap[ord(letter)]][0] != tt["hmtx"][cmap[ord(base)]][0]:
+            wrong.append(letter)
+    assert checked > 100 and not wrong, (checked, wrong)
 
 
 def assert_every_mark_is_positioned(path, seq):
@@ -80,24 +89,26 @@ def assert_every_mark_is_positioned(path, seq):
             assert placed[2:] != bare[2:], f"{seq!r}: U+{ord(char):04X} is not positioned by GPOS"
 
 
-@pytest.mark.parametrize("seq", ATTACHING)
-def test_marks_attach_through_gpos(seq):
-    path = static_path("Regular", False)
-    assert_every_mark_is_positioned(path, seq)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_marks_attach_through_gpos(weight, italic):
+    path = static_path(weight, italic)
+    for seq in ATTACHING:
+        assert_every_mark_is_positioned(path, seq)
 
 
-@pytest.mark.parametrize("seq", STACKED)
-@pytest.mark.parametrize("italic", [False, True], ids=["roman", "italic"])
-def test_second_mark_clears_the_first(seq, italic):
-    path = static_path("Regular", italic)
-    tt = TTFont(path)
-    gs = tt.getGlyphSet()
-    items = shaped(path, seq)
-    base_name, mark_name = items[0][0], items[-1][0]
-    assert len(items) == 2, items
-    base_top = bounds(gs, base_name)[3]
-    mark_bottom = bounds(gs, mark_name)[1] + items[-1][3]
-    assert mark_bottom > base_top, f"{seq!r}: mark ({mark_bottom}) does not clear the accented base ({base_top})"
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_second_mark_clears_the_first(weight, italic):
+    path = static_path(weight, italic)
+    gs = TTFont(path).getGlyphSet()
+    low = []
+    for seq in STACKED:
+        items = shaped(path, seq)
+        assert len(items) == 2, items
+        base_top = bounds(gs, items[0][0])[3]
+        mark_bottom = bounds(gs, items[-1][0])[1] + items[-1][3]
+        if not mark_bottom > base_top:
+            low.append(f"{seq!r}: mark ({mark_bottom}) does not clear the accented base ({base_top})")
+    assert not low, low
 
 
 # Letters drawn for this font: Ƈ ƈ Ɨ ɨ Ǥ ǥ Ʒ ʒ Ǯ ǯ, modifier letters, U+030D and U+035F.

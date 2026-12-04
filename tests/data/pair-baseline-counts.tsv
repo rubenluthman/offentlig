@@ -1,0 +1,42 @@
+# Pairs listed in limit-baseline.tsv.xz and marked-letter-baseline.tsv.xz: list, static, pairs. Written by scripts/write_pair_baselines.py.
+# An `accepted` line records a run that added pairs or made listed ones worse.
+accepted	limit	3107841 added	0 made worse	first list: every pair over its word-space limit, compiled kerning
+accepted	marked	167728 added	0 made worse	first list: every marked letter in every pair, compiled kerning
+accepted	limit	239316 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
+accepted	marked	67 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
+limit	Black	184739
+limit	Black-italic	186656
+limit	Bold	211429
+limit	Bold-italic	214096
+limit	ExtraBold	172557
+limit	ExtraBold-italic	167747
+limit	ExtraLight	184664
+limit	ExtraLight-italic	170103
+limit	Light	194721
+limit	Light-italic	177117
+limit	Medium	194770
+limit	Medium-italic	189917
+limit	Regular	191773
+limit	Regular-italic	183706
+limit	SemiBold	200861
+limit	SemiBold-italic	194425
+limit	Thin	169392
+limit	Thin-italic	158484
+marked	Black	2507
+marked	Black-italic	8659
+marked	Bold	5443
+marked	Bold-italic	11309
+marked	ExtraBold	3285
+marked	ExtraBold-italic	10393
+marked	ExtraLight	5764
+marked	ExtraLight-italic	16369
+marked	Light	6250
+marked	Light-italic	17199
+marked	Medium	5501
+marked	Medium-italic	14475
+marked	Regular	6316
+marked	Regular-italic	17195
+marked	SemiBold	5637
+marked	SemiBold-italic	13524
+marked	Thin	7515
+marked	Thin-italic	10454

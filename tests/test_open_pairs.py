@@ -1,20 +1,28 @@
-"""No pair is opened wider than its floor needs once it reads as a word space (K24).
+"""Kerning and spacing open no pair past its word-space limit beyond what is listed, and no accented pair is kerned past its floor (K24).
 
-A real-word pair may open up to half a word space, an artificial pair up to 80 % of one (`tests/open_pairs.py`). Where the
-nearest-ink floor of K3 needs more than that, the floor wins and the pair stays: the letter changes at 1.0.0. A pair over its limit
-whose kerning is more than 6 units above the smallest that clears the floor plus 10 at the master is over-kerned, and this test fails on it, unless
-lowering it to that value would close a static between two masters under its floor plus 1.5 (the kerning of those statics is the
-interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the
-three masters of each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the
-pair (the same pair without them is within the limit). It covers every positive kern, skips the quotes and the underscore (they have no
-ink at the x-height, where the white is measured), and leaves a pair alone when lowering it to its need would break the marked-letter
-rule of `test_marked_letter_gaps.py` at the master or at a static between two masters.
+A real-word pair may open up to half a word space, an artificial pair up to 80 % of one (`tests/open_pairs.py`). Two tests hold that.
+
+The limit itself: every pair of glyphs of the pair texts, with every feature set of `open_pairs.PAIR_SETS`, is measured on the compiled fonts
+as HarfBuzz shapes it, at all 18 statics, however it was opened: by kerning, by no kerning or by side bearings. Quotes and the underscore
+are left out (K24). `data/limit-baseline.tsv.xz` lists the pairs over their limit with their white (`scripts/write_pair_baselines.py limit`),
+for whatever reason: the floor of K3 needs it, the marked-letter rule needs it, or nothing has fitted the pair yet. A pair over its limit that
+is not listed, or wider than listed by more than a unit, fails, and so does a listed pair that is within its limit: the list only shrinks,
+and a pair is added only with `--accept-new`, which `data/pair-baseline-counts.tsv` counts per static and records.
+
+The kerning past the floor: where the floor needs more than the limit allows, the floor wins and the pair stays. A pair over its limit
+whose kerning is more than 6 units above the smallest that clears the floor plus 10 at the master is over-kerned, and the test fails on it,
+unless lowering it to that value would close a static between two masters under its floor plus 1.5 (the kerning of those statics is the
+interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the three masters of
+each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the pair (the same pair
+without them is within the limit). It covers every positive kern, skips the quotes and the underscore, and leaves a pair alone when lowering
+it to its need would break the marked-letter rule of `test_marked_letter_gaps.py` at the master or at a static between two masters.
 """
 import pytest
 
 from body_gap import TOLERANCE, WEIGHTS, Body, marked_pair_data
-from conftest import static_path
-from open_pairs import ART_LIMIT, REAL_LIMIT, Font, Kerning, base_name, has_no_ink_at_x_height, is_letter, is_real_pair, text_of
+from conftest import STATIC_IDS, STATICS, static_path
+from open_pairs import (ART_LIMIT, LIMIT_BASELINE, REAL_LIMIT, Font, Kerning, Measure, base_name, baseline_failure,
+                        file_counts, has_no_ink_at_x_height, is_letter, is_real_pair, load_listed, read_counts, text_of)
 from test_ink_floor import font_floor
 
 WEIGHT = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
@@ -141,3 +149,16 @@ def over_kerned_pairs(master, minimum=MINIMUM):
 def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(master):
     over_kerned = [f"{text} {value} (floor + 10 needs {need}, {share:.0%} of a word space)" for _, _, value, need, share, text in over_kerned_pairs(master)]
     assert not over_kerned, f"{len(over_kerned)} pairs over their limit and kerned past the floor: " + "; ".join(over_kerned[:10])
+
+
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_no_pair_is_over_its_word_space_limit_unless_listed(weight, italic):
+    measure = Measure(weight, italic)
+    static = STATIC_IDS[STATICS.index((weight, italic))]
+    assert measure.measured.sum() > 1_000_000, f"only {measure.measured.sum()} pairs measured"
+    failure = baseline_failure("limit", measure.over, load_listed(LIMIT_BASELINE, static), 1)
+    assert not failure, failure
+
+
+def test_the_limit_baseline_is_counted():
+    assert file_counts(LIMIT_BASELINE) == read_counts()[1]["limit"], "run scripts/write_pair_baselines.py limit"

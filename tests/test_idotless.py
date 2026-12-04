@@ -25,9 +25,7 @@ def advance(s, text, features=None):
 def test_dotless_i_matches_i(weight, italic):
     s = Shaper(static_path(weight, italic))
     assert abs(stem(s, "ı") - stem(s, "i")) <= 6  # Regular Italic is 5.5 apart in its own master
-    # The light upright and Thin to ExtraLight italic masters space ı narrower than i on purpose (up to 17 units).
-    if (italic and WEIGHTS.index(weight) >= WEIGHTS.index("Regular")) or weight in ("ExtraBold", "Black"):
-        assert abs(advance(s, "ı") - advance(s, "i")) <= 5
+    assert advance(s, "ı") == advance(s, "i")
 
 
 @pytest.mark.parametrize("weight,italic", ALL, ids=IDS)

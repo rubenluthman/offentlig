@@ -10,13 +10,11 @@ import uharfbuzz as hb
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from conftest import WEIGHTS, static_path
+from conftest import STATIC_IDS, STATICS, static_path
 from ink import Polyline, outline_distance
 
 BASES = "VvQqðþÞŋĸƏƒɨẞị"
 MARKS = ["́", "̀", "̂", "̃", "̄", "̣"]
-CASES = [(w, i) for i in (False, True) for w in ("Thin", "Regular", "Black")]
-CASE_IDS = [f"{w}{'-italic' if i else ''}" for w, i in CASES]
 MIN_GAP = 40  # font units (2000 per em), the gap the comma-above test asks for
 
 
@@ -56,7 +54,7 @@ def _single_glyph(weight, italic, text, feature):
     return len(shape(weight, italic, text, {feature: True} if feature else None)) == 1
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 @pytest.mark.parametrize("feature", FEATURES, ids=[f or "plain" for f in FEATURES])
 def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature):
     """A-Z a-z (and their alternates with ss01 ss02 cv01 cv03 cv04 cv05) take U+0301, U+0323 and U+0331.
@@ -104,7 +102,7 @@ def sequences():
             yield base + mark
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 @pytest.mark.parametrize("seq", list(sequences()))
 def test_mark_attaches_and_clears_base_and_next_letter(weight, italic, seq):
     with_mark = shape(weight, italic, seq)
@@ -123,7 +121,7 @@ def test_mark_attaches_and_clears_base_and_next_letter(weight, italic, seq):
         assert gap >= MIN_GAP, f"{seq!r} + {nxt!r}: the mark comes within {gap:.0f} units of the next letter"
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 @pytest.mark.parametrize("base,dotted", [("ị", "uni1ECB"), ("ɨ", "uni0268")])
 @pytest.mark.parametrize("mark", MARKS[:5])
 def test_top_mark_drops_the_dot(weight, italic, base, dotted, mark):
@@ -135,8 +133,6 @@ def test_top_mark_drops_the_dot(weight, italic, base, dotted, mark):
         assert shape(weight, italic, base + mark)[0][1] == shape(weight, italic, base)[0][1]
 
 
-ALL = [(w, i) for i in (False, True) for w in WEIGHTS]
-ALL_IDS = [f"{w}{'-italic' if i else ''}" for w, i in ALL]
 TOP_MARKS = {"\u0301": "í", "\u0300": "ì", "\u0304": "ī", "\u0303": "ĩ", "\u0302": "î", "\u0306": "ĭ", "\u0308": "ï", "\u030c": "ǐ"}
 
 
@@ -145,7 +141,7 @@ def gap_to_next(weight, italic, text):
     return outline_distance([c for glyph in g[:-1] for c in glyph], g[-1])
 
 
-@pytest.mark.parametrize("weight,italic", ALL, ids=ALL_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_typed_i_with_top_mark_spaces_like_the_precomposed_letter(weight, italic):
     """Typed ị with a top mark clears the next letter as far as the precomposed í ì ī ĩ î ĭ ï ǐ does (within 10 units), at every weight.
 
@@ -162,12 +158,12 @@ def test_typed_i_with_top_mark_spaces_like_the_precomposed_letter(weight, italic
     assert not bad, bad
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_typed_dot_below_and_acute_matches_precomposed_i_dot_below(weight, italic):
     assert shape(weight, italic, "ị́") == shape(weight, italic, "ị́")
 
 
-@pytest.mark.parametrize("weight,italic", CASES, ids=CASE_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_round_dots_follow_the_dotless_dot_below(weight, italic):
     names = [n for n, *_ in shape(weight, italic, "ị́", {"ss03": True})]
     assert names[0] == "idotbelow_acutecomb.ss03"

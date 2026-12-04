@@ -22,7 +22,8 @@ from conftest import STATICS, STATIC_IDS, static_path
 from ink import Polyline, outline_distance
 from test_spacing import Shaper
 
-FLOOR = 28  # 30 units in K19, 28 in the row tests (4-unit rows)
+FLOOR = 30  # outline distance (K19)
+ROW_FLOOR = 28  # the same floor read on 4-unit rows, which miss up to 2 units
 # `cv04` and `ss03` alone: the rules list the alternate base forms with the matching capitals, so each option needs its own run.
 FEATURES = {
     "default": {},
@@ -92,14 +93,14 @@ def _gap_and_distance(weight, italic, char, seq, features):
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_typed_accent_clears_the_capital(weight, italic):
-    """Row gap and outline distance between the capital and the last mark are at least 28 units (30 in K19)."""
+    """The outline distance between the capital and the last mark is at least 30 units (K19), and the row gap at least 28."""
     tight = []
     for char, seq, features in SEQUENCES:
         shaped = _shape(_font(weight, italic)[3], char + seq, FEATURES[features])
         if len(shaped) < 3:
             continue  # composed into one glyph by this font
         gap, distance = _gap_and_distance(weight, italic, char, seq, FEATURES[features])
-        if (gap is not None and gap < FLOOR) or (distance is not None and distance < FLOOR):
+        if (gap is not None and gap < ROW_FLOOR) or (distance is not None and distance < FLOOR):
             tight.append((char + seq, features, None if gap is None else round(gap), None if distance is None else round(distance)))
     assert tight == []
 
@@ -143,10 +144,6 @@ def test_helper_capitals_are_reachable_only_through_the_swap(italic):
         assert not mentioned & variants, (i, sorted(mentioned)[:3])
 
 
-MASTERS = [(w, i) for i in (False, True) for w in ("Thin", "Regular", "Black")]
-MASTER_IDS = [f"{w}{'-italic' if i else ''}" for w, i in MASTERS]
-
-
 def _names(weight, italic, text, features, language=None):
     tt, _, order, sh = _font(weight, italic)
     buf = hb.Buffer()
@@ -171,7 +168,7 @@ def test_the_helper_keeps_the_alternate_forms(feature, marker):
     test runs them with every alternate on.
     """
     seen = 0
-    for weight, italic in MASTERS:
+    for weight, italic in STATICS:
         for seq in SCOPE:
             names = _swapped(weight, italic, seq, {feature: True})
             if names and any(marker in n for n in names[1:]):
@@ -179,7 +176,7 @@ def test_the_helper_keeps_the_alternate_forms(feature, marker):
     assert seen, feature
 
 
-@pytest.mark.parametrize("weight,italic", MASTERS, ids=MASTER_IDS)
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_the_helper_keeps_the_romanian_comma_form(weight, italic):
     """`Ţ` (T with cedilla) becomes the comma form under the Romanian language, and the helper follows it."""
     found = 0

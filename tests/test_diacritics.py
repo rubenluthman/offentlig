@@ -33,11 +33,11 @@ def ring_and_o(font):
 
 
 def test_ring_stroke_keeps_pace_with_the_o(static_ttf):
-    """The ring stroke stays at least 40 % of the `o` stroke at every weight (0.43 at Black, 0.99 at Thin)."""
+    """The ring stroke stays at least 40 % of the `o` stroke at every weight and 43 % at Black (0.99 at Thin)."""
     (r_in, r_out), (o_in, o_out) = ring_and_o(static_ttf)
     ring_stroke = ((r_out[2] - r_out[0]) - (r_in[2] - r_in[0])) / 2
     o_stroke = ((o_out[2] - o_out[0]) - (o_in[2] - o_in[0])) / 2
-    assert ring_stroke / o_stroke >= 0.40
+    assert ring_stroke / o_stroke >= (0.43 if static_ttf["OS/2"].usWeightClass >= 900 else 0.40)
 
 
 def test_ring_hole_stays_open(static_ttf):
