@@ -6,7 +6,7 @@
 ### Offentlig Sans
 <!-- vale HouseStyle.Headings = YES -->
 
-- Close the test gaps the first 1.0.0 test pass left: shape the pair batches in `tests/pairs.py` as Latin instead of guessing the script per batch (a batch that starts with `Ω` or `π` is shaped as Greek, without `mark`); make the handlers that let a check pass on nothing fail instead (`except AssertionError` around `Shaper.kern` in `test_spacing.py`, `if len(glyphs) == 2` in `test_contact.py`, feature runs in `test_typed_accent_bases.py` that can check no sequence); and widen the sampled checks (the next-letter gap in `test_typed_accent_bases.py` against `H` only, the shorter neighbor list under `ss03` in `test_spacing.py`, the pinyin stack height, the DIN 91379 clearance margin of 0, a shaping test on the CFF statics, outline contact beyond the masters, `cv05` spacing for accented letters, and every mark in `test_typed_accent_kerning.py`, not only the last).
+- Close the test gaps the first 1.0.0 test pass left: shape the pair batches in `tests/pairs.py` as Latin instead of guessing the script per batch (a batch that starts with `Ω` or `π` is shaped as Greek, without `mark`); make the handlers that let a check pass on nothing fail instead (`except AssertionError` around `Shaper.kern` in `test_spacing.py`, `if len(glyphs) == 2` in `test_contact.py`, feature runs in `test_typed_accent_bases.py` that can check no sequence); and widen the sampled checks (the next-letter gap in `test_typed_accent_bases.py` against `H` only, the shorter neighbor list under `ss03` in `test_spacing.py`, the pinyin stack height, the DIN 91379 clearance margin of 0, a shaping test on the CFF statics, outline contact beyond the masters, `cv05` spacing for accented letters, and every mark in `test_typed_accent_kerning.py`, not only the last). In the same pass: fail on texts that `PairTable` in `tests/pairs.py` drops because they do not compose; measure the helper sequences in `Font.white` (`tests/open_pairs.py`) on the same 4-unit rows as the other pairs, not 40 rows; bound each test worker's memory (one font's data cached at a time, measured as footprint); store `floor-baseline` as `.tsv.xz` like the other lists; and have the 1.0.0 release check fail on a marked-letter baseline that lists anything.
 - Check the possible pairs against word lists, to tell real-word pairs from artificial ones by attested use and not by alphabet alone. Pairs of a lowercase letter before a capital count as artificial today, though names and abbreviations use some of them; the word lists decide. This needs downloads of word-list data, which the owner has to approve first. Settle in the same step what the limit measures: with the white at y = 250, shape and side bearings alone put ordinary pairs over 50 % of a word space (Black `vo` 63 % with its kerning, `n]` 64 % with none), and the quote and underscore exception and the 50 % limit for two non-letters rest on that measure.
 - Change the rarer letter of the pairs that the floor holds past their word-space limit (K24), in the final Offentlig Sans review before 1.0.0. The measure is `tests/open_pairs.py`; most of these pairs are at Black and Black Italic. They involve the typed `i̇` forms with a mark (`i̇̂ i̇̃ i̇̄ i̇̆ i̇̈ i̇̌ i̇̏`), the typed `ị į ɨ` forms with a mark, the double-grave letters (`ȁ ȅ Ȉ ȉ ȍ ȑ ȕ`), the horn letters (`Ơ Ư` and their relatives) and others, among them `í ď ĥ ĭ Ĵ ĵ ĺ ľ ő ŕ ř Ť ť ű Ŵ Ŷ ǐ ǰ Ḯ ḯ Ẇ ẇ Ẏ ẏ Ỳ Ỵ Ỷ`. Options to study per letter: a mark that sits lower on the letter, a narrower body for the rare form, or a different mark shape on that letter alone. D39 has no narrow circumflex and P14 keeps one mark shape, so none of the options is a narrower mark until the owner decides otherwise.
 - Fix the real-word pairs over 50 % of a word space, which the floor holds there: `ĩĩ` (Mossi; 72 % at Black, 68 % at Black Italic), `ïi` (62 % at Black), `jï` and `jɨ̈` (58 % at Black), `fî` (Kurdish; 70 % at Black, 72 % at Black Italic) and `fɨ̀` and `Kɨ̀` (Aghem; up to 78 % at Black Italic).
@@ -26,16 +26,16 @@
 - After 0.9.0, release only 0.9.x patches that leave layout unchanged. Changes that move text, including joined crossbars if chosen, wait for 1.0.0, after a final review of Offentlig Sans. A 0.10.0 is not planned.
 
 <!-- vale HouseStyle.Headings = NO -->
-### Offentlig Serif
-<!-- vale HouseStyle.Headings = YES -->
-
-- Adapt IBM Plex Serif, weights 100 – 700, with the round Offentlig dot in place of the Plex dot (D1).
-
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Mono
 <!-- vale HouseStyle.Headings = YES -->
 
 - Adapt IBM Plex Mono, weights 100 – 700, with the round Offentlig dot in place of the Plex dot (D1).
+
+<!-- vale HouseStyle.Headings = NO -->
+### Offentlig Serif
+<!-- vale HouseStyle.Headings = YES -->
+
+- Adapt IBM Plex Serif, weights 100 – 700, with the round Offentlig dot in place of the Plex dot (D1).
 
 ## Icebox
 
