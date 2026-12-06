@@ -19,7 +19,7 @@ venv:
 	$(VENV)/diffenator/bin/pip install -r requirements-qa.txt
 
 build:
-	cd sources && $(HEAVY) gftools builder config-OffentligSans.yaml
+	cd sources && $(HEAVY) sh -c 'h=$$(python3 ../scripts/sources_stamp.py hash) && gftools builder config-OffentligSans.yaml && python3 ../scripts/sources_stamp.py write "$$h"'
 
 PYTEST_JOBS ?= 4
 

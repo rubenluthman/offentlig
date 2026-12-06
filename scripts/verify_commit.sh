@@ -17,10 +17,10 @@ if [ "$DOCS_ONLY" = 1 ]; then
 elif [ ! -f "$built" ]; then
   echo "fonts/ missing: run 'make build' first" >&2
   fail=1
-elif [ -n "$(git ls-files -z --cached --others --exclude-standard sources | xargs -0 sh -c 'find "$@" -prune -newer "$0" 2>/dev/null' "$built" | head -n 1)" ]; then
-  # The tests read the built fonts, so a build older than sources/ reports false failures.
-  # Only source files count: the build writes ignored files (build.ninja, instance_ufos/) into sources/.
-  echo "fonts/ is older than sources/: run 'make build' first" >&2
+elif ! python3 scripts/sources_stamp.py check; then
+  # The tests read the built fonts, so a build of other sources reports false failures. build/sources-stamp holds a hash of the
+  # content of sources/ from the last `make build`; file times do not count, so a rebase or `git stash apply` that rewrites a file unchanged passes.
+  echo "fonts/ was not built from the current sources/ (or build/sources-stamp is missing): run 'make build' first" >&2
   fail=1
 elif [ -z "${CI:-}" ] && python3 scripts/test_stamp.py check; then
   # `make test` passed on exactly this tree (sources, tests, requirements, Makefile, ARCHITECTURE.md, CHANGELOG.md, proof text and built fonts).
