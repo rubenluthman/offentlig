@@ -1,5 +1,8 @@
 """Shared fixtures. Tests run against the built fonts in fonts/OffentligSans (run `make build` first)."""
+import ctypes
+import gc
 import plistlib
+import sys
 from functools import cache
 from pathlib import Path
 
@@ -25,6 +28,18 @@ def _production_names():
 def built_name(source_name: str) -> str:
     """The name a source glyph has in the built fonts (`public.postscriptNames`; most glyphs keep their source name)."""
     return _production_names().get(source_name, source_name)
+
+
+def _give_back_memory():
+    """Return the pages a finished test freed to the system: the allocator keeps them otherwise, and a worker's footprint then only grows."""
+    gc.collect()
+    if sys.platform == "darwin":
+        ctypes.CDLL("/usr/lib/libSystem.B.dylib").malloc_zone_pressure_relief(None, 0)
+
+
+def pytest_runtest_teardown(item, nextitem):
+    if nextitem is None or nextitem.module is not item.module or item.name.startswith("test_marked_pairs_keep"):
+        _give_back_memory()
 
 
 def pytest_configure(config):

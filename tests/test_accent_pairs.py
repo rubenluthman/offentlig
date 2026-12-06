@@ -113,9 +113,7 @@ ROUND_DOT_SLACK = 2
 def round_dot_tables(weight, italic):
     """Every encoded character (no marks, no spaces), shaped with and without `ss03`, and the ones `ss03` swaps."""
     path = static_path(weight, italic)
-    s = shaper(weight, italic)
     chars = [chr(c) for c in cmap_characters(weight, italic) if c > 32 and chr(c).isprintable() and not unicodedata.category(chr(c)).startswith("M")]
-    chars = [c for c in chars if len(s.shape(c)) == 1 and len(s.shape(c, {"ss03": True})) == 1]
     plain, rounded = PairTable(path, {}, chars), PairTable(path, {"ss03": True}, chars)
     everything = np.arange(len(chars))
     k1, k2 = plain.kerning(everything, everything), rounded.kerning(everything, everything)

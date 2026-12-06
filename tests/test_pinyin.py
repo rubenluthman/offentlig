@@ -4,10 +4,12 @@ import unicodedata
 import pytest
 import uharfbuzz as hb
 from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.recordingPen import DecomposingRecordingPen
+from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import static_path
+from conftest import STATIC_IDS, STATICS, static_path
+from test_din91379 import MARK_MARGIN
+from test_mark_stacks import TOLERANCE
 
 PINYIN = "ǍǏǑǓǎǐǒǔǕǗǙǛǖǘǚǜḾǸḿǹ"
 STACKED = "ǕǗǙǛǖǘǚǜ"
@@ -49,13 +51,34 @@ def test_pinyin_letter_keeps_base_advance_and_adds_marks(static_ttf, letter):
     assert contours(gs, name) >= contours(gs, cmap[ord(base)]) + extra
 
 
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 @pytest.mark.parametrize("letter", STACKED)
-def test_stacked_marks_do_not_touch(static_ttf, letter):
-    """The tone mark clears the diaeresis: the stacked glyph is taller than the diaeresis-only letter."""
-    cmap = static_ttf.getBestCmap()
-    gs = static_ttf.getGlyphSet()
-    diaeresis = cmap[ord("Ü" if letter.isupper() else "ü")]
-    assert bounds(gs, cmap[ord(letter)])[3] > bounds(gs, diaeresis)[3] + 100
+def test_stacked_tone_mark_clears_the_diaeresis_where_typing_puts_it(weight, italic, letter):
+    """The tone mark of Ǖ Ǘ Ǚ Ǜ and lowercase sits at least 40 units above the dots, where the typed marks land.
+
+    The typed run uses `b` and `B`, which take both marks and have no precomposed form with the diaeresis, so the shaper
+    cannot recompose them: the offset between the two typed marks must match the offset in the precomposed letter.
+    """
+    path = static_path(weight, italic)
+    tt = TTFont(path)
+    gs = tt.getGlyphSet()
+    pen = RecordingPen()
+    gs[tt.getBestCmap()[ord(letter)]].draw(pen)
+    parts = [args for op, args in pen.value if op == "addComponent"]
+    assert len(parts) == 3, parts
+    (dots, at_dots), (tone, at_tone) = parts[1], parts[2]
+    clear = bounds(gs, tone)[1] + at_tone[5] - (bounds(gs, dots)[3] + at_dots[5])
+    assert clear >= MARK_MARGIN, f"{letter}: the tone mark is {clear} units above the dots"
+
+    buf = hb.Buffer()
+    buf.add_str(("B" if letter.isupper() else "b") + unicodedata.normalize("NFD", letter)[1:])
+    buf.guess_segment_properties()
+    hb.shape(hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), buf, {})
+    order = tt.getGlyphOrder()
+    assert [order[i.codepoint] for i in buf.glyph_infos][1:] == [dots, tone]
+    first, second = buf.glyph_positions[1], buf.glyph_positions[2]
+    assert abs(second.x_offset - first.x_offset - (at_tone[4] - at_dots[4])) <= TOLERANCE
+    assert abs(second.y_offset - first.y_offset - (at_tone[5] - at_dots[5])) <= TOLERANCE
 
 
 @pytest.mark.parametrize("letter", SINGLE_MARK)

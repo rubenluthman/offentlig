@@ -13,7 +13,7 @@ side is a typed form, or a figure in one of the small-figure sets; `frac` and th
 because they depend on the glyphs around the pair. The variable fonts run the default set, `frac` and the signs at the nine named
 instances and midway between them.
 
-`tests/data/floor-baseline.tsv.gz` lists the pairs under the floor, by font, suite, feature set and text, and
+`tests/data/floor-baseline.tsv.xz` lists the pairs under the floor, by font, suite, feature set and text, and
 `floor-baseline-counts.tsv` beside it counts them in readable form (`scripts/write_floor_baseline.py` writes both). A test fails on
 a pair under the floor that is not listed, on a listed pair more than `BASELINE_SLACK` units closer than listed and on a listed pair
 that clears the floor. The list only shrinks: the script drops cleared pairs and adds one only with `--accept-new`, which records
@@ -21,7 +21,7 @@ its reason in the counts file. Once the topmost CHANGELOG heading is a dated rel
 
 `floor_pairs.py` holds the engine and its screens; `ink.fast_distance` measures.
 """
-import gzip
+import lzma
 import re
 import unicodedata
 from collections import Counter
@@ -65,7 +65,7 @@ VARIABLE_CASES = [c for c in CASES if c[0] != "pairs" or c[1] == "default"]
 VARIABLE_WEIGHTS = tuple(range(100, 901, 50))
 # Pairs left out, each with the measured reason. None yet.
 EXEMPT = {}
-BASELINE = ROOT / "tests" / "data" / "floor-baseline.tsv.gz"
+BASELINE = ROOT / "tests" / "data" / "floor-baseline.tsv.xz"
 COUNTS = ROOT / "tests" / "data" / "floor-baseline-counts.tsv"
 BASELINE_SLACK = 1.0  # units a baseline pair may move closer before the test fails
 
@@ -91,7 +91,7 @@ def cases():
     return [(t, suite, name) for t, (_, wght) in targets().items() for suite, name in (VARIABLE_CASES if wght else CASES)]
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=1)  # one font's outlines at a time
 def glyph_contours(path):
     """Contours of every glyph as arrays (units per em is 2000 in every static), keyed by glyph id."""
     tt = TTFont(path)
@@ -273,7 +273,7 @@ def suite_found(target, suite, name):
 
 def baseline_lines():
     """(case, text, distance) of every listed pair, the pairs of one font together: `case` is (target, suite, feature set)."""
-    with gzip.open(BASELINE, "rt", encoding="utf-8", newline="\n") as f:
+    with lzma.open(BASELINE, "rt", encoding="utf-8", newline="\n") as f:
         for line in f:
             target, suite, name, text, d = line.rstrip("\n").split("\t")
             yield (target, suite, name), text, float(d)

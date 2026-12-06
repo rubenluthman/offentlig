@@ -85,7 +85,8 @@ class PairTable:
                 text += self.texts[a] + self.texts[b] + " "
             buf = hb.Buffer()
             buf.add_str(text)
-            buf.guess_segment_properties()
+            # Guessed from a whole batch, the script follows its first letter, and a Greek one would shape every pair after it without `mark`.
+            buf.direction, buf.script, buf.language = "ltr", "Latn", "en"
             hb.shape(self.shaper.font, buf, self.features)
             infos, positions = buf.glyph_infos, buf.glyph_positions
             at = 0

@@ -46,7 +46,7 @@ SOURCES = Path(__file__).resolve().parent.parent / "sources"
 VARIANT = re.compile(r"\.tk\d\d$")
 
 
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=2)
 def _font(weight, italic):
     path = static_path(weight, italic)
     tt = TTFont(path)
@@ -75,25 +75,28 @@ def _rows(sh, gid, dx, dy, side):
 def _gap_and_distance(weight, italic, char, seq, features):
     tt, gs, order, sh = _font(weight, italic)
     glyphs = _shape(sh, char + seq, features)
-    cap, mark = glyphs[0], glyphs[-1]
+    cap = glyphs[0]
     cap_rows = _rows(sh, cap[0], cap[1], 0, "hi")
-    mark_rows = _rows(sh, mark[0], mark[1], mark[2], "lo")
-    shared = [y for y in cap_rows if y in mark_rows]
-    gap = min((mark_rows[y] - cap_rows[y] for y in shared), default=None)
-    distance = None
-    if gap is None or gap < 80:
-        def contours(g):
-            poly = Polyline(gs)
-            gs[order[g[0]]].draw(TransformPen(poly, (1, 0, 0, 1, g[1], g[2] if g is mark else 0)))
-            return poly.contours
 
-        distance = outline_distance(contours(cap), contours(mark))
-    return gap, distance
+    def contours(g):
+        poly = Polyline(gs)
+        gs[order[g[0]]].draw(TransformPen(poly, (1, 0, 0, 1, g[1], g[2])))
+        return poly.contours
+
+    gaps, distances = [], []
+    for mark in glyphs[2:]:  # every glyph after the base is a mark
+        mark_rows = _rows(sh, mark[0], mark[1], mark[2], "lo")
+        gap = min((mark_rows[y] - cap_rows[y] for y in cap_rows if y in mark_rows), default=None)
+        if gap is not None:
+            gaps.append(gap)
+        if gap is None or gap < 80:
+            distances.append(outline_distance(contours(cap), contours(mark)))
+    return min(gaps, default=None), min(distances, default=None)
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_typed_accent_clears_the_capital(weight, italic):
-    """The outline distance between the capital and the last mark is at least 30 units (K19), and the row gap at least 28."""
+    """The outline distance between the capital and every mark is at least 30 units (K19), and the row gap at least 28."""
     tight = []
     for char, seq, features in SEQUENCES:
         shaped = _shape(_font(weight, italic)[3], char + seq, FEATURES[features])

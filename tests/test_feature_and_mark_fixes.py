@@ -23,7 +23,7 @@ SOFT_DOTTED = "ijįɨị"
 TOP_MARKS = ["́", "̀", "̂", "̃", "̄", "̆", "̈", "̌"]
 
 
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=2)
 def _load(weight, italic):
     path = static_path(weight, italic)
     tt = TTFont(path)

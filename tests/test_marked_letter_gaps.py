@@ -12,13 +12,15 @@ shape (`tests/body_gap.py`), and compiled kerning is rounded, so the test allows
 `data/marked-letter-baseline.tsv.xz` lists the pairs under the rule that are left for the 1.0.0 refit, with their body gaps
 (`scripts/write_pair_baselines.py marked`). A pair under the rule that is not listed, or more than a unit closer than listed, fails, and so
 does a listed pair that holds the rule: the list only shrinks, and a pair is added only with `--accept-new`, which
-`data/pair-baseline-counts.tsv` counts per static and records.
+`data/pair-baseline-counts.tsv` counts per static and records. Once the topmost CHANGELOG heading is a dated release of 1.0.0 or later,
+the list must be empty.
 """
 import pytest
 
 from body_gap import marked_violations
-from conftest import STATIC_IDS, STATICS
+from conftest import ROOT, STATIC_IDS, STATICS
 from open_pairs import MARKED_BASELINE, baseline_failure, file_counts, load_listed, read_counts
+from test_ink_floor import release_needs_empty_baseline
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
@@ -32,3 +34,9 @@ def test_marked_pairs_keep_the_body_gap_of_their_base_pair(weight, italic):
 
 def test_the_marked_letter_baseline_is_counted():
     assert file_counts(MARKED_BASELINE) == read_counts()[1]["marked"], "run scripts/write_pair_baselines.py marked"
+
+
+def test_a_release_of_1_0_0_or_later_has_an_empty_marked_letter_baseline():
+    if release_needs_empty_baseline((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")):
+        left = sum(file_counts(MARKED_BASELINE).values())
+        assert left == 0, f"{left} marked pairs still listed under the rule"

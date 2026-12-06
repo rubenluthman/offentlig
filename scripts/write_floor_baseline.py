@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write tests/data/floor-baseline.tsv.gz and its counts file: the pairs under the nearest-ink floor in the built fonts.
+"""Write tests/data/floor-baseline.tsv.xz and its counts file: the pairs under the nearest-ink floor in the built fonts.
 
 `tests/test_ink_floor.py` lets a pair listed here stay under the floor. The list only shrinks: by default this drops the pairs
 that now clear the floor and adds nothing, and a listed pair that moved closer keeps its old distance, so the test goes on failing
@@ -11,7 +11,7 @@ for it. Run it after a build once the pairs you fixed are fixed:
 reason with the number of pairs added and moved closer; use it only when the pairs are known and meant to be fixed later.
 """
 import argparse
-import gzip
+import lzma
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import test_ink_floor as T  # noqa: E402
 
-HEADER = ("# Pairs listed in floor-baseline.tsv.gz: font, suite, feature set, pairs. Written by scripts/write_floor_baseline.py.\n"
+HEADER = ("# Pairs listed in floor-baseline.tsv.xz: font, suite, feature set, pairs. Written by scripts/write_floor_baseline.py.\n"
           "# An `accepted` line records a run that added pairs or moved listed ones closer.\n")
 
 
@@ -69,9 +69,7 @@ def main():
     if args.accept_new and (added or closer):
         accepted.append(f"accepted\t{added} added\t{closer} moved closer\t{args.accept_new}")
     T.BASELINE.parent.mkdir(parents=True, exist_ok=True)
-    # mtime=0 keeps the bytes the same for the same content
-    with open(T.BASELINE, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", mtime=0, compresslevel=9) as f:
-        f.write("".join(lines).encode("utf-8"))
+    T.BASELINE.write_bytes(lzma.compress("".join(lines).encode("utf-8"), preset=9))  # the same bytes for the same content
     T.COUNTS.write_text(HEADER + "".join(line + "\n" for line in accepted + T.count_lines(sizes)), encoding="utf-8")
     print(f"{T.count_lines(sizes)[-1]}; added {added}, moved closer {closer}")
     if kept_out:

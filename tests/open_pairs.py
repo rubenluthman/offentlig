@@ -112,13 +112,15 @@ def shaper(weight, italic):
 class Font:
     """One built static: the white of a pair and the word space."""
 
-    def __init__(self, path):
+    def __init__(self, path, shaper=None):
+        """`shaper`: a `Shaper` of the same font to share, so the outline rows of a glyph are measured once."""
+        self.shaper = shaper or Shaper(path)
         self.tt = TTFont(path)
         self.order = {n: k for k, n in enumerate(self.tt.getGlyphOrder())}
         self.hm = self.tt["hmtx"].metrics
         self.cmap = self.tt.getBestCmap()
         self.rev = {n: chr(c) for c, n in self.cmap.items()}
-        self.contours, self.bounds = glyph_contours.__wrapped__(path)  # uncached: 18 statics would fill a test worker
+        self.contours, _ = glyph_contours.__wrapped__(path)  # uncached: 18 statics would fill a test worker
         i, space = self.cmap[ord("i")], self.cmap[ord(" ")]
         self.word = self.white(i, i, self.hm[i][0] + self.hm[space][0], True)[0]
 
@@ -127,17 +129,10 @@ class Font:
         xa, xb = xs_at(ca, 250.0), xs_at(cb, 250.0)
         if xa and xb and letters:
             return min(xb) + offset - max(xa), True
-        ba, bb = self.bounds[self.order[a]], self.bounds[self.order[b]]
-        lo, hi = max(ba[1], bb[1]), min(ba[3], bb[3])
-        if not hi > lo:
-            return None, False
-        best = None
-        for y in np.linspace(lo + 1, hi - 1, 40):
-            xa, xb = xs_at(ca, y), xs_at(cb, y)
-            if xa and xb:
-                g = min(xb) + offset - max(xa)
-                best = g if best is None else min(best, g)
-        return best, False
+        # the 4-unit rows of the other pair measures: fewer rows miss the narrowest one and read the pair as more open
+        left, right = self.shaper.spans(self.order[a]), self.shaper.spans(self.order[b])
+        smallest = ((offset + right.lo) - left.hi).min()  # inf on a row that either glyph does not occupy
+        return (None if smallest == np.inf else float(smallest)), False
 
 
 class Kerning:
@@ -222,12 +217,9 @@ def pair_texts(weight, italic):
 
 
 def table_of(weight, italic, features, texts):
-    """A `PairTable` of the texts that shape alone to one glyph with `features`. With no feature every text does, because `PairTable` fails
-    on one that does not: a typed form that stops composing must not leave the measure. A feature set may split a typed form."""
-    sh = shaper(weight, italic)
-    if features:
-        texts = [t for t in texts if len(sh.shape(t, features)) == 1]
-    return PairTable(static_path(weight, italic), features, texts, shaper=sh)
+    """A `PairTable` of the texts with `features`. `PairTable` fails on a text that does not shape alone to one glyph: no feature set may
+    split a typed form, so none can leave the measure."""
+    return PairTable(static_path(weight, italic), features, texts, shaper=shaper(weight, italic))
 
 
 class GlyphKerning:
@@ -290,7 +282,7 @@ class Measure:
     glyph id pairs seen."""
 
     def __init__(self, weight, italic, sets=PAIR_SETS):
-        self.font = Font(static_path(weight, italic))
+        self.font = Font(static_path(weight, italic), shaper(weight, italic))
         self.names = plistlib.loads((SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
         count = len(self.font.order)
         self.measured = np.zeros((count, count), dtype=bool)

@@ -12,13 +12,14 @@ from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
 from ink import Polyline, outline_distance
+from test_spacing import CLOSING_PUNCTUATION
 
 BASES = "VvQqðþÞŋĸƏƒɨẞị"
 MARKS = ["́", "̀", "̂", "̃", "̄", "̣"]
 MIN_GAP = 40  # font units (2000 per em), the gap the comma-above test asks for
 
 
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=2)
 def _load(weight, italic):
     path = static_path(weight, italic)
     tt = TTFont(path)
@@ -60,11 +61,12 @@ def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature)
     """A-Z a-z (and their alternates with ss01 ss02 cv01 cv03 cv04 cv05) take U+0301, U+0323 and U+0331.
 
     Each typed mark is moved by GPOS (offset differs from the run without mark features) and clears its base by 40
-    units. A pair that shapes as one precomposed glyph is skipped; its glyph is checked by the other tests.
+    units. A sequence that shapes as one precomposed glyph must keep the feature's alternate (the glyph itself is
+    checked by the other tests); any other number of glyphs fails. Under `ss02` every sequence composes.
     Letters without a `bottom` anchor (W w g y x f J) left U+0323 and U+0331 at the pen position.
     """
     feats = {feature: True} if feature else {}
-    bad, checked = [], 0
+    bad, checked, composed, sequences_run = [], 0, 0, 0
     for letter in LETTERS:
         base = shape(weight, italic, letter, feats or None)[0][0]
         if feature and base == shape(weight, italic, letter)[0][0]:
@@ -72,8 +74,13 @@ def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature)
         for mark in ALL_MARKS:
             seq = letter + mark
             on = shape(weight, italic, seq, feats or None)
-            if len(on) != 2:
+            sequences_run += 1
+            if len(on) == 1:
+                composed += 1
+                if feature and not on[0][0].endswith("." + base.split(".", 1)[1]):
+                    bad.append((seq, "composes without the alternate", on[0][0]))
                 continue
+            assert len(on) == 2, (seq, on)
             off = shape(weight, italic, seq, {**feats, "mark": False, "mkmk": False})
             checked += 1
             if on[1][2:] == off[1][2:]:
@@ -90,7 +97,8 @@ def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature)
             gap = outline_distance(glyphs[0], glyphs[1])
             if gap < MIN_GAP:
                 bad.append((seq, round(gap)))
-    assert checked > 50 or feature, checked  # most letters with a precomposed glyph shape as one glyph and are skipped
+    assert sequences_run and checked + composed == sequences_run, (checked, composed, sequences_run)  # a run over nothing fails
+    assert checked > 50 or feature, checked  # most sequences with a precomposed glyph shape as one glyph
     assert not bad, f"{feature or 'plain'}: {bad}"
 
 
@@ -100,6 +108,34 @@ def sequences():
             if base == "ị" and mark == "\u0323":
                 continue  # a second dot below the dot below
             yield base + mark
+
+
+# Typed sequences whose mark comes closer than MIN_GAP to the next character: the kerning of the base letter (`v` and `ŋ`
+# before `T V W Y ) } ?`, which have no ascender) pulls that character under the mark; without kerning every one is at least
+# 82 units away. The value is the gap in whole units (rounded down) at each static that has one. Kept until the layout can
+# change; a gap that is fixed, or more than a unit worse, fails.
+NEXT_TOO_CLOSE = {
+    ("v\u0301", ")"): {"ExtraBold": 25, "Black": 0, "Black-italic": 0},
+    ("v\u0301", "Y"): {"ExtraBold": 0, "Black": 0, "Bold-italic": 39, "ExtraBold-italic": 0, "Black-italic": 0},
+    ("v\u0301", "}"): {"ExtraBold": 26, "Black": 0, "Black-italic": 8},
+    ("v\u0302", "?"): {"Black-italic": 36},
+    ("v\u0304", "Y"): {"Black-italic": 24},
+    ("ŋ\u0301", "T"): {"Thin-italic": 34, "ExtraLight-italic": 26, "Light-italic": 21, "Regular-italic": 17, "Medium-italic": 11,
+                      "SemiBold-italic": 5, "Bold-italic": 0, "ExtraBold-italic": 0, "Black-italic": 0},
+    ("ŋ\u0301", "V"): {"ExtraBold-italic": 35, "Black-italic": 0},
+    ("ŋ\u0301", "W"): {"ExtraBold-italic": 35, "Black-italic": 0},
+    ("ŋ\u0301", "Y"): {"ExtraBold": 39, "Black": 1, "Bold-italic": 17, "ExtraBold-italic": 0, "Black-italic": 0},
+    ("ŋ\u0302", "T"): {"ExtraBold-italic": 31, "Black-italic": 33},
+    ("ŋ\u0303", "Y"): {"Black-italic": 22},
+    ("ŋ\u0304", "T"): {"Medium-italic": 36, "SemiBold-italic": 34, "Bold-italic": 29, "ExtraBold-italic": 26, "Black-italic": 22},
+    ("ŋ\u0304", "Y"): {"Black-italic": 4},
+}
+NEXT = LETTERS + CLOSING_PUNCTUATION
+
+
+def _x_gap(left, right):
+    """Horizontal distance between the boxes of two placed glyphs: never more than their outline distance."""
+    return min(p[0] for c in right for p in c) - max(p[0] for c in left for p in c)
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
@@ -115,10 +151,31 @@ def test_mark_attaches_and_clears_base_and_next_letter(weight, italic, seq):
     assert with_mark[1][2:] != without[1][2:], f"{seq!r}: the mark is not positioned by GPOS"
     glyphs = placed(weight, italic, seq)
     assert outline_distance(glyphs[0], glyphs[1]) >= MIN_GAP, f"{seq!r} touches its base"
-    for nxt in "H":
+    static = STATIC_IDS[STATICS.index((weight, italic))]
+    bad = []
+    for nxt in NEXT:
         g = placed(weight, italic, seq + nxt)
+        assert len(g) == 3, (seq, nxt, len(g))
+        known = NEXT_TOO_CLOSE.get((seq, nxt), {}).get(static)
+        if known is None and _x_gap(g[1], g[2]) >= MIN_GAP:
+            continue
         gap = outline_distance(g[1], g[2])
-        assert gap >= MIN_GAP, f"{seq!r} + {nxt!r}: the mark comes within {gap:.0f} units of the next letter"
+        if known is None:
+            if gap < MIN_GAP:
+                bad.append((nxt, round(gap, 1)))
+        elif not (gap < MIN_GAP and known - 1 <= gap < known + 2):
+            bad.append((nxt, round(gap, 1), f"listed at {known}: fixed or changed, so update NEXT_TOO_CLOSE"))
+    assert not bad, f"{seq!r}: the mark comes within {MIN_GAP} units of the next character: {bad}"
+
+
+def test_every_listed_close_pair_is_checked():
+    """An entry for a sequence, next character or static that the test above never builds would hide nothing and never fail."""
+    checked = set(sequences())
+    for (seq, nxt), statics in NEXT_TOO_CLOSE.items():
+        assert seq in checked and nxt in NEXT and statics and set(statics) <= set(STATIC_IDS), (seq, nxt, statics)
+        for static in statics:
+            weight, italic = STATICS[STATIC_IDS.index(static)]
+            assert len(shape(weight, italic, seq)) == 2, (seq, static)
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)

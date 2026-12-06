@@ -262,3 +262,67 @@ def test_cv05_i_never_touches_a_neighbour_or_sits_tighter_than_the_plain_i(weigh
             elif serifed <= 0 or abs(serifed - plain) > 30:
                 bad.append((text, round(plain), round(serifed)))
     assert not bad, bad
+
+
+ACCENTED_I = "ÌÍÎÏĨĪĬĮİǏȈȊḮỈỊ"
+# Pairs where an accented serifed `I` differs from its plain letter by more than 30 units per 1000 em, none of them closer than
+# 74 units. `Į.cv05` and `Ị.cv05` have the side bearings and kerning of `I.cv05`, while the plain letters have their own: the
+# ogonek of the plain `Į` leaves 16 units on the left at Thin against 100 for `Į.cv05`, so `Q q g j` sit looser before the
+# serifed one; `Įy` takes the -75 of `I.cv05 y` and sits tighter; `Įj` and `Ịj` take its +80 before `j` and sit looser.
+# Serifed minus plain at each static that is over. Left until the layout can change; a changed value fails.
+CV05_UNLIKE_PLAIN = {
+    "QĮ": {"Thin": 52.5, "ExtraLight": 58.0, "Light": 61.0, "Regular": 64.0, "Medium": 68.5, "SemiBold": 63.5, "Bold": 36.5,
+           "Thin-italic": 52.5, "ExtraLight-italic": 56.0, "Light-italic": 61.0, "Regular-italic": 62.0, "Medium-italic": 58.5,
+           "SemiBold-italic": 57.5, "Bold-italic": 34.5},
+    "qĮ": {"Thin": 82.0, "ExtraLight": 70.5, "Light": 64.0, "Regular": 58.0, "Medium": 50.0, "SemiBold": 44.0, "Bold": 32.5,
+           "Thin-italic": 72.0, "ExtraLight-italic": 64.5, "Light-italic": 58.0, "Regular-italic": 52.0, "Medium-italic": 46.0,
+           "SemiBold-italic": 42.0, "Bold-italic": 32.5},
+    "gĮ": {"Thin": 34.0},
+    "jĮ": {"Thin": 70.0, "ExtraLight": 56.5, "Light": 50.0, "Regular": 42.0, "Medium": 36.0, "Thin-italic": 58.0,
+           "ExtraLight-italic": 48.5, "Light-italic": 42.0, "Regular-italic": 32.0},
+    "Įj": {"ExtraLight": 31.5, "Bold": 31.5, "ExtraBold": 30.5, "Thin-italic": 31.0},
+    "Įy": {"Thin": -47.5, "ExtraLight": -42.0, "Light": -39.5, "Regular": -31.5, "Thin-italic": -46.5,
+           "ExtraLight-italic": -48.0, "Light-italic": -40.5, "Regular-italic": -39.0, "Medium-italic": -35.0,
+           "SemiBold-italic": -30.5},
+    "Ịj": {"Thin": 80.0, "ExtraLight": 79.5, "Light": 80.0, "Regular": 80.0, "Medium": 80.0, "SemiBold": 80.0, "Bold": 75.5,
+           "ExtraBold": 68.5, "Black": 48.0, "Thin-italic": 79.0, "ExtraLight-italic": 79.5, "Light-italic": 79.0,
+           "Regular-italic": 76.5, "Medium-italic": 76.5, "SemiBold-italic": 76.0, "Bold-italic": 68.5, "ExtraBold-italic": 58.5,
+           "Black-italic": 41.0},
+}
+
+
+def test_the_accented_serifed_i_letters_are_the_ones_cv05_changes():
+    path = static_path("Regular", False)
+    cmap = TTFont(path).getBestCmap()
+    accented = [chr(cp) for cp in cmap if unicodedata.normalize("NFD", chr(cp)).startswith("I") and chr(cp) != "I"]
+    assert sorted(ACCENTED_I) == sorted(c for c in accented if shape(path, c, {"cv05": True})[0].endswith(".cv05"))
+
+
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_accented_serifed_i_never_touches_a_neighbour_or_strays_from_its_plain_letter(weight, italic):
+    """The rule of `I` above, for every accented `I`: within 30 units (per 1000 em) of its plain letter, and never touching."""
+    import string
+
+    path = static_path(weight, italic)
+    ttf = TTFont(path)
+    static = STATIC_IDS[STATICS.index((weight, italic))]
+    cache = {}
+    bad, listed = [], 0
+    for accented in ACCENTED_I:
+        for letter in string.ascii_uppercase + string.ascii_lowercase:
+            for text in (accented + letter, letter + accented):
+                plain = _pair_gap(path, ttf, text, {}, cache)
+                serifed = _pair_gap(path, ttf, text, {"cv05": True}, cache)
+                difference = serifed - plain
+                known = CV05_UNLIKE_PLAIN.get(text, {}).get(static)
+                if known is not None:
+                    listed += 1
+                    if not (serifed > 0 and abs(difference) > 30 and abs(difference - known) <= 1):
+                        bad.append((text, f"{difference:.1f}, listed at {known}: fixed or changed, so update the list"))
+                elif text == "Q" + accented and accented != "Į" and (weight, italic) in QI_AT_EXTRABOLD:
+                    if not 30 < abs(difference) <= 39:
+                        bad.append((text, f"{difference:.1f}: fixed or worse, so update QI_AT_EXTRABOLD"))
+                elif serifed <= 0 or abs(difference) > 30:
+                    bad.append((text, round(plain), round(serifed)))
+    assert listed == sum(static in statics for statics in CV05_UNLIKE_PLAIN.values())
+    assert not bad, bad

@@ -22,6 +22,7 @@ ATTACHING = ["F̀", "F̄", "M̀", "M̂", "M̆", "P̀", "P̄", "P̣", "d̂", "f̀
              "H̱", "S̱", "s̱", "M̐", "m̐", "C̨̆", "c̨̆", "S̛̄", "s̛̄"]
 # a second mark on an already accented letter must clear the first mark
 STACKED = ["Û̄", "û̄", "ÿ́", "Ī́", "ī́", "Ê̄", "ê̄", "Ê̌", "ê̌"]
+MARK_MARGIN = 40  # font units (2000 per em) of clear height under the second mark, the margin of the other mark rules
 
 
 def bounds(gs, name):
@@ -106,8 +107,8 @@ def test_second_mark_clears_the_first(weight, italic):
         assert len(items) == 2, items
         base_top = bounds(gs, items[0][0])[3]
         mark_bottom = bounds(gs, items[-1][0])[1] + items[-1][3]
-        if not mark_bottom > base_top:
-            low.append(f"{seq!r}: mark ({mark_bottom}) does not clear the accented base ({base_top})")
+        if mark_bottom - base_top < MARK_MARGIN:
+            low.append(f"{seq!r}: mark ({mark_bottom}) is under {MARK_MARGIN} units above the accented base ({base_top})")
     assert not low, low
 
 

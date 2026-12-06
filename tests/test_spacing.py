@@ -49,7 +49,7 @@ EXEMPT = {
 }
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=2)
 def source(master):
     return ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
 
@@ -221,7 +221,7 @@ class Shaper:
         return None if smallest == np.inf else float(smallest)
 
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=2)  # a static's shaper holds its outline rows: keep two, not eighteen
 def shaper(weight, italic):
     return Shaper(static_path(weight, italic))
 
@@ -303,25 +303,21 @@ ARM_ONLY = {"ǒ": (30, "TYVW"), "ě": (30, "TYVW")}  # on the right side of the 
 # everywhere else the 30-unit floor applies.
 DIAERESIS_TALL = {char: (8, "Hlibkhd") for char in ("ï", "ḯ", "ị\u0308", "ɨ\u0308")}
 CLEARANCE_DEFAULT = {**CLEARANCE, "ị\u0308": (30, "Hlibkhd"), "ɨ\u0308": (30, "Hlibkhd")}
-CLEARANCE_SS03 = {char: (30, "Hlibkhd") for char in DIAERESIS_TALL}
 
 
 @pytest.mark.parametrize("features", [{}, {"ss03": True}], ids=["default", "ss03"])
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
-@pytest.mark.parametrize("char", sorted(set(CLEARANCE_DEFAULT) | set(CLEARANCE_SS03)))
+@pytest.mark.parametrize("char", sorted(CLEARANCE_DEFAULT))
 def test_marks_and_hooks_keep_a_gap_to_their_neighbours(weight, italic, char, features):
     s = shaper(weight, italic)
-    table = CLEARANCE_SS03 if features else CLEARANCE_DEFAULT
-    if char not in table:
-        pytest.skip("no round-dot form")
-    floor, neighbours = table[char]
+    floor, neighbours = CLEARANCE_DEFAULT[char]  # the round dots of `ss03` keep the same lists
     narrow_e2 = italic and weight in ("ExtraBold", "Black") and char in DIAERESIS_TALL
     tight = []
     for n in neighbours:
         eff_floor = 8 if (narrow_e2 and n in "Hlibkhd") else floor
         for text in (n + char, char + n):
             gap = s.gap(text, features)
-            if gap is not None and gap < eff_floor:
+            if gap is None or gap < eff_floor:  # None: no shared rows, which none of these pairs has
                 tight.append((text, gap))
     assert tight == []
 
@@ -332,7 +328,7 @@ def test_caron_clears_the_arm_of_t_y_v_w(weight, italic, char):
     s = shaper(weight, italic)
     floor, neighbours = ARM_ONLY[char]
     gaps = ((n + char, s.gap(n + char)) for n in neighbours)
-    tight = [(text, gap) for text, gap in gaps if gap is not None and gap < floor]  # None: no shared rows
+    tight = [(text, gap) for text, gap in gaps if gap is None or gap < floor]  # None: no shared rows, which no pair here has
     assert tight == []
 
 
@@ -374,8 +370,8 @@ def test_accented_lowercase_clears_the_arm_of_t_v_w_y(weight, italic, features):
     for left in "TVWYŤẂŶ":
         for right in accented_lowercase(source("Regular")):
             gap = s.gap(left + right, features)
-            if gap is not None and gap < 30:
-                tight.append((left + right, round(gap)))
+            if gap is None or gap < 30:  # None: no shared rows, which no pair here has
+                tight.append((left + right, gap))
     assert tight == []
 
 
@@ -410,8 +406,8 @@ def test_circumflex_i_and_horn_capitals_clear_the_lowercase_that_follows(weight,
             texts += [(left + r, {}), (left + r, {"ss03": True})]
     for text, features in texts:
         gap = s.gap(text, features)
-        if gap is not None and gap < 30:
-            tight.append((text, tuple(features), round(gap)))
+        if gap is None or gap < 30:  # None: no shared rows, which no pair here has
+            tight.append((text, tuple(features), gap))
     assert tight == []
 
 
@@ -431,12 +427,15 @@ def test_accented_i_clears_the_closing_punctuation_after_it(weight, italic, feat
     for left in lefts:
         for right in CLOSING_PUNCTUATION:
             gap = s.gap(left + right, features)
-            if gap is not None and gap < 30:
-                tight.append((left + right, round(gap)))
+            if gap is None or gap < 30:  # None: no shared rows, which no pair here has
+                tight.append((left + right, gap))
     assert tight == []
 
 
 OPENING_PUNCTUATION = "([{¿¡'\"‘“«‹"
+# Quote marks sit above the x-height, so beside a letter with no ascender they can share no row with it; any other pair of the two
+# lists must.
+QUOTES = "'\"‘’“”"
 
 def accented_letters(font):
     """Every encoded accented letter, lowercase and capital, and the typed `ị` and `ɨ` with a top mark, which shape as one glyph."""
@@ -458,10 +457,13 @@ def test_accented_letters_clear_the_punctuation_next_to_them(weight, italic, fea
     s = shaper(weight, italic)
     tight = []
     for letter in accented_letters(source("Regular")):
-        texts = [letter + p for p in CLOSING_PUNCTUATION] + [p + letter for p in OPENING_PUNCTUATION]
-        for text in texts:
+        texts = [(letter + p, p) for p in CLOSING_PUNCTUATION] + [(p + letter, p) for p in OPENING_PUNCTUATION]
+        for text, punctuation in texts:
             gap = s.gap(text, features)
-            if gap is not None and gap < 30:
+            if gap is None:
+                if punctuation not in QUOTES:
+                    tight.append((text, gap))
+            elif gap < 30:
                 tight.append((text, round(gap)))
     assert tight == []
 
@@ -552,10 +554,7 @@ def test_typed_i_with_breve_diaeresis_or_caron_kerns_after_a_letter_like_the_pre
         if left in OPENING_PUNCTUATION:
             continue  # fitted per typed glyph to the 30-unit floor, see test_accented_letters_clear_the_punctuation_next_to_them
         for typed, precomposed in TYPED_ON_THE_RIGHT:
-            try:
-                a, b = s.kern(left + typed, features), s.kern(left + precomposed, features)
-            except AssertionError:
-                continue  # ligature or substitution
+            a, b = s.kern(left + typed, features), s.kern(left + precomposed, features)  # fails unless both are two glyphs
             if a != b:
                 differing.append((left + typed, a, left + precomposed, b))
     assert differing == []
