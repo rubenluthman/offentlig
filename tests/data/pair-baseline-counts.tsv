@@ -5,22 +5,23 @@ accepted	marked	167728 added	0 made worse	first list: every marked letter in eve
 accepted	limit	239316 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
 accepted	marked	67 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
 accepted	limit	8262 added	0 made worse	figuredash (U+2012) and backslash.case are new glyphs; U+2010, U+2011 and U+2015 are new code points on hyphen and emdash; the zero+tnum sets keep backslash with the slashed tabular zeros in the test
-limit	Black	185253
-limit	Black-italic	187169
-limit	Bold	211876
-limit	Bold-italic	214503
-limit	ExtraBold	173039
-limit	ExtraBold-italic	168217
+accepted	limit	32 added	223 made worse	yen.tf narrowed at the arm tips in Black and ExtraBold: only yen.tf pairs, they wait for the refit (owner-approved 2026-12-06); 2 pairs left
+limit	Black	185256
+limit	Black-italic	187172
+limit	Bold	211884
+limit	Bold-italic	214506
+limit	ExtraBold	173044
+limit	ExtraBold-italic	168220
 limit	ExtraLight	185058
 limit	ExtraLight-italic	170666
 limit	Light	195100
 limit	Light-italic	177656
-limit	Medium	195155
+limit	Medium	195157
 limit	Medium-italic	190304
-limit	Regular	192145
+limit	Regular	192144
 limit	Regular-italic	184212
-limit	SemiBold	201230
-limit	SemiBold-italic	194803
+limit	SemiBold	201233
+limit	SemiBold-italic	194804
 limit	Thin	169788
 limit	Thin-italic	159139
 marked	Black	2507
