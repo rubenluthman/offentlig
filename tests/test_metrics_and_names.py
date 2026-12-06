@@ -246,10 +246,15 @@ def assert_revision_matches_the_sources(font):
     assert font["head"].fontRevision == pytest.approx(float(f"{major}.{minor:03d}"), abs=0.001)
 
 
-def assert_name_id_5_matches_the_sources(font):
-    """Name ID 5 is `Version X.NNN`, or `Version X.NNN; X.Y.Z` with the SemVer of the release after the `;`."""
+def assert_name_id_5_matches_the_sources(font, hinted=False):
+    """Name ID 5 is `Version X.NNN`, or `Version X.NNN; X.Y.Z` with the SemVer of the release after the `;`.
+
+    A hinted font then ends with the `; ttfautohint (vN)` tag that ttfautohint appends, and no other font has it.
+    """
     text = font["name"].getName(5, 3, 1, 0x409).toUnicode()
-    counter, _, semver = text.partition(";")
+    tag = re.search(r"; ttfautohint \(v[^()]*\)$", text)
+    assert bool(tag) == hinted, text
+    counter, _, semver = (text[: tag.start()] if tag else text).partition(";")
     assert counter == source_version()
     if semver:
         top = re.search(r"^## \[(\d+\.\d+\.\d+)\]", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.M)
@@ -258,7 +263,9 @@ def assert_name_id_5_matches_the_sources(font):
 
 
 def test_version_matches_the_sources(static_ttf):
-    assert_name_id_5_matches_the_sources(static_ttf)
+    # gftools builder keeps the unhinted font when ttfautohint fails (`--fail-ok`).
+    assert "fpgm" in static_ttf
+    assert_name_id_5_matches_the_sources(static_ttf, hinted=True)
     assert_revision_matches_the_sources(static_ttf)
 
 

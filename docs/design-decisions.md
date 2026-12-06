@@ -49,6 +49,7 @@ Each table has the same columns:
 | M10 | `₩` has two intermediate drawings at design coordinates 450 and 775 (user weights 500 Medium and 800 ExtraBold). Solves: blending the three masters pinches the counters between them. | Marks and anchors (`₩ ₦`) | Offentlig | #49 (2026-11-15). Pinholes measured in between. | No |
 | M11 | The `name` table says Offentlig Sans and never Public Sans. | Invariants (`name` table), `tests/test_metrics_and_names.py` | Offentlig | 2026-11-06, with the fork under a new name. | Yes |
 | M12 | The default named instance has the PostScript name of the font itself. | Invariants (variable default) | Standard | Fontspector check on variable fonts. | Yes |
+| M13 | The static TTFs and static WOFF2 files carry ttfautohint hints with its default options. Solves: without them, in renderers that run TrueType hints, horizontal strokes and the x-height can fall between pixels at 9 – 16 px. The variable fonts and OTFs are not run through ttfautohint. | Hinting, `tests/test_metrics_and_names.py`, `sources/config-OffentligSans.yaml` | Public Sans | `build-font.sh` at `e40fcf567` runs `ttfautohint` with no options on the statics and strips hints from the variable fonts. 1.0.0 (2026-12-05): ttfautohint moves points vertically only. | Yes |
 
 ## Features and alternates
 

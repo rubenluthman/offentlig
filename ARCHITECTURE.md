@@ -40,15 +40,27 @@ flowchart LR
   B --> C[fontmake: variable TTF]
   B --> D[fontmake: static TTF and OTF]
   C --> E[STAT table, gftools-fix-font]
-  D --> E
+  D -->|static TTF| H[ttfautohint]
+  H --> E
+  D -->|OTF| E
   E --> F[WOFF2]
 ```
 
 - Each style (upright, italic) has three masters on the `wght` axis: Thin (design 100), Regular (design 375) and Black (design 900). The axis map sends user weights 100 – 900 to design coordinates 100, 220, 300, 375, 450, 525, 650, 775 and 900.
 - The variable default is Regular (400). Static instances are declared in each designspace.
 - The `STAT` table comes from `config-OffentligSans.yaml`. Regular links to Bold.
-- Font version is a release counter, not the SemVer digits. `versionMajor` is the SemVer major; `versionMinor` counts releases within that major (0 for `X.0.0`, then one more for each release). The sources carry both in every master's `fontinfo.plist`. Mapping: `0.9.0` is `0.900` (continuing the earlier `0.(X × 100 + Y)` rule), the next release is `0.901`, and `1.0.0` is `1.000`. Name ID 5 reads `Version X.NNN; X.Y.Z` (`NNN` padded to three digits; installers read the first number, the SemVer after `;` is for people) and `head.fontRevision` is `X.NNN`.
+- Font version is a release counter, not the SemVer digits. `versionMajor` is the SemVer major; `versionMinor` counts releases within that major (0 for `X.0.0`, then one more for each release). The sources carry both in every master's `fontinfo.plist`. Mapping: `0.9.0` is `0.900` (continuing the earlier `0.(X × 100 + Y)` rule), the next release is `0.901`, and `1.0.0` is `1.000`. Name ID 5 reads `Version X.NNN; X.Y.Z`, followed in hinted fonts by the tag of Hinting below (`NNN` padded to three digits; installers read the first number, the SemVer after `;` is for people) and `head.fontRevision` is `X.NNN`.
 - Field limits: `versionMinor` is at most 999. Name ID 5 is read as two integers, each below 65,535. `head.fontRevision` is 16.16 fixed point, which holds three decimals; ufo2ft writes `"%d.%03d"`, and only at exactly three minor digits do the name and the revision agree. The commit-checks `versions` check with `release.build` enforces that the counter is higher than at the last release tag.
+
+## Hinting
+
+The 18 static TTFs, and the static WOFF2 files compressed from them, carry TrueType hints from ttfautohint (`autohintTTF: true` in `sources/config-OffentligSans.yaml`), as the statics of Public Sans do.
+
+- gftools builder runs ttfautohint with no options, as Public Sans's build script does, so the defaults of `ttfautohint-py` (pinned in `requirements.txt`) apply: hints for 8 – 50 px, none above 200 px, x-height rounded up more often up to 14 px, default script `latn` with no fallback script, stem width mode quantized for grayscale and DirectWrite ClearType and strong for GDI ClearType, and composite glyphs hinted through their components.
+- ttfautohint moves points vertically only. In renderers that run TrueType instructions, horizontal strokes, the x-height and the capital height land on whole pixels. Outlines in font units, advances and kerning are the same as without hinting. macOS ignores the instructions.
+- ttfautohint appends `; ttfautohint (vN)` to name ID 5. The builder passes `--fail-ok`, which keeps the unhinted font when ttfautohint fails, so the version test requires that tag and an `fpgm` table in every static TTF.
+- The variable fonts stay unhinted, as Public Sans's do: ttfautohint takes its control values from the default outlines and writes no `cvar` table to vary them with the weight.
+- The OTFs are not run through ttfautohint, which hints TrueType outlines only. Their CFF tables carry the alignment zones and standard stem widths of the sources, and no per-glyph stem hints, as in Public Sans.
 
 ## Shared vertical metrics
 
@@ -105,7 +117,7 @@ PANOSE is set in the Thin, Regular and Black masters (Public Sans leaves it all 
 - The em dash has the en dash's side bearings, no `calt` rule changes them (`emdash.case` has the advance and ink width of `emdash`), and an em dash between two spaces shapes the same whether or not the text is split into runs after the dash.
 - Every `.case` glyph (`hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright guillemetleft guillemetright guilsinglleft guilsinglright exclamdown exclamdown.ss03 questiondown questiondown.ss03 slash backslash at colon colon.ss03`) has the advance of its default form, has no code point, joins the kerning groups and glyph-to-glyph exceptions of its default form (`backslash.case` adds one more exception, below), and has its ink centre within 2 units of the centre of `H` at every static (`¡ ¿` and their `ss03` forms instead have their lowest point on the baseline, and `slash.case` and `backslash.case` span the baseline to the cap height). `case` swaps all of them; `calt` swaps the hyphen, dashes, colon and `@` in the contexts of the feature table and nowhere else, and never a bracket, guillemet, `¡ ¿`, slash or backslash, with `calt` on and off, with `ss03` and with `onum` (`tests/test_case_forms.py`). The pair rules hold with `case` on (`tests/test_alternate_pairs.py`). `backslash.case` is the one `.case` form with kerning of its own: raised to the cap height, it meets the top of `Æ Ǣ Ǽ` and the pound and lira signs closer than the low backslash does, so it carries exceptions against `public.kern2.AE` (Thin 25, Regular 19, Black 0; italics 26, 18, 1) and against `sterling` and `lira` (Thin 5, none at Regular and Black), the smallest whole values that keep the nearest-ink floor at every static and at every instance of the variable fonts.
 - `A` is kerned against the stem-letter group (`m n r p h b`, accented n and r letters included) at every weight, in upright and italic, and never tighter than against `o` (`-20`, `-26`, `-38` in Thin, Regular, Black).
-- The `name` table uses Offentlig Sans as the family and never Public Sans, and name ID 5 starts with `Version versionMajor.NNN` (`versionMinor` padded to three digits, optionally followed by `; X.Y.Z`) and `head.fontRevision` equals `versionMajor.NNN` of the masters in every static and variable font (`tests/test_metrics_and_names.py`).
+- The `name` table uses Offentlig Sans as the family and never Public Sans, and name ID 5 starts with `Version versionMajor.NNN` (`versionMinor` padded to three digits, optionally followed by `; X.Y.Z`; every static TTF, and no variable font, then ends with the ttfautohint tag and has an `fpgm` table) and `head.fontRevision` equals `versionMajor.NNN` of the masters in every static and variable font (`tests/test_metrics_and_names.py`).
 - Å Ä Ö å ä ö É é exist in every font.
 - The variable default is 400, and the default named instance has the same PostScript name as the font itself.
 - `Ǔ` (U+01D3) exists, so every cased letter has its counterpart (Fontspector `case_mapping`).
