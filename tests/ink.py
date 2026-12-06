@@ -222,7 +222,8 @@ def placed_contours(path, text, features=None):
     font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
     buf = hb.Buffer()
     buf.add_str(text)
-    buf.guess_segment_properties()
+    # Fixed, as in tests/pairs.py: a guess follows the first letter, and a text that starts with a Greek letter would be shaped without `mark`.
+    buf.direction, buf.script, buf.language = "ltr", "Latn", "en"
     hb.shape(font, buf, features or {})
     out, x = [], 0
     for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
