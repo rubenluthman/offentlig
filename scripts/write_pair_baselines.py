@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Rewrite the baseline of the word-space limit (`limit`) or of the marked-letter rule (`marked`) from the built fonts (K24).
+"""Rewrite the baseline of the word-space limit (`limit`), of the marked-letter rule (`marked`) or of the pairs over their limit that are kerned
+past what the floor needs (`overkerned`, by master, valued by kerning) from the built fonts (K24).
 
     heavy-run venv/bin/python scripts/write_pair_baselines.py limit [--jobs 3]
     heavy-run venv/bin/python scripts/write_pair_baselines.py marked [--jobs 3]
+    heavy-run venv/bin/python scripts/write_pair_baselines.py overkerned [--jobs 3]
 
 The list only shrinks: by default pairs that no longer fail leave it, listed values move to the better of the old and the new one, and a new
 or worse pair stays out (or keeps its old value), so the test keeps failing on it. `--accept-new "reason"` takes the file from the fonts as
@@ -20,15 +22,20 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import body_gap  # noqa: E402
 import open_pairs as O  # noqa: E402
+import test_open_pairs as T  # noqa: E402
 from conftest import STATIC_IDS, STATICS  # noqa: E402
 
 # kind -> (file, 1 where a larger value is worse and -1 where a smaller one is)
-KINDS = {"limit": (O.LIMIT_BASELINE, 1), "marked": (O.MARKED_BASELINE, -1)}
+KINDS = {"limit": (O.LIMIT_BASELINE, 1), "marked": (O.MARKED_BASELINE, -1), "overkerned": (O.OVERKERNED_BASELINE, 1)}
 
 
 def collect(job):
-    kind, (weight, italic) = job
-    found = O.Measure(weight, italic).over if kind == "limit" else body_gap.marked_violations(weight, italic)[0]
+    kind, unit = job
+    if kind == "overkerned":  # unit: a master; the value is the kerning of a kerning key pair
+        found = {(x, y): value for x, y, value, *_ in T.over_kerned_pairs(unit)}
+    else:
+        weight, italic = unit
+        found = O.Measure(weight, italic).over if kind == "limit" else body_gap.marked_violations(weight, italic)[0]
     # round towards the worse side, so a listed value never reads as better than the measure
     rounding = math.ceil if kind == "limit" else math.floor
     return {pair: int(rounding(value)) for pair, value in found.items()}
@@ -45,7 +52,8 @@ def main():
     # A worker is replaced after three statics to bound its memory. `ProcessPoolExecutor(max_tasks_per_child=...)` hangs on
     # Python 3.14.0 once its first workers retire, so this uses a `multiprocessing` pool.
     with get_context("spawn").Pool(args.jobs, maxtasksperchild=3) as pool:
-        current = dict(zip(STATIC_IDS, pool.map(collect, [(args.kind, s) for s in STATICS], chunksize=1)))
+        ids, units = (list(T.MASTER_FILES), list(T.MASTER_FILES)) if args.kind == "overkerned" else (STATIC_IDS, STATICS)
+        current = dict(zip(ids, pool.map(collect, [(args.kind, u) for u in units], chunksize=1)))
     listed, left_out, total_added, total_worse = {}, 0, 0, 0
     for static, found in current.items():
         before = old.get(static, {})

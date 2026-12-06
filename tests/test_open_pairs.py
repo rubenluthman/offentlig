@@ -14,16 +14,24 @@ whose kerning is more than 6 units above the smallest that clears the floor plus
 unless lowering it to that value would close a static between two masters under its floor plus 1.5 (the kerning of those statics is the
 interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the three masters of
 each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the pair (the same pair
-without them is within the limit). It covers every positive kern, skips the quotes and the underscore, and leaves a pair alone when lowering
+without them is within the limit). It covers every positive kern, measures a quote or the underscore only beside a glyph that faces 80 % of its height, and leaves a pair alone when lowering
 it to its need would break the marked-letter rule of `test_marked_letter_gaps.py` at the master or at a static between two masters.
+The pairs that fail it today are listed in `data/overkerned-baseline.tsv.xz` by master, with their kerning (`scripts/write_pair_baselines.py
+overkerned`): a pair not listed, or listed and kerned more than a unit more, fails, and so does a listed pair that no longer fails, so the list only shrinks.
+When the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the list must be empty.
 """
+import math
+from pathlib import Path
+
 import pytest
 
 from body_gap import TOLERANCE, WEIGHTS, Body, marked_pair_data
 from conftest import STATIC_IDS, STATICS, static_path
 from open_pairs import (ART_LIMIT, LIMIT_BASELINE, REAL_LIMIT, Font, Kerning, Measure, base_name, baseline_failure,
-                        file_counts, has_no_ink_at_x_height, is_letter, is_real_pair, load_listed, read_counts, text_of)
-from test_ink_floor import font_floor
+                        file_counts, is_real_pair, load_listed, read_counts, text_of, OVERKERNED_BASELINE)
+from test_ink_floor import font_floor, release_needs_empty_baseline
+
+ROOT = Path(__file__).resolve().parent.parent
 
 WEIGHT = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
 # master -> [(neighbouring master, the statics between the two)]
@@ -117,15 +125,12 @@ def over_kerned_pairs(master, minimum=MINIMUM):
     found = []
     for x, y, value in kerning.pairs_from(minimum):
         a, b = kerning.names.get(x, x), kerning.names.get(y, y)
-        if has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
-            continue
-        if a not in font.order or b not in font.order:
+        if a not in font.order or b not in font.order or not font.measurable(a, b):
             continue
         t1, t2 = text_of(a, font.rev, kerning.names), text_of(b, font.rev, kerning.names)
         if t1 is None or t2 is None:
             continue
-        letters = is_letter(t1) and is_letter(t2)
-        white, _ = font.white(a, b, font.hm[a][0] + value, letters)
+        white = font.narrowest(a, b, font.hm[a][0] + value)
         if white is None:
             continue
         limit = REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT
@@ -135,7 +140,7 @@ def over_kerned_pairs(master, minimum=MINIMUM):
         if p1 is not None and p2 is not None:
             if (p1, p2) not in plain_cache:
                 plain = kerning.effective(kerning.source.get(p1, p1), kerning.source.get(p2, p2))
-                w, _ = font.white(p1, p2, font.hm[p1][0] + plain, letters)
+                w = font.narrowest(p1, p2, font.hm[p1][0] + plain)
                 plain_cache[(p1, p2)] = None if w is None else w / font.word
             if plain_cache[(p1, p2)] is not None and plain_cache[(p1, p2)] > limit:
                 continue
@@ -147,8 +152,19 @@ def over_kerned_pairs(master, minimum=MINIMUM):
 
 @pytest.mark.parametrize("master", MASTER_FILES)
 def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(master):
-    over_kerned = [f"{text} {value} (floor + 10 needs {need}, {share:.0%} of a word space)" for _, _, value, need, share, text in over_kerned_pairs(master)]
-    assert not over_kerned, f"{len(over_kerned)} pairs over their limit and kerned past the floor: " + "; ".join(over_kerned[:10])
+    found = {(x, y): math.ceil(value) for x, y, value, *_ in over_kerned_pairs(master)}
+    failure = baseline_failure("overkerned", found, load_listed(OVERKERNED_BASELINE, master), 1)
+    assert not failure, failure
+
+
+def test_the_overkerned_baseline_is_counted():
+    assert file_counts(OVERKERNED_BASELINE) == read_counts()[1]["overkerned"], "run scripts/write_pair_baselines.py overkerned"
+
+
+def test_a_release_of_1_0_0_or_later_has_an_empty_overkerned_baseline():
+    if release_needs_empty_baseline((ROOT / "CHANGELOG.md").read_text(encoding="utf-8")):
+        left = sum(file_counts(OVERKERNED_BASELINE).values())
+        assert left == 0, f"{left} pairs over their limit are still kerned past what the floor needs"
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)

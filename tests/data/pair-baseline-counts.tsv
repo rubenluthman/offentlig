@@ -6,24 +6,26 @@ accepted	limit	239316 added	0 made worse	tnum added to the shared feature sets b
 accepted	marked	67 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
 accepted	limit	8262 added	0 made worse	figuredash (U+2012) and backslash.case are new glyphs; U+2010, U+2011 and U+2015 are new code points on hyphen and emdash; the zero+tnum sets keep backslash with the slashed tabular zeros in the test
 accepted	limit	32 added	223 made worse	yen.tf narrowed at the arm tips in Black and ExtraBold: only yen.tf pairs, they wait for the refit (owner-approved 2026-12-06); 2 pairs left
-limit	Black	185256
-limit	Black-italic	187172
-limit	Bold	211884
-limit	Bold-italic	214506
-limit	ExtraBold	173044
-limit	ExtraBold-italic	168220
-limit	ExtraLight	185058
-limit	ExtraLight-italic	170666
-limit	Light	195100
-limit	Light-italic	177656
-limit	Medium	195157
-limit	Medium-italic	190304
-limit	Regular	192144
-limit	Regular-italic	184212
-limit	SemiBold	201233
-limit	SemiBold-italic	194804
-limit	Thin	169788
-limit	Thin-italic	159139
+accepted	limit	17004 added	371 made worse	word-list real pairs, narrowest-white measure, quote facing rule, two non-letters (K24)
+accepted	overkerned	900 added	0 made worse	first list: pairs over their limit under the word-list rule and the narrowest-white measure that are kerned past what the floor needs, left to the 1.0.0 refit
+limit	Black	37826
+limit	Black-italic	37940
+limit	Bold	30767
+limit	Bold-italic	30528
+limit	ExtraBold	33655
+limit	ExtraBold-italic	33336
+limit	ExtraLight	27892
+limit	ExtraLight-italic	30622
+limit	Light	27517
+limit	Light-italic	29598
+limit	Medium	27657
+limit	Medium-italic	28241
+limit	Regular	27525
+limit	Regular-italic	28954
+limit	SemiBold	28286
+limit	SemiBold-italic	28161
+limit	Thin	29647
+limit	Thin-italic	33574
 marked	Black	2507
 marked	Black-italic	8659
 marked	Bold	5443
@@ -42,3 +44,9 @@ marked	SemiBold	5637
 marked	SemiBold-italic	13524
 marked	Thin	7515
 marked	Thin-italic	10454
+overkerned	Black	331
+overkerned	BlackItalic	416
+overkerned	Regular	74
+overkerned	RegularItalic	16
+overkerned	Thin	50
+overkerned	ThinItalic	13

@@ -1,11 +1,11 @@
 """How far kerning opens a pair, as a share of a word space (K24).
 
-The white between two glyphs is measured at y = 250 (the x-height band) between the ink of the first and the ink of the second, with the
-pair's kerning; where one glyph has no ink there (marks, superscripts, `⁄`), at the narrowest white over the heights both inks share.
-A word space is the same white in `i i`. A pair of two letters that some language's alphabet holds side by side is a real-word pair
-(limit 50 % of a word space); any other pair is artificial (limit 80 %). Language data: the exemplar characters of the Latin-script
-languages in `gflanguages` (CLDR and Hyperglot). Lithuanian and Vietnamese spelling puts one stress or tone mark in a word or syllable, so
-two marked letters are not a real pair there.
+The white of a pair is the narrowest white between the ink of the first glyph and the ink of the second over the heights both inks share,
+with the pair's kerning. A word space is the white in `i i` at y = 250 (the x-height band). A pair of two letters that words of some
+language put side by side (`tests/data/word-pairs.tsv.xz`, from `scripts/write_word_pairs.py`) is a real-word pair, limit 50 % of a word
+space; any other pair is artificial, limit 80 %. A pair of a lowercase letter before a capital counts as real only with 10 such words,
+other letter pairs with 3. A pair of two non-letters is real when both are digits, punctuation or currency signs. A quote mark or the
+underscore is measured only where the other glyph faces 80 % of its height.
 """
 import collections
 import io
@@ -32,13 +32,14 @@ from test_typed_accent_kerning import CAPS, SCOPE
 
 REAL_LIMIT, ART_LIMIT = 0.5, 0.8
 PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
-STRESS = {"́", "̀", "̃"}
-ONE_MARK = {"lt_Latn": STRESS, "vi_Latn": STRESS | {"̉", "̣"}}
 OPEN = set("([{“‘„‚«‹\"'¿¡-‐–—/*#@0123456789")
 CLOSE = set(")]}”’»›\"'.,:;!?…-‐–—/*%0123456789")
 SOURCES = ROOT / "sources"
-# Quote marks and the underscore have no ink at the x-height (the quotes sit above it, the underscore below), so the white of a pair reads huge
-# there (K24): they stay out of the limit.
+# Quote marks and the underscore have no ink at the x-height (the quotes sit above it, the underscore below), so they are measured only
+# where the other glyph's ink faces most of their height (K24).
+FACING = 0.8
+ORDINARY_WORDS, CAPITAL_WORDS = 3, 10  # words with a letter pair that make it real: any pair, and a lowercase letter before a capital
+WORD_PAIRS = ROOT / "tests" / "data" / "word-pairs.tsv.xz"
 NO_INK_AT_X_HEIGHT = {"quoteleft", "quotedblleft", "quoteright", "quotedblright", "quotesingle", "quotedbl", "underscore"}
 
 
@@ -49,6 +50,7 @@ def has_no_ink_at_x_height(name):
 
 @lru_cache(maxsize=None)
 def language_data():
+    """{letter: ids of the Latin-script languages whose exemplar characters hold it}."""
     from gflanguages import LoadLanguages
     who = collections.defaultdict(set)
     for lid, lang in LoadLanguages().items():
@@ -59,12 +61,33 @@ def language_data():
                 token = ud.normalize("NFC", token.strip("{}"))
                 if token and ud.category(token[0])[0] == "L":
                     who[token].add(lid)
-    marked = {lang: {g for g in who if lang in who[g] and marks & set(ud.normalize("NFD", g))} for lang, marks in ONE_MARK.items()}
-    return who, marked
+    return who
+
+
+@lru_cache(maxsize=None)
+def word_pairs():
+    """{(first letter, second letter): the most words one language has with the two side by side}, letters with their combining marks."""
+    rows = {}
+    for line in lzma.decompress(WORD_PAIRS.read_bytes()).decode("utf-8").splitlines():
+        if not line.startswith("#"):
+            first, second, best, _ = line.split("\t")
+            rows[(first, second)] = int(best)
+    return rows
+
+
+def letters_of(text):
+    """The letters of `text` (NFC), each with its combining marks."""
+    out = []
+    for ch in ud.normalize("NFC", text):
+        if ud.category(ch) == "Mn" and out:
+            out[-1] += ch
+        else:
+            out.append(ch)
+    return out
 
 
 def languages_of(text):
-    who, _ = language_data()
+    who = language_data()
     if text in who:
         return who[text]
     return who.get(text.lower(), set()) | who.get(text.upper(), set())
@@ -75,20 +98,16 @@ def is_letter(text):
 
 
 def is_real_pair(first, second):
-    """True when one language's spelling puts the two characters side by side (a letter beside punctuation counts when the mark touches words on that side)."""
-    _, marked = language_data()
+    """True when the two characters stand side by side in writing: two letters in the words of a language, a letter beside punctuation where
+    the mark touches words on that side, two digits, punctuation marks or currency signs."""
     if is_letter(first) and is_letter(second):
-        if first == first.lower() != first.upper() and second == second.upper() != second.lower():
-            return False
-        common = languages_of(first) & languages_of(second)
-        for lang, letters in marked.items():
-            if lang in common and first.lower() in letters and second.lower() in letters:
-                common = common - {lang}
-        return bool(common)
+        lower_before_capital = first == first.lower() != first.upper() and second == second.upper() != second.lower()
+        words = word_pairs().get((letters_of(first)[-1], letters_of(second)[0]), 0)
+        return words >= (CAPITAL_WORDS if lower_before_capital else ORDINARY_WORDS)
     if is_letter(first) or is_letter(second):
         letter, other, side = (first, second, CLOSE) if is_letter(first) else (second, first, OPEN)
         return bool(languages_of(letter)) and bool(other) and all(ch in side for ch in other)
-    return True
+    return all(ud.category(t[0]) in ("Nd", "Sc") or ud.category(t[0])[0] == "P" for t in (first, second))
 
 
 def xs_at(contours, y):
@@ -130,9 +149,22 @@ class Font:
         if xa and xb and letters:
             return min(xb) + offset - max(xa), True
         # the 4-unit rows of the other pair measures: fewer rows miss the narrowest one and read the pair as more open
+        return self.narrowest(a, b, offset), False
+
+    def narrowest(self, a, b, offset):
+        """The narrowest white between the two glyphs over the heights both occupy (4-unit rows), None where they share none."""
         left, right = self.shaper.spans(self.order[a]), self.shaper.spans(self.order[b])
         smallest = ((offset + right.lo) - left.hi).min()  # inf on a row that either glyph does not occupy
-        return (None if smallest == np.inf else float(smallest)), False
+        return None if smallest == np.inf else float(smallest)
+
+    def measurable(self, a, b):
+        """False for a pair with a quote mark or the underscore whose height the other glyph faces less than `FACING`."""
+        if not (has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b)):
+            return True
+        left, right = self.shaper.spans(self.order[a]), self.shaper.spans(self.order[b])
+        inked_a, inked_b = np.isfinite(left.hi), np.isfinite(right.lo)
+        mark = inked_a if has_no_ink_at_x_height(a) else inked_b
+        return (inked_a & inked_b).sum() >= FACING * max(mark.sum(), 1)
 
 
 class Kerning:
@@ -289,8 +321,6 @@ class Measure:
         count = len(self.font.order)
         self.measured = np.zeros((count, count), dtype=bool)
         self.over = {}
-        self._x250 = np.full((2, count), np.nan)
-        self._read = np.zeros(count, dtype=bool)
         texts = pair_texts(weight, italic)
         sh = shaper(weight, italic)
         default = {t: sh.shape(t) for t in texts}
@@ -333,16 +363,11 @@ class Measure:
             gap[part] = (np.array([rows[int(g)].lo for g in second[part]]) - np.array([rows[int(g)].hi for g in first[part]])).min(axis=1)
         gap = gap + advance + kern
         names = [font.tt.getGlyphName(g) for g in range(len(font.order))]
-        letter = np.zeros(len(font.order), dtype=bool)
-        for g in np.unique(np.concatenate([first, second])):
-            letter[g] = is_letter(text_of(names[g], font.rev, self.names))
         self.measured[first, second] = True
-        right_of_first, left_of_second = self._x_height(first)[1], self._x_height(second)[0]
-        at_250 = letter[first] & letter[second] & ~np.isnan(right_of_first) & ~np.isnan(left_of_second)
-        white = np.where(at_250, advance + kern + left_of_second - right_of_first, gap)
+        white = gap
         for k in np.nonzero(np.isfinite(white) & (white > REAL_LIMIT * font.word))[0]:
             a, b = names[first[k]], names[second[k]]
-            if has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
+            if not font.measurable(a, b):
                 continue
             t1, t2 = text_of(a, font.rev, self.names), text_of(b, font.rev, self.names)
             if t1 is None or t2 is None:
@@ -357,15 +382,6 @@ class Measure:
         kern = np.array(table.kerning_pairs(pairs))
         self._add(table, ia, ib, kern, np.array(table.gaps_pairs(pairs, kern)))
 
-    def _x_height(self, gids):
-        """(leftmost, rightmost) ink at y = 250 of each glyph id, NaN where the glyph has none."""
-        for g in np.unique(gids[~self._read[gids]]):
-            xs = xs_at(self.font.contours[int(g)], 250.0)
-            if xs:
-                self._x250[:, g] = min(xs), max(xs)
-            self._read[g] = True
-        return self._x250[0, gids], self._x250[1, gids]
-
     def _add(self, table, ia, ib, kern, gap):
         """Record the pairs (`ia`, `ib`: rows of `table`) with their kerning and narrowest row gap (NaN kerning: not two glyphs)."""
         gids = np.array(table.gids)
@@ -374,18 +390,13 @@ class Measure:
             where = {(a, b): g for (a, b), g in table.first_shaped.items()}
             first = np.array([where.get((a, b), g) for a, b, g in zip(ia.tolist(), ib.tolist(), first.tolist())])
         advance = np.array([self.font.hm[table.names[g]][0] for g in first], dtype=float)
-        letter = np.array([is_letter(t) for t in table.texts])
-        right_of_first = self._x_height(first)[1]
-        left_of_second = self._x_height(second)[0]
-        # two letters are measured at y = 250 where both have ink there; every other pair at the narrowest white of the heights they share
-        at_250 = letter[ia] & letter[ib] & ~np.isnan(right_of_first) & ~np.isnan(left_of_second)
-        white = np.where(at_250, advance + kern + left_of_second - right_of_first, gap)
+        white = gap  # the narrowest white of the heights the two glyphs share
         shaped = ~np.isnan(kern)
         new = shaped & ~self.measured[first, second]
         self.measured[first[shaped], second[shaped]] = True
         for k in np.nonzero(new & np.isfinite(white) & (white > REAL_LIMIT * self.font.word))[0]:
             a, b = table.names[first[k]], table.names[second[k]]
-            if (a, b) in self.over or has_no_ink_at_x_height(a) or has_no_ink_at_x_height(b):
+            if (a, b) in self.over or not self.font.measurable(a, b):
                 continue
             t1 = text_of(a, self.font.rev, self.names) or table.texts[ia[k]]
             t2 = text_of(b, self.font.rev, self.names) or table.texts[ib[k]]
@@ -408,7 +419,7 @@ class Measure:
                 a, b = self.font.tt.getGlyphName(first), self.font.tt.getGlyphName(second)
                 t1, t2 = text_of(a, self.font.rev, self.names), text_of(b, self.font.rev, self.names)
                 assert t1 and t2, f"{a} {b}: no text"
-                white, _ = self.font.white(a, b, advance, is_letter(t1) and is_letter(t2))
+                white = self.font.narrowest(a, b, advance)
                 limit = REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT
                 if white is not None and white > limit * self.font.word:
                     self.over[(a, b)] = float(white)
@@ -456,6 +467,7 @@ def dump_baseline(path, listed):
 DATA = ROOT / "tests" / "data"
 LIMIT_BASELINE = DATA / "limit-baseline.tsv.xz"
 MARKED_BASELINE = DATA / "marked-letter-baseline.tsv.xz"
+OVERKERNED_BASELINE = DATA / "overkerned-baseline.tsv.xz"
 # How many pairs each baseline lists per static, and the reason of every run that added pairs or made listed ones worse: readable in a diff.
 BASELINE_COUNTS = DATA / "pair-baseline-counts.tsv"
 COUNTS_HEADER = ("# Pairs listed in limit-baseline.tsv.xz and marked-letter-baseline.tsv.xz: list, static, pairs. Written by scripts/write_pair_baselines.py.\n"
