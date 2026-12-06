@@ -60,8 +60,8 @@ def test_typed_stacks_match_precomposed_stacks(weight, italic):
         if len(comps) != 3:
             continue
         (_, t1), (_, t2) = comps[1], comps[2]
-        # a base with no precomposed form, so that the shaper does not recompose the pair
-        typed = shape(path, "x" + marks)
+        # q has no precomposed form with any mark, so the shaper never recomposes the pair (on x, the diaeresis stacks became ẍ and were skipped)
+        typed = shape(path, "q" + marks)
         if len(typed) != 3:
             continue  # ccmp ligated the pair (breve + acute and similar): not a plain stack
         dx = typed[2][2] - typed[1][2]
