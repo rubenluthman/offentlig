@@ -12,6 +12,7 @@ from fontTools.ttLib import TTFont
 
 from conftest import ROOT, static_path
 from ink import Polyline, fast_distance
+from pairs import glyph_codepoints
 from open_pairs import PAIR_SETS, GlyphKerning, is_letter, pair_texts, shaper, source_pairs, table_of, text_of
 from test_ink_floor import pair_distance
 
@@ -104,7 +105,7 @@ class Body:
 QUOTES = "‘“’”\"'‚„_"
 QUOTE_GLYPHS = {"quoteleft", "quotedblleft", "quoteright", "quotedblright", "quotedbl", "quotesingle", "uni201A", "uni201E", "quotesinglbase", "quotedblbase", "underscore"}
 # The sets that swap a letter, a quote or a mark; the figure sets of `PAIR_SETS` swap neither.
-LETTER_SETS = {name: features for name, features in PAIR_SETS.items() if name not in ("cv06", "zero", "onum", "numr", "dnom", "subs", "sups", "frac", "cv06+ss03", "zero+ss03", "onum+ss03", "onum+zero+cv06")}
+LETTER_SETS = {name: features for name, features in PAIR_SETS.items() if name not in ("cv06", "zero", "onum", "numr", "dnom", "subs", "sups", "frac", "cv06+ss03", "zero+ss03", "onum+ss03", "onum+zero+cv06", "zero+tnum", "zero+tnum+onum")}
 
 
 class Bodies:
@@ -203,7 +204,7 @@ def marked_violations(weight, italic, sets=LETTER_SETS):
             texts_of[n] = text_of(n, rev, body.names)
         return texts_of[n]
 
-    rev = {n: chr(c) for c, n in body.tt.getBestCmap().items()}
+    rev = {n: chr(c) for n, c in glyph_codepoints(body.tt.getBestCmap()).items()}
     changed_by_fit = {(first, second) for slant, first, second in data if slant == italic}
     gone = [pair for pair in changed_by_fit if pair[0] not in body.order or pair[1] not in body.order]
     assert not gone, f"{len(gone)} pairs of the data file name a glyph the font no longer has: {gone[:10]}"

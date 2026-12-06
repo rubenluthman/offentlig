@@ -1,10 +1,11 @@
 """Case-sensitive punctuation: `.case` forms and the `case` and `calt` rules that swap them in.
 
-The hyphen, en and em dash, `( ) [ ] { }`, `« » ‹ ›`, `¡ ¿` (also with `ss03`), the slash, `@` and the colon (also the square-dot colon) have a `.case` form moved so that its ink
-centre sits on the capital centre; the advance is unchanged. `case` swaps every one of them; `calt` swaps the hyphen, the dashes
+The hyphen, en and em dash, `( ) [ ] { }`, `« » ‹ ›`, `¡ ¿` (also with `ss03`), the slash and backslash, `@`
+and the colon (also the square-dot colon) have a `.case` form moved so that its ink centre sits on the capital centre; the
+advance is unchanged. `case` swaps every one of them; `calt` swaps the hyphen, the dashes
 and the colon only where the neighbours are capitals or figures, and `@` before a capital. Parentheses, square brackets,
-braces, guillemets, `¡ ¿` and the slash rise in `case` only: raised by their neighbours, one of a pair could rise and the other
-not (`«Hej»`), `¿` would sit on the baseline in nearly every Spanish sentence and the slash would be clipped in `24/7`
+braces, guillemets, `¡ ¿`, the slash and the backslash rise in `case` only: raised by their neighbours, one of a pair could
+rise and the other not (`«Hej»`), `¿` would sit on the baseline in nearly every Spanish sentence and the slash would be clipped in `24/7`
 (docs/design-decisions.md, F4 and F18). The bullet needs none: its centre is within 12 units of the capital centre.
 """
 import math
@@ -15,11 +16,12 @@ from fontTools.pens.boundsPen import BoundsPen
 
 from conftest import STATIC_IDS, STATICS, WEIGHTS, static_path
 
+SLOPES = {"slash", "backslash"}
 INVERTED = {"exclamdown", "questiondown", "exclamdown.ss03", "questiondown.ss03"}
 CASE_BASES = {
     "-": "hyphen", "–": "endash", "—": "emdash", "(": "parenleft", ")": "parenright", "[": "bracketleft",
     "]": "bracketright", "{": "braceleft", "}": "braceright", "@": "at", ":": "colon", "«": "guillemetleft", "»": "guillemetright",
-    "‹": "guilsinglleft", "›": "guilsinglright", "¡": "exclamdown", "¿": "questiondown", "/": "slash",
+    "‹": "guilsinglleft", "›": "guilsinglright", "¡": "exclamdown", "¿": "questiondown", "/": "slash", "\\": "backslash",
 }
 
 # `^` marks the character that `calt` raises. Everything else stays at its default height, brackets included.
@@ -35,8 +37,8 @@ CONTEXTS = [
     "H^@G", "^@HEJ", "^@Hej", "user@host", "x@1",
     # accented capitals count as capitals
     "ÅÄÖ^-ÅÄÖ",
-    # guillemets, inverted marks and the slash are never raised by `calt`
-    "«HEJ»", "«Hej»", "‹A›", "¿QUÉ?", "¡HOLA!", "¿Qué?", "A/B", "24/7", "22/11", "a/b",
+    # guillemets, inverted marks, the slash and the backslash are never raised by `calt`
+    "«HEJ»", "«Hej»", "‹A›", "¿QUÉ?", "¡HOLA!", "¿Qué?", "A/B", "24/7", "22/11", "a/b", "A\\B", "1\\2",
 ]
 
 
@@ -136,7 +138,7 @@ def test_case_forms_are_centred_on_the_capitals_and_keep_their_width(weight, ita
             gs[case].draw(pen)
             assert abs(pen.bounds[1]) <= 1, (case, pen.bounds)
             continue
-        if source_name == "slash":  # runs from the baseline to the cap height
+        if source_name in SLOPES:  # runs from the baseline to the cap height
             pen = BoundsPen(gs)
             gs[case].draw(pen)
             assert abs(pen.bounds[1]) <= 1 and abs(pen.bounds[3] - 1446) <= 1, (case, pen.bounds)
@@ -169,7 +171,7 @@ def test_italic_case_forms_move_along_the_slant(weight, italic):
     for source_name, name in bases.items():
         (bx, by), (cx, cy) = centre(name), centre(source_name + ".case")
         rise = cy - by
-        assert abs(rise) > 20 or source_name == "slash", (source_name, "did not rise")  # the slash only grows from its low end, 0 at Black
+        assert abs(rise) > 20 or source_name in SLOPES, (source_name, "did not rise")  # the slashes only grow from their low end, 0 at Black
         if abs((cx - bx) - rise * TAN8) > 1:
             wrong.append((source_name, round(cx - bx, 1), round(rise * TAN8, 1)))
     assert wrong == []

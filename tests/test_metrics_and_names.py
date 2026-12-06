@@ -1,11 +1,14 @@
 """Vertical metrics match ARCHITECTURE.md; names never use Public Sans; coverage; variable default."""
 import plistlib
 import re
+import unicodedata
+from functools import cache
 
 import pytest
+import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import BUILD, ROOT, WEIGHTS, static_path
+from conftest import BUILD, ROOT, STATIC_IDS, STATICS, WEIGHTS, static_path
 
 SWEDISH = "ÅÄÖåäöÉé"
 
@@ -43,6 +46,83 @@ def test_vertical_metrics_variable(variable_ttf):
     expected = recorded_metrics()
     actual = actual_metrics(variable_ttf)
     assert {k: actual[k] for k in expected} == expected
+
+
+# Feature sets that swap in other bases or marks for a typed letter.
+ALTERNATES = [
+    {},
+    {"ss03": True},
+    {"salt": True},
+    {"salt": True, "ss03": True},
+    {"cv01": True, "cv03": True, "cv04": True, "cv05": True, "ss01": True, "ss02": True},
+    {"cv01": True, "cv03": True, "cv04": True, "cv05": True, "ss01": True, "ss02": True, "ss03": True},
+    {"case": True},
+]
+
+
+@cache
+def typed_letters():
+    """Every letter that decomposes into a base and combining marks, in that typed form."""
+    out = []
+    for codepoint in range(0x110000):
+        letter = chr(codepoint)
+        if unicodedata.category(letter).startswith("L"):
+            typed = unicodedata.normalize("NFD", letter)
+            if len(typed) > 1 and all(unicodedata.category(c).startswith("M") for c in typed[1:]):
+                out.append((letter, typed))
+    return out
+
+
+def typed_extremes(font):
+    """Highest and lowest ink, each with its letter, over the typed letters the `hb.Font` can set, with the alternates."""
+    covered = set(font.face.unicodes)
+    letters = [(letter, typed) for letter, typed in typed_letters() if all(ord(c) in covered for c in typed)]
+    assert len(letters) > 400, len(letters)
+    top, bottom = (0, ""), (0, "")
+    for letter, typed in letters:
+        for features in ALTERNATES:
+            buf = hb.Buffer()
+            buf.add_str(typed)
+            # Set the script: shaping would otherwise compose the letter back or pick a script from the base.
+            buf.script, buf.direction, buf.language = "Latn", "ltr", "en"
+            hb.shape(font, buf, features)
+            for info, position in zip(buf.glyph_infos, buf.glyph_positions):
+                extents = font.get_glyph_extents(info.codepoint)
+                if extents.height:
+                    high = position.y_offset + extents.y_bearing
+                    top = max(top, (high, letter))
+                    bottom = min(bottom, (high + extents.height, letter))
+    return top, bottom
+
+
+def hb_font(path, weight=None):
+    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+    if weight:
+        font.set_variations({"wght": weight})
+    return font
+
+
+def assert_typed_letters_fit(font, os2):
+    top, bottom = typed_extremes(font)
+    assert top[0] <= os2.usWinAscent, f"typed {top[1]} reaches {top[0]}"
+    assert -bottom[0] <= os2.usWinDescent, f"typed {bottom[1]} reaches {bottom[0]}"
+
+
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_typed_letters_fit_the_win_metrics(weight, italic):
+    path = static_path(weight, italic)
+    assert_typed_letters_fit(hb_font(path), TTFont(path)["OS/2"])
+
+
+@pytest.mark.parametrize("weight", range(100, 901, 50))
+def test_typed_letters_fit_the_win_metrics_of_the_variable_fonts(variable_path, weight):
+    assert_typed_letters_fit(hb_font(variable_path, weight), TTFont(variable_path)["OS/2"])
+
+
+def test_the_highest_and_lowest_typed_letters_set_the_win_metrics():
+    path = static_path("Black", False)
+    os2 = TTFont(path)["OS/2"]
+    assert typed_extremes(hb_font(path)) == ((os2.usWinAscent, "Ṏ"), (-os2.usWinDescent, "Ģ"))
 
 
 NAME_IDS = (1, 2, 3, 4, 6, 16, 17, 21, 22, 25)
@@ -111,6 +191,36 @@ def test_static_weight_classes():
         for italic in (False, True):
             f = TTFont(static_path(weight, italic))
             assert f["OS/2"].usWeightClass == cls, (weight, italic)
+
+
+PANOSE_MASTERS = {
+    "Thin": [2, 11, 3, 4, 2, 2, 2, 2, 2, 4],
+    "Regular": [2, 11, 5, 4, 3, 5, 2, 2, 2, 4],
+    "Black": [2, 11, 8, 4, 3, 5, 2, 2, 2, 4],
+}
+
+
+def panose(font):
+    p = font["OS/2"].panose
+    return [p.bFamilyType, p.bSerifStyle, p.bWeight, p.bProportion, p.bContrast, p.bStrokeVariation,
+            p.bArmStyle, p.bLetterForm, p.bMidline, p.bXHeight]
+
+
+def test_panose(static_ttf):
+    """Masters carry their own PANOSE; statics between masters keep the default master's, with weight, contrast and stroke variation 'any'."""
+    name = static_ttf["name"].getDebugName(6)
+    weight, italic = next((w, i) for w, i in STATICS if static_path(w, i).stem == name)
+    expected = list(PANOSE_MASTERS.get(weight, PANOSE_MASTERS["Regular"]))
+    if weight not in PANOSE_MASTERS:
+        expected[2] = expected[4] = expected[5] = 0
+    if italic:
+        expected[7] = 9
+    assert panose(static_ttf) == expected, (weight, italic)
+
+
+def test_panose_variable(variable_ttf):
+    assert panose(variable_ttf)[7] == (9 if variable_ttf["post"].italicAngle else 2)
+    assert panose(variable_ttf)[:7] == PANOSE_MASTERS["Regular"][:7]
 
 
 def source_numbers():

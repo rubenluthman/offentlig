@@ -9,6 +9,11 @@ from fontTools.ttLib import TTFont
 
 from test_spacing import Shaper
 
+
+def glyph_codepoints(cmap):
+    """{glyph name: lowest code point}: a glyph with several (hyphen: U+002D, U+2010, U+2011) is typed as its first."""
+    return {name: code for code, name in sorted(cmap.items(), reverse=True)}
+
 LOW, HIGH, STEP = -500, 2400, 4
 ROWS = np.arange(LOW, HIGH, STEP)
 
@@ -47,7 +52,7 @@ class PairTable:
     def codepoint_of(self, name):
         """The code point the built font encodes `name` at, or None."""
         if not hasattr(self, "_codes"):
-            self._codes = {n: c for c, n in TTFont(self.shaper.path).getBestCmap().items()}
+            self._codes = glyph_codepoints(TTFont(self.shaper.path).getBestCmap())
         return self._codes.get(name)
 
     def first_rows(self, a, b):

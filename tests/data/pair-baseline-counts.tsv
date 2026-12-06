@@ -4,24 +4,25 @@ accepted	limit	3107841 added	0 made worse	first list: every pair over its word-s
 accepted	marked	167728 added	0 made worse	first list: every marked letter in every pair, compiled kerning
 accepted	limit	239316 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
 accepted	marked	67 added	0 made worse	tnum added to the shared feature sets by f81f8bbf; every added pair holds a .tf or .tosf glyph
-limit	Black	184739
-limit	Black-italic	186656
-limit	Bold	211429
-limit	Bold-italic	214096
-limit	ExtraBold	172557
-limit	ExtraBold-italic	167747
-limit	ExtraLight	184664
-limit	ExtraLight-italic	170103
-limit	Light	194721
-limit	Light-italic	177117
-limit	Medium	194770
-limit	Medium-italic	189917
-limit	Regular	191773
-limit	Regular-italic	183706
-limit	SemiBold	200861
-limit	SemiBold-italic	194425
-limit	Thin	169392
-limit	Thin-italic	158484
+accepted	limit	8262 added	0 made worse	figuredash (U+2012) and backslash.case are new glyphs; U+2010, U+2011 and U+2015 are new code points on hyphen and emdash; the zero+tnum sets keep backslash with the slashed tabular zeros in the test
+limit	Black	185253
+limit	Black-italic	187169
+limit	Bold	211876
+limit	Bold-italic	214503
+limit	ExtraBold	173039
+limit	ExtraBold-italic	168217
+limit	ExtraLight	185058
+limit	ExtraLight-italic	170666
+limit	Light	195100
+limit	Light-italic	177656
+limit	Medium	195155
+limit	Medium-italic	190304
+limit	Regular	192145
+limit	Regular-italic	184212
+limit	SemiBold	201230
+limit	SemiBold-italic	194803
+limit	Thin	169788
+limit	Thin-italic	159139
 marked	Black	2507
 marked	Black-italic	8659
 marked	Bold	5443

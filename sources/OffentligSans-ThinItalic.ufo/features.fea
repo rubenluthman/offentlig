@@ -11,6 +11,8 @@ languagesystem latn TRK;
 languagesystem latn ROM;
 languagesystem latn MOL;
 languagesystem latn CAT;
+# Greek letters shape in a Greek run, which must reach `mark` and `mkmk` for typed accents.
+languagesystem grek dflt;
 
 
 feature aalt {
@@ -268,18 +270,24 @@ sub nine by nine.dnom;
 
 } dnom;
 
+@fracFigure = [zero one two three four five six seven eight nine];
+@fracNumerator = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@fracDenominator = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+
 feature frac {
-# automatic
+# The slash becomes the fraction slash only between two figures. Figures after a fraction slash become denominators and
+# figures before it numerators; a figure with no fraction slash beside its run keeps its form.
 lookup FRAC {
-	sub slash by fraction;
+	sub @fracFigure slash' @fracFigure by fraction;
 } FRAC;
-lookup UP {
-	sub [zero one two three four five six seven eight nine] by [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
-} UP;
 lookup DOWN {
-	sub fraction [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr]' by [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
-	sub [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom] [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr]' by [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+	sub fraction @fracFigure' by @fracDenominator;
+	sub @fracDenominator @fracFigure' by @fracDenominator;
 } DOWN;
+lookup UP {
+	rsub @fracFigure' fraction by @fracNumerator;
+	rsub @fracFigure' @fracNumerator by @fracNumerator;
+} UP;
 
 } frac;
 
@@ -392,8 +400,7 @@ sub nine.tf by nine.tf.osf;
 } onum;
 
 feature liga {
-# automatic
-lookupflag IgnoreMarks;
+# No `IgnoreMarks`: a mark typed on `f` keeps its place instead of moving under the ligature's `i`.
 sub f i by fi;
 sub f l by fl;
 
@@ -846,8 +853,8 @@ featureNames {
 @caseCap = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow.ss03 Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow.ss03 Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis.ss03 Adieresis Adieresismacron.ss03 Adieresismacron Adotaccent.ss03 Adotaccent Adotbelow.ss03 Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Atilde B Bdotaccent.ss03 Bdotaccent Blinebelow C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent.ss03 Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent.ss03 Ddotaccent Ddotbelow.ss03 Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflexacute Ecircumflexdotbelow.ss03 Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis.ss03 Edieresis Edotaccent.ss03 Edotaccent Edotbelow.ss03 Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Eng Eogonek Eth Etilde Ezh Ezhcaron F Fdotaccent.ss03 Fdotaccent G G.cv03 Gacute Gacute.cv03 Gbreve Gbreve.cv03 Gcaron Gcaron.cv03 Gcircumflex Gcircumflex.cv03 Gcommaaccent.ss03 Gcommaaccent.cv03.ss03 Gcommaaccent.cv03 Gcommaaccent Gdotaccent.ss03 Gdotaccent.cv03.ss03 Gdotaccent.cv03 Gdotaccent Germandbls Gmacron Gmacron.cv03 Gstroke Gstroke.cv03 H Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis.ss03 Hdieresis Hdotaccent.ss03 Hdotaccent Hdotbelow.ss03 Hdotbelow I I.cv05 IJ IJ.cv01 IJ.cv01.cv05 IJ.cv05 Iacute Iacute.cv05 Ibreve Ibreve.cv05 Icaron Icaron.cv05 Icircumflex Icircumflex.cv05 Idblgrave Idblgrave.cv05 Idieresis.ss03 Idieresis.cv05.ss03 Idieresis.cv05 Idieresis Idieresisacute.ss03 Idieresisacute.cv05.ss03 Idieresisacute.cv05 Idieresisacute Idotaccent.ss03 Idotaccent.cv05.ss03 Idotaccent.cv05 Idotaccent Idotbelow.ss03 Idotbelow.cv05.ss03 Idotbelow.cv05 Idotbelow Igrave Igrave.cv05 Ihookabove Ihookabove.cv05 Iinvertedbreve Iinvertedbreve.cv05 Imacron Imacron.cv05 Iogonek Iogonek.cv05 Istroke Istroke.cv05 Itilde Itilde.cv05 J J.cv01 Jcircumflex Jcircumflex.cv01 K Kacute Kcaron Kcommaaccent.ss03 Kcommaaccent Kdotbelow.ss03 Kdotbelow Klinebelow L Lacute Lcaron Lcommaaccent.ss03 Lcommaaccent Ldot.ss03 Ldot Ldotbelow.ss03 Ldotbelow Llinebelow Lslash M Macute Mdotaccent.ss03 Mdotaccent Mdotbelow.ss03 Mdotbelow N Nacute Ncaron Ncommaaccent.ss03 Ncommaaccent Ndotaccent.ss03 Ndotaccent Ndotbelow.ss03 Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow.ss03 Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis.ss03 Odieresis Odieresismacron.ss03 Odieresismacron Odotaccent.ss03 Odotaccent Odotaccentmacron.ss03 Odotaccentmacron Odotbelow.ss03 Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow.ss03 Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Oogonek Oogonekmacron Oslash Oslashacute Otilde Otildemacron P Pacute Pdotaccent.ss03 Pdotaccent Q R Racute Rcaron Rcommaaccent.ss03 Rcommaaccent Rdblgrave Rdotaccent.ss03 Rdotaccent Rdotbelow.ss03 Rdotbelow Rinvertedbreve Rlinebelow S Sacute Scaron Scedilla Schwa Scircumflex Scommaaccent.ss03 Scommaaccent Sdotaccent.ss03 Sdotaccent Sdotbelow.ss03 Sdotbelow T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Udblgrave Udieresis.ss03 Udieresis Udieresisacute.ss03 Udieresisacute Udieresiscaron.ss03 Udieresiscaron Udieresisgrave.ss03 Udieresisgrave Udieresismacron.ss03 Udieresismacron Udotbelow.ss03 Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow.ss03 Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Uogonek Uring Utilde V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave X Xdieresis.ss03 Xdieresis Y Yacute Ycircumflex Ydieresis.ss03 Ydieresis Ydotaccent.ss03 Ydotaccent Ydotbelow.ss03 Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent.ss03 Zdotaccent Zdotbelow.ss03 Zdotbelow Zlinebelow Idotbelow_dblgravecomb Idotbelow_dblgravecomb.cv05 Idotbelow_dblgravecomb.ss03 Idotbelow_dblgravecomb.cv05.ss03 Iogonek_dblgravecomb Iogonek_dblgravecomb.cv05 Istroke_dblgravecomb Istroke_dblgravecomb.cv05 Idotaccent_dblgravecomb Idotaccent_dblgravecomb.cv05 Idotaccent_dblgravecomb.ss03 Idotaccent_dblgravecomb.cv05.ss03];
 @caseFig = [eight eight.tf five five.tf four four.tf nine nine.tf one one.cv06 one.tf seven seven.tf six six.tf three three.tf two two.tf zero zero.slash zero.slash.tf zero.tf];
 @caseAny = [@caseCap @caseFig];
-@caseBase = [hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright at colon.ss03 colon guillemetleft guillemetright guilsinglleft guilsinglright exclamdown exclamdown.ss03 questiondown questiondown.ss03 slash];
-@caseForm = [hyphen.case endash.case emdash.case parenleft.case parenright.case bracketleft.case bracketright.case braceleft.case braceright.case at.case colon.ss03.case colon.case guillemetleft.case guillemetright.case guilsinglleft.case guilsinglright.case exclamdown.case exclamdown.ss03.case questiondown.case questiondown.ss03.case slash.case];
+@caseBase = [hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright at colon.ss03 colon guillemetleft guillemetright guilsinglleft guilsinglright exclamdown exclamdown.ss03 questiondown questiondown.ss03 slash backslash];
+@caseForm = [hyphen.case endash.case emdash.case parenleft.case parenright.case bracketleft.case bracketright.case braceleft.case braceright.case at.case colon.ss03.case colon.case guillemetleft.case guillemetright.case guilsinglleft.case guilsinglright.case exclamdown.case exclamdown.ss03.case questiondown.case questiondown.ss03.case slash.case backslash.case];
 @caseDash = [hyphen endash emdash];
 @caseDashForm = [hyphen.case endash.case emdash.case];
 

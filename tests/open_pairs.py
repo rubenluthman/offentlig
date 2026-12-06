@@ -24,7 +24,7 @@ from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 from conftest import ROOT, static_path
 from feature_pairs import ALTERNATE_SETS
-from pairs import PairTable
+from pairs import PairTable, glyph_codepoints
 from test_accent_pairs import encoded_texts
 from test_ink_floor import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TOP_MARKS, TYPED_BASES, TYPED_CAPITALS, glyph_contours
 from test_spacing import Shaper
@@ -119,7 +119,7 @@ class Font:
         self.order = {n: k for k, n in enumerate(self.tt.getGlyphOrder())}
         self.hm = self.tt["hmtx"].metrics
         self.cmap = self.tt.getBestCmap()
-        self.rev = {n: chr(c) for c, n in self.cmap.items()}
+        self.rev = {n: chr(c) for n, c in glyph_codepoints(self.cmap).items()}
         self.contours, _ = glyph_contours.__wrapped__(path)  # uncached: 18 statics would fill a test worker
         i, space = self.cmap[ord("i")], self.cmap[ord(" ")]
         self.word = self.white(i, i, self.hm[i][0] + self.hm[space][0], True)[0]
@@ -205,6 +205,8 @@ def base_name(font, name, text):
 # small figures. A pair of glyphs is measured once, the first time a set shapes it.
 PAIR_SETS = {"default": {}, "ss03": {"ss03": True}, **ALTERNATE_SETS, "alternates": FLOOR_SETS["alternates"], "letters": FLOOR_SETS["letters"],
              **{f: {f: True} for f in ("numr", "dnom", "subs", "sups", "frac")},
+             # `case` swaps the backslash, so the slashed tabular zeros meet the plain backslash only without it
+             "zero+tnum": {"zero": True, "tnum": True}, "zero+tnum+onum": {"zero": True, "tnum": True, "onum": True},
              # the combinations of every alternate hold `tnum`, which hides the proportional figures that meet the other alternates there
              **{f"{name}, proportional": {f: v for f, v in ALTERNATE_SETS[name].items() if f != "tnum"} for name in ("all", "all, lining figures")}}
 
