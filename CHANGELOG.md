@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Added ligatures that join the crossbars of `ff ft tt tf` and their three-letter chains, in `liga`; the letters keep their spacing, exactly at the six master styles and within 2 units of 2000 per joined pair at the weights between them.
 - Changed the yen sign `¥` with `tnum` (`yen.tf`) in Black, ExtraBold and their italics to be narrower at the tips of its arms, so that two of them side by side no longer touch (`¥¥` measured 0 at Black) and `₣¥` clears the minimum gap; the other weights change by at most their interpolation, and the width stays 1400.
 - Changed `frac` to make a fraction slash only between two figures and to raise or lower only the figures beside it, so `1984` and `and/or` stay as typed; a mark typed on `f` now stays on `f` instead of moving under the `i` of the `fi` ligature; and typed accents are now placed in text that starts with a Greek letter such as `Ω`.
 - Added the hyphen U+2010, the non-breaking hyphen U+2011, the figure dash U+2012, the horizontal bar U+2015, a case form of the backslash (kerned wider beside `Æ Ǣ Ǽ £ ₤` so the raised stroke keeps the floor) and PANOSE values, and raised `usWinAscent` from 2315 to 2333 so that Windows does not clip typed `Ṏ` in Black.

@@ -136,7 +136,7 @@ def over_kerned_pairs(master, minimum=MINIMUM):
         limit = REAL_LIMIT if is_real_pair(t1, t2) else ART_LIMIT
         if white / font.word <= limit:
             continue
-        p1, p2 = base_name(font, a, t1), base_name(font, b, t2)
+        p1, p2 = base_name(font, a, t1, last=True), base_name(font, b, t2)
         if p1 is not None and p2 is not None:
             if (p1, p2) not in plain_cache:
                 plain = kerning.effective(kerning.source.get(p1, p1), kerning.source.get(p2, p2))
@@ -178,3 +178,16 @@ def test_no_pair_is_over_its_word_space_limit_unless_listed(weight, italic):
 
 def test_the_limit_baseline_is_counted():
     assert file_counts(LIMIT_BASELINE) == read_counts()[1]["limit"], "run scripts/write_pair_baselines.py limit"
+
+
+def test_a_ligature_beside_punctuation_is_a_real_pair_like_its_facing_letter():
+    """`f_t` before a dash has the limit of `t` before it, and after a quote that of `f`, not the limit of an artificial pair."""
+    assert is_real_pair("t", "\u2014") and is_real_pair("ft", "\u2014") and is_real_pair("fft", "\u2014")
+    assert is_real_pair("\u201c", "f") and is_real_pair("\u201c", "ft") and is_real_pair("\u201c", "tt")
+
+
+def test_a_ligature_is_compared_with_the_plain_letter_that_faces_its_neighbor():
+    font = Font(static_path("Regular", False))
+    assert base_name(font, "f_t", "ft", last=True) == "t" and base_name(font, "f_t", "ft") == "f"
+    assert base_name(font, "f_f_t", "fft", last=True) == "t" and base_name(font, "t_f", "tf", last=True) == "f"
+    assert base_name(font, "eacute", "\u00e9", last=True) == "e"

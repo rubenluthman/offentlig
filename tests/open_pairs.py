@@ -105,7 +105,8 @@ def is_real_pair(first, second):
         words = word_pairs().get((letters_of(first)[-1], letters_of(second)[0]), 0)
         return words >= (CAPITAL_WORDS if lower_before_capital else ORDINARY_WORDS)
     if is_letter(first) or is_letter(second):
-        letter, other, side = (first, second, CLOSE) if is_letter(first) else (second, first, OPEN)
+        # the letter that faces the mark: the last of a ligature before it, the first of one after it
+        letter, other, side = (letters_of(first)[-1], second, CLOSE) if is_letter(first) else (letters_of(second)[0], first, OPEN)
         return bool(languages_of(letter)) and bool(other) and all(ch in side for ch in other)
     return all(ud.category(t[0]) in ("Nd", "Sc") or ud.category(t[0])[0] == "P" for t in (first, second))
 
@@ -215,11 +216,12 @@ def text_of(name, rev, names):
     return ud.normalize("NFC", text) if text else None
 
 
-def base_name(font, name, text):
-    """The glyph of the same letter without accents, keeping the alternates the plain letter has (`I.cv05`)."""
+def base_name(font, name, text, last=False):
+    """The glyph of the same letter without accents, keeping the alternates the plain letter has (`I.cv05`). A ligature stands for the letter
+    that faces the neighbor: its first letter, or its last with `last` (the first glyph of a pair)."""
     if not is_letter(text):
         return name
-    base = ud.normalize("NFD", text)[0]
+    base = ud.normalize("NFD", letters_of(text)[-1 if last else 0])[0]
     base = {"ı": "i", "ȷ": "j"}.get(base, base)
     plain = font.cmap.get(ord(base))
     if plain is None:

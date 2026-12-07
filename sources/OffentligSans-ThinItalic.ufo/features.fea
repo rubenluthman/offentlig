@@ -401,6 +401,18 @@ sub nine.tf by nine.tf.osf;
 
 feature liga {
 # No `IgnoreMarks`: a mark typed on `f` keeps its place instead of moving under the ligature's `i`.
+sub f f f by f_f_f;
+sub f f t by f_f_t;
+sub f t f by f_t_f;
+sub f t t by f_t_t;
+sub t f f by t_f_f;
+sub t f t by t_f_t;
+sub t t f by t_t_f;
+sub t t t by t_t_t;
+sub f f by f_f;
+sub f t by f_t;
+sub t f by t_f;
+sub t t by t_t;
 sub f i by fi;
 sub f l by fl;
 

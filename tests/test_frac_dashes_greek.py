@@ -62,9 +62,10 @@ def test_a_mark_typed_on_f_stops_the_ligature(weight, italic):
 
 
 def test_the_f_ligatures_are_the_ones_tested():
+    """`f` starts `ff ft fi fl` and `t` starts `tf tt` (and their chains); nothing else joins."""
     font = TTFont(static_path("Regular", False))
     gsub = font["GSUB"].table
-    second = set()
+    second = {"f": set(), "t": set()}
     for record in gsub.FeatureList.FeatureRecord:
         if record.FeatureTag != "liga":
             continue
@@ -72,9 +73,24 @@ def test_the_f_ligatures_are_the_ones_tested():
             for sub in gsub.LookupList.Lookup[index].SubTable:
                 sub = getattr(sub, "ExtSubTable", sub)
                 for first, ligatures in sub.ligatures.items():
-                    if first == "f":
-                        second |= {lig.Component[0] for lig in ligatures}
-    assert second == {"i", "l"}
+                    if first in second:
+                        second[first] |= {lig.Component[0] for lig in ligatures}
+    assert second == {"f": {"f", "t", "i", "l"}, "t": {"f", "t"}}
+
+
+@pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
+def test_the_joined_crossbars_are_one_glyph_and_a_typed_mark_stops_them(weight, italic):
+    path = static_path(weight, italic)
+    for text, want in {"ff": "f_f", "ft": "f_t", "tt": "t_t", "tf": "t_f", "fft": "f_f_t", "ttt": "t_t_t", "tft": "t_f_t"}.items():
+        assert shape(path, text)[0] == [want], text
+    assert shape(path, "ffi")[0] == ["f_f", "i"]
+    for text in ("ti", "tl", "fa", "ta"):
+        assert not [n for n in shape(path, text)[0] if "_" in n], text
+    for mark in ("̣", "̇", "́", "̲"):
+        for pair in ("ff", "ft", "tt", "tf"):
+            names = shape(path, pair[0] + mark + pair[1])[0]
+            assert not [n for n in names if "_" in n], (mark, pair, names)
+    assert [n for n in shape(path, "tt", {"liga": False})[0]] == ["t", "t"]
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
