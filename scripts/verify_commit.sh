@@ -1,5 +1,6 @@
 #!/bin/sh
 # Pre-commit verification: tests (skipped when build/test-stamp shows a green `make test` on this exact tree) and the shared commit checks (relative Markdown links, the house style check with Vale, secrets and the rest).
+main() {
 set -eu
 cd "$(dirname "$0")/.."
 fail=0
@@ -33,3 +34,5 @@ echo "== shared commit checks (links, house style with Vale, secrets, home paths
 ./scripts/commit-checks verify || fail=1
 
 [ "$fail" -eq 0 ] && echo "verify: ok" || { echo "verify: FAILED" >&2; exit 1; }
+}
+main "$@"; exit
