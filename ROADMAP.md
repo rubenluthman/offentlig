@@ -2,6 +2,9 @@
 
 ## Active
 
+- Re-check these items, which a sort across projects took off this list because only an unusual input seemed to reach them. That call was made from each item's wording, which can undersell it. For each, look at the code and at how the font is used: put it back in this list if it was seen or ordinary use reaches it, and delete it if not.
+  - Fix the real-word pairs over 50 % of a word space, which the floor holds there: `ĩĩ` (Mossi; 72 % at Black, 68 % at Black Italic), `ïi` (62 % at Black), `jï` and `jɨ̈` (58 % at Black), `fî` (Kurdish; 70 % at Black, 72 % at Black Italic) and `fɨ̀` and `Kɨ̀` (Aghem; up to 78 % at Black Italic).
+  - Redraw or respace the wide `Ɨ.cv05`, whose base pairs are wider than the word-space measure can count (`Ɨ` with `cv05` before the `cv05` capitals with marks).
 <!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Sans
 <!-- vale HouseStyle.Headings = YES -->
