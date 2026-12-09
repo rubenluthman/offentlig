@@ -17,6 +17,7 @@ scripts/test_stamp.py              hash of what the tests read; `make test` writ
 scripts/add_ft_ligatures.py        wrote the f/t crossbar ligatures into the six master UFOs (G27); refuses to run twice
 scripts/write_floor_baseline.py    writes tests/data/floor-baseline.tsv.xz and its counts file from the built fonts (K24)
 scripts/write_pair_baselines.py    rewrites the word-space limit and marked-letter baselines in tests/data/ from the built fonts (K24)
+scripts/write_word_pairs.py        writes tests/data/word-pairs.tsv.xz, the letter pairs that words of some language put side by side, from word lists (K24)
 scripts/install-hooks.sh           points Git at the tracked hooks; run once after cloning
 scripts/commit-checks              loader for the shared commit-checks package: secrets, home paths, emails, private names, conflict markers, relative links, house style (Vale), hooks (pinned in .commit-checks.json)
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
