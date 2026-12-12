@@ -27,7 +27,7 @@
 ### Offentlig Serif
 <!-- vale HouseStyle.Headings = YES -->
 
-- Make Offentlig Serif from IBM Plex Serif, weights 100 – 700, after Mono: the round Offentlig dot in place of the Plex dot (D1), the other changes the look study chose, the shared line metrics and feature tags, and every character Offentlig Sans has. The extraction from Plex Serif's sources is done and not yet merged. Done: the Offentlig Sans tests that apply pass on Serif, and no known-failure list holds an entry at its release. Prior work: IBM Plex (OFL-1.1) is the base; Plex Serif ships Greek and Cyrillic (`packages/plex-serif/fonts/split/woff2/IBMPlexSerif-Text-Greek.woff2` and `-Cyrillic.woff2`), which D15 leaves out; no other tool found, searched 2026-12-10.
+- Make Offentlig Serif from IBM Plex Serif, weights 100 – 700, after Mono: the round Offentlig dot in place of the Plex dot (D1), the other changes the look study chose, the shared line metrics and feature tags, and every character Offentlig Sans has. The extraction from Plex Serif's sources is done and not yet merged. Done: the Offentlig Sans tests that apply pass on Serif, and no known-failure list holds an entry at its release. With Serif released, the repository's GitHub description changes from "forked from Public Sans" to name the whole family and its bases, Public Sans and IBM Plex. Prior work: IBM Plex (OFL-1.1) is the base; Plex Serif ships Greek and Cyrillic (`packages/plex-serif/fonts/split/woff2/IBMPlexSerif-Text-Greek.woff2` and `-Cyrillic.woff2`), which D15 leaves out; no other tool found, searched 2026-12-10.
 
 ## Waiting
 
