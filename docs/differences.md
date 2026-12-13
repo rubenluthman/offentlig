@@ -2,12 +2,12 @@
 # Differences from Public Sans
 <!-- vale HouseStyle.Headings = YES -->
 
-Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in font units of 2000 per em. The table lists what a reader of text sees.
+Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in font units of 2000 per em. The table lists what a reader of text sees. The floor of a weight is a quarter of the ink distance in `oo` at that weight: 55 units at Thin, 30 at Black (K3 in [design-decisions.md](design-decisions.md)); the pairs still under it are listed for the 1.0.0 review.
 
 | | Public Sans | Offentlig Sans |
 | --- | --- | --- |
 | Italic `å` | Renders as `ǻ` | Renders as `å` |
-| Accented letters next to their neighbors (`Yö`, `Tè`, `"în`, `(sí)`, `fî`, `ĴÏ`) | Accent touches a capital's arm, a quote, a bracket, an `f` or another accent, worst in Black | Kerned apart: every pair with an accented letter keeps at least 30 units, or the gap of the same pair without accents where that is smaller, at every weight |
+| Accented letters next to their neighbors (`Yö`, `Tè`, `"în`, `(sí)`, `fî`, `ĴÏ`) | Accent touches a capital's arm, a quote, a bracket, an `f` or another accent, worst in Black | Kerned apart: every pair with an accented letter keeps at least the floor of its weight, or the gap of the same pair without accents where that is smaller, at every weight |
 | Ring of `å Å ů Ů` | Thin ring at Black | Thicker round ring (Black stroke 164, hole 200); `Å Ů` have a round ring of their own that stays below the descenders of the line above |
 | Diaeresis | Dots high above the letter, closer together in the italic | Lower at Thin (54) and Regular (34), and as far apart in the italic as upright |
 | Dots (period, comma, colon, `i j`, diaeresis, dot accents) | Square | Round, the dot Offentlig Serif and Mono will share; `ss03` gives the square dots |
@@ -15,8 +15,8 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Brackets `( ) [ ] { }`, guillemets `« » ‹ ›`, `¡ ¿` and the slash in all-capital text (`(HEJ)`, `«HEJ»`, `¿QUÉ?`, `A/B`) | At lowercase height (the slash hangs below the baseline), so they look low | Raised to the capital center (`¡ ¿` to the baseline, the slash fitted between baseline and cap height) by the `case` feature (turn it on for capital text); by default they stay as they were, so a pair never mismatches |
 | Em dash | Built-in space of 371 per side at Regular, narrowed by a `calt` rule when spaces are typed around it, so both look the same ([#146](https://github.com/uswds/public-sans/issues/146)); in Safari the rule fails when the dash or a space around it is in another element, such as a link ([#151](https://github.com/uswds/public-sans/issues/151)) | Side bearings of the en dash (124) in every context; no `calt` rule narrows it |
 | Spaced en dash | Kerning removes most of the space in every weight except Black | Spaces kept |
-| Double grave on `ȉ ȑ Ȉ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least 30 units |
-| Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least 30 units of space at every weight |
+| Double grave on `ȉ ȑ Ȉ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least the floor of the weight |
+| Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least the floor of the weight |
 | `A` before `m n r p h b` | Not kerned | Kerned, never tighter than before `o` |
 | Pinyin and DIN 91379 | Pinyin tone letters, many Latin Extended letters and several combining marks missing | 20 pinyin tone letters, 108 composite letters, drawn Ƈ ƈ Ɨ ɨ Ǥ ǥ Ʒ ʒ and the combining marks they need; stacked marks land where the precomposed letter puts them |
 | Dotless `ı` and the Turkish `i` | Narrower than `i` (17 units at Thin, 11 at Regular), so Turkish text sets `i` narrower | Same advance as `i` at every weight |
@@ -40,8 +40,14 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Italic `ờ ừ` and the other o-horn and u-horn letters with a stacked mark | A further typed mark lands beside the accent | `top` anchor on the accent, on the slant |
 | `Ω` (U+03A9) | Not mapped; only U+2126 is | Both code points use the same glyph |
 | `₩ ₦` | Heavy bars close to each other, small counters | Lighter bars set apart, so no counter is a pinhole |
-| Diaeresis pairs `ïï ïĩ ïī īï` and thin doubled daggers `†† †‡ ‡† ‡‡` | Marks run into each other in the italic; the daggers meet in Thin | Kerned to at least 30 units at every weight |
+| Diaeresis pairs `ïï ïĩ ïī īï` and thin doubled daggers `†† †‡ ‡† ‡‡` | Marks run into each other in the italic; the daggers meet in Thin | Kerned to at least the floor of the weight |
 | Stylistic sets | `ss01` switches `g` and `l` | `ss01` switches `g`, `ss02` switches `l`, `salt` both |
+| `ff ft tt tf` in `liga` | Separate letters | Joined crossbars, also in their three-letter chains; the letters keep their spacing |
+| `frac` | Every figure becomes a numerator and every slash a fraction slash, so `1984` and `and/or` change | Only a slash between two figures becomes a fraction slash, and only the figures beside it change |
+| Hyphen U+2010, non-breaking hyphen U+2011, figure dash U+2012, horizontal bar U+2015 | Missing | Added |
+| Backslash in all-capital text (`case`) | No case form | Case form, kerned wider beside `Æ Ǣ Ǽ £ ₤` |
+| `usWinAscent` | 2315, so Windows clips typed `Ṏ` in Black | 2333 |
+| PANOSE | All zero | Set in the Thin, Regular and Black masters |
 | Variable font default | Thin (100) | Regular (400) |
 
 An app that uses the variable font without choosing a weight, or that cannot vary it, shows the default weight. In Public Sans that is Thin, so the text comes out as hairlines; in Offentlig Sans it is Regular, as in Inter, Noto Sans, IBM Plex Sans and Atkinson Hyperlegible Next. Web browsers are not affected: they apply the page's weight, 400 unless set.
