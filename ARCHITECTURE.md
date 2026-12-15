@@ -15,6 +15,8 @@ requirements.txt, requirements-qa.txt   Python dependencies for the build and fo
 scripts/verify_commit.sh           pre-commit verification
 scripts/test_stamp.py              hash of what the tests read; `make test` writes it, verify skips a rerun on a match
 scripts/add_ft_ligatures.py        wrote the f/t crossbar ligatures into the six master UFOs (G27); refuses to run twice
+scripts/fit_kerning.py             fits the kerning of the six masters to the floor, the word-space limit and the marked-letter rule, and lists every pair it cannot place (K24); writes to a folder of its own, never to sources/
+scripts/kerning_fit.py             the measures and the solver behind fit_kerning.py, without file access
 scripts/write_floor_baseline.py    writes tests/data/floor-baseline.tsv.xz and its counts file from the built fonts (K24)
 scripts/write_pair_baselines.py    rewrites the word-space limit and marked-letter baselines in tests/data/ from the built fonts (K24)
 scripts/write_word_pairs.py        writes tests/data/word-pairs.tsv.xz, the letter pairs that words of some language put side by side, from word lists (K24)

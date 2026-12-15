@@ -1,0 +1,467 @@
+"""The arithmetic of the kerning fit (`scripts/kerning_fit.py`), on small outlines and bounds: no built font is read.
+
+Each test holds one way an earlier fit went wrong: a search that never ended on a fractional value, a kerning on the far side of a crossing,
+a middle weight's shortfall added in full to both masters, a limit that undid the floor, and entries lost between the solution and the plist.
+"""
+import itertools
+import sys
+
+import numpy as np
+import pytest
+
+from conftest import ROOT
+from ink import fast_distance
+
+sys.path.insert(0, str(ROOT / "scripts"))
+import kerning_fit as fit  # noqa: E402
+
+NINE = len(fit.WEIGHTS)
+MASTER = [fit.WEIGHTS.index(m) for m in fit.MASTERS]
+INF = np.inf
+
+
+def box(x0, y0, x1, y1):
+    return np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], dtype=float)
+
+
+def blob(rng, points=9):
+    """A closed outline of random corners round a center."""
+    angle = np.sort(rng.uniform(0, 2 * np.pi, points))
+    radius = rng.uniform(40, 260, points)
+    return np.stack([300 + radius * np.cos(angle), rng.uniform(0, 400) + radius * np.sin(angle)], axis=1)
+
+
+def distance(first, second, offset):
+    first, second = ([np.concatenate([c, c[:1]]) for c in glyph] for glyph in (first, second))  # the tests' contours end where they start
+    return fast_distance(first, [c + (offset, 0) for c in second], 2000.0)
+
+
+def bounds(value, shape=NINE):
+    return np.full((1, shape), float(value))
+
+
+# --- clearance
+
+
+def test_the_clearance_is_the_kerning_at_which_the_outlines_are_that_far_apart():
+    rng = np.random.default_rng(7)
+    glyphs = [[blob(rng)] + ([blob(rng, 5)] if i % 3 == 0 else []) for i in range(14)]
+    advance = rng.uniform(300, 700, len(glyphs))
+    need = fit.clearance(fit.Outlines(glyphs, advance), 40.0)
+    checked = 0
+    for a, b in itertools.product(range(len(glyphs)), repeat=2):
+        if not np.isfinite(need[a, b]):
+            assert min(distance(glyphs[a], glyphs[b], x) for x in range(-1200, 1200, 20)) >= 40 - 1e-6
+            continue
+        checked += 1
+        assert distance(glyphs[a], glyphs[b], advance[a] + need[a, b]) == pytest.approx(40, abs=1e-4), (a, b)
+        for more in (1, 15, 80, 400):  # it stays clear from there on
+            assert distance(glyphs[a], glyphs[b], advance[a] + need[a, b] + more) >= 40 - 1e-4, (a, b, more)
+    assert checked > 150
+
+
+def test_the_clearance_is_past_a_crossing():
+    """A dot under an arm is clear inside the arm's reach too; the kerning of the pair is the one with the glyphs side by side."""
+    arm = [box(0, 600, 500, 700), box(0, 0, 100, 700)]
+    dot = [box(0, 0, 60, 60)]
+    tall = [box(0, 0, 60, 800)]
+    need = fit.clearance(fit.Outlines([arm, dot, tall], [500, 60, 60]), 30.0)
+    assert need[0, 1] == pytest.approx(100 + 30 - 500)  # beside the stem, under the arm
+    assert need[0, 2] == pytest.approx(30)  # not -370, where the tall glyph would stand in the arm
+    assert distance(arm, tall, 500 - 560 - 30) >= 30  # clear too, on the far side: never meant
+
+
+def test_a_pair_that_shares_no_height_and_never_comes_near_has_no_clearance():
+    need = fit.clearance(fit.Outlines([[box(0, 0, 100, 100)], [box(0, 500, 100, 600)], []], [100, 100, 100]), 50.0)
+    assert need[0, 1] == need[1, 0] == -INF and (need[2] == -INF).all() and (need[:, 2] == -INF).all()
+
+
+def test_the_clearance_counts_the_diagonal():
+    need = fit.clearance(fit.Outlines([[box(0, 0, 100, 100)], [box(0, 130, 100, 300)]], [100, 100]), 50.0)
+    assert need[0, 1] == pytest.approx(40)  # 30 above and 40 beside: 50 apart
+
+
+def test_a_mouth_is_open_to_the_shorter_lip():
+    """A C (stem to x = 10, upper lip to 60, lower lip to 50) beside a dash, a tall bar and itself, on five rows."""
+    none = np.nan
+    high = np.array([[50, 10, 10, 10, 60], [none, none, 40, none, none], [20, 20, 20, 20, 20], [none] * 5, [none, none, none, 30, 30]], dtype=float)
+    low = np.array([[0, 0, 0, 0, 0], [none, none, 5, none, none], [2, 2, 2, 2, 2], [none] * 5, [none, none, none, 1, 1]], dtype=float)
+    high, low = np.where(np.isnan(high), -INF, high), np.where(np.isnan(low), INF, low)
+    got = fit.mouths(high, low, [70, 45, 22, 30, 33])
+    assert got[0].tolist() == [-INF, 50 - 70 - 5, -INF, -INF, -INF]  # the bar and the quote reach past a lip
+    turned = fit.mouths(-low, -high, [0] * 5)  # the mirror image: the dash first
+    assert turned[1].tolist() == [-5 + 50, -INF, -5 + 20, -INF, -INF]
+
+
+# --- solve
+
+
+def test_a_fractional_value_is_lowered_in_one_pass():
+    """Lowering from 28.125 to a need of 27.3 is what a search by whole midpoints never ended on."""
+    seed = np.array([[28.125, 28.125, 28.125], [131.5, 131.5, 131.5]])
+    aim = np.array([[27.3] * NINE, [12.0] * NINE])
+    found, moved = fit.solve(seed, aim - 10, aim, np.full((2, NINE), 20.0))
+    assert moved.all()
+    assert (found == np.round(found)).all()
+    assert (found[0] >= 27.3).all() and (found[0] <= 29).all()  # the floor holds it, past its limit
+    assert (fit.statics_of(found[1]) <= 20).all()
+
+
+def test_a_pair_that_holds_every_rule_keeps_its_value_fraction_and_all():
+    seed = np.array([[-12.4, 3.6, 41.2]])
+    found, moved = fit.solve(seed, bounds(-40), bounds(-30), bounds(90))
+    assert not moved.any() and (found == seed).all()
+
+
+def test_a_second_fit_changes_nothing():
+    rng = np.random.default_rng(3)
+    seed, clear, limit = random_cases(rng, 400)
+    once, moved = fit.solve(seed, clear, clear + 8, limit)
+    twice, again = fit.solve(once, clear, clear + 8, limit)
+    assert moved.sum() > 200 and (once == twice).all()
+
+
+def random_cases(rng, n):
+    middle = np.linspace(-1, 1, NINE)
+    clear = rng.uniform(-60, 60, (n, 1)) + rng.uniform(-20, 20, (n, 1)) * middle + rng.uniform(-6, 6, (n, NINE))
+    limit = clear + rng.uniform(-20, 90, (n, 1))
+    limit[rng.random(n) < 0.3] = INF
+    return np.round(rng.uniform(-80, 120, (n, 3)) * 4) / 4, clear, limit
+
+
+def alone(seed, lower):
+    """How far each master may open: to the first whole number at which it holds every lower bound with the other two where they start, or at
+    their own lower bounds where those are higher."""
+    share = np.array([fit.shares(w) for w in fit.PLACES])[: len(lower)]
+    start = np.ceil(np.maximum(seed, lower[MASTER]) - 1e-9)
+    out = []
+    for m in range(3):
+        triple = start.copy()
+        while ((share @ triple < lower - 1e-6) & (share[:, m] > 0)).any():
+            triple[m] += 1
+        out.append(triple[m])
+    return np.array(out)
+
+
+@pytest.mark.parametrize("places", [fit.WEIGHTS, fit.PLACES], ids=["statics", "and between"])
+def test_the_solution_is_the_best_of_every_whole_number_triple(places):
+    """Against a full search: the least kerning past the limits, then the least change."""
+    rng = np.random.default_rng(11)
+    share = np.array([fit.shares(w) for w in places])
+    n = 60
+    middle = share @ (-1, 0, 1)
+    clear = rng.uniform(-6, 6, (n, 1)) + rng.uniform(-4, 4, (n, 1)) * middle + rng.uniform(-3, 3, (n, len(places)))
+    limit = clear + rng.uniform(-3, 14, (n, 1))
+    seed = np.round(rng.uniform(-9, 9, (n, 3)) * 2) / 2
+    aim = clear + 2
+    found, moved = fit.solve(seed, clear, aim, limit)
+    assert moved.sum() > 40
+    grid = np.array(list(itertools.product(range(-22, 23), repeat=3)), dtype=float)
+    values = grid @ share.T
+    is_master = np.array([w in fit.MASTERS for w in places])
+    for p in np.nonzero(moved)[0]:
+        now = share @ seed[p]
+        margin = np.where(is_master & (seed[p] == np.round(seed[p])).all(), 0, 0.5)
+        short = now - margin < clear[p]
+        lower = np.where(short, aim[p], np.minimum(now, aim[p]))
+        upper = limit[p] - np.where(is_master, 0, 0.5)
+        held = (values >= lower - 1e-6).all(axis=1)
+        held &= (grid <= alone(seed[p], lower)).all(axis=1)
+        past = np.round(np.maximum(values - upper, 0).sum(axis=1), 3)
+        change = np.abs(grid - seed[p]).sum(axis=1)
+        best = min(zip(past[held], change[held]))
+        mine = np.round(np.maximum(share @ found[p] - upper, 0).sum(), 3), np.abs(found[p] - seed[p]).sum()
+        assert (share @ found[p] >= lower - 1e-6).all()
+        assert mine == pytest.approx(best, abs=2e-3), (p, seed[p], found[p])
+
+
+def test_a_middle_weight_is_not_paid_for_twice():
+    """SemiBold needs 40 more than its masters. Adding 40 to both Regular and Black is far more than it takes past the limit."""
+    need = bounds(0)
+    need[0, fit.WEIGHTS.index("SemiBold")] = 40
+    found, _ = fit.solve(np.zeros((1, 3)), need, need, bounds(10))
+    value = fit.statics_of(found)[0]
+    assert value[fit.WEIGHTS.index("SemiBold")] >= 40
+    assert found[0, 1] + found[0, 2] < 80 and found[0, 0] == 0
+
+
+def test_the_floor_and_the_body_gap_win_over_the_limit():
+    found, _ = fit.solve(np.zeros((2, 3)), np.array([[50.0] * NINE, [-90.0] * NINE]), np.array([[60.0] * NINE, [-80.0] * NINE]),
+                         np.full((2, NINE), 20.0), np.array([[-INF] * NINE, [33.0] * NINE]))
+    assert found.tolist() == [[60, 60, 60], [33, 33, 33]]
+
+
+def test_a_pair_over_its_limit_is_lowered_to_the_limit_and_no_further():
+    found, _ = fit.solve(np.full((1, 3), 200.0), bounds(-50), bounds(-40), bounds(70.5))
+    assert found.tolist() == [[70, 70, 70]]
+
+
+def test_a_limit_pulls_a_pair_to_its_stop_and_leaves_one_that_stands_past_it():
+    seed = np.array([[0.0] * 3, [-300.0] * 3, [-300.0] * 3])
+    floor = np.array([[-INF] * NINE, [-INF] * NINE, [-100.0] * NINE])
+    found, _ = fit.solve(seed, floor, floor + 10, np.full((3, NINE), -500.0), None, np.full((3, NINE), -120.0))
+    assert found.tolist() == [[-120] * 3, [-300] * 3, [-90] * 3]  # the last one is under its floor: the stop asks for nothing more
+
+
+def test_a_limit_that_jumps_pulls_a_master_no_further_than_the_next_weight():
+    """`h’` in the upright: at Thin the quote ends above the arch, so its white is measured to the ascender and the limit drops by 486 units.
+    The second pair changes evenly; the third shares a height at Regular only; the fourth jumps after Regular; the fifth
+    jumps down after Thin, which holds nothing, and before Black."""
+    none = np.inf
+    limit = np.array([[-522, -36, 15, 44, 61, 77, 95, 102, 103], [-80, -40, 0, 40, 70, 100, 130, 160, 190], [none, none, none, -90, none, none, none, none, none],
+                      [-637, -633, -628, -621, 171, 160, 144, 128, 112], [-200, -330, 0, 0, 0, 0, 0, 150, -80]], dtype=float)
+    held = fit.at_jumps(limit)
+    assert held[0].tolist() == [-36] + [-none] * 8
+    assert held[1].tolist() == [-none] * 9
+    assert held[2].tolist() == [-none] * 3 + [none] + [-none] * 5
+    assert held[3].tolist() == [-none] * 3 + [171] + [-none] * 5
+    assert held[4].tolist() == [-none] * 8 + [150]
+    floor = np.full((5, 9), -700.0)
+    found, _ = fit.solve(np.array([[-50, -53, -60]] + [[0, 0, 0]] * 4), floor, floor + 10, limit, None, held)
+    assert found[0].tolist() == [-50, -53, -60]
+    assert found[1].tolist() == [-80, 0, 0]
+    assert found[2].tolist() == [0, 0, 0]
+    assert found[3, 1:].tolist() == [0, 0] and found[3, 0] <= -621
+
+
+def test_a_pair_that_only_its_limit_moves_opens_at_no_master():
+    """Closing Regular would put ExtraBold under its floor unless Black opened. The limit does not ask for that."""
+    floor, limit = bounds(-400), bounds(INF)
+    floor[0, fit.WEIGHTS.index("ExtraBold")] = 50
+    limit[0, :4] = -100
+    found, _ = fit.solve(np.full((1, 3), 100.0), floor, floor, limit)
+    assert (found <= 100).all() and fit.statics_of(found)[0, fit.WEIGHTS.index("ExtraBold")] >= 50
+
+
+def test_no_master_opens_to_let_another_close():
+    """SemiBold is 5 short, and Thin and Regular are far over their limits. Closing Regular would take 70 of them away, but SemiBold would have
+    to be held up by Black. Black stays where it has to be for SemiBold alone."""
+    floor, limit = bounds(-400), bounds(INF)
+    at = fit.WEIGHTS.index("SemiBold")
+    floor[0, at], limit[0, :4] = 5, -200
+    found, _ = fit.solve(np.zeros((1, 3)), floor, floor, limit)
+    assert fit.statics_of(found)[0, at] >= 5
+    assert found[0, 2] <= np.ceil(5 / fit.shares("SemiBold")[2])
+    assert found[0, 1] >= -1 and found[0, 0] <= -200
+
+
+def test_a_floor_between_two_statics_is_held():
+    floor = np.full((1, len(fit.PLACES)), -400.0)
+    floor[0, fit.PLACES.index("650")] = 12
+    found, moved = fit.solve(np.zeros((1, 3)), floor, floor + 1.5, np.full(floor.shape, INF))
+    assert moved.all()
+    value = fit.statics_of(found, fit.PLACES)[0]
+    assert 13.5 <= value[fit.PLACES.index("650")] < 15
+    assert value[fit.PLACES.index("650")] == pytest.approx((value[fit.WEIGHTS.index("SemiBold")] + value[fit.WEIGHTS.index("Bold")]) / 2)
+
+
+def test_a_fraction_that_rounds_past_its_limit_is_moved():
+    found, moved = fit.solve(np.full((1, 3), 12.6), bounds(-40), bounds(-30), bounds(12.8))
+    assert moved.all() and (np.floor(fit.statics_of(found) + 0.5) <= 12.8).all()
+
+
+# --- encode
+
+
+NAMES = [f"a{i}" for i in range(7)] + ["x", "y"]
+GROUPS = {"public.kern1.a": ["a0", "a1", "a2", "a3"], "public.kern1.b": ["a4", "a5"], "public.kern2.a": ["a0", "a1", "a2"],
+          "public.kern2.c": ["a3", "a4", "a5", "a6"], "public.kern2.empty": []}
+
+
+def test_every_value_comes_back_from_the_entries():
+    rng = np.random.default_rng(5)
+    for odd in (0.0, 0.1, 0.5, 0.95):
+        values = np.zeros((3, len(NAMES), len(NAMES)))
+        for first in range(len(NAMES)):  # values by group, with a share of odd ones
+            for second in range(len(NAMES)):
+                values[:, first, second] = [(first // 4) * 10 - (second // 3) * 7, (second // 3) * 5, -(first // 4) * 3.25]
+        odd_ones = rng.random(values.shape[1:]) < odd
+        values[:, odd_ones] = rng.integers(-40, 40, (3, odd_ones.sum()))
+        encoded = fit.encode(values, GROUPS, NAMES)
+        assert len({tuple((a, b) for a, row in k.items() for b in row) for k in encoded}) == 1, "the masters differ in their keys"
+        for master, kerning in enumerate(encoded):
+            assert (fit.effective(kerning, GROUPS, NAMES) == values[master]).all(), (odd, master)
+
+
+def test_a_zero_in_a_kerned_group_pair_keeps_its_own_entry():
+    values = np.zeros((1, len(NAMES), len(NAMES)))
+    values[0][np.ix_([0, 1, 2, 3], [0, 1, 2])] = -30
+    values[0, 2, 1] = 0
+    kerning, = fit.encode(values, GROUPS, NAMES)
+    assert kerning == {"public.kern1.a": {"public.kern2.a": -30}, "a2": {"a1": 0}}
+
+
+def test_a_line_of_exceptions_is_one_entry():
+    values = np.zeros((1, len(NAMES), len(NAMES)))
+    values[0][np.ix_([0, 1, 2, 3], [3, 4, 5, 6])] = 12
+    values[0][1, 3:7] = 50
+    kerning, = fit.encode(values, GROUPS, NAMES)
+    assert kerning == {"public.kern1.a": {"public.kern2.c": 12}, "a1": {"public.kern2.c": 50}}
+
+
+def test_a_line_that_keeps_the_group_value_anywhere_gets_no_entry_of_its_own():
+    """Of the pairs of a line entry each is stored in the font, so only the three odd pairs may be."""
+    values = np.zeros((1, len(NAMES), len(NAMES)))
+    values[0][np.ix_([0, 1, 2, 3], [3, 4, 5, 6])] = 12
+    values[0][1, 3:6] = 50
+    values[0][7, 0:2] = 9  # and beside a glyph of no group, zero is what no entry gives
+    kerning, = fit.encode(values, GROUPS, NAMES)
+    assert kerning == {"public.kern1.a": {"public.kern2.c": 12}, "a1": {"a3": 50, "a4": 50, "a5": 50}, "x": {"a0": 9, "a1": 9}}
+    assert fit.glyph_pairs(kerning, GROUPS, NAMES) == 5
+
+
+def test_a_font_holds_the_pairs_of_a_line_entry_one_by_one():
+    kerning = {"public.kern1.a": {"public.kern2.a": 1, "a1": 2}, "a2": {"public.kern2.c": 3, "a4": 4}, "x": {"public.kern2.a": 1}}
+    assert fit.glyph_pairs(kerning, GROUPS, NAMES) == 4 + 4 + 3
+
+
+def test_the_entries_resolve_as_the_compiler_resolves_them():
+    kerning = {"public.kern1.a": {"public.kern2.a": 1, "a1": 2}, "a2": {"public.kern2.a": 3, "a2": 4}}
+    got = fit.effective(kerning, GROUPS, NAMES)
+    assert got[0, 0] == 1 and got[0, 1] == 2 and got[2, 1] == 3 and got[2, 2] == 4 and got[5, 0] == 0
+
+
+# --- the pairs out of scope
+
+
+def test_a_pair_out_of_scope_is_fitted_where_its_group_pair_is_kerned():
+    """`a2` before `a1` and both `a5` pairs are out of scope. `x` before `y` is too, but nothing near it is kerned; it shares the value of `a2 a1`."""
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.source, slant.names, slant.groups = NAMES, NAMES, GROUPS
+    count = len(NAMES)
+    slant.pairs, slant.columns = np.zeros((count, count), dtype=bool), np.zeros((count, count), dtype=bool)
+    slant.pairs[np.ix_(range(5), range(7))] = True
+    slant.pairs[2, 1] = False
+    slant.like = np.arange(count * count).reshape(count, count)
+    values = np.zeros((3, count, count))
+    values[0, 0, 0] = -30  # group a before group a
+    values[1, 4, 4] = 8  # group b before group c
+    slant.first, slant.second = np.nonzero(slant.pairs)
+    before = values.copy()
+    pairs = lambda: sorted(zip(*(x.tolist() for x in slant.followers(values))))
+    assert pairs() == [(2, 1), (5, 3), (5, 4), (5, 5), (5, 6)]
+    slant.like[7, 7] = slant.like[2, 1]
+    assert pairs() == [(2, 1), (5, 3), (5, 4), (5, 5), (5, 6), (7, 7)]
+    assert (values == before).all()
+
+
+def test_a_marked_pair_is_fitted_again_when_its_base_pair_came_later():
+    """Glyph 2 is glyph 0 with a mark. The pair 0, 1 came after the pair 2, 1 and moved; 3, 1 shares the value of 2, 1; 4, 1 leans on nothing."""
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.pairs = np.zeros((5, 5), dtype=bool)
+    slant.base = np.array([0, 1, 0, 3, 4])
+    slant.ruled = np.zeros((5, 5), dtype=bool)
+    slant.ruled[2, 1] = True
+    slant.like = np.arange(25).reshape(5, 5)
+    slant.like[3, 1] = slant.like[2, 1]
+    slant.first, slant.second = np.array([4, 2, 3, 0]), np.array([1, 1, 1, 1])
+    slant.before, values = np.zeros((3, 5, 5)), np.zeros((3, 5, 5))
+    assert slant.leaning(values, 3).tolist() == []
+    values[2, 0, 1] = 126
+    assert slant.leaning(values, 3).tolist() == [1, 2]
+
+
+def fitted(seed, limit, stop, limited="all"):
+    """The three values `Slant.fit_block` gives one plain pair with room to spare."""
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.like = np.arange(4).reshape(2, 2)
+    slant.limited = limited
+    slant.moved, slant.joined = np.zeros(1, dtype=bool), np.zeros((1, 17))
+    slant.first, slant.second = np.array([0]), np.array([1])
+    slant.bounds = lambda pairs: (np.full((1, 17), -700.0), np.full((1, 17), -690.0), np.array([limit + [np.inf] * 8], dtype=float))
+    slant.stop = lambda pairs: np.full((1, 9), float(stop))
+    values = np.zeros((3, 2, 2))
+    values[:, 0, 1] = seed
+    slant.fit_block(np.array([0]), values, False)
+    return values[:, 0, 1].tolist()
+
+
+def test_the_white_inside_a_mouth_is_not_space_between_two_glyphs():
+    """`c-` at Thin: 1,012 units from the dash to the back of the bowl and 225 to the lips, and a limit of 448. Then a dash 500 from the lips,
+    a pair with no mouth, and one the limit does not measure though it has a mouth."""
+    white, mouth = np.array([[1012.0], [1300.0], [600.0], [np.inf]]), np.array([[-225.0], [-500.0], [-np.inf], [-225.0]])
+    raw = 448 - white
+    raw[3] = np.inf
+    assert fit.limits_at_the_lips(raw, 448.0, mouth).tolist() == [[223.0], [-52.0], [-152.0], [np.inf]]
+
+
+def test_the_fit_measures_a_dash_before_a_mouth_from_the_lips():
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.data, slant.free, slant.share = [{"word": 896}] * 9, np.zeros((2, 2), dtype=bool), np.full((2, 2), 0.5)
+    cells = {"white": 1012.0, "mouth": -225.0}
+    slant.at = lambda what, pairs: np.full((1, 9 if what in cells else 17), cells.get(what, -900.0))
+    pairs = np.array([0]), np.array([1])
+    assert slant.bounds(pairs)[2].tolist() == [[223.0] * 9 + [np.inf] * 8]
+    assert slant.limits(pairs)[0].tolist() == [[448.0 - 1012] * 9]  # what K24 measures, for the list of pairs that stay over it
+
+
+def test_the_fit_holds_a_master_where_its_limit_jumps():
+    assert fitted([-50, -53, -60], [-522, -36, 15, 44, 61, 77, 95, 102, 103], -329) == [-50, -53, -60]
+    assert fitted([-50, -53, -60], [-522, -500, 15, 44, 61, 77, 95, 102, 103], -329)[0] == -329  # the next weight asks for it too
+
+
+def test_no_master_closes_far_past_its_own_limit_to_serve_another_weight():
+    """Only weights between the masters are far over their limits: a master gives them 50 units past its own limit, or past zero when it has
+    none, not all they ask. A second fit gives them no more."""
+    none = np.inf
+    assert fitted([0, 0, 0], [none, none, none, none, -200, -190, -180, -150, -100], -600) == [0, -50, -150]
+    assert fitted([0, 0, 0], [none, none, none, none, -200, -190, -180, none, none], -600) == [0, -50, -50]
+    assert fitted([0, -50, -150], [none, none, none, none, -200, -190, -180, -150, -100], -600) == [0, -50, -150]
+    assert fitted([-80, 0, 0], [none, -300, -280, none, none, none, none, none, none], -600) == [-80, -50, 0]  # Thin stands past it already
+
+
+def test_a_limit_on_opened_pairs_takes_back_only_what_kerning_opened():
+    """A pair that stands over its limit by the shapes of its letters (`F-`) is left as it is; one that kerning opened goes back to no
+    kerning at the most. A second fit changes nothing."""
+    def opened(seed, limit):
+        return fitted(seed, [limit] * 9, -600, "opened")
+
+    assert opened([-20, -20, -13.125], -330) == [-20, -20, -13.125]
+    assert opened([0, -20, -13.125], -330) == [0, -20, -13.125]
+    assert opened([0, 0, 179], -330) == [0, 0, 0]
+    assert opened([0, 0, 179], 40) == [0, 0, 40]
+    assert opened([-60, 30, 179], -330) == [-60, 0, 0]
+    assert opened([-60, 0, 0], -330) == [-60, 0, 0]
+
+
+class Boxes:
+    """Stands for the bodies of one static: glyph 1 is glyph 0 with a mark, drawn with a stem 10 units wider. Every advance is 400."""
+
+    names = ["h", "i", "n"]
+    ink = {"h": (50, 350), "i": (50, 360), "n": (40, 360)}
+    body = type("Metrics", (), {"hm": {n: (400, 0) for n in ink}})
+
+    def shape(self, name):
+        left, right = self.ink[name]
+        return name, left, [np.array([(0, 0), (right - left, 0), (right - left, 1000), (0, 1000), (0, 0)], dtype=float)]
+
+    def gap(self, first, second, kern):
+        return 400 - self.ink[first][1] + kern + self.ink[second][0]
+
+
+def test_a_body_drawn_unlike_its_base_keeps_the_gap_of_the_base_pair():
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.names, slant.italic, slant.exact, slant._apart = Boxes.names, False, 0, {}
+    slant.base = np.array([0, 0, 2])
+    slant.ruled = np.zeros((3, 3), dtype=bool)
+    slant.ruled[1, 2] = True
+    slant.advance = np.full((9, 3), 400.0)
+    # both stems are set by their left edges, so the marked one looks as far from the next letter as its base
+    slant.edges = slant.base_edges = np.array([[(50, 350), (50, 350), (40, 360)]] * 9, dtype=float)
+    slant.bodies = lambda w: Boxes()
+    values = np.zeros((3, 3, 3))
+    values[:, 0, 2] = -20
+    pairs = np.array([1]), np.array([2])
+    least = slant.least(pairs, values, values[:, pairs[0], pairs[1]].T, np.full((1, 9), np.inf))
+    gap = Boxes().gap("h", "n", -20)
+    assert all(gap - 1 - 1e-6 <= Boxes().gap("i", "n", k) <= gap + 1e-6 for k in least[0]), least

@@ -1,0 +1,569 @@
+"""Fit the kerning of the three masters of each slant to the rules of K3 and K24, in one pass.
+
+    venv/bin/python scripts/fit_kerning.py --out build/kerning-fit [--slant upright] [--jobs 3]
+
+It reads the kerning of `sources/` and the outlines of the built statics, so build first. Per slant it writes `OffentligSans-<master>.ufo/
+kerning.plist` for the three masters, `<slant>-left.tsv` (every pair that still breaks a rule at a static, with the reason),
+`<slant>-moved.tsv` (every pair whose kerning changed, the largest change first) and `<slant>-summary.json` to the output folder, never to
+`sources/`. The same input gives the same files, byte for byte; times and memory go to the terminal only.
+
+The rules, at all nine statics: the floor (aim: plus 10 at a master, plus 1.5 between masters), the body gap of a marked letter, and the
+word-space limit, which gives way to the other two. The floor holds in the variable font halfway between two statics as well: a dash can
+stand clear under a bar at both and touch it in between. `kerning_fit.py` holds the arithmetic.
+"""
+import argparse
+import collections
+import hashlib
+import inspect
+import json
+import multiprocessing
+import plistlib
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "scripts")]
+
+import conftest
+import kerning_fit as fit
+
+AIM = {True: 10.0, False: 1.5}  # past the floor: at a master, at a static between two masters
+# How far a limit may pull one glyph over or under the other: the most that the kerning fitted by hand has where one of the two is no letter,
+# in units at the three masters (`-T` 93 at Thin and 92 at Regular, `@Y` 175 at Black) and as a share of the narrower glyph (`Y‚` 0.33).
+# Beside the fraction slash it is the share alone (`⁄₄` 0.67). The white is measured over the heights two glyphs share, so without this stop a
+# limit puts the quote of `‰“` over the far ring.
+REACH, REACH_SHARE, SLASH_SHARE = (93.0, 92.0, 175.0), 1 / 3, 2 / 3
+# What the word-space limit moves: every pair over it, only the pairs that kerning opened, or none. Most pairs over it stand there by the
+# shapes of their glyphs (`F-`), and each moved pair costs about 4 bytes in a font and 0.7 in a web font.
+LIMITS = ("all", "opened", "none")
+BLOCK = 60_000  # pairs solved at a time, for the memory
+SLANTS = {"upright": False, "italic": True}
+PLACED = 1.0  # units a marked letter may sit nearer than its base: the rule allows 2, and two compiled values each round by up to a half
+
+
+def measure(job):
+    """The distances of one static, or of the variable font at one of `fit.BETWEEN`, kept in `work` under the content of the font and of this
+    code."""
+    fonts, weight, italic, work = job
+    conftest.BUILD = fonts
+    from body_gap import Body
+    from open_pairs import Font, has_no_ink_at_x_height, FACING
+    from test_ink_floor import font_floor, glyph_contours
+
+    between = weight in fit.BETWEEN
+    path = fonts / "variable" / f"OffentligSans{'-Italic' if italic else ''}[wght].ttf" if between else conftest.static_path(weight, italic)
+    code = "".join(inspect.getsource(x) for x in (measure, fit.Outlines, fit.reach, fit.clearance, fit.whites, fit.mouths, Font, Body)) + repr(AIM)
+    file = work / f"{path.stem}-{weight}-{hashlib.sha256(path.read_bytes() + code.encode()).hexdigest()[:16]}.npz"
+    if file.exists():
+        return str(file), 0.0
+    began = time.perf_counter()
+    if between:
+        from fontTools.varLib.instancer import instantiateVariableFont
+
+        path = file.with_suffix(f".{multiprocessing.current_process().pid}.ttf")
+        instantiateVariableFont(TTFont(fonts / "variable" / f"OffentligSans{'-Italic' if italic else ''}[wght].ttf"), {"wght": int(weight)}).save(path)
+        tt, (contours, _) = TTFont(path), glyph_contours.__wrapped__(path)
+        names = tt.getGlyphOrder()
+        outlines = fit.Outlines([contours[g] for g in range(len(names))], [tt["hmtx"][n][0] for n in names])
+        floor = font_floor(path)
+        path.unlink()
+        part = path.with_suffix(".npz")
+        np.savez(part, names=np.array(names), clear=fit.clearance(outlines, floor).astype(np.float32), aim=fit.clearance(outlines, floor + AIM[False]).astype(np.float32))
+        part.replace(file)
+        return str(file), time.perf_counter() - began
+    font, body = Font(path), Body(path)
+    names = font.tt.getGlyphOrder()
+    advance = [font.hm[n][0] for n in names]
+    outlines = fit.Outlines([font.contours[g] for g in range(len(names))], advance)
+    floor = font_floor(path)
+    spans = [font.shaper.spans(g) for g in range(len(names))]
+    high, low = np.array([s.hi for s in spans]), np.array([s.lo for s in spans])
+    white = fit.whites(high, low, advance)
+    # a quote or the underscore is measured only beside a glyph that faces most of its height
+    inked = np.isfinite(high)
+    for g in (g for g, n in enumerate(names) if has_no_ink_at_x_height(n)):
+        faced = (inked & inked[g]).sum(axis=1) >= FACING * max(inked[g].sum(), 1)
+        white[g, ~faced] = np.inf
+        white[~faced, g] = np.inf
+    # the facing edges of the body: leftmost and rightmost ink without marks; and those of the part of the base glyph that the body repeats,
+    # which is the stem alone for a typed form drawn without components (`ɨ̀` has no dot, and the dot of an italic `ɨ` leans past its stem)
+    edges, base_edges = np.full((len(names), 2), np.nan), np.full((len(names), 2), np.nan)
+    for g, n in enumerate(names):
+        base = body.contours(body.base(n)) if body.base(n) else []
+        if body.by_name(n) is not None:
+            base = [min(base, key=lambda c: c[:, 1].min())]
+        for out, contours in ((edges, body.contours(n)), (base_edges, base)):
+            if contours:
+                x = np.concatenate(contours)[:, 0]
+                out[g] = x.min(), x.max()
+    part = file.with_suffix(f".{multiprocessing.current_process().pid}.npz")
+    np.savez(part, names=np.array(names), advance=np.array(advance, dtype=float), floor=floor, word=font.word, white=white, edges=edges, base_edges=base_edges,
+             mouth=fit.mouths(high, low, advance).astype(np.float32), clear=fit.clearance(outlines, floor).astype(np.float32), aim=fit.clearance(outlines, floor + AIM[weight in fit.MASTERS]).astype(np.float32))
+    part.replace(file)
+    return str(file), time.perf_counter() - began
+
+
+def scope(names, italic):
+    """(pairs the tests measure, as a matrix over the glyphs; glyphs the floor holds beside a fraction slash)."""
+    import open_pairs
+    import test_ink_floor as floor_test
+
+    path = conftest.static_path("Regular", italic)
+    sh = open_pairs.shaper("Regular", italic)
+    index = {n: i for i, n in enumerate(names)}
+    texts = open_pairs.pair_texts("Regular", italic)
+    sets = {**open_pairs.PAIR_SETS, **{n: floor_test.features_of(n) for n in floor_test.PAIR_SETS + floor_test.FRACTION_SETS}}
+    pairs = np.zeros((len(names), len(names)), dtype=bool)
+    features_seen = set()
+    for features in sets.values():
+        key = tuple(sorted(features.items()))
+        if key in features_seen:
+            continue
+        features_seen.add(key)
+        table = open_pairs.table_of("Regular", italic, features, texts)
+        gids = np.array(table.gids)
+        pairs[np.ix_(gids, gids)] = True
+        # the first glyphs `calt` and `rclt` swap before another glyph: those with a raised or a helper form
+        swaps = [i for i, g in enumerate(table.gids) if any(names[g].split(".")[0] + s in index for s in (".case", ".tk01"))]
+        table.kerning(swaps, np.arange(len(table.texts)))
+        for (_, b), first in table.first_shaped.items():
+            pairs[first, table.gids[b]] = True
+    default = {sh.shape(t)[0][0] for t in texts}
+    small = {sh.shape(d, floor_test.features_of(n))[0][0] for d in "0123456789" for n in floor_test.SMALL_SETS}
+    for digit in small:  # `frac`: a column before a numerator, a denominator before a column
+        pairs[digit, list(default)] = pairs[list(default), digit] = True
+    for a, b in open_pairs.source_pairs(italic, index):
+        pairs[index[a], index[b]] = True
+    beside = small | {sh.shape(t)[0][0] for t in floor_test.typed_rows()}
+    beside |= {sh.shape(s, floor_test.features_of(n))[0][0] for s in floor_test.FRACTION_SIGNS for n in floor_test.SIGN_SETS}
+    return pairs, beside, path
+
+
+def kinds(names, italic):
+    """(share of a word space each pair may open, per pair; the glyphs that are a letter; the quotes) from the text of the glyphs."""
+    import body_gap
+    import open_pairs
+
+    font = open_pairs.Font(conftest.static_path("Regular", italic))
+    post = plistlib.loads((open_pairs.SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+    text = [open_pairs.text_of(n, font.rev, post) for n in names]
+    found = sorted({t for t in text if t})
+    number = {t: i for i, t in enumerate(found)}
+    real = np.array([[open_pairs.is_real_pair(a, b) for b in found] for a in found])
+    at = np.array([number[t] if t else -1 for t in text])
+    share = np.where(real[np.ix_(at, at)], open_pairs.REAL_LIMIT, open_pairs.ART_LIMIT)
+    share[at < 0, :] = share[:, at < 0] = np.inf  # a glyph with no text of its own has no limit
+    letter = np.array([bool(t) and open_pairs.is_letter(t) for t in text])
+    return share, letter, np.array([n.split(".")[0] in body_gap.QUOTE_GLYPHS for n in names])
+
+
+def ties(names, groups, italic):
+    """Per pair the number of the pair whose kerning it shares, itself where it shares none: what the tests hold to one value."""
+    from test_accent_pairs import OPENING_PUNCTUATION
+    from test_helper_left_kerning import HELPER
+    from test_spacing import TYPED_ON_THE_RIGHT, shaper
+    from test_tvwy_gaps import TYPED_I
+
+    index = {n: i for i, n in enumerate(names)}
+    count = len(names)
+    like = np.arange(count * count).reshape(count, count)
+    sh = shaper("Regular", italic)
+
+    def glyph(text, features):
+        shaped = sh.shape(text, features)
+        assert len(shaped) == 1, (text, features)
+        return shaped[0][0]
+
+    opening = {glyph(c, f) for c in OPENING_PUNCTUATION for f in ({}, {"case": True}, {"ss03": True})}
+    rows = np.array([g for g in range(count) if g not in opening])
+    capitals = np.array([index[m] for g in "TVY" for m in groups[f"public.kern1.{g}"] if m in index])
+    for features in ({}, {"ss03": True}):
+        for pairs, first in ((TYPED_ON_THE_RIGHT, rows), (TYPED_I.items(), capitals)):
+            for typed, letter in pairs:
+                like[first, glyph(typed, features)] = like[first, glyph(letter, features)]
+    few = [glyph(c, {}) for c in "AOTVYaoy."]
+    for text, right, left in (("Ĳ", "J", "I"), ("ĳ", "j", "i"), ("ŉ", "n", "’")):
+        like[glyph(text, {}), few] = like[glyph(right, {}), few]
+        like[few, glyph(text, {})] = like[few, glyph(left, {})]
+    for c in "TVYA":
+        like[glyph("ẞ", {}), glyph(c, {})] = like[glyph("B", {}), glyph(c, {})]
+    for c in "TVYAL":
+        like[glyph(c, {}), glyph("ẞ", {})] = like[glyph(c, {}), glyph("H", {})]
+    for n in names:  # a helper capital draws its capital and stands after the same letters
+        if HELPER.search(n):
+            like[:, index[n]] = like[:, index[HELPER.sub("", n)]]
+    return like
+
+
+def tabular(name):
+    """A glyph that keeps its place in a column of figures: the tabular forms and the figure dash."""
+    return "tf" in name.split(".")[1:] or name in ("figuredash", "uni2012")
+
+
+class Slant:
+    """The fit of the three masters of one slant."""
+
+    def __init__(self, italic, files, limit="all"):
+        self.italic, self.style = italic, "Italic" if italic else ""
+        self.data = [np.load(f) for f in files]
+        self.data, between = self.data[: len(fit.WEIGHTS)], self.data[len(fit.WEIGHTS) :]
+        self.names = [str(n) for n in self.data[0]["names"]]
+        assert all(list(d["names"]) == self.names for d in self.data + between), "the fonts differ in their glyphs"
+        self.pairs, beside, path = scope(self.names, italic)
+        self._matrices = [{k: d[k] for k in ("clear", "aim", "white", "mouth") if k in d} for d in self.data + between]
+        share, letter, quote = kinds(self.names, italic)
+        self.limited = limit
+        if limit == "none":
+            share = np.full_like(share, np.inf)
+        from body_gap import Body
+        from open_pairs import Kerning
+
+        self.kerning = [Kerning(m + self.style) for m in fit.MASTERS]
+        self.source = [self.kerning[0].source.get(n, n) for n in self.names]
+        self.groups = self.kerning[0].groups
+        assert all(k.groups == self.groups for k in self.kerning), "the masters differ in their groups"
+        self.before = np.array([fit.effective(k.kern, k.groups, self.source) for k in self.kerning])
+        # tabular figures keep their columns: no kerning between two of them
+        tab = np.array([tabular(n) for n in self.names])
+        self.columns = tab[:, None] & tab[None, :]
+        self.column = tab[:, None] ^ tab[None, :]
+        body = Body(path)
+        index = {n: i for i, n in enumerate(self.names)}
+        self.base = np.array([index[body.base(n)] if body.marked(n) and body.base(n) else i for i, n in enumerate(self.names)])
+        self.marked = self.base != np.arange(len(self.names))
+        side = letter | quote
+        self.ruled = (self.marked[:, None] | self.marked[None, :]) & side[:, None] & side[None, :] & (letter[:, None] | letter[None, :])
+        slash = np.array([n.split(".")[0] == "fraction" for n in self.names])
+        held = np.isin(np.arange(len(self.names)), list(beside))
+        self.slash = slash[:, None] | slash[None, :]
+        # the facing edges: of the body, and of the ink where a glyph is a mark alone
+        self.edges = np.stack([d["edges"] for d in self.data])
+        self.base_edges = np.stack([d["base_edges"] for d in self.data])
+        self.advance = np.stack([d["advance"] for d in self.data])
+        for w, weight in enumerate(fit.WEIGHTS):
+            glyf = TTFont(conftest.static_path(weight, italic))["glyf"]
+            for g in np.nonzero(np.isnan(self.edges[w, :, 0]))[0]:
+                if glyf[self.names[g]].numberOfContours:
+                    self.edges[w, g] = glyf[self.names[g]].xMin, glyf[self.names[g]].xMax
+        self.free = (slash[:, None] & ~held[None, :]) | (~held[:, None] & slash[None, :])  # E3: no floor beside the slash
+        self.like = ties(self.source, self.groups, italic)
+        # A default letter beside a round-dot form is never set, and the sources may give the two values: no test holds such a pair.
+        own = np.arange(self.pairs.size).reshape(self.pairs.shape)
+        apart = (self.before != self.before.reshape(3, -1)[:, self.like]).any(axis=0)
+        self.untied = int((apart & self.pairs).sum())
+        self.like = np.where(apart, own, self.like)
+        self.like = self.like.ravel()[self.like]
+        shared = np.zeros(self.pairs.size, dtype=bool)
+        shared[self.like[self.pairs]] = True
+        self.pairs = shared[self.like]  # all the pairs of one value, or none
+        self.first, self.second = np.nonzero(self.pairs & ~self.columns)
+        self.share = share
+        self._bodies, self._apart = {}, {}
+
+    def at(self, what, pairs):
+        """(pairs, 9) of one measured matrix, or (pairs, 17) of the two taken between the statics too."""
+        a, b = pairs
+        return np.stack([d[what][a, b] for d in self._matrices if what in d], axis=1).astype(float)
+
+    @staticmethod
+    def all_places(bound, fill):
+        """A bound at the nine statics, widened to the weights between them, where it does not hold."""
+        return np.pad(bound, ((0, 0), (0, len(fit.BETWEEN))), constant_values=fill)
+
+    def bounds(self, pairs):
+        """(floor, aim, limit) of the pairs at all the places, as kerning. The limit counts no white inside a mouth; `limits` gives the one of
+        K24, which does."""
+        a, b = pairs
+        clear, aim = self.at("clear", pairs), self.at("aim", pairs)
+        clear[self.free[a, b]] = aim[self.free[a, b]] = -np.inf
+        limit, allowed = self.limits(pairs)
+        return clear, aim, self.all_places(fit.limits_at_the_lips(limit, allowed, self.at("mouth", pairs)), np.inf)
+
+    def limits(self, pairs):
+        """(the limit of K24 at the nine statics, as kerning; the white it allows)."""
+        share = self.share[pairs][:, None]
+        allowed = share * np.array([float(d["word"]) for d in self.data])
+        with np.errstate(invalid="ignore"):
+            limit = allowed - self.at("white", pairs)
+        limit[~np.isfinite(limit) | np.isinf(share[:, 0])[:, None]] = np.inf
+        return limit, allowed
+
+    def stop(self, pairs):
+        """The kerning under which no limit pulls the pairs, at the nine weights: a tabular glyph is not pulled out of its column and no glyph
+        far over another."""
+        a, b = pairs
+        edge, width = self.edges, self.edges[:, :, 1] - self.edges[:, :, 0]
+        small = np.minimum(width[:, a], width[:, b])
+        reach = np.minimum(REACH_SHARE * small, fit.statics_of(np.array([REACH])).T)
+        most = edge[:, a, 1] - edge[:, b, 0] - self.advance[:, a] - np.where(self.slash[a, b], SLASH_SHARE * small, reach)
+        most = np.where(np.isnan(most), -np.inf, most)  # a space has no edge
+        return np.where(self.column[a, b], np.maximum(most, 0.0), most).T
+
+    def bodies(self, w):
+        if w not in self._bodies:
+            from body_gap import Bodies, Body
+
+            self._bodies[w] = Bodies(Body(conftest.static_path(fit.WEIGHTS[w], self.italic)))
+        return self._bodies[w]
+
+    def redrawn(self, w, g):
+        """Whether the body of a glyph is drawn otherwise than its base glyph: the typed forms of `ɨ`, which have no dot."""
+        shape = self.bodies(w).shape
+        return shape(self.names[g])[0] != shape(self.names[self.base[g]])[0]
+
+    def apart(self, w, first, second, gap):
+        """The smallest kerning that keeps two bodies `gap` apart. Letters that share their bodies share the answer."""
+        bodies = self.bodies(w)
+        (a, left_a, one), (b, left_b, two) = bodies.shape(self.names[first]), bodies.shape(self.names[second])
+        if (w, a, b, gap) not in self._apart:
+            self._apart[w, a, b, gap] = fit.clearance(fit.Outlines([one, two], [0, 0]), gap)[0, 1]
+        return self._apart[w, a, b, gap] + left_a - left_b - bodies.body.hm[self.names[first]][0]
+
+    def least(self, pairs, values, seed, limit):
+        """The smallest kerning of the marked pairs that the body gap of their base pairs allows, at the nine weights: the one that sets the
+        bodies as the base pair has them, and the exact one where that asks for more than the pair has or leaves it over its limit, or where
+        a body is not drawn like its base."""
+        from body_gap import TOLERANCE, marked_pair_data
+
+        a, b = pairs
+        ba, bb = self.base[a], self.base[b]
+        base = fit.statics_of(values[:, ba, bb].T)
+        edge, drawn, advance = self.edges, self.base_edges, self.advance
+        shift = (advance[:, ba] + drawn[:, b, 0] - drawn[:, a, 1]) - (advance[:, a] + edge[:, b, 0] - edge[:, a, 1])
+        out = np.where(self.ruled[a, b][:, None], base + shift.T - PLACED, -np.inf)
+        own = marked_pair_data()
+        now = fit.statics_of(seed)
+        redrawn = np.zeros(out.shape, dtype=bool)
+        for side, marked in ((a, self.ruled.any(axis=1)), (b, self.ruled.any(axis=0))):
+            glyphs, at = np.unique(side, return_inverse=True)
+            redrawn |= np.array([[marked[g] and self.redrawn(w, g) for w in range(9)] for g in glyphs], dtype=bool).reshape(-1, 9)[at]
+        exact = redrawn | (now > limit + fit.EPS) & (out > limit + fit.EPS)
+        for p in np.nonzero(self.ruled[a, b])[0]:
+            first, second = self.names[a[p]], self.names[b[p]]
+            before = own.get((self.italic, first, second))
+            if before is None and not exact[p].any() and (now[p] >= out[p] - fit.EPS).all():
+                continue
+            # Nearer than its base placement: the rule is on the gap, which is wider than the step where the nearest ink is diagonal, and a
+            # pair of the data file keeps the smaller of two gaps.
+            for w in range(9):
+                if before is None and not exact[p, w] and now[p, w] >= out[p, w] - fit.EPS:
+                    continue
+                bodies = self.bodies(w)
+                need = bodies.gap(self.names[ba[p]], self.names[bb[p]], round(base[p, w]))
+                if before is not None:
+                    need = min(need, before[w])
+                self.exact += 1
+                if not exact[p, w] and bodies.gap(first, second, np.floor(now[p, w])) >= need - TOLERANCE:
+                    out[p, w] = min(out[p, w], now[p, w])
+                elif exact[p, w] or before is not None:
+                    found = self.apart(w, a[p], b[p], need - TOLERANCE + PLACED)
+                    out[p, w] = found if redrawn[p, w] else min(out[p, w], found)
+        return out
+
+    def run(self):
+        values = self.before.copy()
+        self.exact = 0
+        count = len(self.first)
+        self.moved = np.zeros(count, dtype=bool)
+        self.lower = np.full((count, len(fit.WEIGHTS)), -np.inf, dtype=np.float32)
+        self.joined = np.full((count, len(fit.PLACES)), -np.inf, dtype=np.float32)
+        self.fit(np.arange(count), values)
+        first, second = self.followers(values)
+        self.followed = len(first)
+        self.pairs[first, second] = True
+        self.first, self.second = np.concatenate([self.first, first]), np.concatenate([self.second, second])
+        self.moved = np.concatenate([self.moved, np.zeros(len(first), dtype=bool)])
+        self.lower, self.joined = (np.concatenate([x, np.full((len(first), x.shape[1]), -np.inf, dtype=np.float32)]) for x in (self.lower, self.joined))
+        self.fit(np.arange(count, len(self.first)), values)
+        late = self.leaning(values, count)
+        values[:, self.first[late], self.second[late]] = self.before[:, self.first[late], self.second[late]]
+        self.fit(late, values)
+        self.values = values
+        return values
+
+    def followers(self, values):
+        """The pairs out of scope that share a group pair with a kerned one. No one text the scope is taken from sets them (`ffn`, a square dot
+        on one letter only), but once their group pair is kerned they need a value of their own, so they hold the rules too."""
+        sides = []
+        for prefix in ("public.kern1.", "public.kern2."):
+            side = {m: g for g, ms in self.groups.items() if g.startswith(prefix) for m in ms}
+            sides.append(np.unique([side.get(n, n) for n in self.source], return_inverse=True)[1])
+        kerned = np.zeros(self.pairs.shape, dtype=bool)
+        a, b = self.first, self.second
+        nonzero = (values[:, a, b] != 0).any(axis=0)
+        kerned[sides[0][a[nonzero]], sides[1][b[nonzero]]] = True
+        reached = ~self.pairs & ~self.columns & kerned[np.ix_(sides[0], sides[1])]
+        shared = np.zeros(self.pairs.size, dtype=bool)
+        shared[self.like[reached]] = True
+        return np.nonzero(shared[self.like] & ~self.pairs & ~self.columns)  # all the pairs of one value, or none
+
+    def fit(self, pairs, values):
+        marked = self.marked[self.first[pairs]] | self.marked[self.second[pairs]]
+        for part in (pairs[~marked], pairs[marked]):  # the bases first: a marked pair leans on its base pair
+            if not len(part):
+                continue
+            # one solution for the pairs that share a value, inside the bounds of all of them
+            share = self.like[self.first[part], self.second[part]]
+            part = part[np.argsort(share, kind="stable")]
+            share = np.sort(share)
+            starts = np.nonzero(np.diff(share, prepend=-1))[0]
+            cuts = starts[np.searchsorted(starts, np.arange(0, len(part), BLOCK))[: -(-len(part) // BLOCK)].clip(max=len(starts) - 1)]
+            for block in np.split(part, np.unique(cuts)[1:]):
+                self.fit_block(block, values, self.marked[self.first[block[0]]] or self.marked[self.second[block[0]]])
+
+    def leaning(self, values, count):
+        """The first `count` pairs whose base pair came later and moved, with every pair that shares a value with one: they are fitted again."""
+        base = self.base[self.first], self.base[self.second]
+        rose = np.zeros(self.pairs.shape, dtype=bool)
+        rose[self.first[count:], self.second[count:]] = (values != self.before)[:, self.first[count:], self.second[count:]].any(axis=0)
+        leans = self.ruled[self.first, self.second] & rose[base]
+        shared = np.zeros(self.pairs.size, dtype=bool)
+        shared[self.like[self.first[leans], self.second[leans]]] = True
+        return np.nonzero(shared[self.like[self.first, self.second]][:count])[0]
+
+    def fit_block(self, part, values, marked):
+        pairs = self.first[part], self.second[part]
+        clear, aim, limit = self.bounds(pairs)
+        seed = values[:, pairs[0], pairs[1]].T
+        stop = self.stop(pairs)
+        if self.limited == "opened":
+            limit[(seed <= 0).all(axis=1)] = np.inf
+            stop = np.maximum(stop, 0.0)
+        own = limit[:, : len(fit.WEIGHTS)]
+        stop = np.maximum.reduce([stop, fit.at_jumps(own), fit.past_limits(own)])
+        stop = self.all_places(np.where([w in fit.MASTERS for w in fit.WEIGHTS], stop, -np.inf), -np.inf)  # the statics between follow the masters
+        least = None
+        if marked:
+            least = self.least(pairs, values, seed, limit[:, : len(fit.WEIGHTS)])
+            self.lower[part] = least
+            least = self.all_places(least, -np.inf)
+        share = self.like[pairs]
+        start = np.nonzero(np.diff(share, prepend=-1))[0]
+        number = np.cumsum(np.diff(share, prepend=-1) != 0) - 1
+        join = lambda how, bound: None if bound is None else how.reduceat(bound, start, axis=0)
+        least, aim, stop = join(np.maximum, least), join(np.maximum, aim), join(np.maximum, stop)
+        found, moved = fit.solve(join(np.maximum, seed), join(np.maximum, clear), aim, join(np.minimum, limit), least, stop)
+        values[:, pairs[0], pairs[1]] = found[number].T
+        self.moved[part] = moved[number]
+        self.joined[part] = (aim if least is None else np.maximum(aim, least))[number]
+
+    def left(self):
+        """[(static, rule, reason, first, second, by how much)] of every pair that breaks a rule at a static after the fit. A floor under its
+        pair is an error of the fit unless the pair is tabular, so it is listed as such."""
+        rows = []
+        first, second = np.nonzero(self.pairs)
+        for start in range(0, len(first), 200_000):
+            a, b = first[start : start + 200_000], second[start : start + 200_000]
+            clear, aim, limit = self.bounds((a, b))
+            value = np.floor(fit.statics_of(self.values[:, a, b].T, fit.PLACES) + 0.5)  # as compiled
+            stop, jumps = self.stop((a, b)), fit.at_jumps(limit[:, : len(fit.WEIGHTS)])
+            columns = self.columns[a, b]
+            for p, w in zip(*np.nonzero(value < clear - fit.EPS)):
+                rows.append((fit.PLACES[w], "floor", "tabular" if columns[p] else "not placed", a[p], b[p], clear[p, w] - value[p, w]))
+            full = self.all_places(self.limits((a, b))[0], np.inf)
+            over = value > full + fit.EPS
+            if over.any():
+                where = np.full(self.pairs.shape, -1, dtype=np.int32)
+                where[self.first, self.second] = np.arange(len(self.first))
+                at = where[a, b]
+                least, joined = (np.where((at >= 0)[:, None], bound[at], -np.inf) for bound in (self.lower, self.joined))
+                for p, w in zip(*np.nonzero(over)):
+                    if columns[p]:
+                        reason = "tabular"
+                    elif aim[p, w] > full[p, w] - 1:
+                        reason = "held by the floor"
+                    elif least[p, w] > full[p, w] - 1:
+                        reason = "held by the body gap"
+                    elif value[p, w] <= limit[p, w] + fit.EPS:
+                        reason = "the white is inside a mouth"
+                    elif self.limited == "opened" and value[p, w] <= 0:
+                        reason = "not opened by kerning"
+                    elif joined[p, w] > limit[p, w] - 1:
+                        reason = "held by a pair of the same value"
+                    elif stop[p, w] > limit[p, w] - 1:
+                        reason = "tabular on one side" if self.column[a[p], b[p]] else "held by the reach over the other glyph"
+                    elif jumps[p, w] > limit[p, w] - 1:
+                        reason = "held where the limit jumps"
+                    else:  # nothing holds it here, and the solution is the best of all, so the bounds of the other weights do
+                        reason = "held at another weight"
+                    rows.append((fit.WEIGHTS[w], "limit", reason, a[p], b[p], value[p, w] - full[p, w]))
+        return rows
+
+
+def write(slant, out, name):
+    """Write the results of one slant; returns its summary."""
+    began = time.perf_counter()
+    encoded = fit.encode(slant.values, slant.groups, slant.source)
+    for m, (master, kerning) in enumerate(zip(fit.MASTERS, encoded)):
+        assert (fit.effective(kerning, slant.groups, slant.source) == slant.values[m]).all(), f"{master}: an entry was lost in the plist"
+        folder = out / f"OffentligSans-{master}{slant.style}.ufo"
+        folder.mkdir(parents=True, exist_ok=True)
+        from fontTools.misc import plistlib as plist
+
+        (folder / "kerning.plist").write_bytes(plist.dumps(kerning))
+    rows = slant.left()
+    counts = collections.Counter((rule, reason) for _, rule, reason, *_ in rows)
+    with open(out / f"{name}-left.tsv", "w", encoding="utf-8") as f:
+        f.write("static\trule\treason\tfirst\tsecond\tunits\n")
+        order = {w: i for i, w in enumerate(fit.PLACES)}
+        for w, rule, reason, a, b, units in sorted(rows, key=lambda r: (order[r[0]], r[1], r[2], -round(float(r[5]), 1), r[3], r[4])):
+            f.write(f"{w}{slant.style}\t{rule}\t{reason}\t{slant.names[a]}\t{slant.names[b]}\t{units:.1f}\n")
+    change = slant.values - slant.before
+    size = np.abs(change).max(axis=0)
+    a, b = np.nonzero(size)
+    order = np.lexsort((b, a, -size[a, b]))
+    with open(out / f"{name}-moved.tsv", "w", encoding="utf-8") as f:
+        f.write("first\tsecond\t" + "\t".join(f"{m} before\t{m} after" for m in fit.MASTERS) + "\n")
+        for p in order:
+            cells = "\t".join(f"{slant.before[m, a[p], b[p]]:g}\t{slant.values[m, a[p], b[p]]:g}" for m in range(3))
+            f.write(f"{slant.names[a[p]]}\t{slant.names[b[p]]}\t{cells}\n")
+    entries = {m: sum(map(len, k.values())) for m, k in zip(fit.MASTERS, encoded)}
+    summary = {
+        "pairs in scope": int(slant.pairs.sum()), "tabular pairs, never kerned": int((slant.pairs & slant.columns).sum()),
+        "pairs out of scope in a kerned group pair": slant.followed, "pairs that share a value": int((slant.pairs & (slant.like != np.arange(slant.pairs.size).reshape(slant.pairs.shape))).sum()),
+        "pairs of a tie the sources do not hold": slant.untied, "pairs that broke a rule": int(slant.moved.sum()), "pairs moved": int(len(a)), "entries per master": entries["Regular"],
+        "entries before": {m: sum(map(len, k.kern.values())) for m, k in zip(fit.MASTERS, slant.kerning)},
+        "glyph pairs in a font": fit.glyph_pairs(encoded[1], slant.groups, slant.source),
+        "glyph pairs before": fit.glyph_pairs(slant.kerning[1].kern, slant.groups, slant.source),
+        "largest change": {m: float(np.abs(change[i]).max()) for i, m in enumerate(fit.MASTERS)},
+        "left": {f"{rule}, {reason}": n for (rule, reason), n in sorted(counts.items())},
+        "left per static": {f"{w}{slant.style}": dict(sorted(collections.Counter(f"{r[1]}, {r[2]}" for r in rows if r[0] == w).items())) for w in fit.PLACES},
+    }
+    (out / f"{name}-summary.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8")
+    return summary, time.perf_counter() - began
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--fonts", type=Path, default=conftest.BUILD, help="the built fonts (default: fonts/OffentligSans)")
+    parser.add_argument("--slant", choices=SLANTS, action="append")
+    parser.add_argument("--limit", choices=LIMITS, default="all", help="what the word-space limit moves: every pair over it (default), only the pairs that kerning opened, or none")
+    parser.add_argument("--jobs", type=int, default=3)
+    args = parser.parse_args()
+    conftest.BUILD = args.fonts.resolve()
+    work = args.out / "measured"
+    work.mkdir(parents=True, exist_ok=True)
+    for name in args.slant or SLANTS:
+        began = time.perf_counter()
+        jobs = [(conftest.BUILD, w, SLANTS[name], work) for w in fit.PLACES]
+        with multiprocessing.get_context("spawn").Pool(min(args.jobs, len(jobs))) as pool:
+            measured = pool.map(measure, jobs, chunksize=1)
+        print(f"{name}: measured 9 statics and 8 weights between them in {time.perf_counter() - began:.0f} s (each {min(t for _, t in measured):.0f} to {max(t for _, t in measured):.0f} s)", flush=True)
+        step = time.perf_counter()
+        slant = Slant(SLANTS[name], [f for f, _ in measured], args.limit)
+        print(f"{name}: scope of {slant.pairs.sum():,} pairs in {time.perf_counter() - step:.0f} s", flush=True)
+        step = time.perf_counter()
+        slant.run()
+        print(f"{name}: solved in {time.perf_counter() - step:.0f} s, {slant.exact:,} body gaps taken", flush=True)
+        summary, wrote = write(slant, args.out, name)
+        print(f"{name}: written in {wrote:.0f} s; whole slant {time.perf_counter() - began:.0f} s", flush=True)
+        print(json.dumps({k: v for k, v in summary.items() if k != "left per static"}, indent=1), flush=True)
+
+
+if __name__ == "__main__":
+    main()
