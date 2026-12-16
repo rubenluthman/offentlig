@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Raised the caron over lowercase letters in the Thin, ExtraLight and Light styles and their italics by up to 25 units, so that `T` closes up to `ř ǐ`; capitals keep their caron height, a typed caron after a capital now takes the capital form, and the kerning of the Thin styles opens some pairs by a few units to keep the new height clear of its neighbors.
 - Added ligatures that join the crossbars of `ff ft tt tf` and their three-letter chains, in `liga`; the letters keep their spacing, exactly at the six master styles and within 2 units of 2000 per joined pair at the weights between them.
 - Changed the yen sign `¥` with `tnum` (`yen.tf`) in Black, ExtraBold and their italics to be narrower at the tips of its arms, so that two of them side by side no longer touch (`¥¥` measured 0 at Black) and `₣¥` clears the minimum gap; the other weights change by at most their interpolation, and the width stays 1400.
 - Changed `frac` to make a fraction slash only between two figures and to raise or lower only the figures beside it, so `1984` and `and/or` stay as typed; a mark typed on `f` now stays on `f` instead of moving under the `i` of the `fi` ligature; and typed accents are now placed in text that starts with a Greek letter such as `Ω`.
