@@ -47,4 +47,4 @@
 ### Offentlig Serif
 <!-- vale HouseStyle.Headings = YES -->
 
-- A Black master of our own, extending the weight axis from 700 to 900 to match Offentlig Sans. Prior work: searched 2026-12-10, none found; no tool extends a weight axis from the sources, and Source Serif (OFL-1.1) is an unread reference for a Black serif.
+- A Black master of our own, extending the weight axis from 700 to 900 to match Offentlig Sans. Prior work: searched 2026-12-10, none found; no tool extends a weight axis from the sources, and Source Serif (OFL-1.1) is an unread reference for a Black serif. Rechecked 2026-12-16 with `find-existing --github` (log cd7416): none found.
