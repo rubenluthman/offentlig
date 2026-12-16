@@ -19,8 +19,8 @@ make qa        # Fontspector universal and OpenType profiles, expected 0 FAIL
 make proof     # tester page (docs/proof/allemansratten.txt) and Diffenator2 proof pages in build/proof
 make specimen  # docs/specimen.png and specimen-dark.png from the built TTFs and the Allemansrätten text
 make social-preview  # build/social-preview.png, 1280 x 640, uploaded by hand under Settings > General > Social preview
-make diff-public-sans  # Diffenator2 comparison with Public Sans at e40fcf567 (cloned into build/public-sans-reference), in build/diff-public-sans (skipped, keeping the old report, when that folder exists: move it aside first)
-make diff-main  # Diffenator2 comparison with origin/main (a plain copy of its files built in build/main-reference, rebuilt when origin/main moves), in build/diff-main
+make diff-public-sans  # Diffenator2 comparison with Public Sans at e40fcf567 (cloned into build/public-sans-reference), in build/diff-public-sans
+make diff-main  # Diffenator2 comparison with origin/main (a plain copy of its files built in build/main-reference, rebuilt when origin/main moves), in build/diff-main. Both comparisons delete their own output folder first, because Diffenator2 keeps an old report when the folder exists
 make install   # copies the OTF files to ~/Library/Fonts
 make clean     # deletes fonts/ and build/
 make verify    # tests, links, house style, conflict markers, paths and secrets
@@ -28,7 +28,7 @@ make verify    # tests, links, house style, conflict markers, paths and secrets
 
 `make test` and `make verify` use `--dist worksteal`: a worker that runs out of tests takes queued ones from another, so no worker is left running the longest tests alone. Each worker keeps the outline rows of every font it measures as two arrays per glyph on the 4-unit grid (`Shaper.spans` in `tests/test_spacing.py`), about 15 MB per font; as Python dicts they took about 90 MB per font and made a full run swap. Measured as peak process footprint (`footprint -p`, which counts compressed and swapped memory, unlike resident size), the four workers of a full run peak between 0.55 and 0.85 GB each, about 2.8 GB together, so run one full test run at a time. The default is four workers; a fifth would add memory for little time, as the suite is CPU-bound at about four cores. CI uses `PYTEST_JOBS=auto`.
 
-A green `make test` writes `build/test-stamp`, a hash of the sources, tests, requirements, Makefile, `ARCHITECTURE.md`, `CHANGELOG.md`, the proof text and the built fonts (`scripts/test_stamp.py`). `make verify` skips pytest when the stamp matches the tree exactly and says so; any change reruns the tests, and CI (`CI` set) always runs them.
+A green `make test` writes `build/test-stamp`, a hash of the sources, tests, requirements, Makefile, `scripts/sources_stamp.py`, `ARCHITECTURE.md`, `CHANGELOG.md`, the proof text and the built fonts (`scripts/test_stamp.py`). `make verify` skips pytest when the stamp matches the tree exactly and says so; any change reruns the tests, and CI (`CI` set) always runs them.
 
 Each heavy step (`build`, `test`, `qa`, `proof`, `diff-public-sans`, `diff-main`, and the test step of `verify`) runs one at a time: when a `heavy-run` command is installed it queues on a shared lock, and where it is not (CI) it runs directly.
 
@@ -52,7 +52,7 @@ This project follows a shared house style for wording, punctuation, and headings
 
 - Work on a branch and open a pull request into `main`.
 - Use Conventional Commits.
-- Run `make verify` before committing. It stops before the tests when `fonts/` is missing or was not built from the current `sources/`, because the tests read the built fonts. `make build` stores a hash of the content of `sources/` in `build/sources-stamp` and verify compares it, so file times play no part (`scripts/sources_stamp.py`). It runs the house style check (through the shared commit checks) with `vale` ([install](https://vale.sh/docs/install)), and skips it with a notice when `vale` is missing, because CI runs it too. The rules are described under [House style](#house-style).
+- Run `make verify` before committing. It stops before the tests when `fonts/` is missing or was not built from the current `sources/`, because the tests read the built fonts. `make build` stores a hash of the content of `sources/` in `build/sources-stamp` and verify compares it, so file times play no part (`scripts/sources_stamp.py`). A build that stops midway leaves `sources/instance_ufos/`, `sources/build.ninja` and `sources/.ninja_log`; verify fails while any of them exists, and the next `make build` deletes them first, so it never makes fonts from old intermediates. It runs the house style check (through the shared commit checks) with `vale` ([install](https://vale.sh/docs/install)), and skips it with a notice when `vale` is missing, because CI runs it too. The rules are described under [House style](#house-style).
 
 ## Releases
 

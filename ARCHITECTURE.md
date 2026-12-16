@@ -23,7 +23,7 @@ scripts/commit-checks              loader for the shared commit-checks package: 
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
 scripts/proof_page.py              tester page from docs/proof/allemansratten.txt (make proof)
 scripts/specimen.py                docs/specimen.png, docs/specimen-dark.png and the social preview (make specimen, make social-preview)
-scripts/sources_stamp.py           hash of the content of sources/ that `make build` stores in build/sources-stamp and verify compares
+scripts/sources_stamp.py           hash of the content of sources/ that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
 scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile, then the FAIL checks (make qa)
 .github/workflows/ci.yaml          CI: build, test, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
