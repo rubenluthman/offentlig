@@ -18,10 +18,10 @@ Each table has the same columns:
 
 | ID | Decision | Where | Source | Basis | S/M |
 | --- | --- | --- | --- | --- | --- |
-| P1 | UFO and designspace files are the only sources. Solves: the upstream `.glyphs` files need a proprietary editor and diff poorly. | ADR-0001, `AGENTS.md` | Offentlig | 2026-11-06. Plain text, clean diffs, and every editor and fontmake read it. | Yes |
-| P2 | Regular is a true master, no longer interpolated from Thin and Black (Sans design coordinate 375; Serif and Mono use 400). Solves: Regular can be corrected on its own. | ADR-0001 | Offentlig | ADR-0001 (2026-11-06); Plex Mono's sources have Thin, Regular and Bold masters; Noto Serif's have Light, Regular and Bold. | Yes |
-| P3 | Built fonts are not committed; they ship only with releases. | ADR-0002, `AGENTS.md` | Offentlig | 2026-11-06. | Yes |
-| P4 | No Reserved Font Name for Offentlig. | ADR-0003 | Offentlig | 2026-11-09. The OFL allows either. Plex Mono carries IBM's "Plex" reservation, which stays; Noto Serif has none. | Weigh |
+| P1 | UFO and designspace files are the only sources. Solves: the upstream `.glyphs` files need a proprietary editor and diff poorly. | D-001, `AGENTS.md` | Offentlig | 2026-11-06. Plain text, clean diffs, and every editor and fontmake read it. | Yes |
+| P2 | Regular is a true master, no longer interpolated from Thin and Black (Sans design coordinate 375; Serif and Mono use 400). Solves: Regular can be corrected on its own. | D-001 | Offentlig | D-001 (2026-11-06); Plex Mono's sources have Thin, Regular and Bold masters; Noto Serif's have Light, Regular and Bold. | Yes |
+| P3 | Built fonts are not committed; they ship only with releases. | D-002, `AGENTS.md` | Offentlig | 2026-11-06. | Yes |
+| P4 | No Reserved Font Name for Offentlig. | D-003 | Offentlig | 2026-11-09. The OFL allows either. Plex Mono carries IBM's "Plex" reservation, which stays; Noto Serif has none. | Weigh |
 | P5 | One repository and one SemVer version for all families. | `ARCHITECTURE.md` intro, `AGENTS.md` | Offentlig | 2026-11-06. | Yes |
 | P6 | Remote CI on `ubuntu-latest` is the clean-build gate, and Fontspector must report no FAIL. | `.github/workflows/ci.yaml`, `AGENTS.md` | Offentlig | Fontspector universal and OpenType profiles, from #1 (2026-11-06). | Yes |
 | P7 | The upstream font is the starting point, not a standard to keep (Sans: Public Sans; Serif: Noto Serif; Mono: IBM Plex Mono). A change needs a reason shown in before-and-after renders: a fix, a measured problem, or a choice for Offentlig's own character, such as the round dots (D1). Every change is still compared with the starting point, so nothing gets worse by accident. | `AGENTS.md` | Offentlig | From #26 (2026-11-12); confirmed in 0.4.0. Reworded 2026-11-24: a change of character is a reason in itself and needs no measured problem. | Yes |

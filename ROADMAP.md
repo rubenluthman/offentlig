@@ -27,7 +27,7 @@
   - Compare each compiler's build time and peak memory (footprint, whole process tree) on Mono, set them beside what the same steps cost for Sans, and compare the two outputs with fontc's own `ttx_diff` tool.
   - Count how many of the lessons from building Sans (`docs/private/lessons.md`, and the decision records) are about Python or fontmake and would not carry over to fontc, since those lessons are part of what a switch gives up.
   - Done when the table and the count are in this item and the owner decides; the rest of the build and QA stays Python, since fontTools has no replacement.
-  - Prior work: `googlefonts/fontc` (Apache-2.0), release 2.0.1 on 2026-11-09; it reads UFO plus designspace directly ([ADR-0001](docs/adr/0001-ufo-designspace-sources.md)), and its `fontc_crater` tracks how closely it matches fontmake across thousands of fonts. Read for design until the test is in.
+  - Prior work: `googlefonts/fontc` (Apache-2.0), release 2.0.1 on 2026-11-09; it reads UFO plus designspace directly ([D-001](docs/decisions/001-ufo-designspace-sources.md)), and its `fontc_crater` tracks how closely it matches fontmake across thousands of fonts. Read for design until the test is in.
 
 <!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Serif
@@ -37,7 +37,7 @@
 
 ## Waiting
 
-- Compare each fix this fork sent to Public Sans with the upstream change once it merges or closes: pull requests [#396](https://github.com/uswds/public-sans/pull/396), [#397](https://github.com/uswds/public-sans/pull/397) and [#398](https://github.com/uswds/public-sans/pull/398) and issue [#399](https://github.com/uswds/public-sans/issues/399), all open with no comments when last checked on 2026-12-03. Until then the fixes stay in these sources (ADR-0001). Release step 1 in `CONTRIBUTING.md` checks them at each release.
+- Compare each fix this fork sent to Public Sans with the upstream change once it merges or closes: pull requests [#396](https://github.com/uswds/public-sans/pull/396), [#397](https://github.com/uswds/public-sans/pull/397) and [#398](https://github.com/uswds/public-sans/pull/398) and issue [#399](https://github.com/uswds/public-sans/issues/399), all open with no comments when last checked on 2026-12-03. Until then the fixes stay in these sources (D-001). Release step 1 in `CONTRIBUTING.md` checks them at each release.
 - Discussion point for the owner: whether the joined `ff ft tt tf` ligatures and their three-letter forms are on by default in `liga` or turned on by choice in `dlig`. The owner decides from realistic text examples before the 1.0.0 release; the ligatures stay in the font either way. Options: on by default, as G27 says now (Recommended: most apps have no switch for `dlig`, so few readers would ever see them); by choice in `dlig`. The 1.0.0 release waits on it.
 
 ## Icebox

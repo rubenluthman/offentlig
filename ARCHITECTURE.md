@@ -28,7 +28,7 @@ scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile,
 .github/workflows/ci.yaml          CI: build, test, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
 CONTRIBUTING.md                    contributor guide
-docs/                              docs/design-decisions.md (decision register), docs/adr/, docs/proof/ (tester text) and the README specimens
+docs/                              docs/design-decisions.md (decision register), docs/decisions/, docs/proof/ (tester text) and the README specimens
 fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
 build/                             Fontspector, proof and Diffenator2 output and the reference builds they compare against, gitignored
 ```
@@ -217,6 +217,6 @@ A lowercase letter with a grave, macron, tilde, breve or caron that has no preco
 
 ## Documents
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for workflow and [docs/adr/README.md](docs/adr/README.md) for decision records.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for workflow and [docs/decisions/README.md](docs/decisions/README.md) for decision records.
 
 [docs/design-decisions.md](docs/design-decisions.md) is the decision register: one row per design and spacing decision in Offentlig Sans, with what it solves, where it is enforced, where it comes from (Public Sans, this project or a standard), its basis, and whether Offentlig Serif and Offentlig Mono must follow it.

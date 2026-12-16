@@ -14,8 +14,8 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 
 ## Boundaries
 
-- Sources are `sources/*.designspace` and `sources/*.ufo` only (ADR-0001). Do not add `.glyphs` files.
-- Never commit `fonts/` or `build/` (ADR-0002), or `docs/private/`, which holds private notes.
+- Sources are `sources/*.designspace` and `sources/*.ufo` only (D-001). Do not add `.glyphs` files.
+- Never commit `fonts/` or `build/` (D-002), or `docs/private/`, which holds private notes.
 - Keep the vertical metrics in `ARCHITECTURE.md` (`typo`/`hhea` shared; each family sets `win` to cover its own glyphs); a test enforces them.
 - Keep `docs/design-decisions.md` and `ARCHITECTURE.md` in sync with code and test changes. Superfamily feature tags follow Sans (`ss01=g`, `ss02=l`, `ss03=square dots`, `cv04=a`, `zero=slashed 0`).
 - Noto Serif's Glyphs sources and Plex Mono's `sources.zip` use `1000` UPM (scale 2× to `2000` UPM) and true italics (`12°` Serif, `9.5°` Mono; Mono has no `kern` table).
