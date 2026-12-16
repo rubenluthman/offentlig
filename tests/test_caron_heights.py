@@ -1,4 +1,4 @@
-"""Two caron heights, never a third (D40): a typed caron sits where the precomposed letters put theirs. Over lowercase letters that is
+"""Two caron heights, never a third (D41): a typed caron sits where the precomposed letters put theirs. Over lowercase letters that is
 the height of `ř`, over capitals the height of `Č`, which takes `caroncomb.case` (lower than the lowercase caron towards Thin).
 """
 import pytest

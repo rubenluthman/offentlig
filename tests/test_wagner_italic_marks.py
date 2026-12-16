@@ -45,6 +45,9 @@ def _off_slant(font, glyph):
 # `ỵ` keeps the dot beside the tail that it has had since Public Sans. `y` has a `bottom` anchor under the tail (like
 # `q p j`) for typed marks below, so the dot is deliberately off it; typed `y` + U+0323 composes to `ỵ`.
 KEEPS_PUBLIC_SANS_DOT = {"ydotbelow", "ydotbelow.ss03"}
+# `ṭ`'s dot is level with the other dots below (tests/test_dot_heights.py), while `t`'s `bottom` anchor, which also
+# carries its comma and macron below, stands 18 units higher.
+LEVEL_DOT = {"tdotbelow", "tdotbelow.ss03"}
 
 
 def _misplaced(font):
@@ -57,7 +60,7 @@ def _misplaced(font):
     for glyph in font:
         if len(glyph.components) < 2 or glyph.contours:
             continue
-        if glyph.name in KEEPS_PUBLIC_SANS_DOT:
+        if glyph.name in KEEPS_PUBLIC_SANS_DOT | LEVEL_DOT:
             continue
         if all(_is_combining_mark(font, c.baseGlyph) for c in glyph.components):
             bad.extend(_off_slant(font, glyph))
