@@ -42,7 +42,7 @@ Anyone whose drawings ship in the fonts goes in `AUTHORS.txt` as well as `CONTRI
 
 ## Bug fixes
 
-Fix bugs here. Public Sans has had no font release since 2022, so bugs found here are not reported there.
+Fix bugs here. When the bug also exists in Public Sans and https://github.com/uswds/public-sans has no issue for it, open one.
 
 ## House style
 
