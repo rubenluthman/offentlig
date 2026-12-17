@@ -30,6 +30,7 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 ## Working rules
 
 - Measure every claim on the built fonts before acting on it or writing it down, including the reason for each entry in a test's exemption list. A review's verdict or an approval is not a measurement.
+- For a rare letter, sequence or mark, start from the comparison fonts: find one that handles the case cleanly, measure its approach on every sequence at stake, and adopt it when it fits, before drawing or spacing a solution of our own. Measure each candidate across the whole set: a font that places one mark well can leave the next unattached.
 - Apply and test every fix in all six masters, upright and italic, and with the alternate forms on.
 - When a change narrows, moves or swaps a mark, scan the pairs on both sides of every base that uses it before showing the change for approval: a narrower mark changes which ink is nearest, so pairs kerned for the old mark can touch.
 - Check that nothing became worse than Public Sans `e40fcf567` by accident: Diffenator2 for outlines, widths, kerning and marks, plus measured counters, stroke weights and mark gaps.
