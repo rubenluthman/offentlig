@@ -40,7 +40,6 @@
 
 ## Waiting
 
-- Compare each fix this fork sent to Public Sans with the upstream change once it merges or closes: pull requests [#396](https://github.com/uswds/public-sans/pull/396), [#397](https://github.com/uswds/public-sans/pull/397) and [#398](https://github.com/uswds/public-sans/pull/398) and issue [#399](https://github.com/uswds/public-sans/issues/399), all open with no comments when last checked on 2026-12-03. Until then the fixes stay in these sources (D-001). Release step 1 in `CONTRIBUTING.md` checks them at each release.
 - Discussion point for the owner: whether the joined `ff ft tt tf` ligatures and their three-letter forms are on by default in `liga` or turned on by choice in `dlig`. The owner decides from realistic text examples before the 1.0.0 release; the ligatures stay in the font either way. Options: on by default, as G27 says now (Recommended: most apps have no switch for `dlig`, so few readers would ever see them); by choice in `dlig`. The 1.0.0 release waits on it.
 
 ## Icebox
