@@ -272,18 +272,11 @@ def test_lining_seven_keeps_its_colon_kerning(weight, italic):
     assert s.kern(":7", {"onum": True}) >= s.kern(":7")
 
 
-# ExtraLight is 0.25 units past the 5 of the rule (`ƈT` 113.75 units, `fT` 119); the other 17 statics hold it. Left for the 1.0.0 refit.
-HOOK_SHORT_AT_EXTRALIGHT = 5.3
-
-
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_hook_of_c_hook_clears_the_bar_of_t_as_the_f_does(weight, italic):
     s = shaper(weight, italic)
     short = s.gap("fT") - s.gap("ƈT")
-    if (weight, italic) == ("ExtraLight", False):
-        assert 5 < short <= HOOK_SHORT_AT_EXTRALIGHT, f"{short:.2f}: fixed or worse, so update this exception"
-    else:
-        assert short <= 5
+    assert short <= 5
     assert s.gap("ƈY") >= 30
 
 

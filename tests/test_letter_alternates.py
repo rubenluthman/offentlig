@@ -270,16 +270,17 @@ ACCENTED_I = "ÌÍÎÏĨĪĬĮİǏȈȊḮỈỊ"
 # ogonek of the plain `Į` leaves 16 units on the left at Thin against 100 for `Į.cv05`, so `Q q g j` sit looser before the
 # serifed one; `Įy` takes the -75 of `I.cv05 y` and sits tighter; `Įj` and `Ịj` take its +80 before `j` and sit looser.
 # Serifed minus plain at each static that is over. Left until the layout can change; a changed value fails.
+# `ogonekcomb` of Thin italic was redrawn by up to 1.8 units, which moved the plain `Į` and with it `QĮ` (Light italic, 2 units) and `jĮ` (Extra Light and Light italic, 2 units).
 CV05_UNLIKE_PLAIN = {
     "QĮ": {"Thin": 52.5, "ExtraLight": 58.0, "Light": 61.0, "Regular": 64.0, "Medium": 68.5, "SemiBold": 63.5, "Bold": 36.5,
-           "Thin-italic": 52.5, "ExtraLight-italic": 56.0, "Light-italic": 61.0, "Regular-italic": 62.0, "Medium-italic": 58.5,
+           "Thin-italic": 52.5, "ExtraLight-italic": 56.0, "Light-italic": 59.0, "Regular-italic": 62.0, "Medium-italic": 58.5,
            "SemiBold-italic": 57.5, "Bold-italic": 34.5},
     "qĮ": {"Thin": 82.0, "ExtraLight": 70.5, "Light": 64.0, "Regular": 58.0, "Medium": 50.0, "SemiBold": 44.0, "Bold": 32.5,
            "Thin-italic": 72.0, "ExtraLight-italic": 64.5, "Light-italic": 58.0, "Regular-italic": 52.0, "Medium-italic": 46.0,
            "SemiBold-italic": 42.0, "Bold-italic": 32.5},
     "gĮ": {"Thin": 34.0},
     "jĮ": {"Thin": 74.0, "ExtraLight": 58.5, "Light": 50.0, "Regular": 44.0, "Medium": 38.0, "Thin-italic": 64.0,
-           "ExtraLight-italic": 50.5, "Light-italic": 42.0, "Regular-italic": 34.0},
+           "ExtraLight-italic": 48.5, "Light-italic": 40.0, "Regular-italic": 34.0},
     "Įj": {"ExtraLight": 31.5, "Bold": 31.5, "ExtraBold": 30.5, "Thin-italic": 31.0},
     "Įy": {"Thin": -47.5, "ExtraLight": -42.0, "Light": -39.5, "Regular": -31.5, "Thin-italic": -46.5,
            "ExtraLight-italic": -48.0, "Light-italic": -40.5, "Regular-italic": -39.0, "Medium-italic": -35.0,

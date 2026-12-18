@@ -155,21 +155,37 @@ def test_aringacute_cv04_has_no_pinhole(weight, italic):
     assert counters[0] > 10000, f"ring counter {counters[0]} is too small at {weight}"
 
 
-# Ƈ ƈ: the hook is lighter than the stem and not much thinner than half of it
+# Ƈ ƈ: the hook grows out of the letter at the width of the stroke it comes from, so its arm is as thick as the top arc of C or c.
+# Both are measured from the built font, as a share of the H stem. Measured when the hook was drawn: the arm is within 0.03 of the arc
+# in all six masters (arc 0.75 to 1.13 of the stem, from Black to Thin italic; Inter and Noto Sans hooks are 0.55 to 1.04).
 
 
-def hook_stroke(font, name, y):
-    r = runs(polygons(font, name), y, True)[-1]
-    return r[1] - r[0]
+def hook_stroke(font, name):
+    """The vertical thickness of the hook's arm, 40 units in from its tip (the arm turns right from the top of the letter)."""
+    polys = polygons(font, name)
+    top = max(y for poly in polys for _, y in poly)
+    tip = max(x for poly in polys for x, y in poly if y > top - 200)
+    swapped = [[(y, x) for x, y in poly] for poly in polys]
+    run = runs(swapped, tip - 40, True)[-1]
+    return run[1] - run[0]
+
+
+def source_stroke(font, name):
+    """The vertical thickness of the top arc of the letter the hook grows out of, at the middle of its width."""
+    polys = polygons(font, name)
+    xs = [x for poly in polys for x, _ in poly]
+    swapped = [[(y, x) for x, y in poly] for poly in polys]
+    run = runs(swapped, (min(xs) + max(xs)) / 2, True)[-1]
+    return run[1] - run[0]
 
 
 @pytest.mark.parametrize("italic", STYLES, ids=STYLE_IDS)
-@pytest.mark.parametrize("weight", ["Regular", "Bold", "Black"])
+@pytest.mark.parametrize("weight", ["Thin", "Regular", "Bold", "Black"])
 def test_hook_stroke_share_of_the_stem(weight, italic):
     font = font_of(weight, italic)
     cmap = font.getBestCmap()
     stem = h_stem(font)
-    for cp, y in ((0x187, 1430), (0x188, 1120)):
-        share = hook_stroke(font, cmap[cp], y) / stem
-        low = 0.55 if weight == "Regular" else 0.62
-        assert low <= share <= 0.80, f"{cmap[cp]} hook is {share:.2f} of the stem at {weight}"
+    for cp, source in ((0x187, "C"), (0x188, "c")):
+        share = hook_stroke(font, cmap[cp]) / stem
+        arc = source_stroke(font, cmap[ord(source)]) / stem
+        assert arc - 0.05 <= share <= max(0.80, arc + 0.05), f"{cmap[cp]} hook is {share:.2f} of the stem at {weight}, {source} is {arc:.2f}"

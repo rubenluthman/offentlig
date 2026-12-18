@@ -171,7 +171,7 @@ Each table has the same columns:
 | G6 | The `ŧ` bar is lighter in Bold and Black (0.39 of the stem in Black); `Ŧ` is unchanged. | `tests/test_bar_thickness.py` | Offentlig | #2 (2026-11-10). Panel: Inter about 0.36, Libre Franklin 0.39, Noto Sans 0.45. | No |
 | G7 | The `Ɨ ɨ` bars are as thick as the `Ħ ħ` bars. | `tests/test_bar_thickness.py` | Offentlig | #2. Same family of barred letters. | No |
 | G8 | `ǥ` is built on the single-storey `g` with a thin bar at half x-height; `Ǥ` has a thin bar with air under it in Black. | Invariants (DIN 91379), `tests/test_gstroke_bar.py` | Offentlig | #2 and #33 (2026-11-13), from drawn candidates. | No |
-| G9 | The hook of `Ƈ ƈ` is 0.55 – 0.80 in Regular and 0.62 – 0.80 of the `H` stem in Bold and Black. | Marks and anchors, `tests/test_outline_fixes.py` | Offentlig | #27 (2026-11-12); confirmed in 0.4.0. | No |
+| G9 | The arm of the hook of `Ƈ ƈ` is as thick as the top arc of `C` and `c`: within 0.05 below to 0.05 above it, as a share of the `H` stem. | Marks and anchors, `tests/test_outline_fixes.py` | Offentlig | #27 (2026-11-12); confirmed in 0.4.0. | No |
 | G10 | `Ʒ ʒ` and the modifier letters `ʹ ʺ ʾ ʿ ˈ ˌ` are drawn here (`ˈ ˌ` lengthened to 440 units in 0.4.0). | Invariants (DIN 91379) | Offentlig | #2; 0.4.0. | No |
 | G11 | `Ŋ` keeps the `J` hook; `? ¿` keep the Public Sans terminals. | Not enforced | Offentlig | 2026-11-09. Flat cuts like `c s` did not fit these glyphs. | No |
 | G12 | The `%` and `‰` slashes are at least 0.80 of the small circles' stroke; `~ ≈` at least 0.85 of the hyphen. | Invariants (symbols), `tests/test_wagner_symbols.py` | Offentlig | #9 (2026-11-11); PS #158 items 10 and 11. | Weigh |

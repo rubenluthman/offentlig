@@ -15,24 +15,27 @@ accepted	limit	62 added	385 made worse	raising the Thin lowercase carons by 25 w
 accepted	limit	180 added	991 made worse	1.0.0 dot fix: larger, moved dots; R refits
 accepted	marked	7 added	189 made worse	1.0.0 dot fix: larger, moved dots; R refits
 accepted	limit	190 added	2672 made worse	1.0.0 dot fix: larger, moved dots; R refits
-limit	Black	37781
-limit	Black-italic	37921
-limit	Bold	30759
-limit	Bold-italic	30519
-limit	ExtraBold	33648
-limit	ExtraBold-italic	33313
-limit	ExtraLight	27875
-limit	ExtraLight-italic	30630
-limit	Light	27515
-limit	Light-italic	29602
-limit	Medium	27636
+accepted	limit	119 added	8433 made worse	S2: comma heads move quote, comma and low-quote pairs by 1 to 4 units; 119 pairs are new
+accepted	marked	0 added	1394 made worse	S2: 1 394 marked pairs sit 1 to 3 units tighter than at HEAD (1 382 by 1 unit, mostly italic; the pairs of Ƈ ƈ among them move with C); 12 at 2 to 3 units: cacute and scaron before J.cv01 and Jcircumflex.cv01 in the middle italics; no pair is new, and no marked follower of Ƈ ƈ is listed
+accepted	limit	0 added	1 made worse	S2: comma heads move quote, comma and low-quote pairs by 1 to 4 units; 119 pairs are new
+limit	Black	37809
+limit	Black-italic	37923
+limit	Bold	30758
+limit	Bold-italic	30514
+limit	ExtraBold	33649
+limit	ExtraBold-italic	33318
+limit	ExtraLight	27861
+limit	ExtraLight-italic	30619
+limit	Light	27518
+limit	Light-italic	29609
+limit	Medium	27641
 limit	Medium-italic	28237
-limit	Regular	27519
-limit	Regular-italic	28951
-limit	SemiBold	28279
-limit	SemiBold-italic	28147
-limit	Thin	29517
-limit	Thin-italic	33490
+limit	Regular	27521
+limit	Regular-italic	28949
+limit	SemiBold	28280
+limit	SemiBold-italic	28152
+limit	Thin	29482
+limit	Thin-italic	33474
 marked	Black	2525
 marked	Black-italic	8755
 marked	Bold	5461

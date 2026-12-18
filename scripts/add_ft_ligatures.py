@@ -48,6 +48,12 @@ def bar(glyph, floor, ceiling):
     return left, right
 
 
+def right_arm_corner(glyph, ceiling):
+    """The right end of the top edge of the bar. `t` draws its right arm up to 2 units above the x-height."""
+    points = [p for c in glyph.contours for p in c.points if ceiling <= p.y <= ceiling + 4]
+    return max(points, key=lambda p: p.x)
+
+
 def build(font, sequence):
     glyphs = [font[c] for c in sequence]
     ys = sorted({p.y for g in glyphs for c in g.contours for p in c.points if 700 < p.y < 1040})
@@ -64,9 +70,13 @@ def build(font, sequence):
     for k in range(len(sequence) - 1):
         (_, (rb, rt)), ((lb, lt), _) = bar(glyphs[k], floor, ceiling), bar(glyphs[k + 1], floor, ceiling)
         x0, x1 = offsets[k], offsets[k + 1]
+        top_left = (x0 + rt - OVERLAP, ceiling)
+        if sequence[k] == "t":  # start on the corner of the taller arm, so the top of the joined bar has no step
+            corner = right_arm_corner(glyphs[k], ceiling)
+            top_left = (x0 + corner.x, corner.y)
         contour = Contour(points=[
             Point(x0 + rb - OVERLAP, floor, "line"), Point(x1 + lb + OVERLAP, floor, "line"),
-            Point(x1 + lt + OVERLAP, ceiling, "line"), Point(x0 + rt - OVERLAP, ceiling, "line")])
+            Point(x1 + lt + OVERLAP, ceiling, "line"), Point(*top_left, "line")])
         lig.contours.append(contour)
     last = glyphs[-1]
     for anchor in last.anchors:
