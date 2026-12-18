@@ -1,33 +1,10 @@
 # Outline cases this font has and Public Sans does not (none is inherited), to be drawn by hand.
 # static, glyph, kind, x, y, size (degrees for corner and spike, units otherwise). The list only shrinks and must be empty at the 1.0.0 release.
-Black	Euro	corner	171	788	3.8
-Black	Euro	short segment	171	788	2
-BlackItalic	Euro	short segment	641	658	2
-Bold	Euro	corner	498	645	4.1
-BoldItalic	Euro	corner	510	648	3.7
-ExtraBold	Euro	corner	165	795	3
-Italic	Euro	corner	365	629	3.8
-Italic	Euro	short segment	153	506	2
-Light	Euro	corner	327	624	10.3
-LightItalic	Euro	short segment	146	514	1
-Medium	Euro	corner	151	818	3.9
-MediumItalic	Euro	corner	159	498	3.4
-MediumItalic	Euro	short segment	159	498	3
-Regular	Euro	corner	364	630	3.8
-SemiBoldItalic	Euro	corner	444	639	4.2
 Black	at.case	corner	1000	431	4.4
 Black	at.case	corner	1020	1031	2.6
 BoldItalic	at.case	corner	1079	1016	2.8
 Italic	at.case	corner	933	453	4.5
 LightItalic	at.case	corner	1061	990	4.3
-BlackItalic	colonmonetary	corner	535	467	15.6
-BlackItalic	colonmonetary	short segment	535	467	2.2
-Black	oslash	corner	807	567	3.8
-Black	oslash	short segment	807	567	2
-Bold	oslash	corner	415	436	12.3
-Bold	oslash	short segment	415	436	3.2
-ExtraBold	oslash	corner	463	483	4.4
-ExtraBoldItalic	oslash	corner	396	475	3.6
 Bold	uni01E4	corner	1053	468	6.9
 ExtraLight	uni01E4	corner	1126	491	2.6
 Regular	uni01E4	corner	1099	483	2.7
@@ -37,38 +14,4 @@ ExtraLight	uni1E9E	corner	1170	1128	22.7
 ExtraLightItalic	uni1E9E	corner	1257	1128	21
 Light	uni1E9E	corner	1197	1128	39.5
 LightItalic	uni1E9E	corner	1283	1128	34.3
-Black	uni20B9	corner	699	974	9.1
-Black	uni20B9	short segment	699	974	2.2
-ExtraBold	uni20B9	corner	710	986	3.6
-ExtraBold	uni20B9	short segment	710	986	3.2
-Regular	uni20B9	corner	743	1028	6
-BoldItalic	zero.slash	corner	402	442	3.2
-BoldItalic	zero.slash	corner	921	999	3.8
-MediumItalic	zero.slash	corner	923	1071	5.7
-SemiBoldItalic	zero.slash	corner	360	396	6.4
-SemiBoldItalic	zero.slash	corner	923	1044	7.7
-Black	zero.slash.dnom	corner	307	339	5.4
-Black	zero.slash.dnom	corner	539	563	6
-Black	zero.slash.dnom	short segment	307	339	3
-Black	zero.slash.dnom	spike	307	336	152.7
-BoldItalic	zero.slash.dnom	corner	221	271	11.3
-ExtraBoldItalic	zero.slash.dnom	short segment	251	297	1
-Italic	zero.slash.dnom	corner	546	679	2.7
-MediumItalic	zero.slash.dnom	corner	547	665	7.8
-MediumItalic	zero.slash.dnom	short segment	547	665	1
-SemiBoldItalic	zero.slash.dnom	corner	194	241	6.3
-Black	zero.slash.numr	corner	307	877	5.4
-Black	zero.slash.numr	corner	539	1101	6
-Black	zero.slash.numr	short segment	307	877	3
-Black	zero.slash.numr	spike	307	874	152.7
-BoldItalic	zero.slash.numr	corner	301	838	5.2
-BoldItalic	zero.slash.numr	corner	627	1187	5.7
-BoldItalic	zero.slash.numr	short segment	627	1187	2
-MediumItalic	zero.slash.numr	corner	626	1232	10.3
-MediumItalic	zero.slash.numr	short segment	626	1232	2
-SemiBoldItalic	zero.slash.numr	corner	274	808	9
-SemiBoldItalic	zero.slash.numr	short segment	274	808	3
-Black	zero.slash.osf	corner	861	606	5
 BlackItalic	zero.slash.osf	short segment	873	609	1
-BoldItalic	zero.slash.osf	corner	387	354	9.5
-BoldItalic	zero.slash.osf	short segment	387	354	2

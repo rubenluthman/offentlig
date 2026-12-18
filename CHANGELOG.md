@@ -12,6 +12,7 @@
 - Turned the hook of `Ƈ ƈ` to the right, as in Inter, Noto Sans and Tahoma, kept the widths of `C` and `c`, drew its arm as thick as the top arc of `C` and `c`, and kerned each pair of `Ƈ ƈ` to the minimum gap in their own kern groups.
 - Restored the vertical hinting of Public Sans to the static TTF and static WOFF2 files, with ttfautohint: in renderers that run TrueType hints, such as those on Windows, horizontal strokes and letter heights land on whole pixels. Outlines, widths and kerning are unchanged; the variable fonts and OTFs stay as they were.
 - Gave the italic `i`, `ɨ` and the letters built on them (`ị į ĳ`, the `fi` ligature) the stem of `ı`, so `i` beside `í` has the same weight: the stem run at Regular Italic grew from 175.6 to 180.9 units, at SemiBold Italic from 231.6 to 235.0, and at Thin Italic it thinned from 73.6 to 72.4; a test holds every `i` stem within 1 unit of `ı` in all 18 styles. Removed 48 kerning entries that named four glyphs the font does not have.
+- Removed stubs and corners of 1 to 3 units where a bar crosses a curve in the static fonts of `€ ₹ ₡ ø Ǥ ǥ`, `@` in capital settings and the slashed zeros (`zero`, `.numr`, `.dnom`, `.osf`); the outlines move by less than 1 unit.
 
 ## [0.9.0] - 2026-12-02
 

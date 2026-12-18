@@ -14,6 +14,8 @@ buildTTF: true
 buildWebfont: true
 autohintTTF: true
 cleanUp: true
+# The static fonts remove overlaps in these glyphs with pathops, because booleanOperations leaves stubs and corners where a bar crosses a curve.
+extraStaticFontmakeArgs: "--filter \"DecomposeComponentsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke'],pre=True)\" --filter \"RemoveOverlapsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke'],pre=True,backend='pathops')\""
 stat:
   OffentligSans[wght].ttf:
     - name: Weight
