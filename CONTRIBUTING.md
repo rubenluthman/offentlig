@@ -8,7 +8,7 @@ Python 3.14 on macOS.
 make venv
 ```
 
-QA tools: Diffenator2 is installed by `make venv` into `venv/diffenator`. Fontspector 1.9.0 is a release binary from https://github.com/fonttools/fontspector/releases, saved as `venv/bin/fontspector`.
+QA tools: Diffenator2 is installed by `make venv` into `venv/diffenator`. Fontspector 1.9.3 is a release binary from https://github.com/fonttools/fontspector/releases, saved as `venv/bin/fontspector`.
 
 ## Build, test, verify
 
