@@ -9,9 +9,14 @@ IDS = [f"{w}{'-italic' if i else ''}" for w, i in ALL]
 MARKS = {"́": "í", "̀": "ì", "̄": "ī", "̃": "ĩ", "̂": "î", "̆": "ĭ", "̈": "ï", "̌": "ǐ"}
 
 
-def stem(s, ch):
-    gid = s.font.get_nominal_glyph(ord(ch))
-    lo, hi = s.spans(gid)[500]
+STEM_ROW = 464  # 45 % of the 1034 x-height, on the 4-unit grid; above the bar of ɨ, below the dot of i
+
+
+def stem(s, text, features=None):
+    """Horizontal run of the stem at `STEM_ROW`, of the single glyph `text` shapes to."""
+    glyphs = s.shape(text, features, kern=False)
+    assert len(glyphs) == 1, text
+    lo, hi = s.spans(glyphs[0][0])[STEM_ROW]
     return hi - lo
 
 
@@ -24,8 +29,24 @@ def advance(s, text, features=None):
 @pytest.mark.parametrize("weight,italic", ALL, ids=IDS)
 def test_dotless_i_matches_i(weight, italic):
     s = Shaper(static_path(weight, italic))
-    assert abs(stem(s, "ı") - stem(s, "i")) <= 6  # Regular Italic is 5.5 apart in its own master
     assert advance(s, "ı") == advance(s, "i")
+
+
+# `i` and `i.ss03` draw their own stem (italics: a component of `ı`); the others are built from them or from `ı`.
+STEM_GLYPHS = [("i", None), ("i", {"ss03": True}), ("ị", None), ("ị", {"ss03": True}), ("į", None), ("í", None)]
+
+
+@pytest.mark.parametrize("weight,italic", ALL, ids=IDS)
+def test_every_i_stem_is_the_dotless_stem(weight, italic):
+    """Within 1 unit of `ı` at 45 % of the x-height (the Regular Italic `i` was 175.6 against 180.9 before the italic stems became `ı`)."""
+    s = Shaper(static_path(weight, italic))
+    expected = stem(s, "ı")
+    off = {}
+    for text, features in STEM_GLYPHS:
+        run = stem(s, text, features)
+        if abs(run - expected) > 1:
+            off[(text, bool(features))] = (run, expected)
+    assert off == {}
 
 
 @pytest.mark.parametrize("weight,italic", ALL, ids=IDS)
