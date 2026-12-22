@@ -812,6 +812,10 @@ def test_the_family_comes_from_its_sources(tmp_path, monkeypatch):
             family_in(tmp_path, "Other", masters, statics)
             with pytest.raises(SystemExit, match="three masters, each at the place of a static"):
                 fit_kerning.family()
+        family_in(tmp_path, "Other", {"Thin": 100, "Regular": 360, "Bold": 700}, statics)
+        (tmp_path / "kerning.toml").write_text((ROOT / "sources" / "OffentligSans" / "kerning.toml").read_text())  # the numbers of a family with a Black master
+        with pytest.raises(SystemExit, match="`kerning.reach` has no value for Bold"):
+            fit_kerning.family()
     finally:
         monkeypatch.undo()
         fit_kerning.family()

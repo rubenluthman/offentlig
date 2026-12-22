@@ -79,6 +79,9 @@ def family(italic=False):
         halfway = (axis.map_backward(one) + axis.map_backward(other)) / 2  # as a user of the variable font names it
         between[f"{halfway:g}"], USER[f"{halfway:g}"] = float(axis.map_forward(halfway)), halfway
     numbers = {key: entry["value"] for key, entry in tomllib.loads((conftest.SOURCES / "kerning.toml").read_text())["values"].items()}
+    unset = [static[at(m)] for m in masters if static[at(m)] not in numbers["kerning.reach"]]
+    if unset:
+        raise SystemExit(f"kerning.toml: `kerning.reach` has no value for {', '.join(unset)}; it takes one for each master")
     AIM = {True: float(numbers["kerning.aim"]["master"]), False: float(numbers["kerning.aim"]["between"])}
     REACH, REACH_SHARE, SLASH_SHARE = tuple(float(numbers["kerning.reach"][static[at(m)]]) for m in masters), float(numbers["kerning.reach_share"]), float(numbers["kerning.slash_share"])
     PLACED, AXIS = float(numbers["kerning.placed"]), axis.tag
