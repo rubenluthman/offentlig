@@ -787,8 +787,8 @@ class Slant:
         self.joined[part] = (aim if least is None else np.maximum(aim, least))[number]
 
     def left(self):
-        """[(static, rule, reason, first, second, by how much)] of every pair that breaks a rule at a static after the fit. A floor under its
-        pair is an error of the fit unless the pair is tabular, so it is listed as such."""
+        """[(static, rule, reason, first, second, by how much)] of every pair that breaks a rule at a static after the fit, in the order
+        of the written table. A floor under its pair is an error of the fit unless the pair is tabular, so it is listed as such."""
         rows = []
         first, second = np.nonzero(self.pairs & self.again)
         if self.only is not None:  # a pair that kept its value kept its rows
@@ -833,7 +833,9 @@ class Slant:
                     else:  # nothing holds it here, and the solution is the best of all, so the bounds of the other weights do
                         reason = "held at another weight"
                     rows.append((fit.WEIGHTS[w], "limit", reason, a[p], b[p], value[p, w] - full[p, w]))
-        return rows
+        # one order whatever was fitted again, so that a fit of a part saves the rows a fit of every pair saves, row for row
+        place = {w: i for i, w in enumerate(fit.PLACES)}
+        return sorted(rows, key=lambda r: (place[r[0]], r[1], r[2], -round(float(r[5]), 1), int(r[3]), int(r[4]), float(r[5])))
 
 
 def write(slant, out, name):
@@ -851,8 +853,7 @@ def write(slant, out, name):
     counts = collections.Counter((rule, reason) for _, rule, reason, *_ in rows)
     with open(out / f"{name}-left.tsv", "w", encoding="utf-8") as f:
         f.write("static\trule\treason\tfirst\tsecond\tunits\n")
-        order = {w: i for i, w in enumerate(fit.PLACES)}
-        for w, rule, reason, a, b, units in sorted(rows, key=lambda r: (order[r[0]], r[1], r[2], -round(float(r[5]), 1), r[3], r[4])):
+        for w, rule, reason, a, b, units in rows:
             f.write(f"{w}{slant.style}\t{rule}\t{reason}\t{slant.names[a]}\t{slant.names[b]}\t{units:.1f}\n")
     change = slant.values - slant.before
     size = np.abs(change).max(axis=0)

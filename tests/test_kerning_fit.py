@@ -690,7 +690,7 @@ def little_fit(folder, earlier=None, **how):
     slant.run()
     rows = slant.left()
     np.savez_compressed(folder / "state.npz", **slant.state(rows))
-    return slant, sorted((w, rule, reason, int(a), int(b), float(units)) for w, rule, reason, a, b, units in rows), dict(np.load(folder / "state.npz"))
+    return slant, [(w, rule, reason, int(a), int(b), float(units)) for w, rule, reason, a, b, units in rows], dict(np.load(folder / "state.npz"))
 
 
 NEAR = {(0, 1): -40.0, (4, 5): -20.0}
@@ -728,16 +728,33 @@ def test_a_fit_of_the_pairs_a_change_touches_gives_what_a_fit_of_every_pair_give
     if applied:
         seeds = {pair: first.values[:, pair[0], pair[1]] for pair in zip(*np.nonzero((first.values != 0).any(axis=0)))}
         how["seeds"] = {**seeds, **{pair: seed for pair, seed in how["seeds"].items() if start["seeds"].get(pair) != seed}}
-    every, every_rows, _ = little_fit(tmp_path, **how)
+    every, every_rows, every_kept = little_fit(tmp_path, **how)
     assert len(every_rows) == 17 and every_rows[0][1:5] == ("floor", "tabular", 1, 1)  # the tabular pair, under its floor at every place
-    some, some_rows, _ = little_fit(tmp_path, earlier=kept, **how)
+    some, some_rows, some_kept = little_fit(tmp_path, earlier=kept, **how)
     assert some.why is None
     moved = set(zip(*np.nonzero((first.values != first.before).any(axis=0)))) if applied else set()  # their values in the sources are new
     assert set(zip(*np.nonzero(some.only))) >= set(again) and some.only.sum() <= len(set(again) | moved) + (3 if applied else 0)
     assert np.array_equal(some.values, every.values) and np.array_equal(some.broke, every.broke) and np.array_equal(some.pairs, every.pairs)
     assert some_rows == every_rows
+    # and it keeps for the next fit what the fit of every pair keeps, to the order of the rows
+    assert sorted(some_kept) == sorted(every_kept) and all(np.array_equal(some_kept[key], every_kept[key]) for key in every_kept)
     if change not in ("nothing", "a redrawn glyph") and not (applied and change == "a value no longer shared"):
         assert not np.array_equal(every.values, first.values)
+
+
+def test_a_fit_of_a_part_keeps_its_rows_in_the_order_of_a_fit_of_every_pair(tmp_path):
+    """Two pairs break a rule. A redrawn glyph has the first of them fitted again, and the other keeps its rows from the fit before. The
+    rows, and all that the fit keeps for the next one, are those of a fit of every pair, row for row: neither the written table nor a
+    later fit depends on which fit found a row."""
+    start = {**FIRST, "tabular": [(1, 1), (2, 2)], "seeds": {**SEEDS, (2, 2): -900}}
+    _, _, kept = little_fit(tmp_path, **start)
+    how = {**start, "redrawn": [1]}
+    every, every_rows, every_kept = little_fit(tmp_path, **how)
+    some, some_rows, some_kept = little_fit(tmp_path, earlier=kept, **how)
+    assert some.why is None and some.again[1, 1] and not some.again[2, 2]
+    assert [row[3:5] for row in every_rows[:2]] == [(1, 1), (2, 2)] and len(every_rows) == 34
+    assert some_rows == every_rows
+    assert sorted(some_kept) == sorted(every_kept) and all(np.array_equal(some_kept[key], every_kept[key]) for key in every_kept)
 
 
 def test_a_fit_goes_on_from_an_earlier_one_only_under_the_same_rules(tmp_path):
