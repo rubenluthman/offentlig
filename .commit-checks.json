@@ -31,6 +31,11 @@
       "rule": "generic-api-key",
       "path": "sources/*/*.ufo/kerning.plist",
       "reason": "long glyph names in kerning pairs look like random keys; the files hold no secrets"
+    },
+    {
+      "rule": "agents-section:Font work",
+      "path": "AGENTS.md",
+      "reason": "rules for drawing and measuring letters, which a repository without a font has no use for"
     }
   ]
 }
