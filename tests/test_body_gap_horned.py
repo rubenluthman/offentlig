@@ -47,5 +47,5 @@ def test_a_base_letter_that_moved_is_found(name):
     horned = built_name(name)
     base = body.by_name(horned)
     body._contours[base] = [c + (20, 0) for c in body.contours(base)]
-    with pytest.raises(AssertionError, match="outside the glyph's ink"):
+    with pytest.raises(ValueError, match="outside the glyph's ink"):
         body.contours(horned)

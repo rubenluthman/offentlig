@@ -1,6 +1,13 @@
 """Kerning and spacing open no pair past its word-space limit beyond what is listed, and no accented pair is kerned past its floor (K24).
 
-A real-word pair may open up to half a word space, an artificial pair up to 80 % of one (`tests/open_pairs.py`). Two tests hold that.
+A real-word pair may open up to half a word space, an artificial pair up to 80 % of one. Two tests hold that; this font's values are in
+`tests/open_pairs.py`, the measure in `typeface_production.checks.open_pairs`.
+
+The white of a pair is the narrowest white between the ink of the two glyphs over the heights both inks share, with the pair's kerning. A
+word space is the white in `i i` at y = 250 (the x-height band). A pair of two letters that words of some language put side by side is a
+real-word pair; any other pair is artificial. A pair of a lowercase letter before a capital counts as real only with 10 such words, other
+letter pairs with 3. A pair of two non-letters is real when both are digits, punctuation or currency signs. A quote mark or the underscore
+is measured only where the other glyph faces 80 % of its height.
 
 The limit itself: every pair of glyphs of the pair texts, with every feature set of `open_pairs.PAIR_SETS`, is measured on the compiled fonts
 as HarfBuzz shapes it, at all 18 statics, however it was opened: by kerning, by no kerning or by side bearings. Quotes and the underscore

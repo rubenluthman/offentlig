@@ -161,13 +161,13 @@ def test_the_known_failures_are_not_inherited():
 
 def test_a_hooked_letter_inherits_only_the_cases_of_its_base_at_the_same_points():
     base = [("missing extreme", (414.0, -2.0), 6.5), ("corner", (700.0, 640.0), 3.3)]
-    assert without_base_cases(list(base), base, LIMITS.inherit_distance) == []
-    assert without_base_cases([base[0]], base, LIMITS.inherit_distance) == []
+    assert without_base_cases(list(base), base, LIMITS) == []
+    assert without_base_cases([base[0]], base, LIMITS) == []
     moved = [("missing extreme", (414.0 + 40, -2.0), 6.5)]  # the same case in another place: new
-    assert without_base_cases(moved, base, LIMITS.inherit_distance) == moved
+    assert without_base_cases(moved, base, LIMITS) == moved
     kink = [("corner", (900.0, 900.0), 3.0)]  # a new kink in the hook
-    assert without_base_cases([*base, *kink], base, LIMITS.inherit_distance) == kink
-    assert without_base_cases([base[0], base[0]], base, LIMITS.inherit_distance) == [base[0]]  # one base case answers one case
+    assert without_base_cases([*base, *kink], base, LIMITS) == kink
+    assert without_base_cases([base[0], base[0]], base, LIMITS) == [base[0]]  # one base case answers one case
 
 
 @pytest.mark.parametrize("degrees", [0, 3, 25])

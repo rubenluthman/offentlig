@@ -67,7 +67,7 @@ def tight_against_default(on, off, focus=()):
                 continue
             if any(c in texts[a] + texts[b] for c in "⁄") or diaeresis_pair(texts[a], texts[b], on.weight, on.italic):
                 continue  # the fraction slash overlaps figures (`frac` builds fractions); the diaeresis pairs keep 8 (above)
-            if x < min(y, FLOOR) - 2 and (on.requirement(a, b, np.inf) is not None):
+            if x < min(y, FLOOR) - 2 and on.ruled(a, b):
                 tight.append((texts[a] + texts[b], round(float(x)), round(float(y))))
     return tight
 

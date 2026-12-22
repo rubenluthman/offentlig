@@ -10,11 +10,10 @@ import numpy as np
 
 from conftest import static_path
 from typeface_production.checks.pairs import PairTable
-from accent_lists import FEATURE_SETS
+from accent_lists import FEATURE_SETS, FLOOR
 from accents import cmap_characters, is_accented
 from conftest import ALL_FONTS, ALL_IDS
 from plain import plain_violation
-from plain_lists import FLOOR
 
 import unicodedata
 
