@@ -25,6 +25,7 @@ When the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the lis
 """
 import math
 import unicodedata
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -71,6 +72,7 @@ def smallest_kerning(contours, ids, advance, target):
     return hi
 
 
+@cache
 def measured_texts(path):
     """The texts `test_horn_room.py` measures a hook sequence against, each in its composed and its decomposed form: a pair's second
     letter reaches the kerning as one form and the text list holds the other (`ṛ̏`), and a pair left out here loses its horn need."""

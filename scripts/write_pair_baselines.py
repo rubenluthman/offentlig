@@ -59,11 +59,11 @@ def main():
     with get_context("spawn").Pool(args.jobs, maxtasksperchild=3) as pool:
         ids, units = (list(T.MASTER_FILES), list(T.MASTER_FILES)) if args.kind == "overkerned" else (STATIC_IDS, STATICS)
         current = dict(zip(ids, pool.map(collect, [(args.kind, u) for u in units], chunksize=1)))
+    only = set(args.only_first.split(",")) if args.only_first else None
     listed, left_out, total_added, total_worse = {}, 0, 0, 0
     for static, found in current.items():
         before = old.get(static, {})
         new, gone = O.against_baseline(found, before, worse)
-        only = set(args.only_first.split(",")) if args.only_first else None
         if args.accept_new and only is None:
             listed[static] = found
         elif args.accept_new:
@@ -71,8 +71,7 @@ def main():
                               if pair in before or pair[0] in only}
             left_out += sum(pair[0] not in only for pair, _ in (new.items() if isinstance(new, dict) else new))
         else:
-            better = min if worse > 0 else max
-            listed[static] = {pair: better(before[pair], value) for pair, value in found.items() if pair in before}
+            listed[static] = {pair: better_of(worse, before[pair], value) for pair, value in found.items() if pair in before}
             left_out += len(new)
         added = sum(pair not in before for pair in listed[static])
         made_worse = sum(pair in before and worse * (value - before[pair]) > 0 for pair, value in listed[static].items())
