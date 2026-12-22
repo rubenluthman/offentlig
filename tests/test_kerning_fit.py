@@ -60,6 +60,49 @@ def test_the_clearance_is_the_kerning_at_which_the_outlines_are_that_far_apart()
     assert checked > 150
 
 
+def test_after_a_drawn_change_only_the_new_contours_are_measured_and_the_clearance_is_the_same(monkeypatch):
+    rng = np.random.default_rng(11)
+    glyphs = [[blob(rng)] + ([blob(rng, 5)] if i % 3 == 0 else []) for i in range(14)]
+    advance = rng.uniform(300, 700, len(glyphs))
+    before = fit.Outlines(glyphs, advance)
+    known = before.keys, fit.contour_gaps(before, 40.0)
+    drawn = [list(g) for g in glyphs]
+    drawn[3] = [blob(rng), blob(rng, 6)]  # one glyph redrawn, one with a contour more, one that takes a contour of another
+    drawn[8] = drawn[8] + [blob(rng, 4)]
+    drawn[5] = [glyphs[2][0] + (35.0, 0.0)]
+    after = fit.Outlines(drawn, advance)
+    measured = []
+    reach = fit.reach
+    monkeypatch.setattr(fit, "reach", lambda starts, ends, distance, heights: measured.append(len(heights)) or reach(starts, ends, distance, heights))
+    full = fit.contour_gaps(after, 40.0)
+    all_heights, calls = max(measured), len(measured)
+    del measured[:]
+    gaps = fit.contour_gaps(after, 40.0, known)
+    partial = sorted(measured)
+    assert np.array_equal(gaps, full)  # to the last bit: the incremental fit rests on it
+    assert np.array_equal(fit.clearance(after, 40.0, gaps), fit.clearance(after, 40.0))
+    new = [k not in set(known[0]) for k in after.keys]
+    assert sum(new) == 3 and len(partial) == calls
+    assert partial[-2 * sum(new):] == [all_heights] * (2 * sum(new))  # the new contours against all heights,
+    assert max(partial[: -2 * sum(new)]) < all_heights / 2  # the known ones against the heights of the new corners only
+    monkeypatch.setattr(fit, "reach", None)
+    assert np.array_equal(fit.contour_gaps(after, 40.0, (after.keys, full)), full)  # nothing new: nothing measured
+    monkeypatch.undo()
+    assert not np.array_equal(fit.contour_gaps(after, 40.0), fit.contour_gaps(after, 41.0))
+
+
+@pytest.mark.parametrize("few", [0, 10**9])
+def test_the_reach_is_the_same_with_every_height_at_once_and_one_corner_at_a_time(monkeypatch, few):
+    rng = np.random.default_rng(5)
+    shape = np.round(blob(rng, 40))
+    shape[7, 1] = shape[6, 1]  # a level edge
+    heights = np.unique(np.concatenate([shape[:, 1], shape[:, 1] + 25.0, rng.uniform(-400, 800, 300)]))
+    usual = fit.reach(shape, np.roll(shape, -1, axis=0), 25.0, heights)
+    monkeypatch.setattr(fit, "FEW", few)
+    assert np.array_equal(fit.reach(shape, np.roll(shape, -1, axis=0), 25.0, heights), usual)
+    assert np.isfinite(usual).any() and not np.isfinite(usual).all()
+
+
 def test_the_clearance_is_past_a_crossing():
     """A dot under an arm is clear inside the arm's reach too; the kerning of the pair is the one with the glyphs side by side."""
     arm = [box(0, 600, 500, 700), box(0, 0, 100, 700)]

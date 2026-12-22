@@ -5,6 +5,8 @@ whole number a master could take, and `encode` makes one pass over the group blo
 
 Kerning values are whole numbers; the seeds may be fractions. All distances are in font units (2000 per em).
 """
+import hashlib
+
 import numpy as np
 
 MASTERS = ("Thin", "Regular", "Black")
@@ -21,6 +23,7 @@ JUMP = 100.0
 # How far a master may close past its own limit to bring a weight between two masters under its limit. Where no limit jumps, 99 % of the pairs
 # that move need less.
 PAST = JUMP / 2
+FEW = 200_000  # corners times heights up to which `reach` takes them all at once
 
 
 def shares(weight):
@@ -44,7 +47,7 @@ class Outlines:
         """`contours`: per glyph a list of closed contours (arrays of points); `advance`: per glyph."""
         self.advance = np.asarray(advance, dtype=float)
         self.count = len(contours)
-        found, self.shapes, which, shift, size = {}, [], [], [], []
+        found, self.shapes, self.keys, which, shift, size = {}, [], [], [], [], []
         for glyph in contours:
             size.append(len(glyph))
             for contour in glyph:
@@ -54,6 +57,7 @@ class Outlines:
                 if key not in found:
                     found[key] = len(self.shapes)
                     self.shapes.append(shape)
+                    self.keys.append(hashlib.sha256(key).hexdigest()[:32])
                 which.append(found[key])
                 shift.append(at)
         self.which, self.shift, size = np.array(which), np.array(shift), np.array(size)
@@ -66,14 +70,22 @@ def reach(starts, ends, distance, heights):
     """Per height (sorted): how far right an outline grown by `distance` on every side reaches, -inf where it does not reach the height.
 
     The grown outline is a circle round each corner and each edge moved out by `distance`; its right edge at a height is the farthest of
-    those, so this is exact and not sampled."""
+    those, so this is exact and not sampled. With few heights every corner is set against every height at once, with many each corner
+    against the heights it reaches: the same sums either way, so the same numbers."""
+    few = len(heights) * len(starts) <= FEW
     out = np.full(len(heights), -np.inf)
-    low = np.searchsorted(heights, starts[:, 1] - distance, "left")
-    high = np.searchsorted(heights, starts[:, 1] + distance, "right")
-    for (x, y), i, j in zip(starts, low, high):
-        if i < j:
-            dy = heights[i:j] - y
-            np.maximum(out[i:j], x + np.sqrt(np.maximum(distance * distance - dy * dy, 0.0)), out=out[i:j])
+    if few:
+        dy = heights[None, :] - starts[:, 1:]
+        circle = starts[:, :1] + np.sqrt(np.maximum(distance * distance - dy * dy, 0.0))
+        near = (heights[None, :] >= starts[:, 1:] - distance) & (heights[None, :] <= starts[:, 1:] + distance)
+        out = np.where(near, circle, -np.inf).max(axis=0, initial=-np.inf)
+    else:
+        low = np.searchsorted(heights, starts[:, 1] - distance, "left")
+        high = np.searchsorted(heights, starts[:, 1] + distance, "right")
+        for (x, y), i, j in zip(starts, low, high):
+            if i < j:
+                dy = heights[i:j] - y
+                np.maximum(out[i:j], x + np.sqrt(np.maximum(distance * distance - dy * dy, 0.0)), out=out[i:j])
     run = ends - starts
     sloped = np.abs(run[:, 1]) > 1e-6  # the ends of a level edge stand for it
     p, q, run = starts[sloped], ends[sloped], run[sloped]
@@ -82,6 +94,10 @@ def reach(starts, ends, distance, heights):
     down = p[:, 1] > q[:, 1]
     p[down], q[down] = q[down], p[down].copy()
     slope = (q[:, 0] - p[:, 0]) / (q[:, 1] - p[:, 1])
+    if few:
+        line = p[:, :1] + slope[:, None] * (heights[None, :] - p[:, 1:])
+        inside = (heights[None, :] >= p[:, 1:]) & (heights[None, :] <= q[:, 1:])
+        return np.maximum(out, np.where(inside, line, -np.inf).max(axis=0, initial=-np.inf))
     low, high = np.searchsorted(heights, p[:, 1], "left"), np.searchsorted(heights, q[:, 1], "right")
     for (x, y), s, i, j in zip(p, slope, low, high):
         if i < j:
@@ -89,26 +105,56 @@ def reach(starts, ends, distance, heights):
     return out
 
 
-def clearance(outlines, distance):
-    """Matrix of the smallest kerning from which on a pair is at least `distance` apart, -inf where the pair never comes nearer.
+def contour_gaps(outlines, distance, known=None):
+    """Per pair of the different contours of `outlines`, both starting at x = 0: how far the second must start after the first to stand
+    `distance` from it, -inf where the two never come nearer. `clearance` builds the glyphs from it.
 
-    "From which on" is the right end of every kerning that is too close: with more kerning the pair stays clear. A smaller kerning may be
-    clear too, with one glyph past the other, and is never meant. Two outlines are nearest at a corner of one of them, so it is enough to
-    set the corners of the second glyph against the grown first glyph, and the corners of the first against the grown second."""
+    `known`: (the `keys` of the contours, the matrix) of an earlier answer for the same distance. A pair of two contours found there is
+    taken from it, so after a drawn change only the contours that are new are measured, against every other one. The numbers are the same
+    either way: each is the largest of terms that depend on the two contours alone."""
     o = outlines
     points = np.concatenate(o.shapes)
     size = np.array([len(s) for s in o.shapes])
     start = np.cumsum(size) - size
+    between = np.full((len(size), len(size)), -np.inf)
+    new = np.ones(len(size), dtype=bool)
+    if known is not None:
+        at = {str(k): i for i, k in enumerate(known[0])}
+        old = np.array([at.get(k, -1) for k in o.keys])
+        new = old < 0
+        between[np.ix_(~new, ~new)] = np.asarray(known[1])[np.ix_(old[~new], old[~new])]
+        if not new.any():
+            return between
     heights, row = np.unique(points[:, 1], return_inverse=True)
     x = points[:, 0]
+    fresh = np.repeat(new, size)  # the corners of the new contours, for the contours that are known
+    few, few_row = np.unique(points[fresh, 1], return_inverse=True)
+    few_x, few_start = x[fresh], np.cumsum(size[new]) - size[new]
     mirror = np.array([-1.0, 1.0])
-    between = np.full((len(size), len(size)), -np.inf)  # per pair of contours, both starting at x = 0
     for i, shape in enumerate(o.shapes):
         after = np.roll(shape, -1, axis=0)
-        right = reach(shape, after, distance, heights)
-        between[i] = np.maximum(between[i], np.maximum.reduceat(right[row] - x, start))
-        left = reach(shape * mirror, after * mirror, distance, heights)  # how far left the grown contour reaches, as a positive number
-        between[:, i] = np.maximum(between[:, i], np.maximum.reduceat(left[row] + x, start))
+        if new[i]:
+            right = reach(shape, after, distance, heights)
+            between[i] = np.maximum(between[i], np.maximum.reduceat(right[row] - x, start))
+            left = reach(shape * mirror, after * mirror, distance, heights)  # how far left the grown contour reaches, as a positive number
+            between[:, i] = np.maximum(between[:, i], np.maximum.reduceat(left[row] + x, start))
+        else:
+            right = reach(shape, after, distance, few)
+            between[i, new] = np.maximum(between[i, new], np.maximum.reduceat(right[few_row] - few_x, few_start))
+            left = reach(shape * mirror, after * mirror, distance, few)
+            between[new, i] = np.maximum(between[new, i], np.maximum.reduceat(left[few_row] + few_x, few_start))
+    return between
+
+
+def clearance(outlines, distance, gaps=None):
+    """Matrix of the smallest kerning from which on a pair is at least `distance` apart, -inf where the pair never comes nearer.
+
+    "From which on" is the right end of every kerning that is too close: with more kerning the pair stays clear. A smaller kerning may be
+    clear too, with one glyph past the other, and is never meant. Two outlines are nearest at a corner of one of them, so it is enough to
+    set the corners of the second glyph against the grown first glyph, and the corners of the first against the grown second.
+    `gaps`: `contour_gaps` of the same outlines and distance, where the caller keeps them."""
+    o = outlines
+    between = contour_gaps(o, distance) if gaps is None else gaps
     need = np.full((o.count, o.count), -np.inf)
     for glyph, at, n in zip(o.inked, o.start, o.size):
         part = slice(at, at + n)
