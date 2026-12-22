@@ -12,6 +12,7 @@ import pytest
 from accent_lists import CLOSING_PUNCTUATION, DIAERESIS_TALL, OPENING_PUNCTUATION
 from conftest import ALL_FONTS, ALL_IDS, MASTERS, static_path, shaper
 from floor import glyph_contours, pair_distance, static_floor
+from typed_lists import TYPED_ON_THE_RIGHT
 from ufo import source, ufo_glyph_name
 
 MASTER_FONTS = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]
@@ -350,13 +351,6 @@ def test_light_and_regular_masters_keep_the_spacing_where_the_punctuation_was_al
                     if without >= floor + 10:
                         loosened.append((text, round(without), round(moved)))
     assert sorted(set(loosened)) == []
-
-
-TYPED_ON_THE_RIGHT = [
-    (base + mark, precomposed)
-    for base in "ịɨ"
-    for mark, precomposed in (("̆", "ĭ"), ("̈", "ï"), ("̌", "ǐ"))
-]
 
 
 def left_neighbours(font):

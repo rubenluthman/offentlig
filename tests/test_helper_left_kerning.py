@@ -4,15 +4,12 @@
 glyph-to-glyph exceptions of its capital moves the letter in front of it (`éÝö`, `@Ťö`). Checked on the sources with
 the kerning resolved the way a shaper does: glyph pair, glyph and group, group and glyph, group pair.
 """
-import re
-
 import pytest
 import ufoLib2
 
 from conftest import MASTERS
+from typed_lists import HELPER
 from ufo import source
-
-HELPER = re.compile(r"\.(tk\d\d)$")
 
 
 def _groups(font):

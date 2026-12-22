@@ -206,7 +206,7 @@ def measure(job):
 def typed_contexts():
     """[(text, features)] of the sequences in which a capital stands before a letter and the marks typed after it, in every set of features
     `tests/test_typed_accent_kerning.py` shapes them with."""
-    import test_typed_accent_kerning as rule
+    import typed_lists as rule
 
     return [(capital + sequence, features) for sequence in rule.SCOPE for capital in rule.CAPS for features in rule.FEATURES.values()], float(rule.FLOOR)
 
@@ -326,10 +326,8 @@ def kinds(names, italic):
 def ties(names, groups, italic):
     """Per pair the number of the pair whose kerning it shares, itself where it shares none: what the tests hold to one value."""
     from accent_lists import OPENING_PUNCTUATION
-    from test_helper_left_kerning import HELPER
     from conftest import shaper
-    from test_spacing import TYPED_ON_THE_RIGHT
-    from test_tvwy_gaps import TYPED_I
+    from typed_lists import HELPER, TYPED_I, TYPED_ON_THE_RIGHT
 
     index = {n: i for i, n in enumerate(names)}
     count = len(names)
@@ -366,7 +364,7 @@ def after_opening(names, italic):
     """(pairs, their base pairs) as numbers of pairs: a letter with a mark after an opening quote, a low quote or the underscore, and its
     base letter there. The mark sits above or below the base letter, so the letter kerns no tighter than its base letter does
     (`tests/test_opening_marks.py`, which reads the compiled values and allows no unit of difference)."""
-    import test_opening_marks as rule
+    import opening_marks as rule
     from conftest import shaper
 
     sh = shaper(fit.MASTERS[1], italic)

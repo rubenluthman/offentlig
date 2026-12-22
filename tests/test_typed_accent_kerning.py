@@ -20,17 +20,9 @@ from fontTools.ttLib import TTFont
 from conftest import STATICS, STATIC_IDS, static_path, ufo_path
 from typeface_production.checks.ink import Polyline, outline_distance
 from typeface_production.checks.spans import Shaper
-from typed_lists import CAPS, SCOPE
+from typed_lists import CAPS, FEATURES, FLOOR, SCOPE
 
-FLOOR = 30  # outline distance (K19)
-ROW_FLOOR = 28  # the same floor read on 4-unit rows, which miss up to 2 units
-# `cv04` and `ss03` alone: the rules list the alternate base forms with the matching capitals, so each option needs its own run.
-FEATURES = {
-    "default": {},
-    "cv04": {"cv04": True},
-    "ss03": {"ss03": True},
-    "all": {"cv04": True, "ss03": True, "ss01": True, "ss02": True},
-}
+ROW_FLOOR = 28  # the floor of K19 read on 4-unit rows, which miss up to 2 units
 
 # U+0300 grave, U+0304 macron, U+0303 tilde, U+0306 breve, U+030C caron: the marks that have helpers
 SWAPPED = ("\u0300", "\u0304", "\u0303", "\u0306", "\u030c")

@@ -4,28 +4,11 @@ The marks `‘ “` and `_` have no ink at the x-height where the white of a pai
 huge gap and pulls the letter under or past the mark (`_Ạ` -708 at Thin, `‘ẃ` -487 against +60 for `‘w`). The mark of the letter
 sits above or below the base letter, so the base letter's value is the tightest the pair may be.
 """
-import unicodedata as ud
-
 import pytest
-from fontTools.ttLib import TTFont
 
 from conftest import STATICS, STATIC_IDS, static_path
+from opening_marks import FEATURES, LEFT, marked_letters
 from typeface_production.checks.spans import Shaper
-
-LEFT = "‘“_‚„"
-FEATURES = {"default": {}, "ss03": {"ss03": True}}
-
-
-def marked_letters(path):
-    """(letter, base letter) for every encoded letter whose first decomposed character is a plain Latin letter."""
-    cmap = TTFont(path).getBestCmap()
-    out = []
-    for code in sorted(cmap):
-        text = chr(code)
-        parts = ud.normalize("NFD", text)
-        if len(parts) > 1 and ud.category(text)[0] == "L" and parts[0].isascii() and parts[0].isalpha() and ord(parts[0]) in cmap:
-            out.append((text, parts[0]))
-    return out
 
 
 def tighter_than_base(path, features):

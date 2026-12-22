@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pytest
 
-from conftest import ROOT
+from conftest import ROOT, SOURCES
 from typeface_production.checks.ink import fast_distance
 
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -18,6 +18,7 @@ import fit_kerning  # noqa: E402
 
 fit_kerning.family()  # the masters, the statics and the numbers of the family in this repository
 
+NUMBERS = SOURCES / "kerning.toml"  # the numbers of the family in this repository
 NINE = len(fit.WEIGHTS)
 MASTER = [fit.WEIGHTS.index(m) for m in fit.MASTERS]
 INF = np.inf
@@ -802,7 +803,7 @@ def family_in(folder, name, masters, statics, italic=False):
     for style, place in statics.items():
         doc.addInstance(InstanceDescriptor(styleName=style, location={"Weight": place}))
     doc.write(folder / f"{name}{'-Italic' if italic else ''}.designspace")
-    numbers = (ROOT / "sources" / "OffentligSans" / "kerning.toml").read_text().replace("{ Thin = 93.0, Regular = 92.0, Black = 175.0 }", "{ Thin = 80.0, Regular = 70.0, Bold = 60.0 }")
+    numbers = NUMBERS.read_text().replace("{ Thin = 93.0, Regular = 92.0, Black = 175.0 }", "{ Thin = 80.0, Regular = 70.0, Bold = 60.0 }")
     (folder / "kerning.toml").write_text(numbers.replace("value = 100.0", "value = 90.0"))
 
 
@@ -830,7 +831,7 @@ def test_the_family_comes_from_its_sources(tmp_path, monkeypatch):
             with pytest.raises(SystemExit, match="three masters, each at the place of a static"):
                 fit_kerning.family()
         family_in(tmp_path, "Other", {"Thin": 100, "Regular": 360, "Bold": 700}, statics)
-        (tmp_path / "kerning.toml").write_text((ROOT / "sources" / "OffentligSans" / "kerning.toml").read_text())  # the numbers of a family with a Black master
+        (tmp_path / "kerning.toml").write_text(NUMBERS.read_text())  # the numbers of a family with a Black master
         with pytest.raises(SystemExit, match="`kerning.reach` has no value for Bold"):
             fit_kerning.family()
     finally:
