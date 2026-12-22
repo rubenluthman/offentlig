@@ -11,6 +11,7 @@ sources/
     OffentligSans.designspace, OffentligSans-Italic.designspace
     OffentligSans-{Thin,Regular,Black}.ufo, OffentligSans-{ThinItalic,RegularItalic,BlackItalic}.ufo
     profile.toml                   the family's profile: Fontspector profile and coverage (format in typeface-production's docs/profile.md); changes no font, so the sources stamp leaves it out
+    kerning.toml                   the numbers of the kerning fit, each with how it was reached (the shape of a value in profile.toml); changes no font, so the sources stamp leaves it out
 .typeface-production               marks a repository the template made, as `typeface-production new` writes it
 tests/                             pytest suite, runs against the built fonts
 Makefile                           venv, build, test, qa, proof, diff-public-sans, diff-main, specimen, social-preview, install, verify, clean
@@ -18,6 +19,8 @@ requirements.txt, requirements-qa.txt   Python dependencies for the build and fo
 scripts/verify_commit.sh           pre-commit verification
 scripts/test_stamp.py              hash of what the tests read; `make test` writes it, verify skips a rerun on a match
 scripts/add_ft_ligatures.py        wrote the f/t crossbar ligatures into the six master UFOs (G27); refuses to run twice
+scripts/fit_kerning.py             fits the kerning of the six masters to the floor, the word-space limit and the marked-letter rule, and lists every pair it cannot place (K24); reads the masters and statics from the designspace and its numbers from kerning.toml; after an earlier fit in the same folder it fits again only the pairs a change touches, with the result of a fit of every pair; writes to a folder of its own, never to sources/
+scripts/kerning_fit.py             the measures and the solver behind fit_kerning.py, without file access
 scripts/write_floor_baseline.py    writes tests/data/floor-baseline.tsv.xz and its counts file from the built fonts (K24)
 scripts/write_pair_baselines.py    rewrites the word-space limit and marked-letter baselines in tests/data/ from the built fonts (K24)
 scripts/install-hooks.sh           points Git at the tracked hooks; run once after cloning
@@ -25,7 +28,7 @@ scripts/commit-checks              loader for the shared commit-checks package: 
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
 scripts/proof_page.py              tester page from docs/proof/allemansratten.txt (make proof)
 scripts/specimen.py                docs/specimen.png, docs/specimen-dark.png and the social preview (make specimen, make social-preview)
-scripts/sources_stamp.py           hash of the content of sources/ (profile.toml left out) that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
+scripts/sources_stamp.py           hash of the content of sources/ (profile.toml and kerning.toml left out) that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
 scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile, then the FAIL checks (make qa)
 .github/workflows/ci.yaml          CI: build, test, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)

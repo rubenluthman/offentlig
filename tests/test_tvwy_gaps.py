@@ -11,6 +11,7 @@ import pytest
 from conftest import static_path
 from typeface_production.checks.pairs import PairTable
 from conftest import ALL_FONTS, ALL_IDS
+from typed_lists import TYPED_I
 from ufo import source
 
 FEATURE_SETS = [{}, {"ss03": True}]
@@ -25,9 +26,6 @@ def left_capitals():
             if name in font and font[name].unicodes:
                 out.append(chr(font[name].unicodes[0]))
     return sorted(set(out))
-
-
-TYPED_I = {"ị̃": "ĩ", "ị̄": "ī", "ɨ̃": "ĩ", "ɨ̄": "ī", "ị̏": "ȉ", "ɨ̏": "ȉ"}
 
 
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)

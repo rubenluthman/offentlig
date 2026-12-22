@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STAMP = ROOT / "build" / "test-stamp"
 # What the tests read: tracked and untracked (not ignored) files here, and the built fonts, which git ignores.
-TRACKED = ["sources", "tests", "requirements.txt", "Makefile", "scripts/sources_stamp.py", "ARCHITECTURE.md", "CHANGELOG.md", "docs/proof"]
+TRACKED = ["sources", "tests", "requirements.txt", "Makefile", "scripts/sources_stamp.py", "scripts/fit_kerning.py", "scripts/kerning_fit.py", "ARCHITECTURE.md", "CHANGELOG.md", "docs/proof"]
 BUILT = "fonts"
 
 

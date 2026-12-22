@@ -72,6 +72,7 @@ def test_a_profile_changes_no_hash(tree):
     before = sources_stamp.sources_hash()
     (tree / "sources" / "Fam").mkdir()
     (tree / "sources" / "Fam" / "profile.toml").write_text("[offers]\n")
+    (tree / "sources" / "Fam" / "kerning.toml").write_text("[values]\n")  # the numbers of the kerning fit
     assert sources_stamp.sources_hash() == before
     (tree / "sources" / "Fam" / "Fam.designspace").write_text("x")
     assert sources_stamp.sources_hash() != before
