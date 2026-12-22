@@ -7,14 +7,14 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 - `scripts/install-hooks.sh` once after cloning; it installs the pinned betterleaks.
 - `make verify` (`scripts/verify_commit.sh`) is the full gate (needs `vale`). CI runs the shared commit checks too.
 - `make venv` creates `venv/` and `venv/diffenator`. Activate nothing: the Makefile puts `venv/bin` on `PATH`.
-- `make build` runs gftools builder in `sources/` and writes `fonts/OffentligSans/`.
+- `make build` runs gftools builder from the repository root on every `sources/config-*.yaml` and writes `fonts/<Family>/`.
 - `make test` runs `pytest -n 4 --dist worksteal` locally (`PYTEST_JOBS=auto` in CI) against the built fonts. Build first. Each worker peaks at up to about 0.85 GB of process footprint, so a full run is a heavy job (see `CONTRIBUTING.md`). A green run writes `build/test-stamp`; `make verify` skips pytest when the stamp matches the tree exactly, and runs it after any change.
 - `make qa` runs Fontspector (`venv/bin/fontspector`, universal and opentype profiles). `make proof` runs Diffenator2.
 - A doc a test or script reads (`ARCHITECTURE.md`, `CHANGELOG.md`) sits in `TRACKED` in `scripts/test_stamp.py` as well as under `docs_only.except`.
 
 ## Rules
 
-- Sources are `sources/*.designspace` and `sources/*.ufo` only (D-001). Do not add `.glyphs` files.
+- Sources are `sources/<Family>/*.designspace` and `sources/<Family>/*.ufo` only (D-001). Do not add `.glyphs` files.
 - Never commit `fonts/` or `build/` (D-002).
 - Keep the vertical metrics in `ARCHITECTURE.md` (`typo`/`hhea` shared; each family sets `win` to cover its own glyphs); a test enforces them.
 - Keep `docs/design-decisions.md` and `ARCHITECTURE.md` in sync with code and test changes. Superfamily feature tags follow Sans (`ss01=g`, `ss02=l`, `ss03=square dots`, `cv04=a`, `zero=slashed 0`).
