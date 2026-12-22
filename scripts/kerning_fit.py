@@ -9,20 +9,25 @@ import hashlib
 
 import numpy as np
 
-MASTERS = ("Thin", "Regular", "Black")
-WEIGHT = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
-WEIGHTS = tuple(WEIGHT)
-MIDDLES = tuple(w for w in WEIGHTS if w not in MASTERS)
-# The weights of the variable font halfway between two statics (150 to 850), where only the floor is held.
-BETWEEN = {str(150 + 100 * i): (WEIGHT[a] + WEIGHT[b]) / 2 for i, (a, b) in enumerate(zip(WEIGHTS, WEIGHTS[1:]))}
-PLACES = WEIGHTS + tuple(BETWEEN)
+# The family that is fitted, set by `family`: nothing in this file names a font. `MASTERS`: the three masters of the weight axis, lightest
+# first. `WEIGHT`: the place of each static on that axis, as the sources count it. `BETWEEN`: the weights of the variable font halfway
+# between two statics, where only the floor is held. `JUMP`: the change of a limit from one weight to the next that tells a height that
+# starts or stops to be shared from the drift of the white. `PAST`: how far a master may close past its own limit to bring a weight between
+# two masters under its limit.
+MASTERS, WEIGHT, WEIGHTS, MIDDLES, BETWEEN, PLACES, JUMP, PAST = (), {}, (), (), {}, (), None, None
 EPS = 1e-6
-# From one weight to the next the white of a pair changes by up to about 70 units where the glyphs share the same heights, and by 150 to 500
-# where a height starts or stops to be shared. Between 80 and 150 there is next to nothing, so a change of 100 tells the two apart.
-JUMP = 100.0
-# How far a master may close past its own limit to bring a weight between two masters under its limit. Where no limit jumps, 99 % of the pairs
-# that move need less.
-PAST = JUMP / 2
+
+
+def family(masters, weight, between, jump, past):
+    """Set the family that is fitted. `masters`: three names of `weight`; `weight`: {static: place on the axis}, lightest first; `between`:
+    {name: place} of the weights between two statics, lightest first."""
+    global MASTERS, WEIGHT, WEIGHTS, MIDDLES, BETWEEN, PLACES, JUMP, PAST
+    if len(masters) != 3 or any(m not in weight for m in masters) or sorted(masters, key=weight.get) != list(masters):
+        raise ValueError(f"the fit takes three masters on one axis, each at the place of a static, lightest first: {masters} of {weight}")
+    MASTERS, WEIGHT, WEIGHTS, BETWEEN = tuple(masters), dict(weight), tuple(weight), dict(between)
+    MIDDLES = tuple(w for w in WEIGHTS if w not in MASTERS)
+    PLACES = WEIGHTS + tuple(BETWEEN)
+    JUMP, PAST = float(jump), float(past)
 FEW = 200_000  # corners times heights up to which `reach` takes them all at once
 
 
@@ -230,9 +235,9 @@ def at_jumps(limit):
     return held
 
 
-def statics_of(values, places=WEIGHTS):
-    """(pairs, 3) master values -> (pairs, 9) values at the nine weights, or at `places`."""
-    return np.asarray(values, dtype=float) @ np.array([shares(w) for w in places]).T
+def statics_of(values, places=None):
+    """(pairs, 3) master values -> (pairs, statics) values at the statics, or at `places`."""
+    return np.asarray(values, dtype=float) @ np.array([shares(w) for w in places or WEIGHTS]).T
 
 
 def past_limits(limit):

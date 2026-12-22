@@ -1,0 +1,30 @@
+# The numbers of the kerning fit for Offentlig Sans, in font units. `scripts/fit_kerning.py` reads them; the masters and the statics it
+# reads from the designspace. Each entry has the shape of a value in profile.toml: the value, and how it was reached.
+
+[values."kerning.aim"]
+value = { master = 10.0, between = 1.5 }
+derived = "K3 in docs/design-decisions.md: a fitted pair stands 10 units past the floor at a master. At a weight between two masters it keeps 1.5."
+
+[values."kerning.placed"]
+value = 1.0
+derived = "A marked letter may sit 2 units nearer than its base. Two compiled values each round by up to a half, which leaves 1."
+
+[values."kerning.reach"]
+value = { Thin = 93.0, Regular = 92.0, Black = 175.0 }
+derived = "How far the word-space limit may pull one glyph over or under the other: the most that the kerning fitted by hand has where one of the two is no letter (`-T` at Thin and Regular, `@Y` at Black)."
+
+[values."kerning.reach_share"]
+value = 0.3333333333333333
+derived = "The same stop as a share of the narrower glyph: a third, the most the kerning fitted by hand has (`Y‚` 0.33)."
+
+[values."kerning.slash_share"]
+value = 0.6666666666666666
+derived = "The stop beside the fraction slash, where it is the share alone: two thirds (`⁄₄` 0.67)."
+
+[values."kerning.jump"]
+value = 100.0
+derived = "From one weight to the next the white of a pair changes by up to about 70 units where the glyphs share the same heights, and by 150 to 500 where a height starts or stops to be shared. Between 80 and 150 there is next to nothing, so a change of 100 tells the two apart."
+
+[values."kerning.past"]
+value = 50.0
+derived = "How far a master may close past its own limit to bring a weight between two masters under its limit: half the jump. Where no limit jumps, 99 % of the pairs that move need less."

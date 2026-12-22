@@ -14,6 +14,9 @@ from ink import fast_distance
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import kerning_fit as fit  # noqa: E402
+import fit_kerning  # noqa: E402
+
+fit_kerning.family()  # the masters, the statics and the numbers of the family in this repository
 
 NINE = len(fit.WEIGHTS)
 MASTER = [fit.WEIGHTS.index(m) for m in fit.MASTERS]
@@ -768,3 +771,48 @@ def test_the_typed_marks_measured_before_are_not_measured_again(monkeypatch):
         drawn[glyph] = [contours[glyph][0] + (0.0, 10.0)]
         with pytest.raises(TypeError):
             fit_kerning.typed_bounds(drawn, *args[1:], kept=dict(used))
+
+
+def family_in(folder, name, masters, statics, italic=False):
+    """Write the designspace of a family with the masters {style: place} and the statics {style: place}, and its numbers, into `folder`."""
+    from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
+
+    doc = DesignSpaceDocument()
+    doc.addAxis(AxisDescriptor(tag="wght", name="Weight", minimum=100, default=400, maximum=700, map=[(100, 100), (400, 360), (700, 700)]))
+    for style, place in masters.items():
+        doc.addSource(SourceDescriptor(filename=f"{name}-{style.replace(' ', '')}.ufo", styleName=style, location={"Weight": place}))
+    doc.addSource(SourceDescriptor(filename=f"{name}-{list(masters)[1].replace(' ', '')}.ufo", layerName="won", location={"Weight": 500}))  # a layer is no master
+    for style, place in statics.items():
+        doc.addInstance(InstanceDescriptor(styleName=style, location={"Weight": place}))
+    doc.write(folder / f"{name}{'-Italic' if italic else ''}.designspace")
+    numbers = (ROOT / "sources" / "OffentligSans" / "kerning.toml").read_text().replace("{ Thin = 93.0, Regular = 92.0, Black = 175.0 }", "{ Thin = 80.0, Regular = 70.0, Bold = 60.0 }")
+    (folder / "kerning.toml").write_text(numbers.replace("value = 100.0", "value = 90.0"))
+
+
+def test_the_family_comes_from_its_sources(tmp_path, monkeypatch):
+    """Nothing in the fit names a font: the masters, the statics and the weights between them are read from the designspace, the numbers from
+    the file beside it. A family the solver cannot take is refused."""
+    import conftest
+
+    assert fit.MASTERS == ("Thin", "Regular", "Black") and len(fit.WEIGHTS) == 9 and list(fit.BETWEEN) == [str(w) for w in range(150, 851, 100)]
+    statics = {"Thin Italic": 100, "Light Italic": 230, "Italic": 360, "Medium Italic": 500, "Bold Italic": 700}
+    try:
+        monkeypatch.setattr(conftest, "FAMILY", "Other")
+        monkeypatch.setattr(conftest, "SOURCES", tmp_path)
+        family_in(tmp_path, "Other", {"Thin Italic": 100, "Italic": 360, "Bold Italic": 700}, statics, italic=True)
+        fit_kerning.family(italic=True)
+        assert fit.MASTERS == ("Thin", "Regular", "Bold") and fit.WEIGHT == {"Thin": 100, "Light": 230, "Regular": 360, "Medium": 500, "Bold": 700}
+        assert fit_kerning.SOURCE == {"Thin": "ThinItalic", "Regular": "Italic", "Bold": "BoldItalic"}
+        # halfway as the variable font counts: Thin is 100 and Light 250 there, so 175, which the sources count as 165
+        assert fit.BETWEEN == {"175": 165.0, "325": 295.0, "461.765": 430.0, "611.765": 600.0} and fit.PLACES[-1] == "611.765"
+        assert fit_kerning.USER["175"] == 175 and abs(fit_kerning.USER["461.765"] - (400 + 523.5294117647059) / 2) < 1e-9
+        assert (fit_kerning.REACH, fit.JUMP, fit_kerning.AXIS) == ((80.0, 70.0, 60.0), 90.0, "wght")
+        assert np.allclose(fit.statics_of([[10.0, 20.0, 40.0]]), [[10, 15, 20, 20 + 20 * 140 / 340, 40]])
+        for masters in ({"Thin": 100, "Bold": 700}, {"Thin": 100, "Regular": 300, "Bold": 700}):  # two masters; a master that is no static
+            family_in(tmp_path, "Other", masters, statics)
+            with pytest.raises(SystemExit, match="three masters, each at the place of a static"):
+                fit_kerning.family()
+    finally:
+        monkeypatch.undo()
+        fit_kerning.family()
+    assert fit.MASTERS == ("Thin", "Regular", "Black")

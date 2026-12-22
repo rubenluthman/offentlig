@@ -39,18 +39,51 @@ sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "scripts")]
 import conftest
 import kerning_fit as fit
 
-AIM = {True: 10.0, False: 1.5}  # past the floor: at a master, at a static between two masters
-# How far a limit may pull one glyph over or under the other: the most that the kerning fitted by hand has where one of the two is no letter,
-# in units at the three masters (`-T` 93 at Thin and 92 at Regular, `@Y` 175 at Black) and as a share of the narrower glyph (`Y‚` 0.33).
-# Beside the fraction slash it is the share alone (`⁄₄` 0.67). The white is measured over the heights two glyphs share, so without this stop a
-# limit puts the quote of `‰“` over the far ring.
-REACH, REACH_SHARE, SLASH_SHARE = (93.0, 92.0, 175.0), 1 / 3, 2 / 3
+# The numbers of the family that is fitted, read by `family` from `kerning.toml` in its sources. `AIM`: the room past the floor, at a master
+# and at a weight between two masters. `REACH`, `REACH_SHARE`, `SLASH_SHARE`: how far a limit may pull one glyph over or under the other, in
+# units at the three masters, as a share of the narrower glyph, and that share beside the fraction slash. The white is measured over the
+# heights two glyphs share, so without this stop a limit puts the quote of `‰“` over the far ring. `PLACED`: the units a marked letter may
+# sit nearer than its base. `SOURCE`: {master: the style in the name of its source}. `AXIS`: the tag of the weight axis; `USER`: {weight between two statics: its place as
+# the variable font counts}.
+AIM = REACH = REACH_SHARE = SLASH_SHARE = PLACED = SOURCE = AXIS = USER = None
 # What the word-space limit moves: every pair over it, only the pairs that kerning opened, or none. Most pairs over it stand there by the
 # shapes of their glyphs (`F-`), and each moved pair costs about 4 bytes in a font and 0.7 in a web font.
 LIMITS = ("all", "opened", "none")
 BLOCK = 60_000  # pairs solved at a time, for the memory
 SLANTS = {"upright": False, "italic": True}
-PLACED = 1.0  # units a marked letter may sit nearer than its base: the rule allows 2, and two compiled values each round by up to a half
+
+
+def family(italic=False):
+    """Tell the fit and its arithmetic which family they work on: the masters and statics of one slant from the designspace of
+    `conftest.FAMILY` in `conftest.SOURCES`, and the fit's numbers from `kerning.toml` beside it. Returns what was read, for the digest.
+
+    A static is named by its style without `Italic`, the one that is only `Italic` as `Regular`: the names `conftest.static_path` takes."""
+    import tomllib
+    from fontTools.designspaceLib import DesignSpaceDocument
+
+    global AIM, REACH, REACH_SHARE, SLASH_SHARE, PLACED, SOURCE, AXIS, USER
+    file = conftest.SOURCES / f"{conftest.FAMILY}{'-Italic' if italic else ''}.designspace"
+    doc = DesignSpaceDocument.fromfile(file)
+    if len(doc.axes) != 1:
+        raise SystemExit(f"{file.name}: the fit takes a family with one axis, and this one has {len(doc.axes)}")
+    axis = doc.axes[0]
+    at = lambda item: float(item.getFullDesignLocation(doc)[axis.name])
+    weight = {i.styleName.replace("Italic", "").replace(" ", "") or "Regular": at(i) for i in sorted(doc.instances, key=at)}
+    static = {place: name for name, place in weight.items()}
+    masters = sorted((s for s in doc.sources if not s.layerName), key=at)
+    if len(masters) != 3 or any(at(m) not in static for m in masters):
+        raise SystemExit(f"{file.name}: the fit takes three masters, each at the place of a static, and this family has masters at {[at(m) for m in masters]}")
+    between, USER = {}, {}
+    for one, other in zip(weight.values(), list(weight.values())[1:]):
+        halfway = (axis.map_backward(one) + axis.map_backward(other)) / 2  # as a user of the variable font names it
+        between[f"{halfway:g}"], USER[f"{halfway:g}"] = float(axis.map_forward(halfway)), halfway
+    numbers = {key: entry["value"] for key, entry in tomllib.loads((conftest.SOURCES / "kerning.toml").read_text())["values"].items()}
+    AIM = {True: float(numbers["kerning.aim"]["master"]), False: float(numbers["kerning.aim"]["between"])}
+    REACH, REACH_SHARE, SLASH_SHARE = tuple(float(numbers["kerning.reach"][static[at(m)]]) for m in masters), float(numbers["kerning.reach_share"]), float(numbers["kerning.slash_share"])
+    PLACED, AXIS = float(numbers["kerning.placed"]), axis.tag
+    SOURCE = {static[at(m)]: Path(m.filename).stem.removeprefix(conftest.FAMILY + "-") for m in masters}
+    fit.family([static[at(m)] for m in masters], weight, between, numbers["kerning.jump"], numbers["kerning.past"])
+    return repr((fit.MASTERS, fit.WEIGHT, fit.BETWEEN, fit.JUMP, fit.PAST, AIM, REACH, REACH_SHARE, SLASH_SHARE, PLACED, SOURCE, AXIS, USER))
 
 
 def ink(contours):
@@ -86,6 +119,7 @@ def measure(job):
     code. `earlier`: the file an earlier fit kept for the same place, or None."""
     fonts, sources, weight, italic, work, earlier = job
     conftest.BUILD, conftest.SOURCES = fonts, sources
+    family(italic)
     from body_gap import Body
     from open_pairs import Font, has_no_ink_at_x_height, FACING
     from floor import font_floor, glyph_contours
@@ -122,7 +156,7 @@ def measure(job):
         from fontTools.varLib.instancer import instantiateVariableFont
 
         path = file.with_suffix(f".{multiprocessing.current_process().pid}.ttf")
-        instantiateVariableFont(TTFont(variable), {"wght": int(weight)}).save(path)
+        instantiateVariableFont(TTFont(variable), {AXIS: USER[weight]}).save(path)
         tt, (contours, _) = TTFont(path), glyph_contours.__wrapped__(path)
         names = tt.getGlyphOrder()
         outlines = fit.Outlines([contours[g] for g in range(len(names))], [tt["hmtx"][n][0] for n in names])
@@ -236,10 +270,10 @@ def scope(names, italic):
     import floor as floor_test
     import floor_lists
 
-    path = conftest.static_path("Regular", italic)
-    sh = open_pairs.shaper("Regular", italic)
+    path = conftest.static_path(fit.MASTERS[1], italic)
+    sh = open_pairs.shaper(fit.MASTERS[1], italic)
     index = {n: i for i, n in enumerate(names)}
-    texts = open_pairs.pair_texts("Regular", italic)
+    texts = open_pairs.pair_texts(fit.MASTERS[1], italic)
     sets = {**open_pairs.PAIR_SETS, **{n: floor_test.features_of(n) for n in floor_lists.PAIR_SETS + floor_lists.FRACTION_SETS}}
     pairs = np.zeros((len(names), len(names)), dtype=bool)
     features_seen = set()
@@ -248,7 +282,7 @@ def scope(names, italic):
         if key in features_seen:
             continue
         features_seen.add(key)
-        table = open_pairs.table_of("Regular", italic, features, texts)
+        table = open_pairs.table_of(fit.MASTERS[1], italic, features, texts)
         gids = np.array(table.gids)
         pairs[np.ix_(gids, gids)] = True
         # the first glyphs `calt` and `rclt` swap before another glyph: those with a raised or a helper form
@@ -272,8 +306,8 @@ def kinds(names, italic):
     import body_gap
     import open_pairs
 
-    font = open_pairs.Font(conftest.static_path("Regular", italic))
-    post = plistlib.loads((conftest.ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
+    font = open_pairs.Font(conftest.static_path(fit.MASTERS[1], italic))
+    post = plistlib.loads((conftest.ufo_path(SOURCE[fit.MASTERS[1]]) / "lib.plist").read_bytes())["public.postscriptNames"]
     text = [open_pairs.text_of(n, font.rev, post) for n in names]
     found = sorted({t for t in text if t})
     number = {t: i for i, t in enumerate(found)}
@@ -296,7 +330,7 @@ def ties(names, groups, italic):
     index = {n: i for i, n in enumerate(names)}
     count = len(names)
     like = np.arange(count * count).reshape(count, count)
-    sh = shaper("Regular", italic)
+    sh = shaper(fit.MASTERS[1], italic)
 
     def glyph(text, features):
         shaped = sh.shape(text, features)
@@ -331,8 +365,8 @@ def after_opening(names, italic):
     import test_opening_marks as rule
     from spans import shaper
 
-    sh = shaper("Regular", italic)
-    letters = rule.marked_letters(conftest.static_path("Regular", italic))
+    sh = shaper(fit.MASTERS[1], italic)
+    letters = rule.marked_letters(conftest.static_path(fit.MASTERS[1], italic))
     found = set()
     for features in rule.FEATURES.values():
         for letter, base in letters:
@@ -397,7 +431,7 @@ class Slant:
         from body_gap import Body
         from open_pairs import Kerning
 
-        self.kerning = [Kerning(m + self.style) for m in fit.MASTERS]
+        self.kerning = [Kerning(SOURCE[m]) for m in fit.MASTERS]
         self.source = [self.kerning[0].source.get(n, n) for n in self.names]
         self.groups = self.kerning[0].groups
         assert all(k.groups == self.groups for k in self.kerning), "the masters differ in their groups"
@@ -447,7 +481,7 @@ class Slant:
 
     def digest(self):
         """A digest of what every pair of a fit rests on: the glyphs, the groups, what the limit moves, and the files of `RULES`."""
-        found = hashlib.sha256(repr((self.names, self.source, sorted((g, tuple(m)) for g, m in self.groups.items()), self.limited, self.italic)).encode())
+        found = hashlib.sha256(repr((self.names, self.source, sorted((g, tuple(m)) for g, m in self.groups.items()), self.limited, self.italic, family(self.italic))).encode())
         for file in RULES:
             found.update((ROOT / file).read_bytes())
         return found.hexdigest()
@@ -802,7 +836,7 @@ def write(slant, out, name):
     encoded = fit.encode(slant.values, slant.groups, slant.source)
     for m, (master, kerning) in enumerate(zip(fit.MASTERS, encoded)):
         assert (fit.effective(kerning, slant.groups, slant.source) == slant.values[m]).all(), f"{master}: an entry was lost in the plist"
-        folder = out / f"{conftest.FAMILY}-{master}{slant.style}.ufo"
+        folder = out / f"{conftest.FAMILY}-{SOURCE[master]}.ufo"
         folder.mkdir(parents=True, exist_ok=True)
         from fontTools.misc import plistlib as plist
 
@@ -827,7 +861,7 @@ def write(slant, out, name):
     summary = {
         "pairs in scope": int(slant.pairs.sum()), "tabular pairs, never kerned": int((slant.pairs & slant.columns).sum()),
         "pairs out of scope in a kerned group pair": slant.followed, "pairs that share a value": int((slant.pairs & (slant.like != np.arange(slant.pairs.size).reshape(slant.pairs.shape))).sum()),
-        "pairs of a tie the sources do not hold": slant.untied, "pairs that broke a rule": int(slant.broke.sum()), "pairs moved": int(len(a)), "entries per master": entries["Regular"],
+        "pairs of a tie the sources do not hold": slant.untied, "pairs that broke a rule": int(slant.broke.sum()), "pairs moved": int(len(a)), "entries per master": entries[fit.MASTERS[1]],
         "entries before": {m: sum(map(len, k.kern.values())) for m, k in zip(fit.MASTERS, slant.kerning)},
         "glyph pairs in a font": fit.glyph_pairs(encoded[1], slant.groups, slant.source),
         "glyph pairs before": fit.glyph_pairs(slant.kerning[1].kern, slant.groups, slant.source),
@@ -858,6 +892,7 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
     for name in args.slant or SLANTS:
         began = time.perf_counter()
+        family(SLANTS[name])
         kept = since / f"{name}-state.npz"
         kept = dict(np.load(kept)) if kept.exists() else None
         earlier = dict(zip(fit.PLACES, kept["files"].tolist())) if kept else {}
