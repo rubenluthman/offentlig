@@ -53,10 +53,11 @@ def measure(job):
     from body_gap import Body
     from open_pairs import Font, has_no_ink_at_x_height, FACING
     from floor import font_floor, glyph_contours
+    from spans import Shaper
 
     between = weight in fit.BETWEEN
     path = fonts / "variable" / f"OffentligSans{'-Italic' if italic else ''}[wght].ttf" if between else conftest.static_path(weight, italic)
-    code = "".join(inspect.getsource(x) for x in (measure, fit.Outlines, fit.reach, fit.clearance, fit.whites, fit.mouths, Font, Body)) + repr(AIM)
+    code = "".join(inspect.getsource(x) for x in (measure, fit.Outlines, fit.reach, fit.clearance, fit.whites, fit.mouths, Font, Body, typed_bounds, placed, fit.clear_of_marks)) + repr((AIM, typed_contexts()))
     file = work / f"{path.stem}-{weight}-{hashlib.sha256(path.read_bytes() + code.encode()).hexdigest()[:16]}.npz"
     if file.exists():
         return str(file), 0.0
@@ -70,9 +71,10 @@ def measure(job):
         names = tt.getGlyphOrder()
         outlines = fit.Outlines([contours[g] for g in range(len(names))], [tt["hmtx"][n][0] for n in names])
         floor = font_floor(path)
+        typed = typed_at(Shaper(path).font, contours, outlines.advance, AIM[False])
         path.unlink()
         part = path.with_suffix(".npz")
-        np.savez(part, names=np.array(names), clear=fit.clearance(outlines, floor).astype(np.float32), aim=fit.clearance(outlines, floor + AIM[False]).astype(np.float32))
+        np.savez(part, names=np.array(names), clear=fit.clearance(outlines, floor).astype(np.float32), aim=fit.clearance(outlines, floor + AIM[False]).astype(np.float32), **typed)
         part.replace(file)
         return str(file), time.perf_counter() - began
     font, body = Font(path), Body(path)
@@ -101,10 +103,65 @@ def measure(job):
                 x = np.concatenate(contours)[:, 0]
                 out[g] = x.min(), x.max()
     part = file.with_suffix(f".{multiprocessing.current_process().pid}.npz")
-    np.savez(part, names=np.array(names), advance=np.array(advance, dtype=float), floor=floor, word=font.word, white=white, edges=edges, base_edges=base_edges,
+    typed = typed_at(font.shaper.font, font.contours, advance, AIM[weight in fit.MASTERS])
+    np.savez(part, names=np.array(names), advance=np.array(advance, dtype=float), floor=floor, word=font.word, white=white, edges=edges, base_edges=base_edges, **typed,
              mouth=fit.mouths(high, low, advance).astype(np.float32), clear=fit.clearance(outlines, floor).astype(np.float32), aim=fit.clearance(outlines, floor + AIM[weight in fit.MASTERS]).astype(np.float32))
     part.replace(file)
     return str(file), time.perf_counter() - began
+
+
+def typed_contexts():
+    """[(text, features)] of the sequences in which a capital stands before a letter and the marks typed after it, in every set of features
+    `tests/test_typed_accent_kerning.py` shapes them with."""
+    import test_typed_accent_kerning as rule
+
+    return [(capital + sequence, features) for sequence in rule.SCOPE for capital in rule.CAPS for features in rule.FEATURES.values()], float(rule.FLOOR)
+
+
+def placed(font, text, features):
+    """[(glyph, x, y)] of a shaped text, kerning on: where each glyph stands."""
+    import uharfbuzz as hb
+
+    buffer = hb.Buffer()
+    buffer.add_str(text)
+    buffer.guess_segment_properties()
+    hb.shape(font, buffer, dict(features, kern=True))
+    x, out = 0, []
+    for info, position in zip(buffer.glyph_infos, buffer.glyph_positions):
+        out.append((info.codepoint, x + position.x_offset, position.y_offset))
+        x += position.x_advance
+    return out
+
+
+def typed_bounds(contours, advance, shape, contexts, floor, aim):
+    """(pairs as rows of two glyphs, their floor, their aim) for the pairs that stand before typed marks: the smallest kerning that keeps
+    the first glyph `floor`, and `aim`, from every mark typed after the second. `shape(text, features)`: as `placed`; `contexts`:
+    [(text, features)], each a glyph, its neighbor and the marks typed after it once shaped. A sequence that shapes to two glyphs is a
+    pair like any other and gets nothing here.
+
+    The fit measures two glyphs, and the helper capitals exist for a third: `Y.tk02` before `ṣ` is kerned for the grave that follows, so a
+    limit that looks at the two alone closes it and the grave lands on the arm."""
+    found, seen = {}, {}
+    for text, features in contexts:
+        glyphs = shape(text, features)
+        if len(glyphs) < 3:
+            continue
+        (first, _, _), (second, x, y) = glyphs[:2]
+        marks = tuple((g, mx - x, my - y) for g, mx, my in glyphs[2:])
+        if (first, marks) not in seen:
+            drawn = [c + (dx, dy) for g, dx, dy in marks for c in contours[g]]
+            seen[first, marks] = [fit.clear_of_marks(contours[first], advance[first], drawn, d) if drawn and contours[first] else -np.inf for d in (floor, aim)]
+        found[first, second] = np.maximum(found.get((first, second), -np.inf), seen[first, marks])
+    pairs = np.array(sorted(found), dtype=np.int64).reshape(-1, 2)
+    bounds = np.array([found[tuple(p)] for p in pairs.tolist()], dtype=float).reshape(-1, 2)
+    return pairs, bounds[:, 0], bounds[:, 1]
+
+
+def typed_at(font, contours, advance, aim):
+    """The bounds of the typed marks at one font, as the arrays `measure` keeps."""
+    contexts, floor = typed_contexts()
+    pairs, clear, aimed = typed_bounds(contours, advance, lambda text, features: placed(font, text, features), contexts, floor, floor + aim)
+    return {"typed": pairs, "typed_clear": clear, "typed_aim": aimed}
 
 
 def scope(names, italic):
@@ -239,6 +296,10 @@ class Slant:
         assert all(list(d["names"]) == self.names for d in self.data + between), "the fonts differ in their glyphs"
         self.pairs, beside, path = scope(self.names, italic)
         self._matrices = [{k: d[k] for k in ("clear", "aim", "white", "mouth") if k in d} for d in self.data + between]
+        for d, matrices in zip(self.data + between, self._matrices):  # a pair before typed marks stays clear of them too
+            first, second = d["typed"].T
+            for key in ("clear", "aim"):
+                matrices[key][first, second] = np.maximum(matrices[key][first, second], d["typed_" + key])
         share, letter, quote = kinds(self.names, italic)
         self.limited = limit
         if limit == "none":

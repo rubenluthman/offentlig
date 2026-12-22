@@ -117,6 +117,14 @@ def clearance(outlines, distance):
     return need - o.advance[:, None]
 
 
+def clear_of_marks(first, advance, marks, distance):
+    """The smallest kerning from which on a glyph is at least `distance` from the marks typed after its neighbor, -inf where it never
+    comes nearer. `first`: the contours of the glyph, `advance`: its advance; `marks`: the contours of the marks, placed where they stand
+    from the origin of the neighbor. The kerning of the pair moves them with the neighbor, and `clearance` of the pair alone does not
+    see them: a grave typed after a small letter stands under the arm of a `T` that the letter itself is clear of."""
+    return float(clearance(Outlines([list(first), list(marks)], [advance, 0.0]), distance)[0, 1])
+
+
 def whites(high, low, advance):
     """Matrix of the narrowest white between two glyphs with no kerning, inf where they share no height. `high`, `low`: per glyph the
     rightmost and leftmost ink on each row (-inf and inf on a row without ink)."""

@@ -469,6 +469,44 @@ def test_a_body_drawn_unlike_its_base_keeps_the_gap_of_the_base_pair():
     assert all(gap - 1 - 1e-6 <= Boxes().gap("i", "n", k) <= gap + 1e-6 for k in least[0]), least
 
 
+# --- a mark typed after the second glyph
+
+
+T = [box(200, 0, 300, 1400), box(0, 1300, 500, 1400)]  # a stem and an arm; the advance is 500
+SMALL = [box(50, 0, 350, 1000)]
+GRAVE = [box(0, 0, 150, 220)]  # stands at (150, 1100) from the small letter: its top is beside the arm
+
+
+def test_a_capital_is_measured_against_the_marks_typed_after_the_next_letter():
+    """The small letter goes under the arm, up to the stem; the grave typed after it meets the arm 100 units earlier."""
+    alone = fit.clearance(fit.Outlines([T, SMALL], [500, 400]), 30.0)[0, 1]
+    assert alone == pytest.approx(300 + 30 - 500 - 50)
+    mark = [c + (150, 1100) for c in GRAVE]
+    with_mark = fit.clear_of_marks(T, 500, mark, 30.0)
+    assert with_mark == pytest.approx(500 + 30 - 500 - 150)
+    assert distance(T, mark, 500 + with_mark) == pytest.approx(30)
+    assert fit.clear_of_marks(T, 500, [c + (150, 1100 - 400) for c in GRAVE], 30.0) == pytest.approx(300 + 30 - 500 - 150)  # under the arm
+
+
+def test_the_fit_takes_the_bound_of_a_typed_mark_from_the_shaped_sequence():
+    """Glyphs: 0 the capital, 1 its helper, 2 the small letter, 3 the grave, 4 an acute that stands 40 units farther right. A sequence of
+    two glyphs gives no bound; the mark is taken where the shaper puts it, whatever the kerning of the pair; of two sequences with one
+    pair the one that needs more kerning counts."""
+    import fit_kerning
+
+    contours = {0: T, 1: T, 2: SMALL, 3: GRAVE, 4: GRAVE}
+    advance = [500, 500, 400, 0, 0]
+    shaped = {
+        "Ts": [(0, 0, 0), (2, 500 - 180, 0)],
+        "Ts`": [(1, 0, 0), (2, 500 + 13, 0), (3, 500 + 13 + 150, 1100)],
+        "Ts´": [(1, 0, 0), (2, 500 + 13, 0), (4, 500 + 13 + 190, 1100)],
+        "Tṣ´": [(0, 0, 0), (2, 500, 0), (4, 500 + 190, 1100), (3, 500 + 150, -300)],
+    }
+    pairs, floor, aim = fit_kerning.typed_bounds(contours, advance, lambda text, features: shaped[text], [(t, {}) for t in shaped], 30.0, 40.0)
+    assert pairs.tolist() == [[0, 2], [1, 2]]
+    assert floor.tolist() == pytest.approx([-160, -120]) and aim.tolist() == pytest.approx([-150, -110])
+
+
 # --- a pair held to the value of another
 
 
