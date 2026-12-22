@@ -6,16 +6,14 @@ features, and the `cv` features run first. A letter that has a dot and an altern
 """
 import re
 import unicodedata
-from pathlib import Path
 
 import pytest
 import ufoLib2
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import STATICS, STATIC_IDS, built_name, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, built_name, static_path
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 LETTER_FEATURES = {"cv03": "G", "cv04": "a", "cv05": "I", "ss01": "g", "ss02": "l"}
 # Letters drawn with a bar, not built from the base by a combining mark: they have their own alternate too.

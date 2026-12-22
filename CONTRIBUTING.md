@@ -34,7 +34,7 @@ Each heavy step (`build`, `test`, `qa`, `proof`, `diff-public-sans`, `diff-main`
 
 ## Editing sources
 
-Edit the UFO files in `sources/` with any UFO editor (see D-001). The Regular master is a regular master: a change to Thin or Black must be repeated in Regular. Keep Thin, Regular and Black compatible (same contours, same point order) and keep the vertical metrics in `ARCHITECTURE.md`.
+Edit the UFO files in `sources/OffentligSans/` with any UFO editor (see D-001). The Regular master is a regular master: a change to Thin or Black must be repeated in Regular. Keep Thin, Regular and Black compatible (same contours, same point order) and keep the vertical metrics in `ARCHITECTURE.md`.
 
 ## Credits
 
@@ -52,11 +52,11 @@ This project follows a shared house style for wording, punctuation, and headings
 
 - Work on a branch and open a pull request into `main`.
 - Use Conventional Commits.
-- Run `make verify` before committing. It stops before the tests when `fonts/` is missing or was not built from the current `sources/`, because the tests read the built fonts. `make build` stores a hash of the content of `sources/` in `build/sources-stamp` and verify compares it, so file times play no part (`scripts/sources_stamp.py`). A build that stops midway leaves `sources/instance_ufos/`, `sources/build.ninja` and `sources/.ninja_log`; verify fails while any of them exists, and the next `make build` deletes them first, so it never makes fonts from old intermediates. It runs the house style check (through the shared commit checks) with `vale` ([install](https://vale.sh/docs/install)), and skips it with a notice when `vale` is missing, because CI runs it too. The rules are described under [House style](#house-style).
+- Run `make verify` before committing. It stops before the tests when `fonts/` is missing or was not built from the current `sources/`, because the tests read the built fonts. `make build` stores a hash of the content of `sources/` in `build/sources-stamp` and verify compares it, so file times play no part (`scripts/sources_stamp.py`). A build that stops midway leaves `sources/OffentligSans/instance_ufos/`, `sources/build.ninja` and `sources/.ninja_log`; verify fails while any of them exists, and the next `make build` deletes them first, so it never makes fonts from old intermediates. It runs the house style check (through the shared commit checks) with `vale` ([install](https://vale.sh/docs/install)), and skips it with a notice when `vale` is missing, because CI runs it too. The rules are described under [House style](#house-style).
 
 ## Releases
 
-1. Check that the version is open. When work on a version starts, one `chore(release): open X.Y.Z` commit sets the version in all six `sources/*.ufo/fontinfo.plist` files (`versionMajor`, `versionMinor` and `openTypeNameVersion`) and adds `## [X.Y.Z] - Unreleased` to `CHANGELOG.md`. At release, replace `Unreleased` in that heading with the date (`YYYY-MM-DD`). The font version is a release counter: `versionMinor` goes up by one with each release (`0.9.0` is `0.900`, `1.0.0` is `1.000`; see `ARCHITECTURE.md`).
+1. Check that the version is open. When work on a version starts, one `chore(release): open X.Y.Z` commit sets the version in all six `sources/OffentligSans/*.ufo/fontinfo.plist` files (`versionMajor`, `versionMinor` and `openTypeNameVersion`) and adds `## [X.Y.Z] - Unreleased` to `CHANGELOG.md`. At release, replace `Unreleased` in that heading with the date (`YYYY-MM-DD`). The font version is a release counter: `versionMinor` goes up by one with each release (`0.9.0` is `0.900`, `1.0.0` is `1.000`; see `ARCHITECTURE.md`).
 2. Run `make build test qa`. The version test compares name ID 5 of every built font with `versionMajor` and `versionMinor` in the masters, so it fails on a stale build or masters that disagree.
 3. Run `make specimen` to refresh `docs/specimen.png` and `docs/specimen-dark.png` and `make social-preview` to write `build/social-preview.png`, and upload the preview by hand.
 4. Run `scripts/release_notes.sh X.Y.Z` to check the release notes before tagging: the release job fails without them, and a tag is never moved.

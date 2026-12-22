@@ -4,13 +4,12 @@ A typed mark attaches to the stored anchor of the composite (`Gdotaccent.cv03` +
 letter alternate that kept the base letter's `top` at letter height would put the typed mark on the existing accent.
 The stored anchor must therefore sit where the propagated one does: the `top` of the last mark above the base.
 """
-from pathlib import Path
 
 import pytest
 import ufoLib2
 from ufo2ft.filters.propagateAnchors import anchors_traversing_components
+from conftest import SOURCES
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 UFOS = [f"OffentligSans-{w}{s}.ufo" for s in ("", "Italic") for w in ("Thin", "Regular", "Black")]
 TOLERANCE = 1.0  # font units (2000 per em)
 NAMES = ("top", "bottom")

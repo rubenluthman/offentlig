@@ -1,11 +1,10 @@
 """The diaeresis dots (round by default, square with `ss03`) sit at one height with and without `ss03`, and the anchors that stack marks follow them."""
 import math
-from pathlib import Path
 
 import pytest
 import ufoLib2
+from conftest import SOURCES
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 TAN8 = math.tan(math.radians(8))
 

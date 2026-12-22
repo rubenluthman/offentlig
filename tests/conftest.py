@@ -10,7 +10,10 @@ import pytest
 from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
-BUILD = ROOT / "fonts" / "OffentligSans"
+# The family these tests check: its sources and its built fonts. A second family needs its own tests, which import its own pair.
+FAMILY = "OffentligSans"
+SOURCES = ROOT / "sources" / FAMILY
+BUILD = ROOT / "fonts" / FAMILY
 WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
 
 
@@ -21,7 +24,7 @@ def static_path(weight: str, italic: bool, kind: str = "ttf") -> Path:
 
 @cache
 def _production_names():
-    lib = ROOT / "sources" / "OffentligSans-Regular.ufo" / "lib.plist"
+    lib = SOURCES / "OffentligSans-Regular.ufo" / "lib.plist"
     return plistlib.loads(lib.read_bytes())["public.postscriptNames"]
 
 

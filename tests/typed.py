@@ -1,13 +1,12 @@
 """The typed sequences that `ccmp_typed` composes into one glyph, and the parts of such a glyph in a built font."""
 import re
 from functools import cache
-from pathlib import Path
 
 import ufoLib2
 
-from conftest import built_name
+from conftest import SOURCES, built_name
 
-SOURCE = Path(__file__).resolve().parent.parent / "sources" / "OffentligSans-Regular.ufo"
+SOURCE = SOURCES / "OffentligSans-Regular.ufo"
 
 
 @cache

@@ -15,7 +15,7 @@ import ufoLib2
 from fontTools.misc.roundTools import otRound
 from ufoLib2.objects import Anchor, Component, Contour, Glyph, Point
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
+SOURCES = Path(__file__).resolve().parent.parent / "sources" / "OffentligSans"
 MASTERS = ("Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic")
 SEQUENCES = ["".join(p) for n in (2, 3) for p in itertools.product("ft", repeat=n)]
 OVERLAP = 4  # units a bridge reaches into each bar, so the union has no seam

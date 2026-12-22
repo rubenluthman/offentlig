@@ -1,23 +1,22 @@
 """A mark typed after a crossbar ligature sits on its last letter, where it sits on that letter alone."""
 import itertools
 import unicodedata
-from pathlib import Path
 
 import pytest
 import uharfbuzz as hb
 import ufoLib2
 from fontTools.ttLib import TTFont
 
-from conftest import STATIC_IDS, STATICS, built_name, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, built_name, static_path
 
-SOURCES = sorted((Path(__file__).resolve().parent.parent / "sources").glob("OffentligSans-*.ufo"))
+UFOS = sorted(SOURCES.glob("OffentligSans-*.ufo"))
 LIGATURES = ["".join(p) for n in (2, 3) for p in itertools.product("ft", repeat=n)]
 # circumflex, acute, diaeresis and ring below: apart from `ẗ`, no precomposed `f` or `t` takes them, so the letters still join
 MARKS = ("̂", "́", "̈", "̥")
 TOLERANCE = 2
 
 
-@pytest.mark.parametrize("source", SOURCES, ids=lambda p: p.stem.split("-")[1])
+@pytest.mark.parametrize("source", UFOS, ids=lambda p: p.stem.split("-")[1])
 def test_a_ligature_has_the_anchors_of_each_letter(source):
     font = ufoLib2.Font.open(source)
     for letters in LIGATURES:

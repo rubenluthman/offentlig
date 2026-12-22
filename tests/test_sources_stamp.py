@@ -38,7 +38,8 @@ def test_check_passes_on_a_clean_tree(tree):
 @pytest.mark.parametrize(
     "name, made",
     [
-        ("sources/instance_ufos", "sources/instance_ufos/a.ufo/metainfo.plist"),
+        ("sources/OffentligSans/instance_ufos", "sources/OffentligSans/instance_ufos/a.ufo/metainfo.plist"),
+        ("sources/Second/instance_ufos", "sources/Second/instance_ufos/a.ufo/metainfo.plist"),
         ("sources/build.ninja", "sources/build.ninja"),
         ("sources/.ninja_log", "sources/.ninja_log"),
     ],
@@ -53,3 +54,24 @@ def test_check_fails_on_a_leftover(tree, capsys, name, made):
     message = capsys.readouterr().err
     assert name in message
     assert "make build" in message
+
+
+def test_clean_deletes_each_leftover_and_nothing_else(tree):
+    made = ["sources/OffentligSans/instance_ufos/a.ufo/metainfo.plist", "sources/build.ninja", "sources/.ninja_log"]
+    for name in made:
+        (tree / name).parent.mkdir(parents=True, exist_ok=True)
+        (tree / name).write_text("left over")
+    assert check() == 1
+    assert sources_stamp.main(["sources_stamp.py", "clean"]) == 0
+    assert not any((tree / name).exists() for name in made)
+    assert (tree / "sources" / "a.designspace").is_file()
+    assert check() == 0
+
+
+def test_a_profile_changes_no_hash(tree):
+    before = sources_stamp.sources_hash()
+    (tree / "sources" / "Fam").mkdir()
+    (tree / "sources" / "Fam" / "profile.toml").write_text("[offers]\n")
+    assert sources_stamp.sources_hash() == before
+    (tree / "sources" / "Fam" / "Fam.designspace").write_text("x")
+    assert sources_stamp.sources_hash() != before

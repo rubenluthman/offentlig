@@ -8,7 +8,6 @@ Lithuanian (docs/design-decisions.md, K19); other typed marks keep the spacing o
 import functools
 import io
 import plistlib
-from pathlib import Path
 import re
 
 import pytest
@@ -18,7 +17,7 @@ from fontTools.misc.xmlWriter import XMLWriter
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from conftest import STATICS, STATIC_IDS, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, static_path
 from ink import Polyline, outline_distance
 from test_spacing import Shaper
 
@@ -42,7 +41,6 @@ SCOPE = DIN + YORUBA + IGBO + LITHUANIAN
 # U+0300 grave, U+0304 macron, U+0303 tilde, U+0306 breve, U+030C caron: the marks that have helpers
 SWAPPED = ("\u0300", "\u0304", "\u0303", "\u0306", "\u030c")
 SEQUENCES = [(c, s, f) for s in SCOPE for c in CAPS for f in FEATURES]
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 VARIANT = re.compile(r"\.tk\d\d$")
 
 

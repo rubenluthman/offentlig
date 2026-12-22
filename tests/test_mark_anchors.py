@@ -4,7 +4,6 @@ Units are font units (2000 per em). In the italic masters "on the slant line" me
 """
 import math
 import unicodedata
-from pathlib import Path
 
 import pytest
 import uharfbuzz as hb
@@ -13,9 +12,8 @@ from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
-from conftest import STATIC_IDS, STATICS, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, static_path
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 TAN8 = math.tan(math.radians(8))
 GAP_UNDER_INK_TOP = 31.0  # `top` of a mark sits this far under the mark's own ink top

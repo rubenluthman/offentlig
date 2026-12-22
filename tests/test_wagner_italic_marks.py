@@ -1,11 +1,10 @@
 """Italic accents sit on their base anchors: a mark's offset puts its `_name` anchor on the base's `name` anchor."""
 import math
-from pathlib import Path
 
 import pytest
 import ufoLib2
+from conftest import SOURCES
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 TOLERANCE = 10  # font units, 0.5% of the em
 
 

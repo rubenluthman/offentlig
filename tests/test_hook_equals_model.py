@@ -17,8 +17,8 @@ import pytest
 import ufoLib2
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.transformPen import TransformPen
+from conftest import SOURCES
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 # host glyph: (horn glyph, model glyph, first point, last point of the hook in the model's contour, index of the model's point 3 in the horn)
 HOSTS = {"T": ("horncomb.T", "Uhorn", 4, 11, 3), "K": ("horncomb.K", "Uhorn", 4, 11, 6),

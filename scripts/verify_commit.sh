@@ -12,10 +12,10 @@ heavy() { if command -v heavy-run >/dev/null 2>&1; then heavy-run "$@"; else "$@
 if scripts/commit-checks docs-only; then DOCS_ONLY=1; else DOCS_ONLY=0; fi
 
 echo "== tests"
-built=fonts/OffentligSans/ttf/OffentligSans-Regular.ttf
+built=$(ls fonts/*/ttf/*-Regular.ttf 2>/dev/null | head -n 1)
 if [ "$DOCS_ONLY" = 1 ]; then
   echo "Skipped (fonts/ build checks and pytest): docs-only change."
-elif [ ! -f "$built" ]; then
+elif [ -z "$built" ]; then
   echo "fonts/ missing: run 'make build' first" >&2
   fail=1
 elif ! python3 scripts/sources_stamp.py check; then

@@ -5,14 +5,13 @@ x' = x - (y - xHeight / 2) * tan(8 degrees). A glyph that was sheared about the 
 (2000 per em) to the right of its upright form; that shows up here as a larger left bearing and a smaller right bearing.
 """
 import math
-from pathlib import Path
 
 import pytest
 import ufoLib2
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
+from conftest import SOURCES
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 WEIGHTS = ("Thin", "Regular", "Black")
 TAN = math.tan(math.radians(8))
 TOLERANCE = 5  # font units (2000 per em)

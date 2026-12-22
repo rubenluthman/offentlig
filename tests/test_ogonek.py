@@ -1,7 +1,7 @@
 """The ogonek ends at the `p` descender, fits in `winDescent`, and the `ę` hook ends level with the arm."""
 import pytest
 
-from conftest import WEIGHTS
+from conftest import SOURCES, WEIGHTS
 
 OGONEK_LETTERS = "ąęįųĄĘĮŲǫǭǪǬ̨˛"
 
@@ -72,9 +72,8 @@ def test_italic_u_ogonek_anchor_and_hook_follow_the_upright_in_the_source(master
     """Along the slant: the hook contour and the `ogonek` anchor of `U` and `Ų` sit at the upright heights (1 unit)."""
     from pathlib import Path
     import ufoLib2
-    sources = Path(__file__).resolve().parent.parent / "sources"
-    up = ufoLib2.Font.open(sources / f"OffentligSans-{master}.ufo")
-    it = ufoLib2.Font.open(sources / f"OffentligSans-{master}Italic.ufo")
+    up = ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
+    it = ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}Italic.ufo")
     for name in ("U", "Uogonek"):
         a = {x.name: (x.x, x.y) for x in up[name].anchors}["ogonek"]
         b = {x.name: (x.x, x.y) for x in it[name].anchors}["ogonek"]
@@ -89,7 +88,7 @@ def test_every_u_composite_has_the_ogonek_anchor_of_u(master):
     `U` has it, in x and in y (1 unit). Regular Italic and Black Italic kept the old anchor on 30 of 31 composites: (745.8, 11.8) and (797, 0)."""
     from pathlib import Path
     import ufoLib2
-    font = ufoLib2.Font.open(Path(__file__).resolve().parent.parent / "sources" / f"OffentligSans-{master}.ufo")
+    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
     want = {a.name: (a.x, a.y) for a in font["U"].anchors}["ogonek"]
     checked, wrong = 0, []
     for glyph in font:

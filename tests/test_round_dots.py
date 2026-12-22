@@ -3,7 +3,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import STATICS, STATIC_IDS, built_name, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, built_name, static_path
 
 # Every glyph whose outline or components contain a dot: i j and the dot accents, the punctuation dots and
 # comma heads, and every composite built from them.
@@ -129,7 +129,7 @@ def test_italic_ss03_marks_sit_on_their_anchors(weight):
     import ufoLib2
     from pathlib import Path
 
-    font = ufoLib2.Font.open(Path(__file__).resolve().parent.parent / "sources" / f"OffentligSans-{weight}Italic.ufo")
+    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}Italic.ufo")
     anchors = lambda name: {a.name: (a.x, a.y) for a in font[name].anchors}
     bad = []
     for glyph in font:
@@ -233,7 +233,7 @@ def test_round_dots_keep_the_clearances_of_the_square_dots(weight, italic):
     import ufoLib2
     from pathlib import Path
 
-    font = ufoLib2.Font.open(Path(__file__).resolve().parent.parent / "sources" / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
+    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
     checked, bad = 0, []
     for glyph in font:
         if not glyph.name.endswith(".ss03") or glyph.contours or glyph.name[:-5] not in font:
@@ -264,7 +264,7 @@ def test_round_dots_match_square_dot_area(weight, italic):
         contour.draw(pen)
         return abs(pen.value)
 
-    font = ufoLib2.Font.open(Path(__file__).resolve().parent.parent / "sources" / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
+    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
     for ss_name, si, base_name, bi in [
         ("i.ss03", 1, "i", 1),
         ("dieresiscomb.ss03", 0, "dieresiscomb", 0),

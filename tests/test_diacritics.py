@@ -5,7 +5,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import ROOT, WEIGHTS, static_path
+from conftest import SOURCES, WEIGHTS, static_path
 
 
 def contour_bounds(font, glyph_name):
@@ -95,7 +95,7 @@ MASTER_WEIGHTS = ["Thin", "Regular", "Black"]
 def source_ring_acute(weight, italic):
     """Outer and inner ring contour bounds of `_ringacute` in the source master. The built fonts do not ship the
     helper glyph: it is decomposed into `ǻ` and `Ǻ`, where its outer contour merges with the letter."""
-    font = ufoLib2.Font.open(ROOT / "sources" / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
+    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
     bounds = sorted((c.bounds for c in font["_ringacute"].contours), key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
     assert len(bounds) == 2
     return bounds

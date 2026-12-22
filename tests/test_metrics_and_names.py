@@ -8,7 +8,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import BUILD, ROOT, STATIC_IDS, STATICS, WEIGHTS, static_path
+from conftest import BUILD, ROOT, SOURCES, STATICS, STATIC_IDS, WEIGHTS, static_path
 
 SWEDISH = "ÅÄÖåäöÉé"
 
@@ -226,7 +226,7 @@ def test_panose_variable(variable_ttf):
 def source_numbers():
     """`(versionMajor, versionMinor)` from the six masters, which must agree with each other."""
     versions = set()
-    for ufo in sorted((ROOT / "sources").glob("OffentligSans*.ufo")):
+    for ufo in sorted(SOURCES.glob("OffentligSans*.ufo")):
         with open(ufo / "fontinfo.plist", "rb") as f:
             info = plistlib.load(f)
         versions.add((info["versionMajor"], info["versionMinor"]))

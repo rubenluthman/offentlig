@@ -1,14 +1,17 @@
 # Architecture
 
-Offentlig is one repository and one SemVer version for the whole superfamily. Families share one tree and are told apart by file name in `sources/` and by subfolder in the build output. Units are font units of 2000 per em unless a number says otherwise.
+Offentlig is one repository and one SemVer version for the whole superfamily. Families share one tree and each have a folder in `sources/` (`sources/<Family>/`), a config (`sources/config-<Family>.yaml`) and a folder in the build output (`fonts/<Family>/`), the layout of the typeface-production project template. Units are font units of 2000 per em unless a number says otherwise.
 
 ## Layout
 
 ```text
 sources/
-  OffentligSans.designspace, OffentligSans-Italic.designspace
-  OffentligSans-{Thin,Regular,Black}.ufo, OffentligSans-{ThinItalic,RegularItalic,BlackItalic}.ufo
-  config-OffentligSans.yaml        gftools builder configuration
+  config-OffentligSans.yaml        gftools builder configuration, one per family; `make build` builds every sources/config-*.yaml from the repository root
+  OffentligSans/
+    OffentligSans.designspace, OffentligSans-Italic.designspace
+    OffentligSans-{Thin,Regular,Black}.ufo, OffentligSans-{ThinItalic,RegularItalic,BlackItalic}.ufo
+    profile.toml                   the family's profile: Fontspector profile and coverage (format in typeface-production's docs/profile.md); changes no font, so the sources stamp leaves it out
+.typeface-production               marks a repository the template made, as `typeface-production new` writes it
 tests/                             pytest suite, runs against the built fonts
 Makefile                           venv, build, test, qa, proof, diff-public-sans, diff-main, specimen, social-preview, install, verify, clean
 requirements.txt, requirements-qa.txt   Python dependencies for the build and for QA
@@ -23,7 +26,7 @@ scripts/commit-checks              loader for the shared commit-checks package: 
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
 scripts/proof_page.py              tester page from docs/proof/allemansratten.txt (make proof)
 scripts/specimen.py                docs/specimen.png, docs/specimen-dark.png and the social preview (make specimen, make social-preview)
-scripts/sources_stamp.py           hash of the content of sources/ that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
+scripts/sources_stamp.py           hash of the content of sources/ (profile.toml left out) that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
 scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile, then the FAIL checks (make qa)
 .github/workflows/ci.yaml          CI: build, test, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
@@ -33,7 +36,19 @@ fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
 build/                             Fontspector, proof and Diffenator2 output and the reference builds they compare against, gitignored
 ```
 
-Later families add `OffentligSerif*` and `OffentligMono*` files next to these and `fonts/OffentligSerif/` and `fonts/OffentligMono/` in the output.
+Later families add `sources/OffentligSerif/` and `sources/OffentligMono/`, each with its `sources/config-<Family>.yaml`, and `fonts/OffentligSerif/` and `fonts/OffentligMono/` in the output. `make build` needs no edit for that. The tests in `tests/` take the family's folders from `SOURCES` and `BUILD` in `tests/conftest.py`.
+
+### Where this repository departs from the template
+
+The template cannot hold these, so they stay here:
+
+- `make test` runs pytest and `make qa` runs Fontspector. The template's `test` runs Fontspector only, and the pytest suite measures this font's drawing.
+- Extra targets (`qa`, `diff-main`, `diff-public-sans`, `specimen`, `social-preview`, `install`, `verify`): the template has none of them.
+- A second virtual environment with `requirements-qa.txt` (`venv/diffenator`): Diffenator2 needs dependencies that differ from the build's. The template uses diffenator3 from `requirements.in`.
+- `build/` for reports and reference builds where the template has `out/`: the tests, the stamps and the CI report upload read it.
+- Hinting and OTF in the config (`autohintTTF`, `buildOTF`, WOFF2, `extraStaticFontmakeArgs`): the sample config builds variable and static TTFs only.
+- `ci.yaml` in place of the template's `build.yaml`: it also runs the tests, builds the zip and drafts the release.
+- `requirements.txt` pins an older gftools than the template. A newer one changes the fonts, so the upgrade is its own step.
 
 ## Build pipeline
 

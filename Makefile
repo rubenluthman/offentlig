@@ -1,7 +1,9 @@
 VENV := venv
 PATH := $(CURDIR)/$(VENV)/bin:$(PATH)
 export PATH
-FONTS := fonts/OffentligSans
+# The family that `qa`, `install`, `proof` and `diff-*` work on; `make build` builds every sources/config-*.yaml.
+FAMILY ?= OffentligSans
+FONTS := fonts/$(FAMILY)
 FONTSPECTOR ?= $(VENV)/bin/fontspector
 SANS_REF ?= build/public-sans-reference
 SANS_REF_COMMIT ?= e40fcf567
@@ -23,7 +25,7 @@ venv:
 # A build that stopped midway leaves intermediates that the next one would make the statics from, so they are deleted first
 # (under the lock, so a queued build cannot remove those of a running one).
 build:
-	cd sources && $(HEAVY) sh -c 'rm -rf instance_ufos build.ninja .ninja_log && h=$$(python3 ../scripts/sources_stamp.py hash) && gftools builder config-OffentligSans.yaml && python3 ../scripts/sources_stamp.py write "$$h"'
+	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
 
 PYTEST_JOBS ?= 4
 
@@ -60,7 +62,8 @@ diff-main:
 	  git worktree remove --force "$(MAIN_REF)" 2>/dev/null; \
 	  rm -rf "$(MAIN_REF)" && mkdir -p "$(MAIN_REF)" && \
 	  git archive "$$ref" | tar -x -C "$(MAIN_REF)" && \
-	  (cd "$(MAIN_REF)/sources" && $(HEAVY) gftools builder config-OffentligSans.yaml) && \
+	  if [ -d "$(MAIN_REF)/sources/$(FAMILY)" ]; then (cd "$(MAIN_REF)" && for c in sources/config-*.yaml; do $(HEAVY) gftools builder $$c || exit 1; done); \
+	  else (cd "$(MAIN_REF)/sources" && $(HEAVY) gftools builder config-$(FAMILY).yaml); fi && \
 	  echo "$$ref" > "$(MAIN_REF)/.main-commit" || exit 1; \
 	fi
 	$(DIFF) -fb $(MAIN_REF)/$(FONTS)/ttf/*.ttf -fa $(FONTS)/ttf/*.ttf
@@ -74,7 +77,7 @@ social-preview:
 install:
 	@test -d $(FONTS)/otf || (echo "Run 'make build' first" && exit 1)
 	mkdir -p "$$HOME/Library/Fonts"
-	cp $(FONTS)/otf/OffentligSans-*.otf "$$HOME/Library/Fonts/"
+	cp $(FONTS)/otf/$(FAMILY)-*.otf "$$HOME/Library/Fonts/"
 
 qa:
 	mkdir -p build

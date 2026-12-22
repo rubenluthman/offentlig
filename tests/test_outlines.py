@@ -11,10 +11,10 @@ from fontTools.pens.recordingPen import RecordingPointPen
 from fontTools.ttLib import TTFont
 from fontTools.ufoLib.glifLib import GlyphSet
 
-from conftest import ROOT, STATICS, STATIC_IDS, static_path
+from conftest import SOURCES, STATICS, STATIC_IDS, static_path
 
 MAX_TURN = 170
-UFOS = sorted((ROOT / "sources").glob("*.ufo"))
+UFOS = sorted(SOURCES.glob("*.ufo"))
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)

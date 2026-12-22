@@ -7,7 +7,6 @@ bar of T, and the marks of ǐ ǰ ḯ ǒ ě ḻ ṟ ṯ (and the diaeresis of ï 
 """
 import unicodedata
 from functools import lru_cache
-from pathlib import Path
 
 import numpy as np
 import pytest
@@ -16,9 +15,8 @@ import uharfbuzz as hb
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 
-from conftest import WEIGHTS, static_path
+from conftest import SOURCES, WEIGHTS, static_path
 
-SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 MASTER_FONTS = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]
 MASTER_IDS = [f"{w}{'-italic' if i else ''}" for w, i in MASTER_FONTS]

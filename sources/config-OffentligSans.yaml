@@ -1,6 +1,7 @@
+# Paths are relative to this file. `make build` runs gftools builder from the repository root on every sources/config-*.yaml.
 sources:
-  - OffentligSans.designspace
-  - OffentligSans-Italic.designspace
+  - OffentligSans/OffentligSans.designspace
+  - OffentligSans/OffentligSans-Italic.designspace
 familyName: Offentlig Sans
 outputDir: ../fonts/OffentligSans
 vfDir: ../fonts/OffentligSans/variable

@@ -22,7 +22,7 @@ from fontTools import agl
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
-from conftest import ROOT, static_path
+from conftest import ROOT, SOURCES, static_path
 from feature_pairs import ALTERNATE_SETS
 from pairs import PairTable, glyph_codepoints
 from test_accent_pairs import encoded_texts
@@ -34,7 +34,6 @@ REAL_LIMIT, ART_LIMIT = 0.5, 0.8
 PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
 OPEN = set("([{“‘„‚«‹\"'¿¡-‐–—/*#@0123456789")
 CLOSE = set(")]}”’»›\"'.,:;!?…-‐–—/*%0123456789")
-SOURCES = ROOT / "sources"
 # Quote marks and the underscore have no ink at the x-height (the quotes sit above it, the underscore below), so they are measured only
 # where the other glyph's ink faces most of their height (K24).
 FACING = 0.8
