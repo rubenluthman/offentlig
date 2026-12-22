@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 
 from conftest import ROOT
-from ink import fast_distance
+from typeface_production.checks.ink import fast_distance
 
 sys.path.insert(0, str(ROOT / "scripts"))
 import kerning_fit as fit  # noqa: E402

@@ -19,6 +19,7 @@ stand clear under a bar at both and touch it in between. `kerning_fit.py` holds 
 import argparse
 import collections
 import hashlib
+import importlib.util
 import inspect
 import json
 import multiprocessing
@@ -123,7 +124,7 @@ def measure(job):
     from body_gap import Body
     from open_pairs import Font, has_no_ink_at_x_height, FACING
     from floor import font_floor, glyph_contours
-    from spans import Shaper
+    from typeface_production.checks.spans import Shaper
 
     between = weight in fit.BETWEEN
     variable = fonts / "variable" / conftest.variable_file(italic)
@@ -323,7 +324,7 @@ def ties(names, groups, italic):
     """Per pair the number of the pair whose kerning it shares, itself where it shares none: what the tests hold to one value."""
     from accent_lists import OPENING_PUNCTUATION
     from test_helper_left_kerning import HELPER
-    from spans import shaper
+    from conftest import shaper
     from test_spacing import TYPED_ON_THE_RIGHT
     from test_tvwy_gaps import TYPED_I
 
@@ -363,7 +364,7 @@ def after_opening(names, italic):
     base letter there. The mark sits above or below the base letter, so the letter kerns no tighter than its base letter does
     (`tests/test_opening_marks.py`, which reads the compiled values and allows no unit of difference)."""
     import test_opening_marks as rule
-    from spans import shaper
+    from conftest import shaper
 
     sh = shaper(fit.MASTERS[1], italic)
     letters = rule.marked_letters(conftest.static_path(fit.MASTERS[1], italic))
@@ -396,7 +397,9 @@ PER_GLYPH = ("sig", "edges", "base_edges", "advance")
 PER_PAIR = ("before", "scope", "share", "ruled", "free", "columns", "column", "slash", "like")
 # The files whose every byte is part of a fit beside what `state` compares pair by pair: the arithmetic and the measures of the body gap.
 # The lists of the tests are not among them: they decide which pairs are in scope, tied, held or limited, and that is compared per pair.
-RULES = ("scripts/kerning_fit.py", "scripts/fit_kerning.py", "tests/body_gap.py", "tests/floor.py", "tests/ink.py", "tests/conftest.py", "tests/data/marked-letter-gaps.json.gz")
+RULES = ("scripts/kerning_fit.py", "scripts/fit_kerning.py", "tests/body_gap.py", "tests/floor.py", "tests/conftest.py", "tests/data/marked-letter-gaps.json.gz")
+# and the modules of the shared measuring package that those rest on
+SHARED = ("ink", "spans", "pairs", "outlines", "floor_pairs")
 
 
 def tabular(name):
@@ -482,8 +485,8 @@ class Slant:
     def digest(self):
         """A digest of what every pair of a fit rests on: the glyphs, the groups, what the limit moves, and the files of `RULES`."""
         found = hashlib.sha256(repr((self.names, self.source, sorted((g, tuple(m)) for g, m in self.groups.items()), self.limited, self.italic, family(self.italic))).encode())
-        for file in RULES:
-            found.update((ROOT / file).read_bytes())
+        for file in [ROOT / file for file in RULES] + [importlib.util.find_spec(f"typeface_production.checks.{name}").origin for name in SHARED]:
+            found.update(Path(file).read_bytes())
         return found.hexdigest()
 
     def changed(self, kept, measured):
