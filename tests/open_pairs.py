@@ -28,8 +28,8 @@ from conftest import ROOT, static_path, ufo_path
 from feature_pairs import ALTERNATE_SETS
 from floor import glyph_contours
 from floor_lists import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TYPED_BASES, TYPED_CAPITALS
-from pairs import PairTable, glyph_codepoints
-from spans import Shaper
+from typeface_production.checks.pairs import PairTable, glyph_codepoints
+from typeface_production.checks.spans import Shaper
 from typed_lists import CAPS, SCOPE
 
 REAL_LIMIT, ART_LIMIT = 0.5, 0.8
@@ -125,7 +125,7 @@ def xs_at(contours, y):
 
 @lru_cache(maxsize=1)
 def shaper(weight, italic):
-    """The `Shaper` of one static, only the last one kept: the shapers of `spans.shaper` stay for the whole run, and the measures
+    """The `Shaper` of one static, only the last one kept: the shapers of `conftest.shaper` stay for the whole run, and the measures
     here read the outline rows of most glyphs of 18 statics."""
     return Shaper(static_path(weight, italic))
 

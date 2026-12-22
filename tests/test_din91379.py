@@ -8,7 +8,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from ink import mark_clearance
+from typeface_production.checks.ink import mark_clearance
 from mark_lists import ATTACHING, MARK_MARGIN, STACKED
 from typed import expand
 

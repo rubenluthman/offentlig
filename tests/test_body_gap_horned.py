@@ -4,14 +4,14 @@ import pytest
 
 from body_gap import Body
 from conftest import built_name, static_path
-from ink import Polyline, fast_distance
+from typeface_production.checks.ink import Polyline, fast_distance
 
 HOSTS = ["K_horncomb", "T_horncomb", "k_horncomb", "t_horncomb", "tmod_horncomb", "S_horncomb_macroncomb", "s_horncomb_macroncomb", "smod_horncomb_macroncomb"]
 NEXT = ["H", "I", "E", "n", "o", "l", "x"]
 
 
 def own_ink(body, name):
-    pen = Polyline(body.gs)
+    pen = Polyline(body.gs, body.tt["head"].unitsPerEm)
     body.gs[name].draw(pen)
     return [np.array(c, dtype=float) for c in pen.contours if len(c) > 1]
 

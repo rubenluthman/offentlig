@@ -10,7 +10,7 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from conftest import STATICS, STATIC_IDS, static_path
-from spans import Shaper
+from typeface_production.checks.spans import Shaper
 
 LEFT = "‘“_‚„"
 FEATURES = {"default": {}, "ss03": {"ss03": True}}

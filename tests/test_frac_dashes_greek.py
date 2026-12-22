@@ -134,7 +134,7 @@ def test_typed_marks_are_placed_in_a_greek_run(weight, italic, latin):
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_glyph_to_character_map_takes_the_lowest_code_point(weight, italic):
     """The pair harness types a glyph by its lowest code point: a later added one must not retype hyphen or emdash."""
-    from pairs import glyph_codepoints
+    from typeface_production.checks.pairs import glyph_codepoints
 
     codes = glyph_codepoints(TTFont(static_path(weight, italic)).getBestCmap())
     assert codes["hyphen"] == 0x2D

@@ -14,7 +14,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from ink import Polyline
+from typeface_production.checks.ink import Polyline
 
 ALL = pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 
@@ -46,8 +46,8 @@ def names(weight, italic, text, **kw):
 
 
 def contours(weight, italic, name, dx=0, dy=0):
-    _, gs, _, _ = _load(weight, italic)
-    poly = Polyline(gs)
+    tt, gs, _, _ = _load(weight, italic)
+    poly = Polyline(gs, tt["head"].unitsPerEm)
     gs[name].draw(TransformPen(poly, (1, 0, 0, 1, dx, dy)))
     return poly.contours
 

@@ -27,6 +27,7 @@ import re
 import pytest
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
+from typeface_production.checks.outline_faults import Limits, extra_faults, faults, reference_faults, turn, without_base_cases
 
 from conftest import FAMILY, ROOT, STATICS, STATIC_IDS, static_path
 from floor import release_needs_empty_baseline
@@ -34,11 +35,14 @@ from floor import release_needs_empty_baseline
 PUBLIC_SANS_COMMIT = "e40fcf567"
 REFERENCE = ROOT / "build" / "public-sans-reference" / "fonts" / "otf"
 
-MIN_KINK, MAX_KINK = 2.5, 45  # degrees
-SAME_KINK = 2  # degrees: how much sharper than its Public Sans counterpart a corner may be (rounding to whole units)
-MIN_OVERSHOOT = 5  # units past the end points
-MIN_SEGMENT = 4  # units
-SPIKE_TURN, SPIKE_PIECE = 150, 8  # degrees, units
+LIMITS = Limits(
+    min_kink=2.5, max_kink=45,  # degrees
+    same_kink=2,  # degrees: how much sharper than its Public Sans counterpart a corner may be (rounding to whole units)
+    min_overshoot=5,  # units past the end points
+    min_segment=4,  # units
+    spike_turn=150, spike_piece=8,  # degrees, units
+    inherit_distance=1.5,  # units
+)
 
 # glyph name -> {kind: allowed number of cases above Public Sans}, each with its measured reason.
 EXEMPT = {
@@ -47,166 +51,14 @@ EXEMPT = {
     "uni0312": {"corner": 1},
 }
 
-
-def contours(glyph_set, name):
-    """The contours of a glyph, components resolved, as lists of segments: 2 points for a line, 4 for a cubic curve."""
-    pen = DecomposingRecordingPen(glyph_set)
-    glyph_set[name].draw(pen)
-    result, segments, start, current = [], [], None, None
-    for op, args in pen.value:
-        if op == "moveTo":
-            segments, start = [], args[0]
-            current = start
-        elif op == "lineTo":
-            segments.append((current, args[0]))
-            current = args[0]
-        elif op == "curveTo":
-            segments.append((current, *args))
-            current = args[-1]
-        elif op in ("closePath", "endPath"):
-            if current != start:
-                segments.append((current, start))
-            result.append(segments)
-    return result
-
-
-def overshoots(curve):
-    """How far a cubic curve reaches past its end points, once for each axis extreme inside it."""
-    p0, p1, p2, p3 = curve
-    for axis in (0, 1):
-        a = -p0[axis] + 3 * p1[axis] - 3 * p2[axis] + p3[axis]
-        b = 2 * (p0[axis] - 2 * p1[axis] + p2[axis])
-        c = p1[axis] - p0[axis]
-        roots = []
-        if abs(a) < 1e-9:
-            if abs(b) > 1e-9:
-                roots = [-c / b]
-        elif b * b - 4 * a * c >= 0:
-            root = math.sqrt(b * b - 4 * a * c)
-            roots = [(-b + root) / (2 * a), (-b - root) / (2 * a)]
-        for t in roots:
-            if 0.02 < t < 0.98:
-                value = ((1 - t) ** 3 * p0[axis] + 3 * (1 - t) ** 2 * t * p1[axis]
-                         + 3 * (1 - t) * t * t * p2[axis] + t ** 3 * p3[axis])
-                yield max(value - max(p0[axis], p3[axis]), min(p0[axis], p3[axis]) - value)
-
-
-def turn(incoming, outgoing):
-    """The angle in degrees at a curve's join with a curve or a line, or None between two lines."""
-    if len(incoming) == 2 and len(outgoing) == 2:
-        return None
-    return direction_change(incoming, outgoing)
-
-
-def direction_change(incoming, outgoing):
-    """The angle in degrees between the end of one segment and the start of the next, or None if either has no length."""
-    point = incoming[-1]
-    before = next((p for p in reversed(incoming[:-1]) if p != point), None)
-    after = next((p for p in outgoing[1:] if p != point), None)
-    if before is None or after is None:
-        return None
-    ax, ay = point[0] - before[0], point[1] - before[1]
-    bx, by = after[0] - point[0], after[1] - point[1]
-    return abs(math.degrees(math.atan2(ax * by - ay * bx, ax * bx + ay * by)))
-
-
-def faults(glyph_set, name):
-    """(kind, point, size) for every case in the glyph."""
-    found = []
-    for segments in contours(glyph_set, name):
-        for index, segment in enumerate(segments):
-            end = segment[-1]
-            length = math.dist(segment[0], end)
-            if 0 < length < MIN_SEGMENT:
-                found.append(("short segment", end, round(length, 1)))
-            if len(segment) == 4:
-                found += [("missing extreme", end, round(over, 1)) for over in overshoots(segment) if over >= MIN_OVERSHOOT]
-            angle = turn(segment, segments[(index + 1) % len(segments)])
-            if angle is not None and MIN_KINK <= angle < MAX_KINK:
-                found.append(("corner", end, round(angle, 1)))
-        # a segment of no length has no direction and would hide the turn across it
-        drawn = [segment for segment in segments if any(point != segment[0] for point in segment[1:])]
-        for index, segment in enumerate(drawn):
-            following = drawn[(index + 1) % len(drawn)]
-            angle = direction_change(segment, following)
-            piece = min(math.dist(segment[0], segment[-1]), math.dist(following[0], following[-1]))
-            if angle is not None and angle >= SPIKE_TURN and piece < SPIKE_PIECE:
-                found.append(("spike", segment[-1], round(angle, 1)))
-    return found
-
-
-def reference_faults(reference_glyphs, name):
-    """The cases Public Sans has in this glyph; for an alternate or a ligature it lacks, in its base or its letters."""
-    if name not in reference_glyphs:
-        name = re.sub(r"\.(ss|cv)\d\d", "", name)  # j.ss03 -> j, one.cv06.dnom -> one.dnom
-    if name in reference_glyphs:
-        return faults(reference_glyphs, name)
-    parts = name.split("_")
-    if len(parts) > 1 and all(part in reference_glyphs for part in parts):
-        return [case for part in parts for case in faults(reference_glyphs, part)]
-    return []
-
-
-def unmatched_corners(ours, theirs):
-    """The corners of ours left over once each has taken one corner of theirs that is at least as sharp."""
-    free, left = sorted(size for _, _, size in theirs), []
-    for case in sorted(ours, key=lambda case: -case[2]):
-        index = next((i for i, size in enumerate(free) if size >= case[2] - SAME_KINK), None)
-        if index is None:
-            left.append(case)
-        else:
-            free.pop(index)
-    return left
-
-
 # A letter with a hook piece is decomposed in the static fonts, and Public Sans has no glyph of that name. It may have the
-# cases its base letter has in the same font at the same points (within INHERIT_DISTANCE), and no other.
+# cases its base letter has in the same font at the same points (within `LIMITS.inherit_distance`), and no other.
 HOOKED = {"K_horncomb": "K", "T_horncomb": "T", "k_horncomb": "k", "t_horncomb": "t", "tmod_horncomb": "uni1D57",
           "S_horncomb_macroncomb": "S", "s_horncomb_macroncomb": "s", "smod_horncomb_macroncomb": "uni02E2"}
-INHERIT_DISTANCE = 1.5  # units
 
-
-def without_base_cases(ours, base):
-    """The cases of `ours` that the base letter does not have, each base case answering one case of the same kind nearby."""
-    free, left = list(base), []
-    for case in ours:
-        index = next((i for i, other in enumerate(free)
-                      if other[0] == case[0] and math.dist(other[1], case[1]) <= INHERIT_DISTANCE), None)
-        if index is None:
-            left.append(case)
-        else:
-            free.pop(index)
-    return left
-
-
-def extra_faults(font, reference, composites, exempt=EXEMPT):
-    """{glyph: its cases} for every glyph with a case the same glyph in the reference font does not answer."""
-    glyphs, reference_glyphs = font.getGlyphSet(), reference.getGlyphSet()
-    extra = {}
-    for name in font.getGlyphOrder():
-        if name in composites:
-            continue
-        ours = faults(glyphs, name)
-        if not ours:
-            continue
-        if name in HOOKED:
-            ours = without_base_cases(ours, faults(glyphs, HOOKED[name]))
-            if not ours:
-                continue
-            theirs = []
-        else:
-            theirs = reference_faults(reference_glyphs, name)
-        for kind in {kind for kind, _, _ in ours}:
-            mine = [case for case in ours if case[0] == kind]
-            reference_cases = [case for case in theirs if case[0] == kind]
-            if kind == "corner":
-                mine = unmatched_corners(mine, reference_cases)
-                count = len(mine)
-            else:
-                count = len(mine) - len(reference_cases)
-            if count > exempt.get(name, {}).get(kind, 0):
-                extra.setdefault(name, []).extend(mine)
-    return extra
+def base_name(name):
+    """The glyph an alternate is built on: j.ss03 -> j, one.cv06.dnom -> one.dnom."""
+    return re.sub(r"\.(ss|cv)\d\d", "", name)
 
 
 KNOWN = ROOT / "tests" / "data" / "outline-known-failures.tsv"
@@ -266,7 +118,8 @@ def reference_font(weight, italic):
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_no_outline_fault_beyond_public_sans(weight, italic):
     font = TTFont(static_path(weight, italic, "otf"))
-    extra = extra_faults(font, reference_font(weight, italic), composite_names(weight, italic))
+    extra = extra_faults(font, reference_font(weight, italic), composite_names(weight, italic),
+                         limits=LIMITS, base_name=base_name, exempt=EXEMPT, hooked=HOOKED)
     static = static_path(weight, italic, "otf").stem.removeprefix(f"{FAMILY}-")
     listed = {name: cases for (s, name), cases in load_known().items() if s == static}
     unlisted, gone = against_known(extra, listed)
@@ -300,7 +153,7 @@ def test_the_known_failures_are_not_inherited():
     reference = {}
     for (static, name), cases in load_known().items():
         font = reference.setdefault(static, reference_font(*style_of(static)))
-        theirs = reference_faults(font.getGlyphSet(), name)
+        theirs = reference_faults(font.getGlyphSet(), name, LIMITS, base_name)
         for kind, (x, y), size in cases:
             near = [case for case in theirs if case[0] == kind and math.hypot(case[1][0] - x, case[1][1] - y) <= 15]
             assert not near, f"{static} {name}: {kind} at ({x:g}, {y:g}) is inherited"
@@ -308,13 +161,13 @@ def test_the_known_failures_are_not_inherited():
 
 def test_a_hooked_letter_inherits_only_the_cases_of_its_base_at_the_same_points():
     base = [("missing extreme", (414.0, -2.0), 6.5), ("corner", (700.0, 640.0), 3.3)]
-    assert without_base_cases(list(base), base) == []
-    assert without_base_cases([base[0]], base) == []
+    assert without_base_cases(list(base), base, LIMITS.inherit_distance) == []
+    assert without_base_cases([base[0]], base, LIMITS.inherit_distance) == []
     moved = [("missing extreme", (414.0 + 40, -2.0), 6.5)]  # the same case in another place: new
-    assert without_base_cases(moved, base) == moved
+    assert without_base_cases(moved, base, LIMITS.inherit_distance) == moved
     kink = [("corner", (900.0, 900.0), 3.0)]  # a new kink in the hook
-    assert without_base_cases([*base, *kink], base) == kink
-    assert without_base_cases([base[0], base[0]], base) == [base[0]]  # one base case answers one case
+    assert without_base_cases([*base, *kink], base, LIMITS.inherit_distance) == kink
+    assert without_base_cases([base[0], base[0]], base, LIMITS.inherit_distance) == [base[0]]  # one base case answers one case
 
 
 @pytest.mark.parametrize("degrees", [0, 3, 25])
@@ -353,7 +206,8 @@ def test_a_planted_corner_in_a_hooked_letter_is_found_and_its_inherited_cases_ar
         def getGlyphSet(self):
             return {"k_horncomb": Planted(), "k": glyphs["k"]}
 
-    found = extra_faults(PlantedFont(), reference_font("Regular", True), set())
+    found = extra_faults(PlantedFont(), reference_font("Regular", True), set(),
+                         limits=LIMITS, base_name=base_name, exempt=EXEMPT, hooked=HOOKED)
     reported = [point for kind, point, _ in found.get("k_horncomb", []) if kind == "corner"]
     assert (previous in reported) == (degrees > 0), found
 
@@ -403,7 +257,7 @@ def test_a_planted_corner_is_found(name, planted_on, degrees):
         def getGlyphSet(self):
             return {name: Planted()}
 
-    found = extra_faults(PlantedFont(), reference, set())
+    found = extra_faults(PlantedFont(), reference, set(), limits=LIMITS, base_name=base_name, exempt=EXEMPT, hooked=HOOKED)
     reported = [point for kind, point, _ in found.get(name, []) if kind == "corner"]
     assert previous in reported, found  # the planted join itself, not a case the glyph already had
 
@@ -420,5 +274,5 @@ def test_a_planted_spike_is_found(length):
             for op, args in operations:
                 getattr(out, op)(*args)
 
-    spikes = [point for kind, point, _ in faults({"o": Planted()}, "o") if kind == "spike"]
+    spikes = [point for kind, point, _ in faults({"o": Planted()}, "o", LIMITS) if kind == "spike"]
     assert spikes == [(500, 700 + length)]

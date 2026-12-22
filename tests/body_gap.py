@@ -12,8 +12,8 @@ from fontTools.ttLib import TTFont
 
 from conftest import ROOT, static_path, ufo_path
 from floor import pair_distance
-from ink import Polyline, fast_distance
-from pairs import glyph_codepoints
+from typeface_production.checks.ink import Polyline, fast_distance
+from typeface_production.checks.pairs import glyph_codepoints
 from open_pairs import PAIR_SETS, GlyphKerning, is_letter, pair_texts, shaper, source_pairs, table_of, text_of
 
 
@@ -88,7 +88,7 @@ class Body:
             elif self.by_name(name) is not None:
                 self._contours[name] = self._body_of_typed(name)
             else:
-                pen = Polyline(self.gs)
+                pen = Polyline(self.gs, self.tt["head"].unitsPerEm)
                 glyph = self.glyf[name]
                 if glyph.isComposite():
                     for component in glyph.components:
@@ -106,7 +106,7 @@ class Body:
         checking that every point of them lies inside the glyph's ink (or within 1 unit of it), so a hooked letter whose base moved or changed
         cannot pass on the base's numbers. The room the hook itself needs is held by `tests/test_horn_room.py` and the floor test."""
         base = self.contours(self.by_name(name))
-        pen = Polyline(self.gs)
+        pen = Polyline(self.gs, self.tt["head"].unitsPerEm)
         self.gs[name].draw(pen)
         own = [np.array(c, dtype=float) for c in pen.contours if len(c) > 1]
         worst = max(ink_distance(point, own) for c in base for point in c)
@@ -116,7 +116,7 @@ class Body:
     def _body_of_typed(self, name):
         """The stem of a typed form drawn without components: its contour with the height and width of the stem of its base letter, where
         the form draws it (in the forms with a wide mark the stem of `ɨ` sits up to 162 units further right)."""
-        pen = Polyline(self.gs)
+        pen = Polyline(self.gs, self.tt["head"].unitsPerEm)
         self.gs[name].draw(pen)
         own = [np.array(c, dtype=float) for c in pen.contours if len(c) > 1]
         stem = min(self.contours(self.by_name(name)), key=lambda c: c[:, 1].min())

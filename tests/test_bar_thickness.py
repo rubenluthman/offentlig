@@ -8,7 +8,7 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from conftest import static_path
-from outlines import h_stem, left_end, polygons, runs, thickness
+from typeface_production.checks.outlines import h_stem, left_end, polygons, runs, thickness
 
 
 def measured(weight, italic):
@@ -18,10 +18,10 @@ def measured(weight, italic):
     gbar = polygons(font, "g.ss01")
     stem_right = runs(gbar, 517, True)[-1]
     out = {
-        "Ħ": thickness(font, "Ħ", 1170, left_end(1170)),
-        "Ɨ": thickness(font, "Ɨ", 723, left_end(723)),
-        "ɨ": thickness(font, "ɨ", 560, left_end(560)),
-        "ŧ": thickness(font, "ŧ", 555, left_end(555)),
+        "Ħ": thickness(font, "Ħ", 1170, left_end(1170, 40)),
+        "Ɨ": thickness(font, "Ɨ", 723, left_end(723, 40)),
+        "ɨ": thickness(font, "ɨ", 560, left_end(560, 40)),
+        "ŧ": thickness(font, "ŧ", 555, left_end(555, 40)),
         "ǥ": thickness(font, "ǥ", 517, lambda p: stem_right[1] + 0.08 * (stem_right[1] - stem_right[0])),
         "Ǥ": thickness(font, "Ǥ", 395, lambda p: max(x for poly in p for x, _ in poly) - 15),
     }

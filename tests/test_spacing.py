@@ -10,9 +10,8 @@ import unicodedata
 import pytest
 
 from accent_lists import CLOSING_PUNCTUATION, DIAERESIS_TALL, OPENING_PUNCTUATION
-from conftest import ALL_FONTS, ALL_IDS, MASTERS, static_path
+from conftest import ALL_FONTS, ALL_IDS, MASTERS, static_path, shaper
 from floor import glyph_contours, pair_distance, static_floor
-from spans import shaper
 from ufo import source, ufo_glyph_name
 
 MASTER_FONTS = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]

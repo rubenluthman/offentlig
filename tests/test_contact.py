@@ -8,12 +8,11 @@ kerned, and a scan of every pair of encoded characters, both at all 18 statics.
 import numpy as np
 import pytest
 
-from conftest import static_path
-from ink import outline_distance, placed_contours
-from pairs import PairTable
+from conftest import static_path, shaper
+from typeface_production.checks.ink import outline_distance, placed_contours
+from typeface_production.checks.pairs import PairTable
 from accents import encoded_texts
 from conftest import ALL_FONTS, ALL_IDS
-from spans import shaper
 
 MIN_DISTANCE = 30
 # Pairs that touched in Regular or Black Italic before their exceptions were fitted, and `ŀ` with `t f ﬁ ﬂ`.

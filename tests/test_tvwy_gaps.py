@@ -9,7 +9,7 @@ old ceiling is either inside its limit or has no kerning to lower (`Ẇȇ Ẇȏ 
 import pytest
 
 from conftest import static_path
-from pairs import PairTable
+from typeface_production.checks.pairs import PairTable
 from conftest import ALL_FONTS, ALL_IDS
 from ufo import source
 

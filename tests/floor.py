@@ -13,11 +13,12 @@ from fontTools.ttLib import TTFont
 from conftest import ALL_FONTS, BUILD, ROOT, static_path, variable_file
 from floor_lists import (CASES, CHANGED_IN_CONTEXT, EXEMPT, FRACTION_SIGNS, VARIABLE_CASES, VARIABLE_WEIGHTS, sequences,
                          slash_left_out, typed_rows)
-from floor_pairs import Font, Units, all_pairs, changed_pairs, encoded_characters
-from ink import Polyline, fast_distance
+from typeface_production.checks.floor_pairs import Font, Units, all_pairs, changed_pairs, encoded_characters
+from typeface_production.checks.ink import Polyline, fast_distance
 
 BASELINE = ROOT / "tests" / "data" / "floor-baseline.tsv.xz"
 COUNTS = ROOT / "tests" / "data" / "floor-baseline-counts.tsv"
+FLOOR_SHARE = 0.25  # K3: the floor is this share of the `oo` distance
 BASELINE_SLACK = 1.0  # units a baseline pair may move closer before the test fails
 
 
@@ -49,7 +50,7 @@ def glyph_contours(path):
     gs, order = tt.getGlyphSet(), tt.getGlyphOrder()
     out, bounds = {}, np.full((len(order), 4), np.nan)
     for gid, name in enumerate(order):
-        poly = Polyline(gs)
+        poly = Polyline(gs, tt["head"].unitsPerEm)
         gs[name].draw(poly)
         out[gid] = [np.array(c, dtype=float) for c in poly.contours if len(c) > 1]
         if out[gid]:
@@ -67,7 +68,7 @@ def pair_distance(contours, first, second, offset, cap=300.0):
 @lru_cache(maxsize=None)
 def font_floor(path):
     """A quarter of the nearest-ink distance of `oo` in this font, kerning on."""
-    return Font(path).floor()
+    return Font(path).floor(FLOOR_SHARE)
 
 
 def static_floor(weight, italic):
@@ -114,7 +115,7 @@ def pair_found(path, wght, name):
     n = len(units.texts)
     left, right = all_pairs(n) if name == "default" else changed_pairs(n, changed_units(path, wght, name, units))
     found = {}
-    for a, b, d, _, _ in units.below(left, right):
+    for a, b, d, _, _ in units.below(left, right, floor=units.font.floor(FLOOR_SHARE)):
         first, second = units.texts[a], units.texts[b]
         if not slash_left_out(name, first, second):
             found[first + second] = min(d, found.get(first + second, d))
@@ -147,7 +148,7 @@ def glyphs_below(font, shaped, at, floor):
 def fraction_found(path, wght, name):
     """{text: distance} of `1⁄2€`-style pairs (a denominator before a column, a column before a numerator) under the floor."""
     font = font_of(path, wght)
-    floor, features = font.floor(), features_of(name)
+    floor, features = font.floor(FLOOR_SHARE), features_of(name)
     cols = [c for c in encoded_characters(path) + typed_rows() if c != "\u2044"]
     found = {}
     for digit in "0123456789":
@@ -166,7 +167,7 @@ def fraction_found(path, wght, name):
 def sign_found(path, wght, name):
     """{text: distance} of the pairs of a sign (`⁺ ⁻ ⁼ ⁽ ⁾`, `₊ ₋ ₌ ₍ ₎`, `+ - − = ( )`) and the fraction slash, in both orders, under the floor."""
     font = font_of(path, wght)
-    floor, features = font.floor(), features_of(name)
+    floor, features = font.floor(FLOOR_SHARE), features_of(name)
     found = {}
     for sign in FRACTION_SIGNS:
         for text in (sign + "\u2044", "\u2044" + sign):

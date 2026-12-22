@@ -12,10 +12,9 @@ import numpy as np
 
 from accent_lists import FLOOR, diaeresis_pair
 from accents import accent_violation, base_of, encoded_texts, is_accented
-from conftest import static_path
-from pairs import PairTable
+from conftest import static_path, shaper
+from typeface_production.checks.pairs import PairTable
 from plain import plain_violation
-from spans import shaper
 from ufo import source, ufo_glyph_name
 
 ALL_FEATURES = ["ss01", "ss02", "ss03", "cv01", "cv03", "cv04", "cv05", "cv06", "zero", "onum", "tnum", "case"]

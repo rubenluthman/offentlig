@@ -8,9 +8,9 @@ import numpy as np
 import pytest
 
 from conftest import STATIC_IDS, STATICS, static_path
-from floor_pairs import Units
-from ink import fast_distance
-from floor import font_of, pair_texts
+from typeface_production.checks.floor_pairs import Units
+from typeface_production.checks.ink import fast_distance
+from floor import FLOOR_SHARE, font_of, pair_texts
 from horn_lists import HORN, SEQUENCES, TOLERANCE
 
 
@@ -19,7 +19,7 @@ from horn_lists import HORN, SEQUENCES, TOLERANCE
 def test_horn_keeps_clear_of_the_next_text(weight, italic):
     path = static_path(weight, italic)
     font = font_of(path)
-    clear = 2 * font.floor()
+    clear = 2 * font.floor(FLOOR_SHARE)
     units = Units(font, pair_texts(path))
     texts = units.texts
     left = np.repeat([units.index[s] for s in SEQUENCES], len(texts))

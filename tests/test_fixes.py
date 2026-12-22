@@ -2,7 +2,7 @@
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
 from conftest import STATICS, WEIGHTS, static_path
-from spans import shape
+from typeface_production.checks.spans import shape
 
 SUBSCRIPTS = range(0x2080, 0x208A)
 

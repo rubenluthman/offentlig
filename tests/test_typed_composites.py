@@ -6,8 +6,8 @@ from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, built_name, static_path
 from body_gap import ink_distance
-from floor_pairs import Font
-from ink import fast_distance
+from typeface_production.checks.floor_pairs import Font
+from typeface_production.checks.ink import fast_distance
 from typed import sequences
 
 TOLERANCE = 2.0  # font units: component offsets are whole units

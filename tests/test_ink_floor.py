@@ -19,8 +19,8 @@ a pair under the floor that is not listed, on a listed pair more than `BASELINE_
 that clears the floor. The list only shrinks: the script drops cleared pairs and adds one only with `--accept-new`, which records
 its reason in the counts file. Once the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the list must be empty.
 
-`floor.py` measures every case and `floor_lists.py` names them; `floor_pairs.py` holds the engine and its screens;
-`ink.fast_distance` measures.
+`floor.py` measures every case and `floor_lists.py` names them; `typeface_production.checks.floor_pairs` holds the engine and its screens;
+`typeface_production.checks.ink.fast_distance` measures.
 """
 import unicodedata
 from itertools import groupby
@@ -29,11 +29,10 @@ import numpy as np
 import pytest
 from fontTools.ttLib import TTFont
 
-from conftest import ALL_FONTS, ALL_IDS, ROOT, static_path
-from floor import (COUNTS, baseline, baseline_lines, baseline_sizes, cases, changed_units, compare, count_lines, default_units, font_floor,
+from conftest import ALL_FONTS, ALL_IDS, ROOT, static_path, shaper
+from floor import (COUNTS, FLOOR_SHARE, baseline, baseline_lines, baseline_sizes, cases, changed_units, compare, count_lines, default_units, font_floor,
                    font_of, glyph_contours, pair_distance, release_needs_empty_baseline, static_floor, suite_found, targets, units_of)
 from floor_lists import DOUBLE_GRAVE, EXEMPT, FEATURE_SETS, PAIR_SETS, TYPED_BASES, TYPED_CAPITALS, typed_forms
-from spans import shaper
 
 
 
@@ -48,7 +47,7 @@ def test_every_pair_clears_the_nearest_ink_floor(target, suite, name):
         problems.append(f"{len(closer)} listed pairs moved closer (text, listed, now): {closer[:15]}")
     if cleared:
         problems.append(f"{len(cleared)} listed pairs clear the floor, so run scripts/write_floor_baseline.py: {cleared[:15]}")
-    assert not problems, f"floor {font_of(path, wght).floor():.1f}\n" + "\n".join(problems)
+    assert not problems, f"floor {font_of(path, wght).floor(FLOOR_SHARE):.1f}\n" + "\n".join(problems)
 
 
 @pytest.mark.parametrize("italic", [False, True], ids=["Regular", "Regular-italic"])

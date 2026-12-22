@@ -7,7 +7,7 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from conftest import static_path
-from outlines import polygons, runs
+from typeface_production.checks.outlines import polygons, runs
 
 MIN_AIR = 30
 

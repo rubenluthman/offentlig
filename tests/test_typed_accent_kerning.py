@@ -18,8 +18,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATICS, STATIC_IDS, static_path, ufo_path
-from ink import Polyline, outline_distance
-from spans import Shaper
+from typeface_production.checks.ink import Polyline, outline_distance
+from typeface_production.checks.spans import Shaper
 from typed_lists import CAPS, SCOPE
 
 FLOOR = 30  # outline distance (K19)
@@ -71,7 +71,7 @@ def _gap_and_distance(weight, italic, char, seq, features):
     cap_rows = _rows(sh, cap[0], cap[1], 0, "hi")
 
     def contours(g):
-        poly = Polyline(gs)
+        poly = Polyline(gs, tt["head"].unitsPerEm)
         gs[order[g[0]]].draw(TransformPen(poly, (1, 0, 0, 1, g[1], g[2])))
         return poly.contours
 

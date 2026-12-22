@@ -2,7 +2,7 @@
 from fontTools.pens.boundsPen import BoundsPen
 
 from conftest import static_path
-from spans import shape
+from typeface_production.checks.spans import shape
 
 TOLERANCE = 20  # font units; the registered sign overshoots cap height by 20
 TABULAR_WIDTH = 1400

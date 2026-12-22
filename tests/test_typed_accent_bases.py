@@ -11,7 +11,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from ink import Polyline, outline_distance
+from typeface_production.checks.ink import Polyline, outline_distance
 from accent_lists import CLOSING_PUNCTUATION
 
 BASES = "VvQqðþÞŋĸƏƒɨẞị"
@@ -36,10 +36,10 @@ def shape(weight, italic, text, features=None):
 
 
 def placed(weight, italic, text):
-    _, gs, _, _ = _load(weight, italic)
+    tt, gs, _, _ = _load(weight, italic)
     out, x = [], 0
     for name, adv, dx, dy in shape(weight, italic, text):
-        poly = Polyline(gs)
+        poly = Polyline(gs, tt["head"].unitsPerEm)
         gs[name].draw(TransformPen(poly, (1, 0, 0, 1, x + dx, dy)))
         out.append(poly.contours)
         x += adv
@@ -86,11 +86,11 @@ def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature)
             if on[1][2:] == off[1][2:]:
                 bad.append((seq, "not positioned"))
                 continue
-            _, gs, _, _ = _load(weight, italic)
+            tt, gs, _, _ = _load(weight, italic)
             glyphs = []
             x = 0
             for name, adv, dx, dy in on:
-                poly = Polyline(gs)
+                poly = Polyline(gs, tt["head"].unitsPerEm)
                 gs[name].draw(TransformPen(poly, (1, 0, 0, 1, x + dx, dy)))
                 glyphs.append(poly.contours)
                 x += adv

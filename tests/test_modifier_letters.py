@@ -13,7 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, built_name, static_path
-from ink import Polyline
+from typeface_production.checks.ink import Polyline
 
 PRIMES = [(0x2032, "minute", "primemod", 1), (0x2033, "second", "dblprimemod", None), (0x2034, "tripleprime", "primemod", 3)]
 LETTERS = [("h", 0x02B0, "hmod"), ("r", 0x02B3, "rmod"), ("s", 0x02E2, "smod"),
@@ -30,8 +30,8 @@ def bounds(gs, name):
     return pen.bounds
 
 
-def crossings(gs, name, y):
-    pl = Polyline(gs)
+def crossings(gs, name, y, units_per_em):
+    pl = Polyline(gs, units_per_em)
     gs[name].draw(pl)
     xs = []
     for contour in pl.contours:
@@ -120,11 +120,11 @@ def test_letter_side_bearings_follow_the_superior_figures(static_ttf, letter, cp
 @pytest.mark.parametrize("letter,cp,name", [l for l in LETTERS if l[0] in "hndrt"], ids=list("hndrt"))
 def test_letter_stem_matches_the_stem_of_the_ordinal(static_ttf, letter, cp, name):
     gs = static_ttf.getGlyphSet()
-    xs = crossings(gs, "ordfeminine", 1060)
+    xs = crossings(gs, "ordfeminine", 1060, static_ttf["head"].unitsPerEm)
     reference = xs[-1] - xs[-2]
     # the left stem, below the arch or the crossbar
     # d is measured on its ascender, above the bowl
-    ys = crossings(gs, static_ttf.getBestCmap()[cp], 1500 if letter == "d" else 1000)
+    ys = crossings(gs, static_ttf.getBestCmap()[cp], 1500 if letter == "d" else 1000, static_ttf["head"].unitsPerEm)
     stem = ys[1] - ys[0]
     assert stem == pytest.approx(reference, rel=STEM_TOLERANCE), (letter, stem, reference)
 

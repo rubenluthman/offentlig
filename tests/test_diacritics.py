@@ -4,7 +4,7 @@ import ufoLib2
 from fontTools.ttLib import TTFont
 
 from conftest import WEIGHTS, static_path, ufo_path
-from outlines import contour_bounds
+from typeface_production.checks.outlines import contour_bounds
 
 
 def ring_and_o(font):

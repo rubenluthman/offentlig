@@ -9,7 +9,7 @@ import pytest
 import numpy as np
 
 from conftest import static_path
-from pairs import PairTable
+from typeface_production.checks.pairs import PairTable
 from accent_lists import FEATURE_SETS
 from accents import cmap_characters, is_accented
 from conftest import ALL_FONTS, ALL_IDS

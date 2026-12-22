@@ -2,12 +2,12 @@
 
 Row-gap tests (4-unit horizontal bands) miss diagonal near-touches where one glyph's overhang sits just above or below
 the neighbour's stroke. This test checks every encoded pair across all 18 statics against a 15-unit diagonal floor. The
-screens of `floor_pairs.py` rule out only pairs that are at least 15 units apart in any direction, rows apart included.
+screens of `typeface_production.checks.floor_pairs` rule out only pairs that are at least 15 units apart in any direction, rows apart included.
 """
 import pytest
 
 from conftest import static_path
-from floor_pairs import Units, all_pairs, encoded_characters
+from typeface_production.checks.floor_pairs import Units, all_pairs, encoded_characters
 from conftest import ALL_FONTS, ALL_IDS
 from floor import baseline, font_of, static_id
 

@@ -5,7 +5,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from ink import Polyline, outline_distance
+from typeface_production.checks.ink import Polyline, outline_distance
 
 # production name of `brevecomb_hookabovecomb` (U+0306 U+0309), the mark inside Ẳ ẳ
 BREVE_HOOK_MARK = "uni03060309"
@@ -113,7 +113,7 @@ def test_hook_over_breve_keeps_a_gap_to_the_breve(weight, italic):
     """The ink gap between the hook and the breve of the mark is 40 units or more at every weight (italic: Public Sans has 54 – 69)."""
     font = TTFont(static_path(weight, italic))
     glyph_set = font.getGlyphSet()
-    pen = Polyline(glyph_set)
+    pen = Polyline(glyph_set, font["head"].unitsPerEm)
     glyph_set[BREVE_HOOK_MARK].draw(pen)
     contours = sorted(pen.contours, key=lambda c: max(y for _, y in c))
     assert len(contours) == 2

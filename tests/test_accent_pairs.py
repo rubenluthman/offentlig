@@ -13,9 +13,8 @@ import pytest
 
 from accent_lists import FEATURE_SETS, FLOOR, diaeresis_pair
 from accents import accent_violation, base_of, cmap_characters, encoded_texts, is_accented
-from conftest import ALL_FONTS, ALL_IDS, static_path
-from pairs import PairTable
-from spans import shaper
+from conftest import ALL_FONTS, ALL_IDS, static_path, shaper
+from typeface_production.checks.pairs import PairTable
 
 
 

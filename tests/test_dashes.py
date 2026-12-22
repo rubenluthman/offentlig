@@ -1,7 +1,7 @@
 """Em dash spacing: the em dash has the en dash's side bearings, and no feature changes its spacing."""
 from fontTools.pens.boundsPen import BoundsPen
 
-from spans import shape
+from typeface_production.checks.spans import shape
 
 EM_DASH = chr(0x2014)
 

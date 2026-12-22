@@ -3,11 +3,12 @@ import ctypes
 import gc
 import plistlib
 import sys
-from functools import cache
+from functools import cache, lru_cache
 from pathlib import Path
 
 import pytest
 from fontTools.ttLib import TTFont
+from typeface_production.checks.spans import Shaper
 
 ROOT = Path(__file__).resolve().parent.parent
 # The family these tests check: its sources and its built fonts. A second family needs its own tests, which import its own pair.
@@ -30,6 +31,11 @@ MASTER_FILES = {"Thin": ("Thin", False), "Regular": ("Regular", False), "Black":
 def static_path(weight: str, italic: bool, kind: str = "ttf") -> Path:
     style = "Italic" if italic and weight == "Regular" else weight + ("Italic" if italic else "")
     return BUILD / kind / f"{FAMILY}-{style}.{kind}"
+
+
+@lru_cache(maxsize=2)  # a static's shaper holds its outline rows: keep two, not eighteen
+def shaper(weight, italic):
+    return Shaper(static_path(weight, italic))
 
 
 def ufo_path(style: str) -> Path:
