@@ -631,3 +631,140 @@ def test_a_pair_that_shares_the_value_of_its_base_pair_is_not_held_to_it():
     slant.like[0, 2] = slant.like[0, 1]
     slant.hold(np.array([2]), np.array([1]))
     assert len(slant.held) == 0 and not slant.turn.any()
+
+
+def little(folder, measured, near=(), seeds=(), tied=(), holds=(), outside=(), redrawn=(), tabular=(), groups=None):
+    """A slant of six glyphs with no word-space limit and no marked letter, as `Slant.__init__` leaves one. Every pair stands 700 units
+    clear of its floor but those of `near`: {(first, second): floor as kerning}. `seeds`: {(first, second): value at the three masters},
+    0 elsewhere; `tied`: (pair, the pair whose value it shares); `holds`: (pair, the pair it is held to); `outside`: pairs out of scope;
+    `redrawn`: glyphs drawn otherwise than in the other slants of a test; `tabular`: pairs of two tabular glyphs, which are never kerned. `measured` names the measurement, whose files go to `folder`."""
+    import fit_kerning
+
+    count = 6
+    slant = object.__new__(fit_kerning.Slant)
+    slant.names = slant.source = [str(i) for i in range(count)]
+    slant.groups, slant.italic, slant.limited = groups or {}, False, "all"
+    slant.base, slant.marked = np.arange(count), np.zeros(count, dtype=bool)
+    slant.ruled, slant.free, slant.columns, slant.column, slant.slash = (np.zeros((count, count), dtype=bool) for _ in range(5))
+    slant.edges = slant.base_edges = np.zeros((9, count, 2))
+    slant.advance = np.zeros((9, count))
+    slant.sig = np.array([["new" if g in redrawn else "old" for g in range(count)]] * 9)
+    slant.word, slant.data = np.full(9, 500.0), [{"word": 500.0}] * 9
+    slant.share = np.full((count, count), np.inf)
+    clear = np.full((count, count), -700.0, dtype=np.float32)
+    for pair, floor in dict(near).items():
+        clear[pair] = floor
+    statics = {"clear": clear, "aim": clear + 10, "white": np.full((count, count), 100.0), "mouth": np.zeros((count, count), dtype=np.float32)}
+    slant._matrices = [dict(statics) for _ in fit.WEIGHTS] + [{"clear": clear, "aim": clear + 10} for _ in fit.BETWEEN]
+    slant.files = [f"{place}-{measured}.npz" for place in fit.PLACES]
+    for file, matrices in zip(slant.files, slant._matrices):
+        np.savez(folder / file, typed=np.zeros((0, 2), dtype=np.int64), typed_clear=np.zeros(0), typed_aim=np.zeros(0), **matrices)
+    number = lambda pair: pair[0] * count + pair[1]
+    slant.like = np.arange(count * count).reshape(count, count)
+    for pair, other in tied:
+        slant.like[pair] = slant.like[other]
+    slant.before = np.zeros((3, count, count))
+    for pair, seed in dict(seeds).items():
+        slant.before[:, pair[0], pair[1]] = seed
+    slant.pairs = np.ones((count, count), dtype=bool)
+    for pair in outside:
+        slant.pairs[pair] = False
+    for pair in tabular:
+        slant.columns[pair] = True
+    slant.first, slant.second = np.nonzero(slant.pairs & ~slant.columns)
+    slant._bodies, slant._apart = {}, {}
+    slant.hold(np.array([number(p) for p, _ in holds], dtype=np.int64), np.array([number(o) for _, o in holds], dtype=np.int64))
+    slant.scope = slant.pairs.copy()
+    return slant
+
+
+def little_fit(folder, earlier=None, **how):
+    """(the slant after its fit, its rows of `left`, what it keeps for the next fit); `earlier`: what an earlier fit kept, to go on from."""
+    slant = little(folder, **how)
+    if earlier is not None:
+        slant.kept = earlier
+        slant.only, slant.why = slant.changed(earlier, folder)
+    slant.run()
+    rows = slant.left()
+    np.savez_compressed(folder / "state.npz", **slant.state(rows))
+    return slant, sorted((w, rule, reason, int(a), int(b), float(units)) for w, rule, reason, a, b, units in rows), dict(np.load(folder / "state.npz"))
+
+
+NEAR = {(0, 1): -40.0, (4, 5): -20.0}
+SEEDS = {(0, 1): -70, (0, 2): -90, (2, 3): -70, (4, 5): -70, (5, 1): -900, (3, 3): -900, (1, 1): -900, (5, 3): -900}
+FIRST = dict(measured="first", near=NEAR, seeds=SEEDS, holds=[((0, 2), (0, 1))], outside=[(5, 1), (5, 2), (5, 3), (3, 3)], tabular=[(1, 1)], groups={"public.kern1.G": ["0", "5"]})
+# what differs after the first fit (in one case, from another first fit), and the pairs that must then be fitted again
+CHANGES = {
+    "nothing": ({}, []),
+    "a measured distance": (dict(measured="second", near={**NEAR, (2, 3): -40.0}), [(2, 3)]),
+    "a value in the sources": (dict(seeds={**SEEDS, (3, 4): -900}), [(3, 4)]),
+    "a value shared with another pair": (dict(tied=[((0, 3), (0, 1))], seeds={**SEEDS, (0, 3): -70}), [(0, 1), (0, 2), (0, 3)]),
+    "a value no longer shared": (dict(tied=[]), [(0, 1), (0, 2), (0, 3)], dict(measured="tied", near={**NEAR, (0, 3): -20.0}, tied=[((0, 3), (0, 1))], seeds={**SEEDS, (0, 3): -70})),
+    "the pair another is held to": (dict(measured="second", near={**NEAR, (0, 1): -20.0}), [(0, 1), (0, 2)]),
+    "a pair that is held to another": (dict(holds=[((0, 2), (0, 1)), ((3, 5), (4, 5))], seeds={**SEEDS, (3, 5): -90}), [(3, 5)]),
+    "a pair held to another pair than before": (dict(holds=[((0, 2), (4, 5))]), [(0, 2)]),
+    "a pair that comes into scope": (dict(outside=[(5, 1), (5, 2), (5, 3)]), [(3, 3)]),
+    "a pair out of scope in a kerned group pair": (dict(measured="second", near={**NEAR, (5, 1): -400.0}), [(5, 1)]),
+    "a group pair that is kerned now": (dict(seeds={**SEEDS, (0, 3): -50}), [(0, 3)]),
+    "a redrawn glyph": (dict(redrawn=[3]), [(a, b) for a in range(6) for b in range(6) if 3 in (a, b)]),
+}
+
+
+@pytest.mark.parametrize("applied", [False, True], ids=["sources as before", "sources with the first fit"])
+@pytest.mark.parametrize("change", CHANGES)
+def test_a_fit_of_the_pairs_a_change_touches_gives_what_a_fit_of_every_pair_gives(tmp_path, change, applied):
+    """After a fit, something changes: a measured distance, a value, a tie, a hold, the scope, a glyph. The next fit takes up only the pairs
+    the change touches and gives the values, the broken rules and the rows that a fit of every pair gives. It does so whether the sources
+    took the values of the first fit or still hold the old ones, where a pair no change touches was moved by the first fit."""
+    planted, again, *other = CHANGES[change]
+    start = {**FIRST, **(other[0] if other else {})}
+    first, _, kept = little_fit(tmp_path, **start)
+    if not other:
+        assert first.values[:, [0, 0, 4, 5, 5], [1, 2, 5, 1, 3]].tolist() == [[-30, -30, -10, -690, -900]] * 3  # `(5, 3)`: out of scope, in no kerned group pair
+    how = {**start, **planted}
+    if applied:
+        seeds = {pair: first.values[:, pair[0], pair[1]] for pair in zip(*np.nonzero((first.values != 0).any(axis=0)))}
+        how["seeds"] = {**seeds, **{pair: seed for pair, seed in how["seeds"].items() if start["seeds"].get(pair) != seed}}
+    every, every_rows, _ = little_fit(tmp_path, **how)
+    assert len(every_rows) == 17 and every_rows[0][1:5] == ("floor", "tabular", 1, 1)  # the tabular pair, under its floor at every place
+    some, some_rows, _ = little_fit(tmp_path, earlier=kept, **how)
+    assert some.why is None
+    moved = set(zip(*np.nonzero((first.values != first.before).any(axis=0)))) if applied else set()  # their values in the sources are new
+    assert set(zip(*np.nonzero(some.only))) >= set(again) and some.only.sum() <= len(set(again) | moved) + (3 if applied else 0)
+    assert np.array_equal(some.values, every.values) and np.array_equal(some.broke, every.broke) and np.array_equal(some.pairs, every.pairs)
+    assert some_rows == every_rows
+    if change not in ("nothing", "a redrawn glyph") and not (applied and change == "a value no longer shared"):
+        assert not np.array_equal(every.values, first.values)
+
+
+def test_a_fit_goes_on_from_an_earlier_one_only_under_the_same_rules(tmp_path):
+    """Other glyphs, groups, limits or solver code: every pair is fitted again, and the fit says why."""
+    _, _, kept = little_fit(tmp_path, **FIRST)
+    slant = little(tmp_path, **{**FIRST, "groups": {"public.kern1.G": ["0", "4"]}})
+    assert slant.changed(kept, tmp_path) == (None, "the glyphs, the groups or the rules differ from the earlier fit")
+    slant = little(tmp_path, **FIRST)
+    slant.word = np.full(9, 501.0)
+    assert slant.changed(kept, tmp_path) == (None, "the word space differs from the earlier fit")
+    slant = little(tmp_path, **{**FIRST, "measured": "second"})
+    (tmp_path / "Regular-first.npz").unlink()
+    assert slant.changed(kept, tmp_path) == (None, "a measurement of the earlier fit is gone (Regular-first.npz)")
+
+
+def test_the_typed_marks_measured_before_are_not_measured_again(monkeypatch):
+    import fit_kerning
+
+    contours = {0: [np.array([[0.0, 0.0], [100.0, 0.0], [100.0, 700.0], [0.0, 700.0]])], 1: [np.array([[0.0, 0.0], [100.0, 0.0], [100.0, 500.0], [0.0, 500.0]])],
+                2: [np.array([[-80.0, 600.0], [20.0, 600.0], [20.0, 660.0], [-80.0, 660.0]])]}
+    shaped = {"ab`": [(0, 0, 0), (1, 100, 0), (2, 100, 0)]}
+    args = contours, {0: 100.0, 1: 100.0, 2: 0.0}, lambda text, features: shaped[text], [(t, {}) for t in shaped], 30.0, 40.0
+    used = {}
+    first = fit_kerning.typed_bounds(*args, used=used)
+    assert len(used) == 2
+    monkeypatch.setattr(fit_kerning.fit, "clear_of_marks", None)  # nothing is left to measure
+    second = fit_kerning.typed_bounds(*args, kept=dict(used))
+    assert all(np.array_equal(a, b) for a, b in zip(first, second))
+    for glyph in (0, 2):  # the capital is redrawn, or the mark: the answers are of no use
+        drawn = dict(contours)
+        drawn[glyph] = [contours[glyph][0] + (0.0, 10.0)]
+        with pytest.raises(TypeError):
+            fit_kerning.typed_bounds(drawn, *args[1:], kept=dict(used))
