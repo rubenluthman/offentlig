@@ -52,6 +52,7 @@ AIM = REACH = REACH_SHARE = SLASH_SHARE = PLACED = SOURCE = AXIS = USER = None
 LIMITS = ("all", "opened", "none")
 BLOCK = 60_000  # pairs solved at a time, for the memory
 SLANTS = {"upright": False, "italic": True}
+PACKAGE = Path(importlib.util.find_spec("typeface_production.checks").origin).parent  # the shared measures
 
 
 def family(italic=False):
@@ -101,6 +102,16 @@ def signatures(names, contours, advance, body):
     return np.array([hashlib.sha256(ink(contours[g]) + repr((float(advance[g]), body.base(n), body.by_name(n))).encode() + ink(body.contours(n))).hexdigest()[:32] for g, n in enumerate(names)])
 
 
+def measuring_code():
+    """A digest of every module of the shared measuring package. The modules of `tests/` only hand it this family's values, so their own code
+    does not show a change in a measure. All modules count, used here or not: a list of the used ones goes stale, and a fit too many only
+    costs time."""
+    found = hashlib.sha256()
+    for file in sorted(PACKAGE.glob("*.py")):
+        found.update(file.name.encode() + b"\0" + file.read_bytes() + b"\0")
+    return found.hexdigest()
+
+
 def gaps_code():
     """A digest of the code whose answers a later measurement may take over."""
     return hashlib.sha256("".join(inspect.getsource(x) for x in (fit.Outlines, fit.reach, fit.contour_gaps, fit.clearance, fit.clear_of_marks, ink)).encode()).hexdigest()[:16]
@@ -126,15 +137,15 @@ def measure(job):
     family(italic)
     from body_gap import Body
     from open_pairs import Font, has_no_ink_at_x_height, FACING
-    from floor import font_floor, glyph_contours
+    from floor import font_floor
+    from typeface_production.checks.floor import read_contours
     from typeface_production.checks.spans import Shaper
 
     between = weight in fit.BETWEEN
     variable = fonts / "variable" / conftest.variable_file(italic)
     path = variable if between else conftest.static_path(weight, italic)
-    parts = (measure, earlier_answers, signatures, ink, fit.Outlines, fit.reach, fit.contour_gaps, fit.clearance, fit.whites, fit.mouths, Font, Body, Shaper, font_floor, glyph_contours,
-             has_no_ink_at_x_height, typed_bounds, typed_at, placed, fit.clear_of_marks)
-    code = "".join(inspect.getsource(x) for x in parts) + repr((AIM, FACING, typed_contexts()))
+    parts = (measure, earlier_answers, signatures, ink, fit.Outlines, fit.reach, fit.contour_gaps, fit.clearance, fit.whites, fit.mouths, Font, Body, font_floor, typed_bounds, typed_at, placed, fit.clear_of_marks)
+    code = "".join(inspect.getsource(x) for x in parts) + repr((AIM, FACING, typed_contexts())) + measuring_code()
     file = work / f"{path.stem}-{weight}-{hashlib.sha256(path.read_bytes() + code.encode()).hexdigest()[:16]}.npz"
     if file.exists():
         return str(file), 0.0
@@ -161,7 +172,7 @@ def measure(job):
 
         path = file.with_suffix(f".{multiprocessing.current_process().pid}.ttf")
         instantiateVariableFont(TTFont(variable), {AXIS: USER[weight]}).save(path)
-        tt, (contours, _) = TTFont(path), glyph_contours.__wrapped__(path)
+        tt, (contours, _) = TTFont(path), read_contours(path)
         names = tt.getGlyphOrder()
         outlines = fit.Outlines([contours[g] for g in range(len(names))], [tt["hmtx"][n][0] for n in names])
         floor = font_floor(path)
@@ -399,8 +410,6 @@ PER_PAIR = ("before", "scope", "share", "ruled", "free", "columns", "column", "s
 # The files whose every byte is part of a fit beside what `state` compares pair by pair: the arithmetic and the measures of the body gap.
 # The lists of the tests are not among them: they decide which pairs are in scope, tied, held or limited, and that is compared per pair.
 RULES = ("scripts/kerning_fit.py", "scripts/fit_kerning.py", "tests/body_gap.py", "tests/floor.py", "tests/conftest.py", "tests/data/marked-letter-gaps.json.gz")
-# and the modules of the shared measuring package that those rest on
-SHARED = ("ink", "spans", "pairs", "outlines", "floor_pairs")
 
 
 def tabular(name):
@@ -484,10 +493,12 @@ class Slant:
             self.only, self.why = self.changed(*earlier)
 
     def digest(self):
-        """A digest of what every pair of a fit rests on: the glyphs, the groups, what the limit moves, and the files of `RULES`."""
+        """A digest of what every pair of a fit rests on: the glyphs, the groups, what the limit moves, the files of `RULES` and
+        the measuring package."""
         found = hashlib.sha256(repr((self.names, self.source, sorted((g, tuple(m)) for g, m in self.groups.items()), self.limited, self.italic, family(self.italic))).encode())
-        for file in [ROOT / file for file in RULES] + [importlib.util.find_spec(f"typeface_production.checks.{name}").origin for name in SHARED]:
-            found.update(Path(file).read_bytes())
+        for file in [ROOT / file for file in RULES]:
+            found.update(file.read_bytes())
+        found.update(measuring_code().encode())
         return found.hexdigest()
 
     def changed(self, kept, measured):

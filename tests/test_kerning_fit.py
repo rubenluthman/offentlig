@@ -838,3 +838,70 @@ def test_the_family_comes_from_its_sources(tmp_path, monkeypatch):
         monkeypatch.undo()
         fit_kerning.family()
     assert fit.MASTERS == ("Thin", "Regular", "Black")
+
+
+def test_a_change_in_the_measuring_package_reaches_the_digest_of_a_fit(tmp_path, monkeypatch):
+    """The measures live in the shared package, and the modules of `tests/` only hand them this family's values. So the digest
+    of a fit takes the package's own files, and so does the name a measurement is kept under (the next test)."""
+    package = tmp_path / "checks"
+    package.mkdir()
+    (package / "open_pairs.py").write_text("LIMIT = 1\n")
+    monkeypatch.setattr(fit_kerning, "PACKAGE", package)
+    slant = little(tmp_path, **FIRST)
+    code, digest = fit_kerning.measuring_code(), slant.digest()
+    assert (fit_kerning.measuring_code(), slant.digest()) == (code, digest)
+    (package / "open_pairs.py").write_text("LIMIT = 2\n")
+    assert fit_kerning.measuring_code() != code and slant.digest() != digest
+    (package / "open_pairs.py").write_text("LIMIT = 1\n")
+    (package / "new.py").write_text("")
+    assert fit_kerning.measuring_code() != code and slant.digest() != digest
+
+
+def test_a_place_between_two_statics_is_measured_from_the_variable_font(tmp_path, monkeypatch):
+    """The whole of `measure` at one place between two statics, on a small variable font: it runs, its clearance is that of the font at
+    that place, and it measures again once the measuring package is another."""
+    import conftest
+    from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, SourceDescriptor
+    from fontTools.fontBuilder import FontBuilder
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+    from fontTools.varLib import build
+
+    def master(width, side):
+        pen = TTGlyphPen(None)
+        for i, point in enumerate([(side, 0), (side, 700), (side + width, 700), (side + width, 0)]):
+            (pen.lineTo if i else pen.moveTo)(point)
+        pen.closePath()
+        builder = FontBuilder(2000, isTTF=True)
+        builder.setupGlyphOrder([".notdef", "o"])
+        builder.setupCharacterMap({ord("o"): "o"})
+        builder.setupGlyf({".notdef": TTGlyphPen(None).glyph(), "o": pen.glyph()})
+        builder.setupHorizontalMetrics({".notdef": (500, 0), "o": (2 * side + width, side)})
+        builder.setupHorizontalHeader(ascent=1900, descent=-450)
+        builder.setupNameTable({"familyName": "Little", "styleName": "Regular"})
+        builder.setupOS2()
+        builder.setupPost()
+        return builder.font
+
+    doc = DesignSpaceDocument()
+    doc.addAxis(AxisDescriptor(tag="wght", name="Weight", minimum=100, default=400, maximum=900))
+    for place, width, side in ((100, 100, 30), (400, 400, 50), (900, 900, 90)):
+        doc.addSource(SourceDescriptor(font=master(width, side), location={"Weight": place}))
+    fonts, work = tmp_path / "fonts", tmp_path / "work"
+    (fonts / "variable").mkdir(parents=True)
+    work.mkdir()
+    build(doc)[0].save(fonts / "variable" / conftest.variable_file(False))
+    monkeypatch.setattr(conftest, "BUILD", fonts)
+    monkeypatch.setattr(conftest, "SOURCES", SOURCES)
+    monkeypatch.setattr(fit_kerning, "typed_contexts", lambda: ([], 30.0))
+    job = fonts, SOURCES, "250", False, work, None
+    file, _ = fit_kerning.measure(job)
+    assert fit_kerning.measure(job) == (file, 0.0)  # kept
+    data = np.load(file)
+    assert data["names"].tolist() == [".notdef", "o"]
+    assert float(data["floor"]) == pytest.approx(20, abs=0.01)  # at 250 two of them stand 80 units apart, and the floor is a quarter of that
+    assert data["clear"][1, 1] == pytest.approx(20 - 80, abs=0.01)
+    assert data["aim"][1, 1] - data["clear"][1, 1] == pytest.approx(fit_kerning.AIM[False], abs=0.01)
+    package = tmp_path / "checks"
+    package.mkdir()
+    monkeypatch.setattr(fit_kerning, "PACKAGE", package)
+    assert fit_kerning.measure(job)[0] != file
