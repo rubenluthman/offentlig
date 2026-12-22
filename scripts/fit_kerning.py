@@ -906,7 +906,7 @@ def main():
         step = time.perf_counter()
         slant = Slant(SLANTS[name], [f for f, _ in measured], args.limit, None if kept is None or args.all else (kept, since / "measured"))
         again = "every pair is fitted" if slant.only is None else f"{slant.only.sum():,} pairs are fitted again ({slant.redrawn_glyphs} glyphs differ; {slant.touched:,} pairs before those that lean on them)"
-        print(f"{name}: scope of {slant.pairs.sum():,} pairs in {time.perf_counter() - step:.0f} s; {again}" + (f": {slant.why}" if slant.only is None else ""), flush=True)
+        print(f"{name}: scope of {slant.pairs.sum():,} pairs in {time.perf_counter() - step:.0f} s; {again}" + (f": {'--all' if args.all and kept is not None else slant.why}" if slant.only is None else ""), flush=True)
         step = time.perf_counter()
         slant.run()
         print(f"{name}: solved in {time.perf_counter() - step:.0f} s, {slant.exact:,} body gaps taken", flush=True)
