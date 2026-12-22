@@ -201,6 +201,28 @@ def ties(names, groups, italic):
     return like
 
 
+def after_opening(names, italic):
+    """(pairs, their base pairs) as numbers of pairs: a letter with a mark after an opening quote, a low quote or the underscore, and its
+    base letter there. The mark sits above or below the base letter, so the letter kerns no tighter than its base letter does
+    (`tests/test_opening_marks.py`, which reads the compiled values and allows no unit of difference)."""
+    import test_opening_marks as rule
+    from spans import shaper
+
+    sh = shaper("Regular", italic)
+    letters = rule.marked_letters(conftest.static_path("Regular", italic))
+    found = set()
+    for features in rule.FEATURES.values():
+        for letter, base in letters:
+            if len(sh.shape(letter, features)) != 1:
+                continue
+            for left in rule.LEFT:
+                marked, plain = ([g[0] for g in sh.shape(left + c, features)] for c in (letter, base))
+                if len(marked) == len(plain) == 2 and marked != plain:
+                    found.add((marked[0] * len(names) + marked[1], plain[0] * len(names) + plain[1]))
+    found = np.array(sorted(found), dtype=np.int64).reshape(-1, 2)
+    return found[:, 0], found[:, 1]
+
+
 def tabular(name):
     """A glyph that keeps its place in a column of figures: the tabular forms and the figure dash."""
     return "tf" in name.split(".")[1:] or name in ("figuredash", "uni2012")
@@ -265,6 +287,27 @@ class Slant:
         self.first, self.second = np.nonzero(self.pairs & ~self.columns)
         self.share = share
         self._bodies, self._apart = {}, {}
+        self.hold(*after_opening(self.names, italic))
+
+    def hold(self, pair, base):
+        """Keep each of `pair` (numbers of pairs) from kerning tighter than its `base` pair. A pair that shares the value of its base pair
+        holds that already. `self.turn` is the turn of every value in the fit: a value held to another one comes after it."""
+        apart = self.like.ravel()[pair] != self.like.ravel()[base]
+        order = np.argsort(pair[apart], kind="stable")
+        self.held, self.held_to = pair[apart][order], base[apart][order]
+        self.turn = np.zeros(self.like.size, dtype=np.int8)
+        value, to = self.like.ravel()[self.held], self.like.ravel()[self.held_to]
+        ruled = np.flatnonzero(self.ruled)
+        leans = self.like.ravel()[ruled], self.like.ravel()[self.base[ruled // len(self.base)] * len(self.base) + self.base[ruled % len(self.base)]]
+        for _ in range(8):
+            before = self.turn.copy()
+            np.maximum.at(self.turn, value, self.turn[to] + 1)
+            # a marked pair leans on its base pair: after it too where that one waits its turn
+            np.maximum.at(self.turn, leans[0], np.where(self.turn[leans[1]] > 0, self.turn[leans[1]] + 1, 0).astype(np.int8))
+            if (self.turn == before).all():
+                break
+        else:
+            raise ValueError("pairs are held to the values of one another in a ring")
 
     def at(self, what, pairs):
         """(pairs, 9) of one measured matrix, or (pairs, 17) of the two taken between the statics too."""
@@ -364,6 +407,18 @@ class Slant:
                 elif exact[p, w] or before is not None:
                     found = self.apart(w, a[p], b[p], need - TOLERANCE + PLACED)
                     out[p, w] = found if redrawn[p, w] else min(out[p, w], found)
+        return np.maximum(out, self.based(pairs, values))
+
+    def based(self, pairs, values):
+        """The kerning of the pairs that their held pairs stand at (`hold`), at the nine weights; -inf for a pair held to none. It is the
+        value of each master, so the rounded value of a weight between two masters is no smaller either."""
+        number = pairs[0] * len(self.base) + pairs[1]
+        out = np.full((len(number), len(fit.WEIGHTS)), -np.inf)
+        start, end = np.searchsorted(self.held, number, "left"), np.searchsorted(self.held, number, "right")
+        flat = values.reshape(len(values), -1)
+        for k in range(int((end - start).max(initial=0))):
+            has = start + k < end
+            out[has] = np.maximum(out[has], fit.statics_of(flat[:, self.held_to[start[has] + k]].T))
         return out
 
     def run(self):
@@ -405,7 +460,10 @@ class Slant:
 
     def fit(self, pairs, values):
         marked = self.marked[self.first[pairs]] | self.marked[self.second[pairs]]
-        for part in (pairs[~marked], pairs[marked]):  # the bases first: a marked pair leans on its base pair
+        turn = self.turn[self.like[self.first[pairs], self.second[pairs]]]
+        # the bases first: a marked pair leans on its base pair; then the values held to another one, each after the one it is held to
+        parts = [(pairs[~marked & (turn == 0)], False), (pairs[marked & (turn == 0)], True)] + [(pairs[turn == t], True) for t in range(1, int(turn.max(initial=0)) + 1)]
+        for part, bound in parts:
             if not len(part):
                 continue
             # one solution for the pairs that share a value, inside the bounds of all of them
@@ -415,7 +473,7 @@ class Slant:
             starts = np.nonzero(np.diff(share, prepend=-1))[0]
             cuts = starts[np.searchsorted(starts, np.arange(0, len(part), BLOCK))[: -(-len(part) // BLOCK)].clip(max=len(starts) - 1)]
             for block in np.split(part, np.unique(cuts)[1:]):
-                self.fit_block(block, values, self.marked[self.first[block[0]]] or self.marked[self.second[block[0]]])
+                self.fit_block(block, values, bound)
 
     def leaning(self, values, count):
         """The first `count` pairs whose base pair came later and moved, with every pair that shares a value with one: they are fitted again."""
@@ -425,9 +483,10 @@ class Slant:
         leans = self.ruled[self.first, self.second] & rose[base]
         shared = np.zeros(self.pairs.size, dtype=bool)
         shared[self.like[self.first[leans], self.second[leans]]] = True
+        shared[self.like.ravel()[self.held[rose.ravel()[self.held_to]]]] = True  # and a pair held to one that came later and moved
         return np.nonzero(shared[self.like[self.first, self.second]][:count])[0]
 
-    def fit_block(self, part, values, marked):
+    def fit_block(self, part, values, bound):
         pairs = self.first[part], self.second[part]
         clear, aim, limit = self.bounds(pairs)
         seed = values[:, pairs[0], pairs[1]].T
@@ -439,7 +498,7 @@ class Slant:
         stop = np.maximum.reduce([stop, fit.at_jumps(own), fit.past_limits(own)])
         stop = self.all_places(np.where([w in fit.MASTERS for w in fit.WEIGHTS], stop, -np.inf), -np.inf)  # the statics between follow the masters
         least = None
-        if marked:
+        if bound:  # a lower bound of its own: the body gap of a marked letter, the value of a pair it is held to
             least = self.least(pairs, values, seed, limit[:, : len(fit.WEIGHTS)])
             self.lower[part] = least
             least = self.all_places(least, -np.inf)
@@ -473,11 +532,14 @@ class Slant:
                 where[self.first, self.second] = np.arange(len(self.first))
                 at = where[a, b]
                 least, joined = (np.where((at >= 0)[:, None], bound[at], -np.inf) for bound in (self.lower, self.joined))
+                based = self.based((a, b), self.values)
                 for p, w in zip(*np.nonzero(over)):
                     if columns[p]:
                         reason = "tabular"
                     elif aim[p, w] > full[p, w] - 1:
                         reason = "held by the floor"
+                    elif based[p, w] > full[p, w] - 1:
+                        reason = "held by the value of its base letter"
                     elif least[p, w] > full[p, w] - 1:
                         reason = "held by the body gap"
                     elif value[p, w] <= limit[p, w] + fit.EPS:

@@ -359,6 +359,7 @@ def test_a_marked_pair_is_fitted_again_when_its_base_pair_came_later():
     slant.like = np.arange(25).reshape(5, 5)
     slant.like[3, 1] = slant.like[2, 1]
     slant.first, slant.second = np.array([4, 2, 3, 0]), np.array([1, 1, 1, 1])
+    slant.held = slant.held_to = np.zeros(0, dtype=np.int64)
     slant.before, values = np.zeros((3, 5, 5)), np.zeros((3, 5, 5))
     assert slant.leaning(values, 3).tolist() == []
     values[2, 0, 1] = 126
@@ -459,9 +460,93 @@ def test_a_body_drawn_unlike_its_base_keeps_the_gap_of_the_base_pair():
     # both stems are set by their left edges, so the marked one looks as far from the next letter as its base
     slant.edges = slant.base_edges = np.array([[(50, 350), (50, 350), (40, 360)]] * 9, dtype=float)
     slant.bodies = lambda w: Boxes()
+    slant.held = slant.held_to = np.zeros(0, dtype=np.int64)
     values = np.zeros((3, 3, 3))
     values[:, 0, 2] = -20
     pairs = np.array([1]), np.array([2])
     least = slant.least(pairs, values, values[:, pairs[0], pairs[1]].T, np.full((1, 9), np.inf))
     gap = Boxes().gap("h", "n", -20)
     assert all(gap - 1 - 1e-6 <= Boxes().gap("i", "n", k) <= gap + 1e-6 for k in least[0]), least
+
+
+# --- a pair held to the value of another
+
+
+def held(seeds, holds, tied=(), later=()):
+    """The values of a fit of the pairs `_` (glyph 0) and each other glyph, from `seeds` per second glyph. `_S` (0, 1) is 30 units under its
+    floor at every weight and no other pair is near anything. `holds`: (second glyph, second glyph of the pair it is held to); `tied`:
+    (second glyph, second glyph of the pair whose value it shares); `later`: the second glyphs of pairs that come into the fit after the
+    rest, as the pairs out of scope do."""
+    import fit_kerning
+
+    count = len(seeds)
+    slant = object.__new__(fit_kerning.Slant)
+    slant.names, slant.italic, slant.limited = [str(i) for i in range(count)], False, "all"
+    slant.base, slant.marked = np.arange(count), np.zeros(count, dtype=bool)
+    slant.ruled = np.zeros((count, count), dtype=bool)
+    slant.edges = slant.base_edges = np.zeros((9, count, 2))
+    slant.advance = np.zeros((9, count))
+    slant.like = np.arange(count * count).reshape(count, count)
+    for one, other in tied:
+        slant.like[0, one] = slant.like[0, other]
+    slant.pairs, slant.columns = np.zeros((count, count), dtype=bool), np.zeros((count, count), dtype=bool)
+    slant.pairs[0, [g for g in range(1, count) if g not in later]] = True
+    slant.first, slant.second = np.nonzero(slant.pairs)
+    slant.followers = lambda values: (np.zeros(len(later), dtype=int), np.array(later, dtype=int))
+    slant.hold(np.array([one for one, _ in holds], dtype=np.int64), np.array([other for _, other in holds], dtype=np.int64))
+
+    def bounds(pairs):
+        floor = np.where((pairs[0] == 0) & (pairs[1] == 1), -40.0, -700.0)[:, None] * np.ones((1, 17))
+        return floor, floor + 10, np.full((len(pairs[0]), 17), np.inf)
+
+    slant.bounds, slant.stop = bounds, lambda pairs: np.full((len(pairs[0]), 9), -np.inf)
+    slant.before = np.zeros((3, count, count))
+    for g, seed in enumerate(seeds):  # one value for the three masters, or one each
+        slant.before[:, 0, g] = seed
+    return slant.run()[:, 0, :].T.tolist()
+
+
+def test_a_letter_with_a_mark_kerns_no_tighter_than_its_base_letter_after_an_underscore():
+    """`_S` opens from -70 to its aim, -30. `_Ş` (glyph 2) stood 20 units tighter and has the underscore under its cedilla, far from its own
+    floor: it follows `_S` to the unit, at every master. `_Š` (3) stands wider already and stays; `_Ś` (4) is held to nothing."""
+    values = held([0, -70, -90, [-20, -10, 0], -90], holds=[(2, 1), (3, 1)])
+    assert values[1] == [-30, -30, -30]
+    assert values[2] == [-30, -30, -30]
+    assert values[3] == [-20, -10, 0]
+    assert values[4] == [-90, -90, -90]
+
+
+def test_a_pair_one_unit_tighter_than_its_base_letter_is_moved():
+    """The compiled values are compared with no unit to spare, so one unit under is under."""
+    assert held([0, -30, -31, -30], holds=[(2, 1), (3, 1)])[2:] == [[-30, -30, -30], [-30, -30, -30]]
+    assert held([0, -30, [-30, -31, -30]], holds=[(2, 1)])[2] == [-30, -30, -30]
+
+
+def test_pairs_of_one_value_follow_the_base_letter_together():
+    """A typed letter shares the value of the precomposed one (3 of 2): both come after the base pair, and neither is fitted apart."""
+    values = held([0, -70, -90, -90], holds=[(2, 1)], tied=[(3, 2)])
+    assert values[2] == values[3] == [-30, -30, -30]
+
+
+def test_a_pair_held_to_one_that_is_held_too_comes_last():
+    values = held([0, -70, -90, -90], holds=[(3, 2), (2, 1)])
+    assert values[2] == values[3] == [-30, -30, -30]
+    with pytest.raises(ValueError, match="ring"):
+        held([0, -70, -90, -90], holds=[(3, 2), (2, 3)])
+
+
+def test_a_pair_held_to_one_that_came_into_the_fit_later_is_fitted_again():
+    """`_S` is out of scope and joins the fit after `_Ş`, as a pair in a kerned group pair does."""
+    values = held([0, -70, -90], holds=[(2, 1)], later=[1])
+    assert values[1] == values[2] == [-30, -30, -30]
+
+
+def test_a_pair_that_shares_the_value_of_its_base_pair_is_not_held_to_it():
+    """Held to its own value it could never close: here both stand over nothing and keep their seed."""
+    import fit_kerning
+
+    slant = object.__new__(fit_kerning.Slant)
+    slant.like, slant.base, slant.ruled = np.arange(9).reshape(3, 3), np.arange(3), np.zeros((3, 3), dtype=bool)
+    slant.like[0, 2] = slant.like[0, 1]
+    slant.hold(np.array([2]), np.array([1]))
+    assert len(slant.held) == 0 and not slant.turn.any()
