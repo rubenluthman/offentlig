@@ -12,12 +12,12 @@ from fontTools.ttLib import TTFont
 from conftest import STATICS, STATIC_IDS, static_path
 
 # tag -> (base letter, glyphs ending in the tag, encoded letters the feature changes)
-# cv01 and cv05 also reach the ligature letter IJ (U+0132); cv03 and cv05 reach the barred Ǥ and Ɨ; IJ.cv01.cv05 is the glyph for both features on.
+# cv01 and cv05 also reach the ligature letter IJ (U+0132); cv03 and cv05 reach the barred Ǥ and Ɨ; IJ.cv01.cv05 is the glyph for both features on, and one `cv05` glyph is the composed `Ī́`.
 FEATURES = {
     "cv01": ("J", 3, 3),
     "cv03": ("G", 9, 9),
     "cv04": ("a", 28, 28),
-    "cv05": ("I", 23, 18),
+    "cv05": ("I", 24, 18),
 }
 LIGATURE = "\u0132"
 SHAPED = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]

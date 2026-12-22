@@ -172,14 +172,16 @@ def units_of(path, wght, name):
     return units
 
 
-# Letters a feature changes only after another glyph: `sups` raises `h r s d t n` after a superscript.
-CHANGED_IN_CONTEXT = {"sups": "hrsdtn"}
+# Letters a feature changes only after another glyph: `sups` raises `h r s d t n` and the typed sequences on `d r s t` that
+# `ccmp` makes one glyph (D42) after a superscript.
+CHANGED_IN_CONTEXT = {"sups": (*"hrsdtn", "d\u0302", "t\u0300", "t\u0304", "t\u031b", "t\u0315", "r\u0325", "r\u0325\u0304",
+                               "s\u0331", "s\u031b\u0304")}
 
 
 def changed_units(path, wght, name, units):
     """The units the feature set changes, alone or after another unit."""
     default = default_units(path, wght)
-    letters = "".join(CHANGED_IN_CONTEXT.get(tag, "") for tag in name.split("+"))
+    letters = [c for tag in name.split("+") for c in CHANGED_IN_CONTEXT.get(tag, ())]
     first = {default.keys[default.index[c]][0][0] for c in letters}
     return [i for i, key in enumerate(units.keys) if key != default.keys[i] or default.keys[i][0][0] in first]
 

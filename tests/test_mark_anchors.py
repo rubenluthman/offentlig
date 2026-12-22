@@ -3,12 +3,17 @@
 Units are font units (2000 per em). In the italic masters "on the slant line" means along the 8 degree lean.
 """
 import math
+import unicodedata
 from pathlib import Path
 
 import pytest
+import uharfbuzz as hb
 import ufoLib2
 from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.ttLib import TTFont
+
+from conftest import STATIC_IDS, STATICS, static_path
 
 SOURCES = Path(__file__).resolve().parent.parent / "sources"
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
@@ -161,3 +166,32 @@ def test_comma_above_right_follows_the_slant_in_the_italic(fonts, style, name):
 @pytest.mark.parametrize("master", ["Thin", "Regular", "Black"])
 def test_uhornacute_has_no_stray_mark_anchor(fonts, master):
     assert not [k for k in anchors(fonts[master]["uhornacute"]) if k.startswith("_")]
+
+
+# Spacing modifier symbols (primes, commas, half rings, circumflex, vertical lines) and the fi ligature take no marks.
+NO_MARKS = {0x02B9, 0x02BA, 0x02BB, 0x02BC, 0x02BE, 0x02BF, 0x02C6, 0x02C8, 0x02CC, 0xFB01}
+LATIN_NAMES = ("LATIN", "MODIFIER LETTER", "FEMININE", "MASCULINE", "SUPERSCRIPT LATIN")
+
+
+@pytest.mark.parametrize("weight, italic", STATICS, ids=STATIC_IDS)
+def test_every_latin_letter_takes_a_mark_above_and_below(weight, italic):
+    """U+0301 and U+0323 attach by anchor to every encoded Latin letter, or the pair composes to one glyph."""
+    path = static_path(weight, italic)
+    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+
+    def attaches(text):
+        buf = hb.Buffer()
+        buf.add_str(text)
+        buf.guess_segment_properties()
+        hb.shape(font, buf)
+        return len(buf.glyph_infos) == 1 or any(p.x_offset or p.y_offset for p in buf.glyph_positions[1:])
+
+    bad = []
+    for code in sorted(TTFont(path).getBestCmap()):
+        char = chr(code)
+        if code in NO_MARKS or not unicodedata.category(char).startswith("L"):
+            continue
+        if not unicodedata.name(char, "").startswith(LATIN_NAMES):
+            continue
+        bad += [f"U+{code:04X} {char} + U+{ord(m):04X}" for m in ("\u0301", "\u0323") if not attaches(char + m)]
+    assert not bad, f"marks left unattached: {bad}"

@@ -9,6 +9,7 @@ from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
 from ink import mark_clearance
+from typed import expand
 
 PRECOMPOSED = (
     "ĲĳŉǞǟǢǣǦǧǨǩǬǭǰǴǵȞȟȦȧȨȩȪȫȬȭȮȯȰȱȲȳḂḃḆḇḊḋḎḏḐḑḖḗḜḝḞḟḠḡḢḣḦḧḨḩḪḫḮḯḰḱḲḳḴḵḶḷḺḻ"
@@ -81,9 +82,10 @@ def test_precomposed_letters_keep_the_base_advance(weight, italic):
 
 
 def assert_every_mark_is_positioned(path, seq):
-    """Each combining mark has an offset from GPOS; one moved mark among several is not enough."""
-    with_mark = shaped(path, seq)
-    without = shaped(path, seq, {"mark": False, "mkmk": False})
+    """Each combining mark has an offset from GPOS; one moved mark among several is not enough. `ccmp` is off, so a
+    sequence that the font composes is shaped as letter and marks (`test_typed_composites.py` holds the composite to this)."""
+    with_mark = shaped(path, seq, {"ccmp": False})
+    without = shaped(path, seq, {"ccmp": False, "mark": False, "mkmk": False})
     assert len(with_mark) == len(without) == len(seq), f"{seq!r}: glyphs were substituted: {with_mark}"
     for char, placed, bare in zip(seq, with_mark, without):
         if unicodedata.combining(char):
@@ -100,12 +102,14 @@ def test_marks_attach_through_gpos(weight, italic):
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_second_mark_clears_the_first(weight, italic):
     path = static_path(weight, italic)
-    gs = TTFont(path).getGlyphSet()
+    tt = TTFont(path)
+    gs = tt.getGlyphSet()
     low = []
     for seq in STACKED:
-        items = shaped(path, seq)
-        assert len(items) == 2, items
-        base_top = bounds(gs, items[0][0])[3]
+        items = expand(tt, shaped(path, seq))
+        # the accented letter is one glyph, or the letter and first mark of a composed sequence
+        assert len(items) >= 2, items
+        base_top = max(bounds(gs, name)[3] + y for name, _, _, y in items[:-1])
         mark_bottom = bounds(gs, items[-1][0])[1] + items[-1][3]
         if mark_bottom - base_top < MARK_MARGIN:
             low.append(f"{seq!r}: mark ({mark_bottom}) is under {MARK_MARGIN} units above the accented base ({base_top})")
@@ -198,8 +202,11 @@ def test_ogonek_and_horn_land_on_c_and_s(weight, italic, seq, kind):
     """The mark is moved onto the letter, not left at offset 0,0 on its origin: an ogonek hangs from the lower right,
     a horn leaves the upper right."""
     path = static_path(weight, italic)
-    gs = TTFont(path).getGlyphSet()
-    items = shaped(path, seq)
+    tt = TTFont(path)
+    gs = tt.getGlyphSet()
+    # `ccmp` off: the letter, the horn and any macron are shaped as anchored parts. `test_typed_composites.py` holds the merged glyph's
+    # ink to those parts, and its single-glyph check covers `ccmp` itself.
+    items = expand(tt, shaped(path, seq, {"ccmp": False}))
     base, mark = items[0], items[1]
     assert (mark[2], mark[3]) != (0, 0), f"{seq!r}: the mark has no offset"
     bb, mb = bounds(gs, base[0]), bounds(gs, mark[0])

@@ -50,6 +50,15 @@ DOT_GLYPHS += [
     for mark in [mark + "comb"]
 ]
 
+# Typed sequences that carry a dot or a comma head, composed into one glyph (D42).
+DOT_GLYPHS += """
+    P_dotbelowcomb k_dotaccentcomb tdotbelow_macroncomb Kdotbelow_macroncomb kdotbelow_macroncomb
+    C_commaaboverightcomb c_commaaboverightcomb K_commaaboverightcomb k_commaaboverightcomb P_commaaboverightcomb
+    p_commaaboverightcomb T_commaaboverightcomb t_commaaboverightcomb Ccaron_commaaboverightcomb
+    ccaron_commaaboverightcomb M_candrabinducomb m_candrabinducomb ydieresis_acutecomb rdotbelow_dblgravecomb
+    rcommaaccent_dblgravecomb tmod_commaaboverightcomb
+""".split()
+
 
 def shape(path, text, features):
     font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
@@ -128,7 +137,7 @@ def test_italic_ss03_marks_sit_on_their_anchors(weight):
             continue
         if glyph.name == "ydotbelow.ss03":
             continue  # the dot stays beside the tail as in `ydotbelow`; `y`'s `bottom` anchor is under the tail (test_wagner_italic_marks)
-        if glyph.name == "tdotbelow.ss03":
+        if glyph.name in ("tdotbelow.ss03", "tdotbelow_macroncomb.ss03"):
             continue  # level with the other dots below, 18 under `t`'s `bottom` anchor (test_wagner_italic_marks)
         if glyph.name == "candrabinducomb.ss03":
             continue  # a dot centred on a breve: it has no anchor to attach to, test_wagner_italic_marks checks its slant
@@ -188,8 +197,9 @@ def test_marks_stacked_on_round_dots_clear_the_dots(weight, italic):
     """A second mark over a letter with a dot or diaeresis sits at least as high without `ss03` (round dots) as with it (square dots), so it never lands on the (larger) round dots."""
     path = static_path(weight, italic)
     for text in STACKS:
-        off = last_mark_offset(path, text, {})
-        on = last_mark_offset(path, text, {"ss03": True})
+        # `ccmp` off: the anchors are read, not a composed sequence (`test_typed_composites.py` holds the composite to them)
+        off = last_mark_offset(path, text, {"ccmp": False})
+        on = last_mark_offset(path, text, {"ccmp": False, "ss03": True})
         # a stack the font composes into one glyph (ü + acute is ǘ) has no second mark to place
         assert off >= on, (text, off, on)
         if text in ("\u00e4\u0301", "\u00c4\u0301", "\u0117\u0301", "\u00ff\u0301", "\u00f6\u0300"):

@@ -72,6 +72,12 @@
       <string>Cdotaccent.ss03</string>
       <string>colonsign</string>
       <string>colonsign.tf</string>
+      <string>C_ogonekcomb_brevecomb</string>
+      <string>C_commaaboverightcomb.ss03</string>
+      <string>C_commaaboverightcomb</string>
+      <string>Ccaron_commaaboverightcomb.ss03</string>
+      <string>Ccaron_commaaboverightcomb</string>
+      <string>Ccedilla_brevecomb</string>
     </array>
     <key>public.kern1.D</key>
     <array>
@@ -99,6 +105,8 @@
       <string>Ebreve</string>
       <string>Ecaron</string>
       <string>Ecircumflex</string>
+      <string>Ecircumflex_caroncomb</string>
+      <string>Ecircumflex_macroncomb</string>
       <string>Ecircumflexacute</string>
       <string>Ecircumflexdotbelow</string>
       <string>Ecircumflexdotbelow.ss03</string>
@@ -123,6 +131,8 @@
     <key>public.kern1.F</key>
     <array>
       <string>F</string>
+      <string>F_macroncomb</string>
+      <string>F_gravecomb</string>
       <string>Fdotaccent</string>
       <string>Fdotaccent.ss03</string>
       <string>franc</string>
@@ -182,6 +192,7 @@
       <string>Ihookabove.cv05</string>
       <string>Iinvertedbreve.cv05</string>
       <string>Imacron.cv05</string>
+      <string>Imacron_acutecomb.cv05</string>
       <string>Iogonek.cv05</string>
       <string>Itilde.cv05</string>
       <string>Istroke.cv05</string>
@@ -189,9 +200,14 @@
     <key>public.kern1.K</key>
     <array>
       <string>K</string>
+      <string>K_commaaboverightcomb.ss03</string>
+      <string>K_commaaboverightcomb</string>
+      <string>K_horncomb</string>
       <string>Klinebelow</string>
       <string>Kdotbelow</string>
+      <string>Kdotbelow_macroncomb</string>
       <string>Kdotbelow.ss03</string>
+      <string>Kdotbelow_macroncomb.ss03</string>
       <string>Kacute</string>
       <string>Kcaron</string>
       <string>Kcommaaccent</string>
@@ -200,6 +216,8 @@
     <key>public.kern1.L</key>
     <array>
       <string>L</string>
+      <string>L_ringbelowcomb_macroncomb</string>
+      <string>L_ringbelowcomb</string>
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
       <string>Ldotbelow.ss03</string>
@@ -212,6 +230,7 @@
     <key>public.kern1.N</key>
     <array>
       <string>H</string>
+      <string>H_macronbelowcomb</string>
       <string>Hbrevebelow</string>
       <string>Hcedilla</string>
       <string>Hdieresis</string>
@@ -248,9 +267,15 @@
       <string>Ihookabove</string>
       <string>Iinvertedbreve</string>
       <string>Imacron</string>
+      <string>Imacron_acutecomb</string>
       <string>Iogonek</string>
       <string>Itilde</string>
       <string>M</string>
+      <string>M_candrabinducomb.ss03</string>
+      <string>M_candrabinducomb</string>
+      <string>M_brevecomb</string>
+      <string>M_circumflexcomb</string>
+      <string>M_gravecomb</string>
       <string>Macute</string>
       <string>Mdotbelow</string>
       <string>Mdotbelow.ss03</string>
@@ -328,6 +353,12 @@
     <key>public.kern1.P</key>
     <array>
       <string>P</string>
+      <string>P_commaaboverightcomb.ss03</string>
+      <string>P_commaaboverightcomb</string>
+      <string>P_dotbelowcomb.ss03</string>
+      <string>P_dotbelowcomb</string>
+      <string>P_macroncomb</string>
+      <string>P_gravecomb</string>
       <string>Pdotaccent</string>
       <string>Pdotaccent.ss03</string>
       <string>Pacute</string>
@@ -336,6 +367,8 @@
     <key>public.kern1.R</key>
     <array>
       <string>R</string>
+      <string>R_ringbelowcomb_macroncomb</string>
+      <string>R_ringbelowcomb</string>
       <string>Rlinebelow</string>
       <string>Rdotaccent</string>
       <string>Rdotaccent.ss03</string>
@@ -351,6 +384,8 @@
     <key>public.kern1.S</key>
     <array>
       <string>S</string>
+      <string>S_horncomb_macroncomb</string>
+      <string>S_macronbelowcomb</string>
       <string>Sdotaccent</string>
       <string>Sdotaccent.ss03</string>
       <string>Sacute</string>
@@ -365,6 +400,9 @@
     <key>public.kern1.T</key>
     <array>
       <string>T</string>
+      <string>T_commaaboverightcomb.ss03</string>
+      <string>T_commaaboverightcomb</string>
+      <string>T_horncomb</string>
       <string>Tlinebelow</string>
       <string>Tdotaccent</string>
       <string>Tdotaccent.ss03</string>
@@ -394,6 +432,7 @@
       <string>Uacute</string>
       <string>Ubreve</string>
       <string>Ucircumflex</string>
+      <string>Ucircumflex_macroncomb</string>
       <string>Ucaron</string>
       <string>Udblgrave</string>
       <string>Udieresis</string>
@@ -495,6 +534,8 @@
     <key>public.kern1.f</key>
     <array>
       <string>f</string>
+      <string>f_macroncomb</string>
+      <string>f_gravecomb</string>
       <string>fdotaccent</string>
       <string>fdotaccent.ss03</string>
       <string>f_f</string>
@@ -561,9 +602,19 @@
     <key>public.kern1.k</key>
     <array>
       <string>k</string>
+      <string>k_commaaboverightcomb.ss03</string>
+      <string>k_commaaboverightcomb</string>
+      <string>k_horncomb</string>
+      <string>k_dotaccentcomb.ss03</string>
+      <string>k_dotaccentcomb</string>
+      <string>k_macroncomb</string>
+      <string>k_circumflexcomb</string>
+      <string>k_gravecomb</string>
       <string>klinebelow</string>
       <string>kdotbelow</string>
+      <string>kdotbelow_macroncomb</string>
       <string>kdotbelow.ss03</string>
+      <string>kdotbelow_macroncomb.ss03</string>
       <string>kacute</string>
       <string>kcaron</string>
       <string>kcommaaccent</string>
@@ -573,6 +624,8 @@
     <key>public.kern1.l</key>
     <array>
       <string>l</string>
+      <string>l_ringbelowcomb_macroncomb</string>
+      <string>l_ringbelowcomb</string>
       <string>llinebelow</string>
       <string>ldotbelow</string>
       <string>ldotbelow.ss03</string>
@@ -667,6 +720,11 @@
       <string>hdotbelow</string>
       <string>hdotbelow.ss03</string>
       <string>m</string>
+      <string>m_candrabinducomb.ss03</string>
+      <string>m_candrabinducomb</string>
+      <string>m_brevecomb</string>
+      <string>m_circumflexcomb</string>
+      <string>m_gravecomb</string>
       <string>macute</string>
       <string>mdotbelow</string>
       <string>mdotbelow.ss03</string>
@@ -779,6 +837,18 @@
       <string>thorn</string>
       <string>at</string>
       <string>at.case</string>
+      <string>c_ogonekcomb_brevecomb</string>
+      <string>c_commaaboverightcomb.ss03</string>
+      <string>c_commaaboverightcomb</string>
+      <string>ccaron_commaaboverightcomb.ss03</string>
+      <string>ccaron_commaaboverightcomb</string>
+      <string>ccedilla_brevecomb</string>
+      <string>ecircumflex_caroncomb</string>
+      <string>ecircumflex_macroncomb</string>
+      <string>p_commaaboverightcomb.ss03</string>
+      <string>p_commaaboverightcomb</string>
+      <string>p_macroncomb</string>
+      <string>p_gravecomb</string>
     </array>
     <key>public.kern1.ohorn</key>
     <array>
@@ -891,15 +961,22 @@
     <key>public.kern1.r</key>
     <array>
       <string>r</string>
+      <string>r_ringbelowcomb_macroncomb</string>
+      <string>r_ringbelowcomb</string>
       <string>rlinebelow</string>
+      <string>rlinebelow_dblgravecomb</string>
       <string>rdotaccent</string>
       <string>rdotaccent.ss03</string>
       <string>racute</string>
       <string>rcaron</string>
       <string>rcommaaccent</string>
+      <string>rcommaaccent_dblgravecomb</string>
       <string>rcommaaccent.ss03</string>
+      <string>rcommaaccent_dblgravecomb.ss03</string>
       <string>rdotbelow</string>
+      <string>rdotbelow_dblgravecomb</string>
       <string>rdotbelow.ss03</string>
+      <string>rdotbelow_dblgravecomb.ss03</string>
       <string>rinvertedbreve</string>
     </array>
     <key>public.kern1.rdblgrave</key>
@@ -909,6 +986,8 @@
     <key>public.kern1.s</key>
     <array>
       <string>s</string>
+      <string>s_horncomb_macroncomb</string>
+      <string>s_macronbelowcomb</string>
       <string>sdotaccent</string>
       <string>sdotaccent.ss03</string>
       <string>sacute</string>
@@ -933,6 +1012,11 @@
     <key>public.kern1.t</key>
     <array>
       <string>t</string>
+      <string>t_commaaboverightcomb.ss03</string>
+      <string>t_commaaboverightcomb</string>
+      <string>t_horncomb</string>
+      <string>t_macroncomb</string>
+      <string>t_gravecomb</string>
       <string>tdieresis</string>
       <string>tdieresis.ss03</string>
       <string>tlinebelow</string>
@@ -944,7 +1028,9 @@
       <string>tcommaaccent</string>
       <string>tcommaaccent.ss03</string>
       <string>tdotbelow</string>
+      <string>tdotbelow_macroncomb</string>
       <string>tdotbelow.ss03</string>
+      <string>tdotbelow_macroncomb.ss03</string>
       <string>f_t</string>
       <string>t_t</string>
       <string>f_f_t</string>
@@ -1090,6 +1176,7 @@
     <key>public.kern1.u</key>
     <array>
       <string>d</string>
+      <string>d_circumflexcomb</string>
       <string>dcedilla</string>
       <string>dlinebelow</string>
       <string>ddotaccent</string>
@@ -1147,6 +1234,7 @@
       <string>ihookabove</string>
       <string>iinvertedbreve</string>
       <string>imacron</string>
+      <string>imacron_acutecomb</string>
       <string>iogonek</string>
       <string>iogonek.ss03</string>
       <string>itilde</string>
@@ -1168,6 +1256,7 @@
       <string>uacute</string>
       <string>ubreve</string>
       <string>ucircumflex</string>
+      <string>ucircumflex_macroncomb</string>
       <string>udblgrave</string>
       <string>udieresis</string>
       <string>udieresis.ss03</string>
@@ -1182,6 +1271,8 @@
       <string>uring</string>
       <string>utilde</string>
       <string>l.ss02</string>
+      <string>l_ringbelowcomb_macroncomb.ss02</string>
+      <string>l_ringbelowcomb.ss02</string>
       <string>fl.ss02</string>
       <string>fi</string>
       <string>fi.ss03</string>
@@ -1236,7 +1327,9 @@
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>ydieresis</string>
+      <string>ydieresis_acutecomb</string>
       <string>ydieresis.ss03</string>
+      <string>ydieresis_acutecomb.ss03</string>
       <string>ydotbelow</string>
       <string>ydotbelow.ss03</string>
       <string>ygrave</string>
@@ -1384,6 +1477,7 @@
       <string>Ihookabove.cv05</string>
       <string>Iinvertedbreve.cv05</string>
       <string>Imacron.cv05</string>
+      <string>Imacron_acutecomb.cv05</string>
       <string>Iogonek.cv05</string>
       <string>Itilde.cv05</string>
       <string>IJ.cv05</string>
@@ -1421,6 +1515,8 @@
       <string>Ebreve</string>
       <string>Ecaron</string>
       <string>Ecircumflex</string>
+      <string>Ecircumflex_caroncomb</string>
+      <string>Ecircumflex_macroncomb</string>
       <string>Ecircumflexacute</string>
       <string>Ecircumflexdotbelow</string>
       <string>Ecircumflexdotbelow.ss03</string>
@@ -1441,9 +1537,12 @@
       <string>Eogonek</string>
       <string>Etilde</string>
       <string>F</string>
+      <string>F_macroncomb</string>
+      <string>F_gravecomb</string>
       <string>Fdotaccent</string>
       <string>Fdotaccent.ss03</string>
       <string>H</string>
+      <string>H_macronbelowcomb</string>
       <string>Hbrevebelow</string>
       <string>Hcedilla</string>
       <string>Hdieresis</string>
@@ -1480,17 +1579,25 @@
       <string>Ihookabove</string>
       <string>Iinvertedbreve</string>
       <string>Imacron</string>
+      <string>Imacron_acutecomb</string>
       <string>Iogonek</string>
       <string>Itilde</string>
       <string>K</string>
+      <string>K_commaaboverightcomb.ss03</string>
+      <string>K_commaaboverightcomb</string>
+      <string>K_horncomb</string>
       <string>Klinebelow</string>
       <string>Kdotbelow</string>
+      <string>Kdotbelow_macroncomb</string>
       <string>Kdotbelow.ss03</string>
+      <string>Kdotbelow_macroncomb.ss03</string>
       <string>Kacute</string>
       <string>Kcaron</string>
       <string>Kcommaaccent</string>
       <string>Kcommaaccent.ss03</string>
       <string>L</string>
+      <string>L_ringbelowcomb_macroncomb</string>
+      <string>L_ringbelowcomb</string>
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
       <string>Ldotbelow.ss03</string>
@@ -1502,6 +1609,11 @@
       <string>Ldot.ss03</string>
       <string>Lslash</string>
       <string>M</string>
+      <string>M_candrabinducomb.ss03</string>
+      <string>M_candrabinducomb</string>
+      <string>M_brevecomb</string>
+      <string>M_circumflexcomb</string>
+      <string>M_gravecomb</string>
       <string>Macute</string>
       <string>Mdotbelow</string>
       <string>Mdotbelow.ss03</string>
@@ -1521,11 +1633,19 @@
       <string>Eng</string>
       <string>Ntilde</string>
       <string>P</string>
+      <string>P_commaaboverightcomb.ss03</string>
+      <string>P_commaaboverightcomb</string>
+      <string>P_dotbelowcomb.ss03</string>
+      <string>P_dotbelowcomb</string>
+      <string>P_macroncomb</string>
+      <string>P_gravecomb</string>
       <string>Pdotaccent</string>
       <string>Pdotaccent.ss03</string>
       <string>Pacute</string>
       <string>Thorn</string>
       <string>R</string>
+      <string>R_ringbelowcomb_macroncomb</string>
+      <string>R_ringbelowcomb</string>
       <string>Rlinebelow</string>
       <string>Rdotaccent</string>
       <string>Rdotaccent.ss03</string>
@@ -1548,10 +1668,16 @@
     <key>public.kern2.O</key>
     <array>
       <string>C</string>
+      <string>C_ogonekcomb_brevecomb</string>
+      <string>C_commaaboverightcomb.ss03</string>
+      <string>C_commaaboverightcomb</string>
       <string>Chook</string>
       <string>Cacute</string>
       <string>Ccaron</string>
+      <string>Ccaron_commaaboverightcomb.ss03</string>
+      <string>Ccaron_commaaboverightcomb</string>
       <string>Ccedilla</string>
+      <string>Ccedilla_brevecomb</string>
       <string>Ccircumflex</string>
       <string>Cdotaccent</string>
       <string>Cdotaccent.ss03</string>
@@ -1628,6 +1754,8 @@
     <key>public.kern2.S</key>
     <array>
       <string>S</string>
+      <string>S_horncomb_macroncomb</string>
+      <string>S_macronbelowcomb</string>
       <string>Sdotaccent</string>
       <string>Sdotaccent.ss03</string>
       <string>Sacute</string>
@@ -1642,6 +1770,9 @@
     <key>public.kern2.T</key>
     <array>
       <string>T</string>
+      <string>T_commaaboverightcomb.ss03</string>
+      <string>T_commaaboverightcomb</string>
+      <string>T_horncomb</string>
       <string>Tlinebelow</string>
       <string>Tdotaccent</string>
       <string>Tdotaccent.ss03</string>
@@ -1700,6 +1831,7 @@
       <string>Uacute</string>
       <string>Ubreve</string>
       <string>Ucircumflex</string>
+      <string>Ucircumflex_macroncomb</string>
       <string>Ucaron</string>
       <string>Udblgrave</string>
       <string>Udieresis</string>
@@ -1938,6 +2070,8 @@
     <key>public.kern2.f</key>
     <array>
       <string>f</string>
+      <string>f_macroncomb</string>
+      <string>f_gravecomb</string>
       <string>fdotaccent</string>
       <string>fdotaccent.ss03</string>
       <string>f_f</string>
@@ -2078,19 +2212,32 @@
       <string>ihookabove</string>
       <string>iinvertedbreve</string>
       <string>imacron</string>
+      <string>imacron_acutecomb</string>
       <string>iogonek</string>
       <string>iogonek.ss03</string>
       <string>itilde</string>
       <string>k</string>
+      <string>k_commaaboverightcomb.ss03</string>
+      <string>k_commaaboverightcomb</string>
+      <string>k_horncomb</string>
+      <string>k_dotaccentcomb.ss03</string>
+      <string>k_dotaccentcomb</string>
+      <string>k_macroncomb</string>
+      <string>k_circumflexcomb</string>
+      <string>k_gravecomb</string>
       <string>klinebelow</string>
       <string>kdotbelow</string>
+      <string>kdotbelow_macroncomb</string>
       <string>kdotbelow.ss03</string>
+      <string>kdotbelow_macroncomb.ss03</string>
       <string>kacute</string>
       <string>kcaron</string>
       <string>kcommaaccent</string>
       <string>kcommaaccent.ss03</string>
       <string>kgreenlandic</string>
       <string>l</string>
+      <string>l_ringbelowcomb_macroncomb</string>
+      <string>l_ringbelowcomb</string>
       <string>llinebelow</string>
       <string>ldotbelow</string>
       <string>ldotbelow.ss03</string>
@@ -2103,6 +2250,11 @@
       <string>ldot.ss02.ss03</string>
       <string>lslash</string>
       <string>m</string>
+      <string>m_candrabinducomb.ss03</string>
+      <string>m_candrabinducomb</string>
+      <string>m_brevecomb</string>
+      <string>m_circumflexcomb</string>
+      <string>m_gravecomb</string>
       <string>macute</string>
       <string>mdotbelow</string>
       <string>mdotbelow.ss03</string>
@@ -2122,23 +2274,36 @@
       <string>eng</string>
       <string>ntilde</string>
       <string>p</string>
+      <string>p_commaaboverightcomb.ss03</string>
+      <string>p_commaaboverightcomb</string>
+      <string>p_macroncomb</string>
+      <string>p_gravecomb</string>
       <string>pdotaccent</string>
       <string>pdotaccent.ss03</string>
       <string>pacute</string>
       <string>thorn</string>
       <string>r</string>
+      <string>r_ringbelowcomb_macroncomb</string>
+      <string>r_ringbelowcomb</string>
       <string>rlinebelow</string>
+      <string>rlinebelow_dblgravecomb</string>
       <string>rdotaccent</string>
       <string>rdotaccent.ss03</string>
       <string>racute</string>
       <string>rcaron</string>
       <string>rcommaaccent</string>
+      <string>rcommaaccent_dblgravecomb</string>
       <string>rcommaaccent.ss03</string>
+      <string>rcommaaccent_dblgravecomb.ss03</string>
       <string>rdotbelow</string>
+      <string>rdotbelow_dblgravecomb</string>
       <string>rdotbelow.ss03</string>
+      <string>rdotbelow_dblgravecomb.ss03</string>
       <string>rinvertedbreve</string>
       <string>germandbls</string>
       <string>l.ss02</string>
+      <string>l_ringbelowcomb_macroncomb.ss02</string>
+      <string>l_ringbelowcomb.ss02</string>
       <string>ldot.ss02</string>
       <string>ij</string>
       <string>ij.ss03</string>
@@ -2167,14 +2332,21 @@
     <key>public.kern2.o</key>
     <array>
       <string>c</string>
+      <string>c_ogonekcomb_brevecomb</string>
+      <string>c_commaaboverightcomb.ss03</string>
+      <string>c_commaaboverightcomb</string>
       <string>chook</string>
       <string>cacute</string>
       <string>ccaron</string>
+      <string>ccaron_commaaboverightcomb.ss03</string>
+      <string>ccaron_commaaboverightcomb</string>
       <string>ccedilla</string>
+      <string>ccedilla_brevecomb</string>
       <string>ccircumflex</string>
       <string>cdotaccent</string>
       <string>cdotaccent.ss03</string>
       <string>d</string>
+      <string>d_circumflexcomb</string>
       <string>dcedilla</string>
       <string>dlinebelow</string>
       <string>ddotaccent</string>
@@ -2192,6 +2364,8 @@
       <string>ebreve</string>
       <string>ecaron</string>
       <string>ecircumflex</string>
+      <string>ecircumflex_caroncomb</string>
+      <string>ecircumflex_macroncomb</string>
       <string>ecircumflexacute</string>
       <string>ecircumflexdotbelow</string>
       <string>ecircumflexdotbelow.ss03</string>
@@ -2367,6 +2541,8 @@
     <key>public.kern2.s</key>
     <array>
       <string>s</string>
+      <string>s_horncomb_macroncomb</string>
+      <string>s_macronbelowcomb</string>
       <string>sdotaccent</string>
       <string>sdotaccent.ss03</string>
       <string>sacute</string>
@@ -2393,6 +2569,11 @@
     <key>public.kern2.t</key>
     <array>
       <string>t</string>
+      <string>t_commaaboverightcomb.ss03</string>
+      <string>t_commaaboverightcomb</string>
+      <string>t_horncomb</string>
+      <string>t_macroncomb</string>
+      <string>t_gravecomb</string>
       <string>tdieresis</string>
       <string>tdieresis.ss03</string>
       <string>tlinebelow</string>
@@ -2404,7 +2585,9 @@
       <string>tcommaaccent</string>
       <string>tcommaaccent.ss03</string>
       <string>tdotbelow</string>
+      <string>tdotbelow_macroncomb</string>
       <string>tdotbelow.ss03</string>
+      <string>tdotbelow_macroncomb.ss03</string>
       <string>fi</string>
       <string>fi.ss03</string>
       <string>fl</string>
@@ -2439,6 +2622,7 @@
       <string>uacute</string>
       <string>ubreve</string>
       <string>ucircumflex</string>
+      <string>ucircumflex_macroncomb</string>
       <string>udblgrave</string>
       <string>udieresis</string>
       <string>udieresis.ss03</string>
@@ -2480,7 +2664,9 @@
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>ydieresis</string>
+      <string>ydieresis_acutecomb</string>
       <string>ydieresis.ss03</string>
+      <string>ydieresis_acutecomb.ss03</string>
       <string>ydotbelow</string>
       <string>ydotbelow.ss03</string>
       <string>ygrave</string>

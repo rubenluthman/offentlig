@@ -15,12 +15,16 @@ unless lowering it to that value would close a static between two masters under 
 interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the three masters of
 each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the pair (the same pair
 without them is within the limit). It covers every positive kern, measures a quote or the underscore only beside a glyph that faces 80 % of its height, and leaves a pair alone when lowering
-it to its need would break the marked-letter rule of `test_marked_letter_gaps.py` at the master or at a static between two masters.
+it to its need would break the marked-letter rule of `test_marked_letter_gaps.py` at the master or at a static between two masters, in which case it may keep the smallest kerning that keeps that rule (found by search with the same check), and is over-kerned when
+kerned more than 6 units above that (a marked pair with no gap from before the fit is held by the gap of its base pair alone, as that test holds it). A hook sequence
+(`test_horn_room.py`) before a text that test measures is held the same way: its need is also what that test asks at the master and at the statics
+between (`horn_need`); before any other text it keeps its floor need only.
 The pairs that fail it today are listed in `data/overkerned-baseline.tsv.xz` by master, with their kerning (`scripts/write_pair_baselines.py
 overkerned`): a pair not listed, or listed and kerned more than a unit more, fails, and so does a listed pair that no longer fails, so the list only shrinks.
 When the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the list must be empty.
 """
 import math
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -29,7 +33,8 @@ from body_gap import TOLERANCE, WEIGHTS, Body, marked_pair_data
 from conftest import STATIC_IDS, STATICS, static_path
 from open_pairs import (ART_LIMIT, LIMIT_BASELINE, REAL_LIMIT, Font, Kerning, Measure, base_name, baseline_failure,
                         file_counts, is_real_pair, load_listed, read_counts, text_of, OVERKERNED_BASELINE)
-from test_ink_floor import font_floor, release_needs_empty_baseline
+from test_horn_room import SEQUENCES as HORN_SEQUENCES, TOLERANCE as HORN_TOLERANCE
+from test_ink_floor import font_floor, pair_distance, pair_texts, release_needs_empty_baseline
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -66,12 +71,43 @@ def smallest_kerning(contours, ids, advance, target):
     return hi
 
 
-def held_by_a_middle_weight(middles, x, y, a, b, lowered):
+def measured_texts(path):
+    """The texts `test_horn_room.py` measures a hook sequence against, each in its composed and its decomposed form: a pair's second
+    letter reaches the kerning as one form and the text list holds the other (`ṛ̏`), and a pair left out here loses its horn need."""
+    texts = pair_texts(path)
+    return frozenset(texts) | {unicodedata.normalize(form, text) for text in texts for form in ("NFC", "NFD")}
+
+
+def horn_letter(font, a, t1, t2, path):
+    """The letter a hook sequence stands on, or None where `a` is no such sequence or `t2` is no text the horn test measures it against."""
+    if t1 not in HORN_SEQUENCES or t2 not in measured_texts(path):
+        return None
+    letter = base_name(font, a, t1, last=True)
+    return letter if letter in font.order else None
+
+
+def horn_need(font, path, a, b, letter, plain):
+    """The smallest kerning at or above 0 that keeps a hook sequence (`K T k t`, `S s` with the macron) as clear of the next text as
+    `test_horn_room.py` asks: twice the floor, or what the letter keeps without its hook (kerned by `plain`) where that is less, less its tolerance."""
+    clear = 2 * font_floor(path)
+    had = pair_distance(font.contours, font.order[letter], font.order[b], font.hm[letter][0] + plain, cap=clear + 1)
+    target = min(clear, had) - HORN_TOLERANCE
+    if target <= 0:
+        return 0
+    need = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], target)
+    return 0 if need is None else need
+
+
+def held_by_a_middle_weight(middles, x, y, a, b, lowered, kerning=None, horn=None, t2=None):
     """True when a static between two masters needs more kerning than the interpolation gives with this master at `lowered`."""
     for neighbour, font, path, mine, theirs in middles:
         if a not in font.order or b not in font.order:
             continue
         needed = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], font_floor(path) + 1.5)
+        if horn is not None and horn in font.order and t2 in measured_texts(path):
+            sx, sy = kerning.source.get(horn, horn), kerning.source.get(b, b)
+            plain = mine * kerning.effective(sx, sy) + theirs * neighbour.effective(sx, sy)
+            needed = max(needed or 0, horn_need(font, path, a, b, horn, plain))
         if needed is not None and mine * lowered + theirs * neighbour.effective(x, y) < needed + 1:
             return True
     return False
@@ -83,16 +119,19 @@ def held_by_the_marked_letter_rule(bodies, data, italic, master_weight, pair, ke
     The rule wins over the limit, as the floor does (K24). `statics` lists (weight, share of this master, share of the neighbour, neighbour kerning)."""
     (x, y), (a, b) = pair
     before = data.get((italic, a, b))
-    if before is None:
-        return False
     body = bodies[master_weight]
+    if before is None and not (body.marked(a) or body.marked(b)):
+        return False
     base_a, base_b = body.base(a), body.base(b)
     bx, by = kerning.source.get(base_a, base_a), kerning.source.get(base_b, base_b)
     for weight, mine, theirs, neighbour in [(master_weight, 1.0, 0.0, None)] + statics:
         other = (lambda p, q: neighbour.effective(p, q)) if neighbour else (lambda p, q: 0)
         kern = mine * need + theirs * other(x, y)
         base_kern = mine * kerning.effective(bx, by) + theirs * other(bx, by)
-        allowed = min(before[WEIGHTS.index(weight)], bodies[weight].gap(base_a, base_b, base_kern)) - TOLERANCE
+        base_gap = bodies[weight].gap(base_a, base_b, base_kern) if base_a and base_b else None
+        if before is None and base_gap is None:
+            return False  # not a pair the rule covers
+        allowed = min(g for g in (None if before is None else before[WEIGHTS.index(weight)], base_gap) if g is not None) - TOLERANCE
         if bodies[weight].gap(a, b, kern) < allowed:
             return True
     return False
@@ -145,8 +184,23 @@ def over_kerned_pairs(master, minimum=MINIMUM):
             if plain_cache[(p1, p2)] is not None and plain_cache[(p1, p2)] > limit:
                 continue
         need = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], aim)
-        if need is not None and need + SLACK < value and not held_by_a_middle_weight(middles, x, y, a, b, need) and not held_by_the_marked_letter_rule(bodies, data, italic, weight, ((x, y), (a, b)), kerning, statics, need):
-            found.append((x, y, value, need, white / font.word, t1 + t2))
+        letter = horn_letter(font, a, t1, t2, path)
+        if need is not None and letter is not None:
+            need = max(need, horn_need(font, path, a, b, letter, kerning.effective(kerning.source.get(letter, letter), kerning.source.get(b, b))))
+        if need is None or need + SLACK >= value or held_by_a_middle_weight(middles, x, y, a, b, need, kerning, letter, t2):
+            continue
+        marked = lambda k: held_by_the_marked_letter_rule(bodies, data, italic, weight, ((x, y), (a, b)), kerning, statics, k)
+        if marked(need):   # the marked-letter rule needs more: the pair may keep what the rule needs, and no more than SLACK above it
+            if marked(value):
+                continue   # the pair is already under the rule at its own kerning: nothing to lower it to
+            lo, hi = need, math.ceil(value)
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                lo, hi = (mid, hi) if marked(mid) else (lo, mid)
+            need = hi
+            if need + SLACK >= value:
+                continue
+        found.append((x, y, value, need, white / font.word, t1 + t2))
     return found
 
 
@@ -155,6 +209,19 @@ def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(m
     found = {(x, y): math.ceil(value) for x, y, value, *_ in over_kerned_pairs(master)}
     failure = baseline_failure("overkerned", found, load_listed(OVERKERNED_BASELINE, master), 1)
     assert not failure, failure
+
+
+def test_the_horn_need_covers_a_second_letter_stored_in_the_other_mark_order():
+    """`ṛ̏` is stored decomposed in the text list and composed in the kerning: the horn room still counts toward the need (K24)."""
+    path = static_path("Thin", False)
+    font, kerning = Font(path), Kerning("Thin")
+    a, b = "T_horncomb", "rdotbelow_dblgravecomb"
+    t1, t2 = text_of(a, font.rev, kerning.names), text_of(b, font.rev, kerning.names)
+    letter = horn_letter(font, a, t1, t2, path)
+    assert letter is not None, f"{t1}{t2} is not measured against the horn room"
+    floor_need = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], font_floor(path) + 10)
+    need = horn_need(font, path, a, b, letter, kerning.effective(kerning.source.get(letter, letter), kerning.source.get(b, b)))
+    assert need > floor_need, f"horn need {need} is not above the floor need {floor_need}"
 
 
 def test_the_overkerned_baseline_is_counted():

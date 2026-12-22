@@ -12,7 +12,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from conftest import STATIC_IDS, STATICS, static_path
+from conftest import STATIC_IDS, STATICS, built_name, static_path
 from ink import Polyline
 
 PRIMES = [(0x2032, "minute", "primemod", 1), (0x2033, "second", "dblprimemod", None), (0x2034, "tripleprime", "primemod", 3)]
@@ -151,3 +151,19 @@ def test_sups_leaves_ordinary_words_alone(weight, italic):
         letters = [g for g in out if g in small]
         # only the st after 21 is set
         assert len(letters) == (2 if text == "21st century" else 0), (text, out)
+
+
+# Typed sequences on a letter that `sups` raises: each has a raised glyph of its own.
+RAISED = [("d̂", "dmod_circumflexcomb"), ("t̀", "tmod_gravecomb"), ("t̄", "tmod_macroncomb"),
+          ("t̛", "tmod_horncomb"), ("t̕", "tmod_commaaboverightcomb"), ("r̥", "rmod_ringbelowcomb"),
+          ("r̥̄", "rmod_ringbelowcomb_macroncomb"), ("s̱", "smod_macronbelowcomb"),
+          ("s̛̄", "smod_horncomb_macroncomb")]
+
+
+@pytest.mark.parametrize("weight, italic", STATICS, ids=STATIC_IDS)
+def test_sups_raises_a_typed_sequence_with_its_marks(weight, italic):
+    path = static_path(weight, italic)
+    one = TTFont(path).getBestCmap()[0xB9]
+    for text, source in RAISED:
+        assert shaped(path, "1" + text) == [one, built_name(source)], source
+        assert shaped(path, "1" + text + "t") == [one, built_name(source), built_name("tmod")], source

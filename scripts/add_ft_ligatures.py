@@ -78,11 +78,16 @@ def build(font, sequence):
             Point(x0 + rb - OVERLAP, floor, "line"), Point(x1 + lb + OVERLAP, floor, "line"),
             Point(x1 + lt + OVERLAP, ceiling, "line"), Point(*top_left, "line")])
         lig.contours.append(contour)
-    last = glyphs[-1]
-    for anchor in last.anchors:
-        if anchor.name in ("top", "bottom"):
-            lig.anchors.append(Anchor(anchor.x + offsets[-1], anchor.y, anchor.name))
+    lig.anchors.extend(component_anchors(glyphs, offsets))
     return lig
+
+
+def component_anchors(glyphs, offsets):
+    """Every mark anchor of every letter, where that letter sits, as `top_1`, `top_2` …, so a mark typed after the ligature
+    lands on the last letter as it does on the letter alone. Without them it falls on whatever follows the ligature."""
+    return [Anchor(anchor.x + offset, anchor.y, f"{anchor.name}_{number}")
+            for number, (glyph, offset) in enumerate(zip(glyphs, offsets), 1)
+            for anchor in glyph.anchors if not anchor.name.startswith("_")]
 
 
 def after_f(font, sequence, following):

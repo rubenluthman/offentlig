@@ -27,6 +27,23 @@ def marked_pair_data():
     return {(italic, first, second): gaps for italic in (False, True) for first, second, *gaps in data["italic" if italic else "upright"]}
 
 
+def ink_distance(point, contours):
+    """0 where `point` lies inside the ink of `contours` (even-odd), else its distance to the nearest edge."""
+    x, y = point
+    inside, best = False, 1e9
+    for c in contours:
+        a, b = c, np.roll(c, -1, axis=0)
+        crosses = (a[:, 1] > y) != (b[:, 1] > y)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            at = a[:, 0] + (y - a[:, 1]) * (b[:, 0] - a[:, 0]) / (b[:, 1] - a[:, 1])
+        inside ^= bool(np.count_nonzero(crosses & (at > x)) % 2)
+        d = b - a
+        length = (d ** 2).sum(axis=1)
+        t = np.clip(((x - a[:, 0]) * d[:, 0] + (y - a[:, 1]) * d[:, 1]) / np.where(length == 0, 1, length), 0, 1)
+        best = min(best, float(np.hypot(a[:, 0] + t * d[:, 0] - x, a[:, 1] + t * d[:, 1] - y).min()))
+    return 0.0 if inside else best
+
+
 class Body:
     def __init__(self, path):
         self.tt = TTFont(path)
@@ -66,7 +83,9 @@ class Body:
 
     def contours(self, name):
         if name not in self._contours:
-            if self.by_name(name) is not None:
+            if self.by_name(name) is not None and "horncomb" in name.partition(".")[0].split("_"):
+                self._contours[name] = self._body_of_horned(name)
+            elif self.by_name(name) is not None:
                 self._contours[name] = self._body_of_typed(name)
             else:
                 pen = Polyline(self.gs)
@@ -80,6 +99,19 @@ class Body:
                     self.gs[name].draw(pen)
                 self._contours[name] = [np.array(c, dtype=float) for c in pen.contours if len(c) > 1]
         return self._contours[name]
+
+    def _body_of_horned(self, name):
+        """The body of a letter with a horn (`t_horncomb`, `S_horncomb_macroncomb`): the letter alone, as its marks are left out of every
+        other marked letter. The hook is drawn into the letter's outline, so this takes the base letter's contours at the same origin, after
+        checking that every point of them lies inside the glyph's ink (or within 1 unit of it), so a hooked letter whose base moved or changed
+        cannot pass on the base's numbers. The room the hook itself needs is held by `tests/test_horn_room.py` and the floor test."""
+        base = self.contours(self.by_name(name))
+        pen = Polyline(self.gs)
+        self.gs[name].draw(pen)
+        own = [np.array(c, dtype=float) for c in pen.contours if len(c) > 1]
+        worst = max(ink_distance(point, own) for c in base for point in c)
+        assert worst <= TOLERANCE, f"{name}: the base letter {self.by_name(name)} lies {worst:.1f} units outside the glyph's ink"
+        return base
 
     def _body_of_typed(self, name):
         """The stem of a typed form drawn without components: its contour with the height and width of the stem of its base letter, where

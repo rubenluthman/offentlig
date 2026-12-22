@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="S_horncomb_macroncomb" format="2">
+  <advance width="1349.75"/>
+  <anchor x="568.625" y="0.0" name="bottom"/>
+  <anchor x="827.916" y="1746.4688" name="top"/>
+  <anchor x="715.5" y="10.2908" name="ogonek"/>
+  <anchor x="830.9339" y="1171.8005" name="horn"/>
+  <outline>
+    <component base="S"/>
+    <component base="horncomb.S"/>
+    <component base="macroncomb" xOffset="402" yOffset="412"/>
+  </outline>
+</glyph>

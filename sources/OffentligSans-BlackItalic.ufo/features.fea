@@ -132,8 +132,85 @@ lookup ccmp_latn_2 {
 	sub Idotaccent dblgravecomb.narrow by Idotaccent_dblgravecomb;
 } ccmp_latn_2;
 
-# Capitals take the lower caron (`caroncomb.case`), as the precomposed `Č Ř` do: only the Thin masters differ (D40).
-@caronCap = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow.ss03 Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow.ss03 Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis.ss03 Adieresis Adieresismacron.ss03 Adieresismacron Adotaccent.ss03 Adotaccent Adotbelow.ss03 Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Atilde B Bdotaccent.ss03 Bdotaccent Blinebelow C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent.ss03 Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent.ss03 Ddotaccent Ddotbelow.ss03 Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflexacute Ecircumflexdotbelow.ss03 Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis.ss03 Edieresis Edotaccent.ss03 Edotaccent Edotbelow.ss03 Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Eng Eogonek Eth Etilde Ezh Ezhcaron F Fdotaccent.ss03 Fdotaccent G G.cv03 Gacute Gacute.cv03 Gbreve Gbreve.cv03 Gcaron Gcaron.cv03 Gcircumflex Gcircumflex.cv03 Gcommaaccent.ss03 Gcommaaccent.cv03.ss03 Gcommaaccent.cv03 Gcommaaccent Gdotaccent.ss03 Gdotaccent.cv03.ss03 Gdotaccent.cv03 Gdotaccent Germandbls Gmacron Gmacron.cv03 Gstroke Gstroke.cv03 H Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis.ss03 Hdieresis Hdotaccent.ss03 Hdotaccent Hdotbelow.ss03 Hdotbelow I I.cv05 IJ IJ.cv01 IJ.cv01.cv05 IJ.cv05 Iacute Iacute.cv05 Ibreve Ibreve.cv05 Icaron Icaron.cv05 Icircumflex Icircumflex.cv05 Idblgrave Idblgrave.cv05 Idieresis.ss03 Idieresis.cv05.ss03 Idieresis.cv05 Idieresis Idieresisacute.ss03 Idieresisacute.cv05.ss03 Idieresisacute.cv05 Idieresisacute Idotaccent.ss03 Idotaccent.cv05.ss03 Idotaccent.cv05 Idotaccent Idotbelow.ss03 Idotbelow.cv05.ss03 Idotbelow.cv05 Idotbelow Igrave Igrave.cv05 Ihookabove Ihookabove.cv05 Iinvertedbreve Iinvertedbreve.cv05 Imacron Imacron.cv05 Iogonek Iogonek.cv05 Istroke Istroke.cv05 Itilde Itilde.cv05 J J.cv01 Jcircumflex Jcircumflex.cv01 K Kacute Kcaron Kcommaaccent.ss03 Kcommaaccent Kdotbelow.ss03 Kdotbelow Klinebelow L Lacute Lcaron Lcommaaccent.ss03 Lcommaaccent Ldot.ss03 Ldot Ldotbelow.ss03 Ldotbelow Llinebelow Lslash M Macute Mdotaccent.ss03 Mdotaccent Mdotbelow.ss03 Mdotbelow N Nacute Ncaron Ncommaaccent.ss03 Ncommaaccent Ndotaccent.ss03 Ndotaccent Ndotbelow.ss03 Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow.ss03 Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis.ss03 Odieresis Odieresismacron.ss03 Odieresismacron Odotaccent.ss03 Odotaccent Odotaccentmacron.ss03 Odotaccentmacron Odotbelow.ss03 Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow.ss03 Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Oogonek Oogonekmacron Oslash Oslashacute Otilde Otildemacron P Pacute Pdotaccent.ss03 Pdotaccent Q R Racute Rcaron Rcommaaccent.ss03 Rcommaaccent Rdblgrave Rdotaccent.ss03 Rdotaccent Rdotbelow.ss03 Rdotbelow Rinvertedbreve Rlinebelow S Sacute Scaron Scedilla Schwa Scircumflex Scommaaccent.ss03 Scommaaccent Sdotaccent.ss03 Sdotaccent Sdotbelow.ss03 Sdotbelow T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Udblgrave Udieresis.ss03 Udieresis Udieresisacute.ss03 Udieresisacute Udieresiscaron.ss03 Udieresiscaron Udieresisgrave.ss03 Udieresisgrave Udieresismacron.ss03 Udieresismacron Udotbelow.ss03 Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow.ss03 Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Uogonek Uring Utilde V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave X Xdieresis.ss03 Xdieresis Y Yacute Ycircumflex Ydieresis.ss03 Ydieresis Ydotaccent.ss03 Ydotaccent Ydotbelow.ss03 Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent.ss03 Zdotaccent Zdotbelow.ss03 Zdotbelow Zlinebelow Idotbelow_dblgravecomb Idotbelow_dblgravecomb.cv05 Idotbelow_dblgravecomb.ss03 Idotbelow_dblgravecomb.cv05.ss03 Iogonek_dblgravecomb Iogonek_dblgravecomb.cv05 Istroke_dblgravecomb Istroke_dblgravecomb.cv05 Idotaccent_dblgravecomb Idotaccent_dblgravecomb.cv05 Idotaccent_dblgravecomb.ss03 Idotaccent_dblgravecomb.cv05.ss03];
+# Each typed sequence that ran into its neighbor is one glyph: the kerning lookups skip marks, so a sequence kerns as its
+# base letter alone. The glyph has the base's kerning, and `horn` composites draw the horn small and tucked in from Regular up.
+lookup ccmp_typed {
+	lookupflag 0;
+	sub F gravecomb by F_gravecomb;
+	sub F macroncomb by F_macroncomb;
+	sub M gravecomb by M_gravecomb;
+	sub M circumflexcomb by M_circumflexcomb;
+	sub M brevecomb by M_brevecomb;
+	sub P gravecomb by P_gravecomb;
+	sub P macroncomb by P_macroncomb;
+	sub P dotbelowcomb by P_dotbelowcomb;
+	sub d circumflexcomb by d_circumflexcomb;
+	sub f gravecomb by f_gravecomb;
+	sub f macroncomb by f_macroncomb;
+	sub k gravecomb by k_gravecomb;
+	sub k circumflexcomb by k_circumflexcomb;
+	sub k macroncomb by k_macroncomb;
+	sub k dotaccentcomb by k_dotaccentcomb;
+	sub m gravecomb by m_gravecomb;
+	sub m circumflexcomb by m_circumflexcomb;
+	sub m brevecomb by m_brevecomb;
+	sub p gravecomb by p_gravecomb;
+	sub p macroncomb by p_macroncomb;
+	sub t gravecomb by t_gravecomb;
+	sub t macroncomb by t_macroncomb;
+	sub K horncomb by K_horncomb;
+	sub T horncomb by T_horncomb;
+	sub k horncomb by k_horncomb;
+	sub t horncomb by t_horncomb;
+	sub Ccedilla brevecomb by Ccedilla_brevecomb;
+	sub ccedilla brevecomb by ccedilla_brevecomb;
+	sub tdotbelow macroncomb by tdotbelow_macroncomb;
+	sub Kdotbelow macroncomb by Kdotbelow_macroncomb;
+	sub kdotbelow macroncomb by kdotbelow_macroncomb;
+	sub C commaaboverightcomb by C_commaaboverightcomb;
+	sub c commaaboverightcomb by c_commaaboverightcomb;
+	sub K commaaboverightcomb by K_commaaboverightcomb;
+	sub k commaaboverightcomb by k_commaaboverightcomb;
+	sub P commaaboverightcomb by P_commaaboverightcomb;
+	sub p commaaboverightcomb by p_commaaboverightcomb;
+	sub T commaaboverightcomb by T_commaaboverightcomb;
+	sub t commaaboverightcomb by t_commaaboverightcomb;
+	sub Ccaron commaaboverightcomb by Ccaron_commaaboverightcomb;
+	sub ccaron commaaboverightcomb by ccaron_commaaboverightcomb;
+	sub L ringbelowcomb by L_ringbelowcomb;
+	sub l ringbelowcomb by l_ringbelowcomb;
+	sub R ringbelowcomb by R_ringbelowcomb;
+	sub r ringbelowcomb by r_ringbelowcomb;
+	sub L ringbelowcomb macroncomb by L_ringbelowcomb_macroncomb;
+	sub l ringbelowcomb macroncomb by l_ringbelowcomb_macroncomb;
+	sub R ringbelowcomb macroncomb by R_ringbelowcomb_macroncomb;
+	sub r ringbelowcomb macroncomb by r_ringbelowcomb_macroncomb;
+	sub H macronbelowcomb by H_macronbelowcomb;
+	sub S macronbelowcomb by S_macronbelowcomb;
+	sub s macronbelowcomb by s_macronbelowcomb;
+	sub M candrabinducomb by M_candrabinducomb;
+	sub m candrabinducomb by m_candrabinducomb;
+	sub C ogonekcomb brevecomb by C_ogonekcomb_brevecomb;
+	sub c ogonekcomb brevecomb by c_ogonekcomb_brevecomb;
+	sub S horncomb macroncomb by S_horncomb_macroncomb;
+	sub s horncomb macroncomb by s_horncomb_macroncomb;
+	sub tmod horncomb by tmod_horncomb;
+	sub smod horncomb macroncomb by smod_horncomb_macroncomb;
+	sub Ucircumflex macroncomb by Ucircumflex_macroncomb;
+	sub ucircumflex macroncomb by ucircumflex_macroncomb;
+	sub ydieresis acutecomb by ydieresis_acutecomb;
+	sub Imacron acutecomb by Imacron_acutecomb;
+	sub imacron acutecomb by imacron_acutecomb;
+	sub Ecircumflex macroncomb by Ecircumflex_macroncomb;
+	sub ecircumflex macroncomb by ecircumflex_macroncomb;
+	sub Ecircumflex caroncomb by Ecircumflex_caroncomb;
+	sub ecircumflex caroncomb by ecircumflex_caroncomb;
+	sub rdotbelow dblgravecomb.narrow by rdotbelow_dblgravecomb;
+	sub rlinebelow dblgravecomb.narrow by rlinebelow_dblgravecomb;
+	sub rcommaaccent dblgravecomb.narrow by rcommaaccent_dblgravecomb;
+} ccmp_typed;
+# Capitals take the lower caron (`caroncomb.case`), as the precomposed `Č Ř` do: only the Thin masters differ (D41).
+@caronCap = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow.ss03 Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow.ss03 Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis.ss03 Adieresis Adieresismacron.ss03 Adieresismacron Adotaccent.ss03 Adotaccent Adotbelow.ss03 Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Atilde B Bdotaccent.ss03 Bdotaccent Blinebelow C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent.ss03 Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent.ss03 Ddotaccent Ddotbelow.ss03 Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflexacute Ecircumflexdotbelow.ss03 Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis.ss03 Edieresis Edotaccent.ss03 Edotaccent Edotbelow.ss03 Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Eng Eogonek Eth Etilde Ezh Ezhcaron F Fdotaccent.ss03 Fdotaccent G G.cv03 Gacute Gacute.cv03 Gbreve Gbreve.cv03 Gcaron Gcaron.cv03 Gcircumflex Gcircumflex.cv03 Gcommaaccent.ss03 Gcommaaccent.cv03.ss03 Gcommaaccent.cv03 Gcommaaccent Gdotaccent.ss03 Gdotaccent.cv03.ss03 Gdotaccent.cv03 Gdotaccent Germandbls Gmacron Gmacron.cv03 Gstroke Gstroke.cv03 H Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis.ss03 Hdieresis Hdotaccent.ss03 Hdotaccent Hdotbelow.ss03 Hdotbelow I I.cv05 IJ IJ.cv01 IJ.cv01.cv05 IJ.cv05 Iacute Iacute.cv05 Ibreve Ibreve.cv05 Icaron Icaron.cv05 Icircumflex Icircumflex.cv05 Idblgrave Idblgrave.cv05 Idieresis.ss03 Idieresis.cv05.ss03 Idieresis.cv05 Idieresis Idieresisacute.ss03 Idieresisacute.cv05.ss03 Idieresisacute.cv05 Idieresisacute Idotaccent.ss03 Idotaccent.cv05.ss03 Idotaccent.cv05 Idotaccent Idotbelow.ss03 Idotbelow.cv05.ss03 Idotbelow.cv05 Idotbelow Igrave Igrave.cv05 Ihookabove Ihookabove.cv05 Iinvertedbreve Iinvertedbreve.cv05 Imacron Imacron.cv05 Iogonek Iogonek.cv05 Istroke Istroke.cv05 Itilde Itilde.cv05 J J.cv01 Jcircumflex Jcircumflex.cv01 K Kacute Kcaron Kcommaaccent.ss03 Kcommaaccent Kdotbelow.ss03 Kdotbelow Klinebelow L Lacute Lcaron Lcommaaccent.ss03 Lcommaaccent Ldot.ss03 Ldot Ldotbelow.ss03 Ldotbelow Llinebelow Lslash M Macute Mdotaccent.ss03 Mdotaccent Mdotbelow.ss03 Mdotbelow N Nacute Ncaron Ncommaaccent.ss03 Ncommaaccent Ndotaccent.ss03 Ndotaccent Ndotbelow.ss03 Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow.ss03 Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis.ss03 Odieresis Odieresismacron.ss03 Odieresismacron Odotaccent.ss03 Odotaccent Odotaccentmacron.ss03 Odotaccentmacron Odotbelow.ss03 Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow.ss03 Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Oogonek Oogonekmacron Oslash Oslashacute Otilde Otildemacron P Pacute Pdotaccent.ss03 Pdotaccent Q R Racute Rcaron Rcommaaccent.ss03 Rcommaaccent Rdblgrave Rdotaccent.ss03 Rdotaccent Rdotbelow.ss03 Rdotbelow Rinvertedbreve Rlinebelow S Sacute Scaron Scedilla Schwa Scircumflex Scommaaccent.ss03 Scommaaccent Sdotaccent.ss03 Sdotaccent Sdotbelow.ss03 Sdotbelow T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Udblgrave Udieresis.ss03 Udieresis Udieresisacute.ss03 Udieresisacute Udieresiscaron.ss03 Udieresiscaron Udieresisgrave.ss03 Udieresisgrave Udieresismacron.ss03 Udieresismacron Udotbelow.ss03 Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow.ss03 Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Uogonek Uring Utilde V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave X Xdieresis.ss03 Xdieresis Y Yacute Ycircumflex Ydieresis.ss03 Ydieresis Ydotaccent.ss03 Ydotaccent Ydotbelow.ss03 Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent.ss03 Zdotaccent Zdotbelow.ss03 Zdotbelow Zlinebelow Idotbelow_dblgravecomb Idotbelow_dblgravecomb.cv05 Idotbelow_dblgravecomb.ss03 Idotbelow_dblgravecomb.cv05.ss03 Iogonek_dblgravecomb Iogonek_dblgravecomb.cv05 Istroke_dblgravecomb Istroke_dblgravecomb.cv05 Idotaccent_dblgravecomb Idotaccent_dblgravecomb.cv05 Idotaccent_dblgravecomb.ss03 Idotaccent_dblgravecomb.cv05.ss03 F_gravecomb F_macroncomb M_gravecomb M_circumflexcomb M_brevecomb P_gravecomb P_macroncomb P_dotbelowcomb K_horncomb T_horncomb Ccedilla_brevecomb Kdotbelow_macroncomb C_commaaboverightcomb K_commaaboverightcomb P_commaaboverightcomb T_commaaboverightcomb Ccaron_commaaboverightcomb L_ringbelowcomb R_ringbelowcomb L_ringbelowcomb_macroncomb R_ringbelowcomb_macroncomb H_macronbelowcomb S_macronbelowcomb M_candrabinducomb C_ogonekcomb_brevecomb S_horncomb_macroncomb Ucircumflex_macroncomb Imacron_acutecomb Ecircumflex_macroncomb Ecircumflex_caroncomb];
 lookup ccmp_caron_case {
 	lookupflag UseMarkFilteringSet [caroncomb];
 	sub @caronCap caroncomb' by caroncomb.case;
@@ -241,9 +318,9 @@ sub parenright by parenrightsuperior;
 
 # The small letters follow a superior figure, sign or parenthesis, or another small letter only,
 # so 1st 2nd 3rd 4th and x(n) are set, and 1er, Ste and century are not.
-@sups_before = [zerosuperior onesuperior twosuperior threesuperior foursuperior fivesuperior sixsuperior sevensuperior eightsuperior ninesuperior plussuperior minussuperior equalsuperior parenleftsuperior parenrightsuperior hmod rmod smod dmod tmod nsuperior];
+@sups_before = [zerosuperior onesuperior twosuperior threesuperior foursuperior fivesuperior sixsuperior sevensuperior eightsuperior ninesuperior plussuperior minussuperior equalsuperior parenleftsuperior parenrightsuperior hmod rmod smod dmod tmod nsuperior dmod_circumflexcomb tmod_gravecomb tmod_macroncomb tmod_horncomb tmod_commaaboverightcomb tmod_commaaboverightcomb.ss03 rmod_ringbelowcomb rmod_ringbelowcomb_macroncomb smod_macronbelowcomb smod_horncomb_macroncomb];
 lookup sups_letters {
-sub @sups_before [h r s d t n]' by [hmod rmod smod dmod tmod nsuperior];
+sub @sups_before [h r s d t n d_circumflexcomb t_gravecomb t_macroncomb t_horncomb t_commaaboverightcomb t_commaaboverightcomb.ss03 r_ringbelowcomb r_ringbelowcomb_macroncomb s_macronbelowcomb s_horncomb_macroncomb]' by [hmod rmod smod dmod tmod nsuperior dmod_circumflexcomb tmod_gravecomb tmod_macroncomb tmod_horncomb tmod_commaaboverightcomb tmod_commaaboverightcomb.ss03 rmod_ringbelowcomb rmod_ringbelowcomb_macroncomb smod_macronbelowcomb smod_horncomb_macroncomb];
 } sups_letters;
 } sups;
 
@@ -474,6 +551,8 @@ sub lcommaaccent by lcommaaccent.ss02;
 sub ldotbelow by ldotbelow.ss02;
 sub llinebelow by llinebelow.ss02;
 sub lslash by lslash.ss02;
+sub l_ringbelowcomb by l_ringbelowcomb.ss02;
+sub l_ringbelowcomb_macroncomb by l_ringbelowcomb_macroncomb.ss02;
 featureNames {
     name "Alternate l";
 };
@@ -594,6 +673,7 @@ sub IJ by IJ.cv05;
 sub IJ.cv01 by IJ.cv01.cv05;
 sub Istroke by Istroke.cv05;
 sub Istroke_dblgravecomb by Istroke_dblgravecomb.cv05;
+sub Imacron_acutecomb by Imacron_acutecomb.cv05;
 cvParameters {
     FeatUILabelNameID {
         name "I with serifs";
@@ -859,6 +939,27 @@ sub gcommaaccent.ss01 by gcommaaccent.ss01.ss03;
 sub gdotaccent.ss01 by gdotaccent.ss01.ss03;
 sub lcommaaccent.ss02 by lcommaaccent.ss02.ss03;
 sub ldotbelow.ss02 by ldotbelow.ss02.ss03;
+sub P_dotbelowcomb by P_dotbelowcomb.ss03;
+sub k_dotaccentcomb by k_dotaccentcomb.ss03;
+sub tdotbelow_macroncomb by tdotbelow_macroncomb.ss03;
+sub Kdotbelow_macroncomb by Kdotbelow_macroncomb.ss03;
+sub kdotbelow_macroncomb by kdotbelow_macroncomb.ss03;
+sub C_commaaboverightcomb by C_commaaboverightcomb.ss03;
+sub c_commaaboverightcomb by c_commaaboverightcomb.ss03;
+sub K_commaaboverightcomb by K_commaaboverightcomb.ss03;
+sub k_commaaboverightcomb by k_commaaboverightcomb.ss03;
+sub P_commaaboverightcomb by P_commaaboverightcomb.ss03;
+sub p_commaaboverightcomb by p_commaaboverightcomb.ss03;
+sub T_commaaboverightcomb by T_commaaboverightcomb.ss03;
+sub t_commaaboverightcomb by t_commaaboverightcomb.ss03;
+sub Ccaron_commaaboverightcomb by Ccaron_commaaboverightcomb.ss03;
+sub ccaron_commaaboverightcomb by ccaron_commaaboverightcomb.ss03;
+sub M_candrabinducomb by M_candrabinducomb.ss03;
+sub m_candrabinducomb by m_candrabinducomb.ss03;
+sub ydieresis_acutecomb by ydieresis_acutecomb.ss03;
+sub rdotbelow_dblgravecomb by rdotbelow_dblgravecomb.ss03;
+sub rcommaaccent_dblgravecomb by rcommaaccent_dblgravecomb.ss03;
+sub tmod_commaaboverightcomb by tmod_commaaboverightcomb.ss03;
 featureNames {
     name "Square dots";
 };
@@ -869,7 +970,7 @@ featureNames {
 # `case` raises the hyphen, dashes, brackets, braces, guillemets, `¡ ¿`, the slash, `@` and the colon to the capital centre. `calt` does it for the hyphen,
 # dashes and colon only between capitals and figures, and for `@` before a capital, never for brackets, guillemets, `¡ ¿` or the slash. Both run after `ss03`, so the square-dot colon has its own raised form.
 
-@caseCap = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow.ss03 Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow.ss03 Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis.ss03 Adieresis Adieresismacron.ss03 Adieresismacron Adotaccent.ss03 Adotaccent Adotbelow.ss03 Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Atilde B Bdotaccent.ss03 Bdotaccent Blinebelow C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent.ss03 Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent.ss03 Ddotaccent Ddotbelow.ss03 Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflexacute Ecircumflexdotbelow.ss03 Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis.ss03 Edieresis Edotaccent.ss03 Edotaccent Edotbelow.ss03 Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Eng Eogonek Eth Etilde Ezh Ezhcaron F Fdotaccent.ss03 Fdotaccent G G.cv03 Gacute Gacute.cv03 Gbreve Gbreve.cv03 Gcaron Gcaron.cv03 Gcircumflex Gcircumflex.cv03 Gcommaaccent.ss03 Gcommaaccent.cv03.ss03 Gcommaaccent.cv03 Gcommaaccent Gdotaccent.ss03 Gdotaccent.cv03.ss03 Gdotaccent.cv03 Gdotaccent Germandbls Gmacron Gmacron.cv03 Gstroke Gstroke.cv03 H Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis.ss03 Hdieresis Hdotaccent.ss03 Hdotaccent Hdotbelow.ss03 Hdotbelow I I.cv05 IJ IJ.cv01 IJ.cv01.cv05 IJ.cv05 Iacute Iacute.cv05 Ibreve Ibreve.cv05 Icaron Icaron.cv05 Icircumflex Icircumflex.cv05 Idblgrave Idblgrave.cv05 Idieresis.ss03 Idieresis.cv05.ss03 Idieresis.cv05 Idieresis Idieresisacute.ss03 Idieresisacute.cv05.ss03 Idieresisacute.cv05 Idieresisacute Idotaccent.ss03 Idotaccent.cv05.ss03 Idotaccent.cv05 Idotaccent Idotbelow.ss03 Idotbelow.cv05.ss03 Idotbelow.cv05 Idotbelow Igrave Igrave.cv05 Ihookabove Ihookabove.cv05 Iinvertedbreve Iinvertedbreve.cv05 Imacron Imacron.cv05 Iogonek Iogonek.cv05 Istroke Istroke.cv05 Itilde Itilde.cv05 J J.cv01 Jcircumflex Jcircumflex.cv01 K Kacute Kcaron Kcommaaccent.ss03 Kcommaaccent Kdotbelow.ss03 Kdotbelow Klinebelow L Lacute Lcaron Lcommaaccent.ss03 Lcommaaccent Ldot.ss03 Ldot Ldotbelow.ss03 Ldotbelow Llinebelow Lslash M Macute Mdotaccent.ss03 Mdotaccent Mdotbelow.ss03 Mdotbelow N Nacute Ncaron Ncommaaccent.ss03 Ncommaaccent Ndotaccent.ss03 Ndotaccent Ndotbelow.ss03 Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow.ss03 Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis.ss03 Odieresis Odieresismacron.ss03 Odieresismacron Odotaccent.ss03 Odotaccent Odotaccentmacron.ss03 Odotaccentmacron Odotbelow.ss03 Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow.ss03 Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Oogonek Oogonekmacron Oslash Oslashacute Otilde Otildemacron P Pacute Pdotaccent.ss03 Pdotaccent Q R Racute Rcaron Rcommaaccent.ss03 Rcommaaccent Rdblgrave Rdotaccent.ss03 Rdotaccent Rdotbelow.ss03 Rdotbelow Rinvertedbreve Rlinebelow S Sacute Scaron Scedilla Schwa Scircumflex Scommaaccent.ss03 Scommaaccent Sdotaccent.ss03 Sdotaccent Sdotbelow.ss03 Sdotbelow T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Udblgrave Udieresis.ss03 Udieresis Udieresisacute.ss03 Udieresisacute Udieresiscaron.ss03 Udieresiscaron Udieresisgrave.ss03 Udieresisgrave Udieresismacron.ss03 Udieresismacron Udotbelow.ss03 Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow.ss03 Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Uogonek Uring Utilde V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave X Xdieresis.ss03 Xdieresis Y Yacute Ycircumflex Ydieresis.ss03 Ydieresis Ydotaccent.ss03 Ydotaccent Ydotbelow.ss03 Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent.ss03 Zdotaccent Zdotbelow.ss03 Zdotbelow Zlinebelow Idotbelow_dblgravecomb Idotbelow_dblgravecomb.cv05 Idotbelow_dblgravecomb.ss03 Idotbelow_dblgravecomb.cv05.ss03 Iogonek_dblgravecomb Iogonek_dblgravecomb.cv05 Istroke_dblgravecomb Istroke_dblgravecomb.cv05 Idotaccent_dblgravecomb Idotaccent_dblgravecomb.cv05 Idotaccent_dblgravecomb.ss03 Idotaccent_dblgravecomb.cv05.ss03];
+@caseCap = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow.ss03 Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow.ss03 Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis.ss03 Adieresis Adieresismacron.ss03 Adieresismacron Adotaccent.ss03 Adotaccent Adotbelow.ss03 Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Atilde B Bdotaccent.ss03 Bdotaccent Blinebelow C Cacute Ccaron Ccedilla Ccircumflex Cdotaccent.ss03 Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent.ss03 Ddotaccent Ddotbelow.ss03 Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflexacute Ecircumflexdotbelow.ss03 Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis.ss03 Edieresis Edotaccent.ss03 Edotaccent Edotbelow.ss03 Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Eng Eogonek Eth Etilde Ezh Ezhcaron F Fdotaccent.ss03 Fdotaccent G G.cv03 Gacute Gacute.cv03 Gbreve Gbreve.cv03 Gcaron Gcaron.cv03 Gcircumflex Gcircumflex.cv03 Gcommaaccent.ss03 Gcommaaccent.cv03.ss03 Gcommaaccent.cv03 Gcommaaccent Gdotaccent.ss03 Gdotaccent.cv03.ss03 Gdotaccent.cv03 Gdotaccent Germandbls Gmacron Gmacron.cv03 Gstroke Gstroke.cv03 H Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis.ss03 Hdieresis Hdotaccent.ss03 Hdotaccent Hdotbelow.ss03 Hdotbelow I I.cv05 IJ IJ.cv01 IJ.cv01.cv05 IJ.cv05 Iacute Iacute.cv05 Ibreve Ibreve.cv05 Icaron Icaron.cv05 Icircumflex Icircumflex.cv05 Idblgrave Idblgrave.cv05 Idieresis.ss03 Idieresis.cv05.ss03 Idieresis.cv05 Idieresis Idieresisacute.ss03 Idieresisacute.cv05.ss03 Idieresisacute.cv05 Idieresisacute Idotaccent.ss03 Idotaccent.cv05.ss03 Idotaccent.cv05 Idotaccent Idotbelow.ss03 Idotbelow.cv05.ss03 Idotbelow.cv05 Idotbelow Igrave Igrave.cv05 Ihookabove Ihookabove.cv05 Iinvertedbreve Iinvertedbreve.cv05 Imacron Imacron.cv05 Iogonek Iogonek.cv05 Istroke Istroke.cv05 Itilde Itilde.cv05 J J.cv01 Jcircumflex Jcircumflex.cv01 K Kacute Kcaron Kcommaaccent.ss03 Kcommaaccent Kdotbelow.ss03 Kdotbelow Klinebelow L Lacute Lcaron Lcommaaccent.ss03 Lcommaaccent Ldot.ss03 Ldot Ldotbelow.ss03 Ldotbelow Llinebelow Lslash M Macute Mdotaccent.ss03 Mdotaccent Mdotbelow.ss03 Mdotbelow N Nacute Ncaron Ncommaaccent.ss03 Ncommaaccent Ndotaccent.ss03 Ndotaccent Ndotbelow.ss03 Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow.ss03 Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis.ss03 Odieresis Odieresismacron.ss03 Odieresismacron Odotaccent.ss03 Odotaccent Odotaccentmacron.ss03 Odotaccentmacron Odotbelow.ss03 Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow.ss03 Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Oogonek Oogonekmacron Oslash Oslashacute Otilde Otildemacron P Pacute Pdotaccent.ss03 Pdotaccent Q R Racute Rcaron Rcommaaccent.ss03 Rcommaaccent Rdblgrave Rdotaccent.ss03 Rdotaccent Rdotbelow.ss03 Rdotbelow Rinvertedbreve Rlinebelow S Sacute Scaron Scedilla Schwa Scircumflex Scommaaccent.ss03 Scommaaccent Sdotaccent.ss03 Sdotaccent Sdotbelow.ss03 Sdotbelow T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Udblgrave Udieresis.ss03 Udieresis Udieresisacute.ss03 Udieresisacute Udieresiscaron.ss03 Udieresiscaron Udieresisgrave.ss03 Udieresisgrave Udieresismacron.ss03 Udieresismacron Udotbelow.ss03 Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow.ss03 Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Uogonek Uring Utilde V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave X Xdieresis.ss03 Xdieresis Y Yacute Ycircumflex Ydieresis.ss03 Ydieresis Ydotaccent.ss03 Ydotaccent Ydotbelow.ss03 Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent.ss03 Zdotaccent Zdotbelow.ss03 Zdotbelow Zlinebelow Idotbelow_dblgravecomb Idotbelow_dblgravecomb.cv05 Idotbelow_dblgravecomb.ss03 Idotbelow_dblgravecomb.cv05.ss03 Iogonek_dblgravecomb Iogonek_dblgravecomb.cv05 Istroke_dblgravecomb Istroke_dblgravecomb.cv05 Idotaccent_dblgravecomb Idotaccent_dblgravecomb.cv05 Idotaccent_dblgravecomb.ss03 Idotaccent_dblgravecomb.cv05.ss03 F_gravecomb F_macroncomb M_gravecomb M_circumflexcomb M_brevecomb P_gravecomb P_macroncomb P_dotbelowcomb P_dotbelowcomb.ss03 K_horncomb T_horncomb Ccedilla_brevecomb Kdotbelow_macroncomb Kdotbelow_macroncomb.ss03 C_commaaboverightcomb C_commaaboverightcomb.ss03 K_commaaboverightcomb K_commaaboverightcomb.ss03 P_commaaboverightcomb P_commaaboverightcomb.ss03 T_commaaboverightcomb T_commaaboverightcomb.ss03 Ccaron_commaaboverightcomb Ccaron_commaaboverightcomb.ss03 L_ringbelowcomb R_ringbelowcomb L_ringbelowcomb_macroncomb R_ringbelowcomb_macroncomb H_macronbelowcomb S_macronbelowcomb M_candrabinducomb M_candrabinducomb.ss03 C_ogonekcomb_brevecomb S_horncomb_macroncomb Ucircumflex_macroncomb Imacron_acutecomb Imacron_acutecomb.cv05 Ecircumflex_macroncomb Ecircumflex_caroncomb];
 @caseFig = [eight eight.tf five five.tf four four.tf nine nine.tf one one.cv06 one.tf seven seven.tf six six.tf three three.tf two two.tf zero zero.slash zero.slash.tf zero.tf];
 @caseAny = [@caseCap @caseFig];
 @caseBase = [hyphen endash emdash parenleft parenright bracketleft bracketright braceleft braceright at colon.ss03 colon guillemetleft guillemetright guilsinglleft guilsinglright exclamdown exclamdown.ss03 questiondown questiondown.ss03 slash backslash];
@@ -951,4 +1052,11 @@ feature rclt {
     sub [Ydieresis Ydotaccent Ydotbelow]' @tkBase016 @tkMid @tkTop03 by [Ydieresis.tk03 Ydotaccent.tk03 Ydotbelow.tk03];
     sub [T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Tlinebelow V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave]' @tkBase002 @tkTop03 by [T.tk03 Tbar.tk03 Tcaron.tk03 Tcedilla.tk03 Tcommaaccent.ss03.tk03 Tcommaaccent.tk03 Tdotaccent.ss03.tk03 Tdotaccent.tk03 Tdotbelow.ss03.tk03 Tdotbelow.tk03 Tlinebelow.tk03 V.tk03 W.tk03 Wacute.tk03 Wcircumflex.tk03 Wdieresis.ss03.tk03 Wdieresis.tk03 Wdotaccent.ss03.tk03 Wdotaccent.tk03 Wgrave.tk03];
     sub [T Tbar Tcaron Tcedilla Tcommaaccent.ss03 Tcommaaccent Tdotaccent.ss03 Tdotaccent Tdotbelow.ss03 Tdotbelow Tlinebelow V W Wacute Wcircumflex Wdieresis.ss03 Wdieresis Wdotaccent.ss03 Wdotaccent Wgrave]' @tkBase002 @tkMid @tkTop03 by [T.tk03 Tbar.tk03 Tcaron.tk03 Tcedilla.tk03 Tcommaaccent.ss03.tk03 Tcommaaccent.tk03 Tdotaccent.ss03.tk03 Tdotaccent.tk03 Tdotbelow.ss03.tk03 Tdotbelow.tk03 Tlinebelow.tk03 V.tk03 W.tk03 Wacute.tk03 Wcircumflex.tk03 Wdieresis.ss03.tk03 Wdieresis.tk03 Wdotaccent.ss03.tk03 Wdotaccent.tk03 Wgrave.tk03];
+    sub [Y Yacute Ycircumflex Ygrave Yhookabove Ymacron Ytilde]' [ccedilla_brevecomb] by [Y.tk01 Yacute.tk01 Ycircumflex.tk01 Ygrave.tk01 Yhookabove.tk01 Ymacron.tk01 Ytilde.tk01];
+    sub [Y Yacute Ycircumflex Ygrave Yhookabove Ymacron Ytilde]' [c_ogonekcomb_brevecomb] by [Y.tk01 Yacute.tk01 Ycircumflex.tk01 Ygrave.tk01 Yhookabove.tk01 Ymacron.tk01 Ytilde.tk01];
+    sub [Ydieresis.ss03 Ydotaccent.ss03 Ydotbelow.ss03]' [ccedilla_brevecomb] by [Ydieresis.ss03.tk01 Ydotaccent.ss03.tk01 Ydotbelow.ss03.tk01];
+    sub [Ydieresis.ss03 Ydotaccent.ss03 Ydotbelow.ss03]' [c_ogonekcomb_brevecomb] by [Ydieresis.ss03.tk01 Ydotaccent.ss03.tk01 Ydotbelow.ss03.tk01];
+    sub [Ydieresis Ydotaccent Ydotbelow]' [ccedilla_brevecomb] by [Ydieresis.tk01 Ydotaccent.tk01 Ydotbelow.tk01];
+    sub [Ydieresis Ydotaccent Ydotbelow]' [c_ogonekcomb_brevecomb] by [Ydieresis.tk01 Ydotaccent.tk01 Ydotbelow.tk01];
+    sub [Tcaron]' [k_gravecomb] by [Tcaron.tk02];
 } rclt;

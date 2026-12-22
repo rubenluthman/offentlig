@@ -47,7 +47,7 @@ def _off_slant(font, glyph):
 KEEPS_PUBLIC_SANS_DOT = {"ydotbelow", "ydotbelow.ss03"}
 # `ṭ`'s dot is level with the other dots below (tests/test_dot_heights.py), while `t`'s `bottom` anchor, which also
 # carries its comma and macron below, stands 18 units higher.
-LEVEL_DOT = {"tdotbelow", "tdotbelow.ss03"}
+LEVEL_DOT = {"tdotbelow", "tdotbelow.ss03", "tdotbelow_macroncomb", "tdotbelow_macroncomb.ss03"}
 
 
 def _misplaced(font):

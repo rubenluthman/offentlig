@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="smod_horncomb_macroncomb" format="2">
+  <advance width="644"/>
+  <anchor x="365.6465" y="767.523" name="bottom"/>
+  <anchor x="178.009" y="1174.42" name="horn"/>
+  <anchor x="449.033" y="768.971" name="ogonek"/>
+  <anchor x="476.9893" y="1711" name="top"/>
+  <outline>
+    <component base="smod"/>
+    <component base="horncomb.smod"/>
+    <component base="macroncomb" xOffset="-78" yOffset="364"/>
+  </outline>
+</glyph>

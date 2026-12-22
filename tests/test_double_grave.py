@@ -71,7 +71,8 @@ BELOW = ["ị", "į", "ɨ", "ṛ", "ṟ", "ŗ", "i\u0323", "i\u0328", "r\u0323",
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_the_double_grave_on_a_base_with_a_mark_below_is_the_narrow_one(weight, italic):
     path = static_path(weight, italic)
-    order = TTFont(path).getGlyphOrder()
+    font = TTFont(path)
+    order = font.getGlyphOrder()
     face = hb.Font(hb.Face(path.read_bytes()))
     wide = []
     for base in BELOW:
@@ -80,6 +81,8 @@ def test_the_double_grave_on_a_base_with_a_mark_below_is_the_narrow_one(weight, 
         buf.guess_segment_properties()
         hb.shape(face, buf, {})
         names = [order[i.codepoint] for i in buf.glyph_infos]
+        # a composed `ṛ̏ ṟ̏ ŗ̏` holds the narrow mark as a component
+        names += [c.glyphName for n in names if font["glyf"][n].isComposite() for c in font["glyf"][n].components]
         # `ị`, `ɨ` and `į` shape to one glyph that has the narrow mark drawn in (`idotbelow_dblgravecomb`, `istroke_dblgravecomb`, `iogonek_dblgravecomb`)
         if "dblgravecomb.narrow" not in names and not any(n.startswith(("idotbelow_dblgravecomb", "istroke_dblgravecomb", "iogonek_dblgravecomb")) for n in names):
             wide.append(base)

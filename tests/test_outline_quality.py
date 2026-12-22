@@ -159,6 +159,26 @@ def unmatched_corners(ours, theirs):
     return left
 
 
+# A letter with a hook piece is decomposed in the static fonts, and Public Sans has no glyph of that name. It may have the
+# cases its base letter has in the same font at the same points (within INHERIT_DISTANCE), and no other.
+HOOKED = {"K_horncomb": "K", "T_horncomb": "T", "k_horncomb": "k", "t_horncomb": "t", "tmod_horncomb": "uni1D57",
+          "S_horncomb_macroncomb": "S", "s_horncomb_macroncomb": "s", "smod_horncomb_macroncomb": "uni02E2"}
+INHERIT_DISTANCE = 1.5  # units
+
+
+def without_base_cases(ours, base):
+    """The cases of `ours` that the base letter does not have, each base case answering one case of the same kind nearby."""
+    free, left = list(base), []
+    for case in ours:
+        index = next((i for i, other in enumerate(free)
+                      if other[0] == case[0] and math.dist(other[1], case[1]) <= INHERIT_DISTANCE), None)
+        if index is None:
+            left.append(case)
+        else:
+            free.pop(index)
+    return left
+
+
 def extra_faults(font, reference, composites, exempt=EXEMPT):
     """{glyph: its cases} for every glyph with a case the same glyph in the reference font does not answer."""
     glyphs, reference_glyphs = font.getGlyphSet(), reference.getGlyphSet()
@@ -169,7 +189,13 @@ def extra_faults(font, reference, composites, exempt=EXEMPT):
         ours = faults(glyphs, name)
         if not ours:
             continue
-        theirs = reference_faults(reference_glyphs, name)
+        if name in HOOKED:
+            ours = without_base_cases(ours, faults(glyphs, HOOKED[name]))
+            if not ours:
+                continue
+            theirs = []
+        else:
+            theirs = reference_faults(reference_glyphs, name)
         for kind in {kind for kind, _, _ in ours}:
             mine = [case for case in ours if case[0] == kind]
             reference_cases = [case for case in theirs if case[0] == kind]
@@ -278,6 +304,58 @@ def test_the_known_failures_are_not_inherited():
         for kind, (x, y), size in cases:
             near = [case for case in theirs if case[0] == kind and math.hypot(case[1][0] - x, case[1][1] - y) <= 15]
             assert not near, f"{static} {name}: {kind} at ({x:g}, {y:g}) is inherited"
+
+
+def test_a_hooked_letter_inherits_only_the_cases_of_its_base_at_the_same_points():
+    base = [("missing extreme", (414.0, -2.0), 6.5), ("corner", (700.0, 640.0), 3.3)]
+    assert without_base_cases(list(base), base) == []
+    assert without_base_cases([base[0]], base) == []
+    moved = [("missing extreme", (414.0 + 40, -2.0), 6.5)]  # the same case in another place: new
+    assert without_base_cases(moved, base) == moved
+    kink = [("corner", (900.0, 900.0), 3.0)]  # a new kink in the hook
+    assert without_base_cases([*base, *kink], base) == kink
+    assert without_base_cases([base[0], base[0]], base) == [base[0]]  # one base case answers one case
+
+
+@pytest.mark.parametrize("degrees", [0, 3, 25])
+def test_a_planted_corner_in_a_hooked_letter_is_found_and_its_inherited_cases_are_not(degrees):
+    """k_horncomb answers the cases of k at the same points, so a kink turned into its curve is the only case reported."""
+    font = TTFont(static_path("Regular", True, "otf"))
+    glyphs = font.getGlyphSet()
+    pen = DecomposingRecordingPen(glyphs)
+    glyphs["k_horncomb"].draw(pen)
+    operations = list(pen.value)
+
+    def smooth_join(i):
+        (op, args), (this, points) = operations[i - 1], operations[i]
+        if this != "curveTo" or op == "moveTo" or points[0] == args[-1]:
+            return False
+        joined = turn((operations[i - 2][1][-1], *args), (args[-1], *points))
+        return joined is not None and joined < 0.6
+
+    index = next(i for i in range(2, len(operations)) if operations[i - 2][1] and smooth_join(i))
+    previous = operations[index - 1][1][-1]
+    first, second, end = operations[index][1]
+    angle = math.radians(degrees)
+    dx, dy = first[0] - previous[0], first[1] - previous[1]
+    operations[index] = ("curveTo", ((previous[0] + dx * math.cos(angle) - dy * math.sin(angle),
+                                      previous[1] + dx * math.sin(angle) + dy * math.cos(angle)), second, end))
+
+    class Planted:
+        def draw(self, out):
+            for op, args in operations:
+                getattr(out, op)(*args)
+
+    class PlantedFont:
+        def getGlyphOrder(self):
+            return ["k_horncomb"]
+
+        def getGlyphSet(self):
+            return {"k_horncomb": Planted(), "k": glyphs["k"]}
+
+    found = extra_faults(PlantedFont(), reference_font("Regular", True), set())
+    reported = [point for kind, point, _ in found.get("k_horncomb", []) if kind == "corner"]
+    assert (previous in reported) == (degrees > 0), found
 
 
 def test_a_release_of_1_0_0_or_later_has_no_known_failures():

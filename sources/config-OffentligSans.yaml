@@ -15,7 +15,8 @@ buildWebfont: true
 autohintTTF: true
 cleanUp: true
 # The static fonts remove overlaps in these glyphs with pathops, because booleanOperations leaves stubs and corners where a bar crosses a curve.
-extraStaticFontmakeArgs: "--filter \"DecomposeComponentsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke'],pre=True)\" --filter \"RemoveOverlapsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke'],pre=True,backend='pathops')\""
+# The hooked letters (a letter plus a hook piece) are in the list for the same reason: booleanOperations leaves a 2-unit step where the hook's inner curve crosses a slanted edge (Thin Italic S with hook).
+extraStaticFontmakeArgs: "--filter \"DecomposeComponentsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke','K_horncomb','T_horncomb','k_horncomb','t_horncomb','tmod_horncomb','S_horncomb_macroncomb','s_horncomb_macroncomb','smod_horncomb_macroncomb'],pre=True)\" --filter \"RemoveOverlapsFilter(include=['zero.slash.numr','zero.slash.dnom','zero.slash.osf','zero.slash','euro','oslash','at.case','rupeeIndian','Gstroke','Germandbls','colonsign','gstroke','K_horncomb','T_horncomb','k_horncomb','t_horncomb','tmod_horncomb','S_horncomb_macroncomb','s_horncomb_macroncomb','smod_horncomb_macroncomb'],pre=True,backend='pathops')\""
 stat:
   OffentligSans[wght].ttf:
     - name: Weight

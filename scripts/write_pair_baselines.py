@@ -8,7 +8,7 @@ past what the floor needs (`overkerned`, by master, valued by kerning) from the 
 
 The list only shrinks: by default pairs that no longer fail leave it, listed values move to the better of the old and the new one, and a new
 or worse pair stays out (or keeps its old value), so the test keeps failing on it. `--accept-new "reason"` takes the file from the fonts as
-they are; the counts file `tests/data/pair-baseline-counts.tsv` records the reason with the number of pairs added and made worse. Use it
+they are (`--only-first a,b` takes only the new or worse pairs whose first glyph is listed, so each group gets its own reason); the counts file `tests/data/pair-baseline-counts.tsv` records the reason with the number of pairs added and made worse. Use it
 only when the pairs are known and meant to be fixed later.
 """
 import argparse
@@ -41,10 +41,15 @@ def collect(job):
     return {pair: int(rounding(value)) for pair, value in found.items()}
 
 
+def better_of(worse, old, new):
+    return min(old, new) if worse > 0 else max(old, new)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("kind", choices=KINDS)
     parser.add_argument("--accept-new", metavar="REASON", help="also list new and worse pairs, for the reason given")
+    parser.add_argument("--only-first", metavar="GLYPHS", help="with --accept-new: take only new or worse pairs whose first glyph is in this comma list")
     parser.add_argument("--jobs", type=int, default=3)
     args = parser.parse_args()
     path, worse = KINDS[args.kind]
@@ -58,8 +63,13 @@ def main():
     for static, found in current.items():
         before = old.get(static, {})
         new, gone = O.against_baseline(found, before, worse)
-        if args.accept_new:
+        only = set(args.only_first.split(",")) if args.only_first else None
+        if args.accept_new and only is None:
             listed[static] = found
+        elif args.accept_new:
+            listed[static] = {pair: (value if pair[0] in only else better_of(worse, before[pair], value)) for pair, value in found.items()
+                              if pair in before or pair[0] in only}
+            left_out += sum(pair[0] not in only for pair, _ in (new.items() if isinstance(new, dict) else new))
         else:
             better = min if worse > 0 else max
             listed[static] = {pair: better(before[pair], value) for pair, value in found.items() if pair in before}
