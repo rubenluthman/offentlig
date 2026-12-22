@@ -52,7 +52,7 @@ def measure(job):
     conftest.BUILD = fonts
     from body_gap import Body
     from open_pairs import Font, has_no_ink_at_x_height, FACING
-    from test_ink_floor import font_floor, glyph_contours
+    from floor import font_floor, glyph_contours
 
     between = weight in fit.BETWEEN
     path = fonts / "variable" / f"OffentligSans{'-Italic' if italic else ''}[wght].ttf" if between else conftest.static_path(weight, italic)
@@ -110,13 +110,14 @@ def measure(job):
 def scope(names, italic):
     """(pairs the tests measure, as a matrix over the glyphs; glyphs the floor holds beside a fraction slash)."""
     import open_pairs
-    import test_ink_floor as floor_test
+    import floor as floor_test
+    import floor_lists
 
     path = conftest.static_path("Regular", italic)
     sh = open_pairs.shaper("Regular", italic)
     index = {n: i for i, n in enumerate(names)}
     texts = open_pairs.pair_texts("Regular", italic)
-    sets = {**open_pairs.PAIR_SETS, **{n: floor_test.features_of(n) for n in floor_test.PAIR_SETS + floor_test.FRACTION_SETS}}
+    sets = {**open_pairs.PAIR_SETS, **{n: floor_test.features_of(n) for n in floor_lists.PAIR_SETS + floor_lists.FRACTION_SETS}}
     pairs = np.zeros((len(names), len(names)), dtype=bool)
     features_seen = set()
     for features in sets.values():
@@ -133,13 +134,13 @@ def scope(names, italic):
         for (_, b), first in table.first_shaped.items():
             pairs[first, table.gids[b]] = True
     default = {sh.shape(t)[0][0] for t in texts}
-    small = {sh.shape(d, floor_test.features_of(n))[0][0] for d in "0123456789" for n in floor_test.SMALL_SETS}
+    small = {sh.shape(d, floor_test.features_of(n))[0][0] for d in "0123456789" for n in floor_lists.SMALL_SETS}
     for digit in small:  # `frac`: a column before a numerator, a denominator before a column
         pairs[digit, list(default)] = pairs[list(default), digit] = True
     for a, b in open_pairs.source_pairs(italic, index):
         pairs[index[a], index[b]] = True
-    beside = small | {sh.shape(t)[0][0] for t in floor_test.typed_rows()}
-    beside |= {sh.shape(s, floor_test.features_of(n))[0][0] for s in floor_test.FRACTION_SIGNS for n in floor_test.SIGN_SETS}
+    beside = small | {sh.shape(t)[0][0] for t in floor_lists.typed_rows()}
+    beside |= {sh.shape(s, floor_test.features_of(n))[0][0] for s in floor_lists.FRACTION_SIGNS for n in floor_lists.SIGN_SETS}
     return pairs, beside, path
 
 
@@ -149,7 +150,7 @@ def kinds(names, italic):
     import open_pairs
 
     font = open_pairs.Font(conftest.static_path("Regular", italic))
-    post = plistlib.loads((open_pairs.SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+    post = plistlib.loads((conftest.SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
     text = [open_pairs.text_of(n, font.rev, post) for n in names]
     found = sorted({t for t in text if t})
     number = {t: i for i, t in enumerate(found)}
@@ -163,9 +164,10 @@ def kinds(names, italic):
 
 def ties(names, groups, italic):
     """Per pair the number of the pair whose kerning it shares, itself where it shares none: what the tests hold to one value."""
-    from test_accent_pairs import OPENING_PUNCTUATION
+    from accent_lists import OPENING_PUNCTUATION
     from test_helper_left_kerning import HELPER
-    from test_spacing import TYPED_ON_THE_RIGHT, shaper
+    from spans import shaper
+    from test_spacing import TYPED_ON_THE_RIGHT
     from test_tvwy_gaps import TYPED_I
 
     index = {n: i for i, n in enumerate(names)}
