@@ -1,4 +1,4 @@
-"""The CFF statics (`fonts/OffentligSans/otf`) shape as the TrueType statics do.
+"""The CFF statics (`fonts/<family>/otf`) shape as the TrueType statics do.
 
 The other tests read the TrueType statics, so a difference in how the CFF fonts were compiled (a lost lookup, an anchor
 or kerning value rounded another way) would pass them all. The compared output is the glyph, cluster, advance and offset

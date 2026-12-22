@@ -12,8 +12,8 @@ from fontTools.pens.recordingPen import RecordingPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
+from mark_lists import TOLERANCE
 
-TOLERANCE = 1.5  # font units (2000 per em); source offsets are rounded to 0.001
 
 
 def shape(path, text):

@@ -6,22 +6,17 @@ follow the letters they are made of, `G.cv03` closes like O, the old-style 7 cle
 bar of T, and the marks of ǐ ǰ ḯ ǒ ě ḻ ṟ ṯ (and the diaeresis of ï ő) keep a gap to their neighbours. Accented lowercase letters clear the arm of T V W Y.
 """
 import unicodedata
-from functools import lru_cache
 
-import numpy as np
 import pytest
-import ufoLib2
-import uharfbuzz as hb
-from fontTools.pens.basePen import BasePen
-from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, WEIGHTS, static_path
+from accent_lists import CLOSING_PUNCTUATION, DIAERESIS_TALL, OPENING_PUNCTUATION
+from conftest import ALL_FONTS, ALL_IDS, MASTERS, static_path
+from floor import glyph_contours, pair_distance, static_floor
+from spans import shaper
+from ufo import source, ufo_glyph_name
 
-MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 MASTER_FONTS = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True), ("Regular", True), ("Black", True)]
 MASTER_IDS = [f"{w}{'-italic' if i else ''}" for w, i in MASTER_FONTS]
-ALL_FONTS = [(w, i) for i in (False, True) for w in WEIGHTS]
-ALL_IDS = [f"{w}{'-italic' if i else ''}" for w, i in ALL_FONTS]
 
 # Letters (and letter alternates) that are deliberately left without a kerning group.
 EXEMPT = {
@@ -45,11 +40,6 @@ EXEMPT = {
     "thinspace": "space, no outline: it kerns with nothing, so it has no kerning group",
     "narrownbspace": "space, no outline: it kerns with nothing, so it has no kerning group",
 }
-
-
-@lru_cache(maxsize=2)
-def source(master):
-    return ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
 
 
 def kerned_letters(font):
@@ -87,141 +77,6 @@ def test_new_groups_hold_what_they_should(master):
     assert "seven.osf" not in groups["public.kern2.seven"]
     assert groups["public.kern2.sevenosf"] == ["seven.osf"]
     assert "Germandbls" in groups["public.kern1.B"] and "Germandbls" in groups["public.kern2.N"]
-
-
-SPAN_LOW, SPAN_HIGH = -500, 2400
-
-
-class Spans:
-    """The ink of one glyph on the rows of a 4-unit grid, as two float arrays (a dict per glyph took 90 MB per font):
-    `lo` and `hi` hold the leftmost and rightmost x of each row, `inf` and `-inf` where the glyph has no ink. It reads like
-    the `{y: (lo, hi)}` dict it replaces."""
-
-    def __init__(self, rows, low, step):
-        size = len(range(SPAN_LOW, SPAN_HIGH, step))
-        self.low, self.step = low, step
-        self.lo, self.hi = np.full(size, np.inf), np.full(size, -np.inf)
-        for y, (lo, hi) in rows.items():
-            k = int((y - low) // step)
-            self.lo[k], self.hi[k] = lo, hi
-
-    def _rows(self):
-        return np.nonzero(self.lo != np.inf)[0]
-
-    def __iter__(self):
-        return (int(self.low + k * self.step) for k in self._rows())
-
-    def __len__(self):
-        return len(self._rows())
-
-    def __contains__(self, y):
-        k = int((y - self.low) // self.step)
-        return 0 <= k < len(self.lo) and self.lo[k] != np.inf
-
-    def __getitem__(self, y):
-        if y not in self:
-            raise KeyError(y)
-        k = int((y - self.low) // self.step)
-        return float(self.lo[k]), float(self.hi[k])
-
-    def items(self):
-        return ((y, self[y]) for y in self)
-
-
-class Shaper:
-    """HarfBuzz at one font file: kerning values and the horizontal ink gap between the two glyphs of a pair."""
-
-    STEP = 4
-
-    def __init__(self, path):
-        self.path = path
-        self.font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
-        self.rows = {}
-
-    def shape(self, text, features=None, kern=True):
-        buf = hb.Buffer()
-        buf.add_str(text)
-        buf.guess_segment_properties()
-        hb.shape(self.font, buf, dict(features or {}, kern=kern))
-        return [(i.codepoint, p.x_advance) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
-
-    def kern(self, text, features=None):
-        with_kern = self.shape(text, features)
-        without = self.shape(text, features, kern=False)
-        assert len(with_kern) == len(without) == 2, text
-        return with_kern[0][1] - without[0][1]
-
-    def spans(self, gid):
-        """The ink of one glyph as `Spans`: its leftmost and rightmost x on each row of the 4-unit grid."""
-        if gid not in self.rows:
-            points = []
-
-            class Pen(BasePen):
-                def _moveTo(self, p):
-                    points.append([p])
-
-                def _lineTo(self, p):
-                    points[-1].append(p)
-
-                def _curveToOne(self, a, b, c):
-                    x0, y0 = points[-1][-1]
-                    for i in range(1, 9):
-                        t = i / 8
-                        u = 1 - t
-                        points[-1].append(
-                            (
-                                u**3 * x0 + 3 * u * u * t * a[0] + 3 * u * t * t * b[0] + t**3 * c[0],
-                                u**3 * y0 + 3 * u * u * t * a[1] + 3 * u * t * t * b[1] + t**3 * c[1],
-                            )
-                        )
-
-                def _qCurveToOne(self, a, c):
-                    x0, y0 = points[-1][-1]
-                    for i in range(1, 9):
-                        t = i / 8
-                        u = 1 - t
-                        points[-1].append(
-                            (u * u * x0 + 2 * u * t * a[0] + t * t * c[0], u * u * y0 + 2 * u * t * a[1] + t * t * c[1])
-                        )
-
-                def _closePath(self):
-                    pass
-
-            self.font.draw_glyph_with_pen(gid, Pen(None))
-            low, high, step = SPAN_LOW, SPAN_HIGH, self.STEP
-            rows = {}
-            for contour in points:
-                for k, (x0, y0) in enumerate(contour):
-                    x1, y1 = contour[(k + 1) % len(contour)]
-                    if y0 == y1:
-                        continue
-                    lo, hi = (y0, y1) if y0 < y1 else (y1, y0)
-                    # rows y with lo <= y < hi, on the grid low + n * step
-                    first = max(0, -((low - lo) // step) if lo > low else 0)
-                    y = low + first * step
-                    while y < hi and y < high:
-                        if y >= lo:
-                            x = x0 + (y - y0) * (x1 - x0) / (y1 - y0)
-                            span = rows.get(y)
-                            rows[y] = (x, x) if span is None else (min(span[0], x), max(span[1], x))
-                        y += step
-            self.rows[gid] = Spans(rows, low, step)
-        return self.rows[gid]
-
-    def gap(self, text, features=None):
-        """Smallest horizontal distance between the ink of the first and the second glyph, over the rows both occupy. A text that does
-        not shape to two glyphs is an error (E20)."""
-        shaped = self.shape(text, features)
-        assert len(shaped) == 2, (text, features, len(shaped))
-        (g1, advance), (g2, _) = shaped
-        left, right = self.spans(g1), self.spans(g2)
-        smallest = ((advance + right.lo) - left.hi).min()  # inf on a row that either glyph does not occupy
-        return None if smallest == np.inf else float(smallest)
-
-
-@lru_cache(maxsize=2)  # a static's shaper holds its outline rows: keep two, not eighteen
-def shaper(weight, italic):
-    return Shaper(static_path(weight, italic))
 
 
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
@@ -290,9 +145,6 @@ CLEARANCE = {
     "ő": (30, "bhklBEFHKPRTVWXY7!'’\"()[]{}\\"),
 }
 ARM_ONLY = {"ǒ": (30, "TYVW"), "ě": (30, "TYVW")}  # on the right side of the capital with an arm
-# The diaeresis of ï ḯ and the typed ị̈ ɨ̈ against tall letters H l i b k h d keeps 8 units only in ExtraBold and Black Italic;
-# everywhere else the 30-unit floor applies.
-DIAERESIS_TALL = {char: (8, "Hlibkhd") for char in ("ï", "ḯ", "ị\u0308", "ɨ\u0308")}
 CLEARANCE_DEFAULT = {**CLEARANCE, "ị\u0308": (30, "Hlibkhd"), "ɨ\u0308": (30, "Hlibkhd")}
 
 
@@ -402,9 +254,6 @@ def test_circumflex_i_and_horn_capitals_clear_the_lowercase_that_follows(weight,
     assert tight == []
 
 
-CLOSING_PUNCTUATION = ")]}?!'\"’”»›"
-
-
 @pytest.mark.parametrize("features", [{}, {"ss03": True}], ids=["default", "ss03"])
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_accented_i_clears_the_closing_punctuation_after_it(weight, italic, features):
@@ -423,7 +272,6 @@ def test_accented_i_clears_the_closing_punctuation_after_it(weight, italic, feat
     assert tight == []
 
 
-OPENING_PUNCTUATION = "([{¿¡'\"‘“«‹"
 # Quote marks sit above the x-height, so beside a letter with no ascender they can share no row with it; any other pair of the two
 # lists must.
 QUOTES = "'\"‘’“”"
@@ -459,15 +307,6 @@ def test_accented_letters_clear_the_punctuation_next_to_them(weight, italic, fea
     assert tight == []
 
 
-def ufo_glyph_name(font, shaped_name):
-    """The source name of a shaped glyph: the built font calls encoded glyphs without a production name `uniXXXX`."""
-    base, dot, suffix = shaped_name.partition(".")
-    if base.startswith("uni") and len(base) in (7, 8):
-        code = int(base[3:], 16)
-        base = next(g.name for g in font if code in g.unicodes)
-    return base + dot + suffix
-
-
 def resolved_kern(font, left, right):
     """Group kerning of a pair, ignoring a glyph-to-glyph exception."""
     kern1 = next((n for n, m in font.groups.items() if n.startswith("public.kern1.") and left in m), None)
@@ -480,9 +319,7 @@ def resolved_kern(font, left, right):
 
 def nearest_ink_without(weight, italic, shaped, moved):
     """Nearest-ink distance of a shaped pair with its exception taken away (`moved` units less kerning on the first glyph), and
-    the floor of the static: a quarter of the nearest-ink distance of `oo` (`test_ink_floor.py`)."""
-    from test_ink_floor import glyph_contours, pair_distance, static_floor
-
+    the floor of the static: a quarter of the nearest-ink distance of `oo` (`floor.py`)."""
     contours, _ = glyph_contours(static_path(weight, italic))
     (g1, advance), (g2, _) = shaped
     return pair_distance(contours, g1, g2, advance - moved), static_floor(weight, italic)

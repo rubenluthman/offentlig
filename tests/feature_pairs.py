@@ -10,11 +10,13 @@ from functools import lru_cache
 
 import numpy as np
 
+from accent_lists import FLOOR, diaeresis_pair
+from accents import accent_violation, base_of, encoded_texts, is_accented
 from conftest import static_path
 from pairs import PairTable
-from test_accent_pairs import FLOOR, accent_violation, base_of, diaeresis_pair, encoded_texts, is_accented
-from test_plain_pairs import plain_violation
-from test_spacing import shaper, source, ufo_glyph_name
+from plain import plain_violation
+from spans import shaper
+from ufo import source, ufo_glyph_name
 
 ALL_FEATURES = ["ss01", "ss02", "ss03", "cv01", "cv03", "cv04", "cv05", "cv06", "zero", "onum", "tnum", "case"]
 # Each alternate on its own, then the combinations where two alternates meet in one pair.

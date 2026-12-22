@@ -8,9 +8,9 @@ The stored anchor must therefore sit where the propagated one does: the `top` of
 import pytest
 import ufoLib2
 from ufo2ft.filters.propagateAnchors import anchors_traversing_components
-from conftest import SOURCES
+from conftest import FAMILY, SOURCES
 
-UFOS = [f"OffentligSans-{w}{s}.ufo" for s in ("", "Italic") for w in ("Thin", "Regular", "Black")]
+UFOS = [f"{FAMILY}-{w}{s}.ufo" for s in ("", "Italic") for w in ("Thin", "Regular", "Black")]
 TOLERANCE = 1.0  # font units (2000 per em)
 NAMES = ("top", "bottom")
 

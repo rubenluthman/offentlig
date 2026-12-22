@@ -11,8 +11,9 @@ import pytest
 from conftest import static_path
 from ink import outline_distance, placed_contours
 from pairs import PairTable
-from test_accent_pairs import encoded_texts
-from test_spacing import ALL_FONTS, ALL_IDS, shaper
+from accents import encoded_texts
+from conftest import ALL_FONTS, ALL_IDS
+from spans import shaper
 
 MIN_DISTANCE = 30
 # Pairs that touched in Regular or Black Italic before their exceptions were fitted, and `ŀ` with `t f ﬁ ﬂ`.

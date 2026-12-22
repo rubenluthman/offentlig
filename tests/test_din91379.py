@@ -9,6 +9,7 @@ from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
 from ink import mark_clearance
+from mark_lists import ATTACHING, MARK_MARGIN, STACKED
 from typed import expand
 
 PRECOMPOSED = (
@@ -16,14 +17,6 @@ PRECOMPOSED = (
     "ṀṁṂṃṆṇṈṉṒṓṔṕṖṗṘṙṞṟṠṡṪṫṮṯẆẇẌẍẎẏẐẑẔẕẖẗ"
 )
 NEW_MARKS = [0x310, 0x315, 0x325, 0x32E, 0x331]
-# base plus mark(s) with no precomposed code point; every mark must attach through GPOS
-ATTACHING = ["F̀", "F̄", "M̀", "M̂", "M̆", "P̀", "P̄", "P̣", "d̂", "f̀", "f̄", "k̀", "k̂", "k̄", "k̇",
-             "m̀", "m̂", "m̆", "p̀", "p̄", "p̣", "t̀", "t̄", "K̛", "T̛", "k̛", "t̛", "Ç̆", "ç̆", "ṭ̄", "Ḳ̄", "ḳ̄",
-             "C̕", "c̕", "K̕", "k̕", "P̕", "p̕", "T̕", "t̕", "Č̕", "č̕", "L̥", "l̥", "R̥", "r̥", "L̥̄", "l̥̄", "R̥̄", "r̥̄",
-             "H̱", "S̱", "s̱", "M̐", "m̐", "C̨̆", "c̨̆", "S̛̄", "s̛̄"]
-# a second mark on an already accented letter must clear the first mark
-STACKED = ["Û̄", "û̄", "ÿ́", "Ī́", "ī́", "Ê̄", "ê̄", "Ê̌", "ê̌"]
-MARK_MARGIN = 40  # font units (2000 per em) of clear height under the second mark, the margin of the other mark rules
 
 
 def bounds(gs, name):

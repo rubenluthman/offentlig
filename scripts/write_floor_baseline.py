@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tests"))
 
-import test_ink_floor as T  # noqa: E402
+import floor as T  # noqa: E402
 
 HEADER = ("# Pairs listed in floor-baseline.tsv.xz: font, suite, feature set, pairs. Written by scripts/write_floor_baseline.py.\n"
           "# An `accepted` line records a run that added pairs or moved listed ones closer.\n")

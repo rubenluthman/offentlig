@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
 from ink import Polyline, outline_distance
-from test_spacing import CLOSING_PUNCTUATION
+from accent_lists import CLOSING_PUNCTUATION
 
 BASES = "VvQqðþÞŋĸƏƒɨẞị"
 MARKS = ["́", "̀", "̂", "̃", "̄", "̣"]

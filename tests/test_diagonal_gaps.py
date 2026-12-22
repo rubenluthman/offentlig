@@ -8,8 +8,8 @@ import pytest
 
 from conftest import static_path
 from floor_pairs import Units, all_pairs, encoded_characters
-from test_ink_floor import baseline, font_of, static_id
-from test_spacing import ALL_FONTS, ALL_IDS
+from conftest import ALL_FONTS, ALL_IDS
+from floor import baseline, font_of, static_id
 
 DIAGONAL_FLOOR = 15.0
 LEFT_OUT = set("⁄")

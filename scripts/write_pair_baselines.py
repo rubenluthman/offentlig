@@ -22,7 +22,7 @@ sys.path.insert(0, str(ROOT / "tests"))
 
 import body_gap  # noqa: E402
 import open_pairs as O  # noqa: E402
-import test_open_pairs as T  # noqa: E402
+import overkerned as T  # noqa: E402
 from conftest import STATIC_IDS, STATICS  # noqa: E402
 
 # kind -> (file, 1 where a larger value is worse and -1 where a smaller one is)

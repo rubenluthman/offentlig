@@ -10,11 +10,11 @@ import plistlib
 import numpy as np
 from fontTools.ttLib import TTFont
 
-from conftest import ROOT, SOURCES, static_path
+from conftest import ROOT, static_path, ufo_path
+from floor import pair_distance
 from ink import Polyline, fast_distance
 from pairs import glyph_codepoints
 from open_pairs import PAIR_SETS, GlyphKerning, is_letter, pair_texts, shaper, source_pairs, table_of, text_of
-from test_ink_floor import pair_distance
 
 
 TOLERANCE = 2.0  # 1 unit of the rule and 1 for the compiled rounding
@@ -52,7 +52,7 @@ class Body:
         self.glyf = self.tt["glyf"]
         self.cls = self.tt["GDEF"].table.GlyphClassDef.classDefs
         self.gs = self.tt.getGlyphSet()
-        self.names = plistlib.loads((SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+        self.names = plistlib.loads((ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
         self._contours = {}
 
     def by_name(self, name):

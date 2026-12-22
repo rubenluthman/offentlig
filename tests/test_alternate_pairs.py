@@ -21,10 +21,11 @@ from functools import lru_cache
 import numpy as np
 import pytest
 
+from accent_lists import FLOOR, diaeresis_pair
+from conftest import ALL_FONTS, ALL_IDS, MASTERS
 from feature_pairs import ALTERNATE_SETS, FeaturePairs, combination_texts
-from test_accent_pairs import FLOOR, diaeresis_pair
-from test_ink_floor import baseline, static_id
-from test_spacing import ALL_FONTS, ALL_IDS, MASTERS, source
+from floor import baseline, static_id
+from ufo import source
 
 
 def listed_with_tnum(weight, italic, features):

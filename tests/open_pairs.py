@@ -22,13 +22,15 @@ from fontTools import agl
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
-from conftest import ROOT, SOURCES, static_path
+from accent_lists import TOP_MARKS
+from accents import encoded_texts
+from conftest import ROOT, static_path, ufo_path
 from feature_pairs import ALTERNATE_SETS
+from floor import glyph_contours
+from floor_lists import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TYPED_BASES, TYPED_CAPITALS
 from pairs import PairTable, glyph_codepoints
-from test_accent_pairs import encoded_texts
-from test_ink_floor import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TOP_MARKS, TYPED_BASES, TYPED_CAPITALS, glyph_contours
-from test_spacing import Shaper
-from test_typed_accent_kerning import CAPS, SCOPE
+from spans import Shaper
+from typed_lists import CAPS, SCOPE
 
 REAL_LIMIT, ART_LIMIT = 0.5, 0.8
 PLAIN = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
@@ -123,7 +125,7 @@ def xs_at(contours, y):
 
 @lru_cache(maxsize=1)
 def shaper(weight, italic):
-    """The `Shaper` of one static, only the last one kept: the shapers of `test_spacing.shaper` stay for the whole run, and the measures
+    """The `Shaper` of one static, only the last one kept: the shapers of `spans.shaper` stay for the whole run, and the measures
     here read the outline rows of most glyphs of 18 statics."""
     return Shaper(static_path(weight, italic))
 
@@ -171,12 +173,12 @@ class Kerning:
     """The source kerning of one master, resolved the way the compiler does (glyph, glyph-to-group, group-to-glyph, group pair)."""
 
     def __init__(self, name):
-        folder = SOURCES / f"OffentligSans-{name}.ufo"
+        folder = ufo_path(name)
         self.kern = plistlib.loads((folder / "kerning.plist").read_bytes())
         self.groups = plistlib.loads((folder / "groups.plist").read_bytes())
         self.g1 = {x: n for n, ms in self.groups.items() if n.startswith("public.kern1.") for x in ms}
         self.g2 = {x: n for n, ms in self.groups.items() if n.startswith("public.kern2.") for x in ms}
-        self.names = plistlib.loads((SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+        self.names = plistlib.loads((ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
         self.source = {v: k for k, v in self.names.items()}
 
     def effective(self, a, b):
@@ -318,7 +320,7 @@ class Measure:
 
     def __init__(self, weight, italic, sets=PAIR_SETS):
         self.font = Font(static_path(weight, italic), shaper(weight, italic))
-        self.names = plistlib.loads((SOURCES / "OffentligSans-Regular.ufo" / "lib.plist").read_bytes())["public.postscriptNames"]
+        self.names = plistlib.loads((ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
         count = len(self.font.order)
         self.measured = np.zeros((count, count), dtype=bool)
         self.over = {}

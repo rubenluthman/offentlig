@@ -12,7 +12,7 @@ from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, STATICS, STATIC_IDS, static_path
+from conftest import STATICS, STATIC_IDS, static_path, ufo_path
 
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 TAN8 = math.tan(math.radians(8))
@@ -21,7 +21,7 @@ GAP_UNDER_INK_TOP = 31.0  # `top` of a mark sits this far under the mark's own i
 
 @pytest.fixture(scope="module")
 def fonts():
-    return {m: ufoLib2.Font.open(SOURCES / f"OffentligSans-{m}.ufo") for m in MASTERS}
+    return {m: ufoLib2.Font.open(ufo_path(m)) for m in MASTERS}
 
 
 def anchors(glyph):

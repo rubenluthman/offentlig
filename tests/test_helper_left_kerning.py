@@ -9,7 +9,8 @@ import re
 import pytest
 import ufoLib2
 
-from test_spacing import MASTERS, source
+from conftest import MASTERS
+from ufo import source
 
 HELPER = re.compile(r"\.(tk\d\d)$")
 

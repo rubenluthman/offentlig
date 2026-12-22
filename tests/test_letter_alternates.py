@@ -9,7 +9,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, STATICS, STATIC_IDS, static_path
+from conftest import STATICS, STATIC_IDS, static_path, ufo_path
 
 # tag -> (base letter, glyphs ending in the tag, encoded letters the feature changes)
 # cv01 and cv05 also reach the ligature letter IJ (U+0132); cv03 and cv05 reach the barred Ǥ and Ɨ; IJ.cv01.cv05 is the glyph for both features on, and one `cv05` glyph is the composed `Ī́`.
@@ -129,7 +129,7 @@ def test_italic_cv04_marks_sit_on_the_single_storey_a_anchors(ufo):
     import ufoLib2
     from pathlib import Path
 
-    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{ufo}Italic.ufo")
+    font = ufoLib2.Font.open(ufo_path(f"{ufo}Italic"))
 
     def anchors(name):
         return {a.name: (a.x, a.y) for a in font[name].anchors}

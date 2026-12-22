@@ -28,8 +28,8 @@ import pytest
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import ROOT, STATICS, STATIC_IDS, static_path
-from test_ink_floor import release_needs_empty_baseline
+from conftest import FAMILY, ROOT, STATICS, STATIC_IDS, static_path
+from floor import release_needs_empty_baseline
 
 PUBLIC_SANS_COMMIT = "e40fcf567"
 REFERENCE = ROOT / "build" / "public-sans-reference" / "fonts" / "otf"
@@ -267,7 +267,7 @@ def reference_font(weight, italic):
 def test_no_outline_fault_beyond_public_sans(weight, italic):
     font = TTFont(static_path(weight, italic, "otf"))
     extra = extra_faults(font, reference_font(weight, italic), composite_names(weight, italic))
-    static = static_path(weight, italic, "otf").stem.removeprefix("OffentligSans-")
+    static = static_path(weight, italic, "otf").stem.removeprefix(f"{FAMILY}-")
     listed = {name: cases for (s, name), cases in load_known().items() if s == static}
     unlisted, gone = against_known(extra, listed)
     cases = [f"{name}: {kind} at ({x:g}, {y:g}), {size}" for name, kind, (x, y), size in unlisted]

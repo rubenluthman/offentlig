@@ -3,7 +3,7 @@ import math
 
 import pytest
 import ufoLib2
-from conftest import SOURCES
+from conftest import ufo_path
 
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 TAN8 = math.tan(math.radians(8))
@@ -20,7 +20,7 @@ STACKED = """
 
 @pytest.fixture(scope="module")
 def fonts():
-    return {m: ufoLib2.Font.open(SOURCES / f"OffentligSans-{m}.ufo") for m in MASTERS}
+    return {m: ufoLib2.Font.open(ufo_path(m)) for m in MASTERS}
 
 
 def anchors(glyph):

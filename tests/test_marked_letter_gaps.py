@@ -20,7 +20,7 @@ import pytest
 from body_gap import marked_violations
 from conftest import ROOT, STATIC_IDS, STATICS
 from open_pairs import MARKED_BASELINE, baseline_failure, file_counts, load_listed, read_counts
-from test_ink_floor import release_needs_empty_baseline
+from floor import release_needs_empty_baseline
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)

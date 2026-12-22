@@ -1,28 +1,10 @@
 """Swedish diacritics: ring weight against the `o`, ring roundness, and italic dot pitch against the upright."""
 import pytest
 import ufoLib2
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, WEIGHTS, static_path
-
-
-def contour_bounds(font, glyph_name):
-    """Bounds (xMin, yMin, xMax, yMax) of every contour of the decomposed glyph."""
-    gs = font.getGlyphSet()
-    rec = DecomposingRecordingPen(gs)
-    gs[glyph_name].draw(rec)
-    out, current = [], []
-    for op, args in rec.value:
-        current.append((op, args))
-        if op in ("closePath", "endPath"):
-            pen = BoundsPen(gs)
-            for o, a in current:
-                getattr(pen, o)(*a)
-            out.append(pen.bounds)
-            current = []
-    return out
+from conftest import WEIGHTS, static_path, ufo_path
+from outlines import contour_bounds
 
 
 def ring_and_o(font):
@@ -95,7 +77,7 @@ MASTER_WEIGHTS = ["Thin", "Regular", "Black"]
 def source_ring_acute(weight, italic):
     """Outer and inner ring contour bounds of `_ringacute` in the source master. The built fonts do not ship the
     helper glyph: it is decomposed into `ǻ` and `Ǻ`, where its outer contour merges with the letter."""
-    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}{'Italic' if italic else ''}.ufo")
+    font = ufoLib2.Font.open(ufo_path(f"{weight}{'Italic' if italic else ''}"))
     bounds = sorted((c.bounds for c in font["_ringacute"].contours), key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
     assert len(bounds) == 2
     return bounds

@@ -10,11 +10,9 @@ import pytest
 from conftest import STATIC_IDS, STATICS, static_path
 from floor_pairs import Units
 from ink import fast_distance
-from test_ink_floor import font_of, pair_texts
+from floor import font_of, pair_texts
+from horn_lists import HORN, SEQUENCES, TOLERANCE
 
-HORN = "̛"
-SEQUENCES = ["K" + HORN, "T" + HORN, "k" + HORN, "t" + HORN, "S" + HORN + "̄", "s" + HORN + "̄"]
-TOLERANCE = 3  # units (2000 per em): rounding of the kerning and of the interpolated outlines
 
 
 @pytest.mark.parametrize("weight, italic", STATICS, ids=STATIC_IDS)

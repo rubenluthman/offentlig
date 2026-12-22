@@ -7,7 +7,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from conftest import static_path
-from test_spacing import ALL_FONTS, ALL_IDS
+from conftest import ALL_FONTS, ALL_IDS
 
 CARON, CARON_CASE = "uni030C", "uni030C.case"
 

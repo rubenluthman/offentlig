@@ -8,7 +8,7 @@ import pytest
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import BUILD, ROOT, SOURCES, STATICS, STATIC_IDS, WEIGHTS, static_path
+from conftest import BUILD, FAMILY, ROOT, SOURCES, STATICS, STATIC_IDS, WEIGHTS, static_path, variable_file
 
 SWEDISH = "ÅÄÖåäöÉé"
 
@@ -135,7 +135,7 @@ def test_names_use_offentlig_sans(static_ttf):
             assert "Public" not in text, (rec.nameID, text)
     family = static_ttf["name"].getBestFamilyName()
     assert family == "Offentlig Sans"
-    assert static_ttf["name"].getName(6, 3, 1, 0x409).toUnicode().startswith("OffentligSans-")
+    assert static_ttf["name"].getName(6, 3, 1, 0x409).toUnicode().startswith(f"{FAMILY}-")
 
 
 def test_names_variable(variable_ttf):
@@ -226,7 +226,7 @@ def test_panose_variable(variable_ttf):
 def source_numbers():
     """`(versionMajor, versionMinor)` from the six masters, which must agree with each other."""
     versions = set()
-    for ufo in sorted(SOURCES.glob("OffentligSans*.ufo")):
+    for ufo in sorted(SOURCES.glob(f"{FAMILY}*.ufo")):
         with open(ufo / "fontinfo.plist", "rb") as f:
             info = plistlib.load(f)
         versions.add((info["versionMajor"], info["versionMinor"]))
@@ -277,7 +277,7 @@ def test_variable_version_matches_the_sources(variable_ttf):
 def test_proof_text_is_covered():
     """Every character of the Allemansrätten tester text exists in the upright and italic variable fonts."""
     text = (ROOT / "docs" / "proof" / "allemansratten.txt").read_text(encoding="utf-8")
-    for name in ("OffentligSans[wght].ttf", "OffentligSans-Italic[wght].ttf"):
+    for name in (variable_file(False), variable_file(True)):
         cmap = TTFont(BUILD / "variable" / name).getBestCmap()
         missing = sorted({c for c in text if not c.isspace() and ord(c) not in cmap})
         assert missing == [], (name, missing)

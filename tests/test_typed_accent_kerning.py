@@ -2,7 +2,7 @@
 
 A capital followed by a lowercase base and a grave, macron, tilde, breve or caron with no precomposed form is swapped, in
 `rclt`, for a helper capital that draws the same and has its own kerning (ARCHITECTURE.md, "Typed-accent kerning").
-The scope is the lowercase sequences of the DIN 91379 combining list in `test_din91379.py`, Yoruba, Igbo and
+The scope is the lowercase sequences of the DIN 91379 combining list in `mark_lists.py`, Yoruba, Igbo and
 Lithuanian (docs/design-decisions.md, K19); other typed marks keep the spacing of 0.4.0.
 """
 import functools
@@ -17,9 +17,10 @@ from fontTools.misc.xmlWriter import XMLWriter
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, STATICS, STATIC_IDS, static_path
+from conftest import STATICS, STATIC_IDS, static_path, ufo_path
 from ink import Polyline, outline_distance
-from test_spacing import Shaper
+from spans import Shaper
+from typed_lists import CAPS, SCOPE
 
 FLOOR = 30  # outline distance (K19)
 ROW_FLOOR = 28  # the same floor read on 4-unit rows, which miss up to 2 units
@@ -31,13 +32,6 @@ FEATURES = {
     "all": {"cv04": True, "ss03": True, "ss01": True, "ss02": True},
 }
 
-CAPS = "TŤŦŢȚṪṬṮYÝŶŸẎỴỲỶȲỸVWẂŴẄẆẀ"
-DIN = ["k̀", "k̂", "k̄", "k̇", "t̀", "t̄", "ç̆", "ṭ̄", "ḳ̄", "c̨̆", "s̛̄", "l̥̄", "r̥̄", "d̂", "f̀", "f̄", "m̀", "m̂", "m̆",
-       "p̀", "p̄", "k̛", "t̛", "c̕", "k̕", "t̕", "p̕", "č̕", "l̥", "r̥", "m̐", "s̱", "p̣", "û̄", "ê̄", "ê̌", "ī́", "ÿ́"]
-YORUBA = [b + m for b in "ẹọṣ" for m in "\u0300\u0301\u0304"] + ["m̀", "m̄"]
-IGBO = [b + m for b in "ịọụ" for m in "\u0300\u0301\u0304"]
-LITHUANIAN = [b + m for b in "ąęįų" for m in "\u0300\u0301\u0303\u0304"] + [b + m for b in "ė" for m in "\u0301\u0303\u0304"]
-SCOPE = DIN + YORUBA + IGBO + LITHUANIAN
 # U+0300 grave, U+0304 macron, U+0303 tilde, U+0306 breve, U+030C caron: the marks that have helpers
 SWAPPED = ("\u0300", "\u0304", "\u0303", "\u0306", "\u030c")
 SEQUENCES = [(c, s, f) for s in SCOPE for c in CAPS for f in FEATURES]
@@ -114,7 +108,7 @@ def _variants(tt):
 def test_helper_capitals_draw_exactly_like_their_capital(weight, italic):
     tt, gs, _, _ = _font(weight, italic)
     variants = _variants(tt)
-    production = plistlib.loads(SOURCES.joinpath("OffentligSans-Regular.ufo", "lib.plist").read_bytes())["public.postscriptNames"]
+    production = plistlib.loads((ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
     assert len(variants) > 90
     different = []
     for name in variants:

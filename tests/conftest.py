@@ -1,4 +1,4 @@
-"""Shared fixtures. Tests run against the built fonts in fonts/OffentligSans (run `make build` first)."""
+"""Shared fixtures. Tests run against the built fonts of the family named below (run `make build` first)."""
 import ctypes
 import gc
 import plistlib
@@ -15,16 +15,36 @@ FAMILY = "OffentligSans"
 SOURCES = ROOT / "sources" / FAMILY
 BUILD = ROOT / "fonts" / FAMILY
 WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
+MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
+ALL_FONTS = [(w, i) for i in (False, True) for w in WEIGHTS]
+ALL_IDS = [f"{w}{'-italic' if i else ''}" for w, i in ALL_FONTS]
+WEIGHT = {"Thin": 100, "ExtraLight": 220, "Light": 300, "Regular": 375, "Medium": 450, "SemiBold": 525, "Bold": 650, "ExtraBold": 775, "Black": 900}
+# master -> [(neighbouring master, the statics between the two)]
+SIDES = {"Thin": [("Regular", ["ExtraLight", "Light"])],
+         "Regular": [("Thin", ["ExtraLight", "Light"]), ("Black", ["Medium", "SemiBold", "Bold", "ExtraBold"])],
+         "Black": [("Regular", ["Medium", "SemiBold", "Bold", "ExtraBold"])]}
+MASTER_FILES = {"Thin": ("Thin", False), "Regular": ("Regular", False), "Black": ("Black", False),
+                "ThinItalic": ("Thin", True), "RegularItalic": ("Regular", True), "BlackItalic": ("Black", True)}
 
 
 def static_path(weight: str, italic: bool, kind: str = "ttf") -> Path:
     style = "Italic" if italic and weight == "Regular" else weight + ("Italic" if italic else "")
-    return BUILD / kind / f"OffentligSans-{style}.{kind}"
+    return BUILD / kind / f"{FAMILY}-{style}.{kind}"
+
+
+def ufo_path(style: str) -> Path:
+    """The source of one master: `Regular`, `ThinItalic` and so on."""
+    return SOURCES / f"{FAMILY}-{style}.ufo"
+
+
+def variable_file(italic: bool) -> str:
+    """The file name of a variable font."""
+    return f"{FAMILY}-Italic[wght].ttf" if italic else f"{FAMILY}[wght].ttf"
 
 
 @cache
 def _production_names():
-    lib = SOURCES / "OffentligSans-Regular.ufo" / "lib.plist"
+    lib = ufo_path("Regular") / "lib.plist"
     return plistlib.loads(lib.read_bytes())["public.postscriptNames"]
 
 
@@ -47,7 +67,7 @@ def pytest_runtest_teardown(item, nextitem):
 
 def pytest_configure(config):
     if not (BUILD / "ttf").is_dir():
-        raise pytest.UsageError("fonts/OffentligSans is missing: run `make build` before `make test`.")
+        raise pytest.UsageError(f"fonts/{FAMILY} is missing: run `make build` before `make test`.")
 
 
 STATICS = [(w, i) for i in (False, True) for w in WEIGHTS]
@@ -62,8 +82,7 @@ def static_ttf(request):
 
 @pytest.fixture(params=[False, True], ids=["roman", "italic"])
 def variable_path(request):
-    name = "OffentligSans-Italic[wght].ttf" if request.param else "OffentligSans[wght].ttf"
-    return BUILD / "variable" / name
+    return BUILD / "variable" / variable_file(request.param)
 
 
 @pytest.fixture

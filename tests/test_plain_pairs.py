@@ -10,25 +10,14 @@ import numpy as np
 
 from conftest import static_path
 from pairs import PairTable
-from test_accent_pairs import FEATURE_SETS, cmap_characters, is_accented
-from test_spacing import ALL_FONTS, ALL_IDS
+from accent_lists import FEATURE_SETS
+from accents import cmap_characters, is_accented
+from conftest import ALL_FONTS, ALL_IDS
+from plain import plain_violation
+from plain_lists import FLOOR
 
 import unicodedata
 
-FLOOR = 30
-FRACTION_SLASH = "⁄"
-# Pairs the test leaves alone, each with the reason given; the design-decision audit in the ROADMAP reviews each of them.
-LEFT_OUT = {
-    # The fraction slash overlaps the figures around it; `frac` builds the fractions and the slash is kerned for them, not for letters or signs.
-    "fraction slash": lambda a, b: FRACTION_SLASH in a + b,
-}
-
-
-def plain_violation(a, b, gap):
-    """None, or (pair, gap) when a pair of plain characters is closer than 30 units and is not in `LEFT_OUT`."""
-    if gap < FLOOR and not any(rule(a, b) for rule in LEFT_OUT.values()):
-        return (a + b, round(float(gap)))
-    return None
 
 
 def plain_texts(weight, italic):

@@ -8,8 +8,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen, RecordingPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from test_din91379 import MARK_MARGIN
-from test_mark_stacks import TOLERANCE
+from mark_lists import MARK_MARGIN, TOLERANCE
 
 PINYIN = "ǍǏǑǓǎǐǒǔǕǗǙǛǖǘǚǜḾǸḿǹ"
 STACKED = "ǕǗǙǛǖǘǚǜ"

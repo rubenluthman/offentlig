@@ -7,9 +7,9 @@ import uharfbuzz as hb
 import ufoLib2
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, STATICS, STATIC_IDS, built_name, static_path
+from conftest import FAMILY, SOURCES, STATICS, STATIC_IDS, built_name, static_path
 
-UFOS = sorted(SOURCES.glob("OffentligSans-*.ufo"))
+UFOS = sorted(SOURCES.glob(f"{FAMILY}-*.ufo"))
 LIGATURES = ["".join(p) for n in (2, 3) for p in itertools.product("ft", repeat=n)]
 # circumflex, acute, diaeresis and ring below: apart from `ẗ`, no precomposed `f` or `t` takes them, so the letters still join
 MARKS = ("̂", "́", "̈", "̥")

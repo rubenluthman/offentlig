@@ -10,7 +10,7 @@ import pytest
 import ufoLib2
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.transformPen import TransformPen
-from conftest import SOURCES
+from conftest import ufo_path
 
 WEIGHTS = ("Thin", "Regular", "Black")
 TAN = math.tan(math.radians(8))
@@ -29,7 +29,7 @@ OTHERS = ["ezh", "ezhcaron", "Germandbls"]
 
 
 def _fonts(weight):
-    return ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}.ufo"), ufoLib2.Font.open(SOURCES / f"OffentligSans-{weight}Italic.ufo")
+    return ufoLib2.Font.open(ufo_path(weight)), ufoLib2.Font.open(ufo_path(f"{weight}Italic"))
 
 
 def _bearings(font, name, slanted):

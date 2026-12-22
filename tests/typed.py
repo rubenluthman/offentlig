@@ -4,9 +4,9 @@ from functools import cache
 
 import ufoLib2
 
-from conftest import SOURCES, built_name
+from conftest import built_name, ufo_path
 
-SOURCE = SOURCES / "OffentligSans-Regular.ufo"
+SOURCE = ufo_path("Regular")
 
 
 @cache

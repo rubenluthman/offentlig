@@ -18,7 +18,7 @@ INTERPOLATION = 12  # how far above that margin a macron may sit between the mas
 
 
 def is_horned(name):
-    """The eight letters with a drawn horn (D44) are built as one outline: the horn is unioned into the letter (`sources/config-OffentligSans.yaml`)."""
+    """The eight letters with a drawn horn (D44) are built as one outline: the horn is unioned into the letter (`sources/config-<family>.yaml`)."""
     return "horncomb" in name.split("_")
 
 

@@ -4,7 +4,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont
 
 from conftest import WEIGHTS, static_path
-from test_diacritics import contour_bounds
+from outlines import contour_bounds
 
 CAP_HEIGHT = 1446  # apex of `A`; ring contours lie above it
 CLEARANCE = 15  # least distance from the ring top to the descenders of the line above, at the default line spacing

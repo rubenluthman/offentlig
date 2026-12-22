@@ -17,7 +17,7 @@ import pytest
 import ufoLib2
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.transformPen import TransformPen
-from conftest import SOURCES
+from conftest import ufo_path
 
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 # host glyph: (horn glyph, model glyph, first point, last point of the hook in the model's contour, index of the model's point 3 in the horn)
@@ -31,7 +31,7 @@ TIP = (3, 4, 5)
 
 @pytest.fixture(scope="module")
 def fonts():
-    return {m: ufoLib2.Font.open(SOURCES / f"OffentligSans-{m}.ufo") for m in MASTERS}
+    return {m: ufoLib2.Font.open(ufo_path(m)) for m in MASTERS}
 
 
 def points(glyph):

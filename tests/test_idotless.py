@@ -2,7 +2,7 @@
 import pytest
 
 from conftest import WEIGHTS, static_path
-from test_spacing import Shaper
+from spans import Shaper
 
 ALL = [(w, i) for i in (False, True) for w in WEIGHTS]
 IDS = [f"{w}{'-italic' if i else ''}" for w, i in ALL]

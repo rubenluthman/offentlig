@@ -3,7 +3,7 @@ import math
 
 import pytest
 import ufoLib2
-from conftest import SOURCES
+from conftest import FAMILY, SOURCES
 
 TOLERANCE = 10  # font units, 0.5% of the em
 
@@ -85,12 +85,12 @@ def _misplaced(font):
     return bad
 
 
-@pytest.mark.parametrize("ufo", ["OffentligSans-ThinItalic.ufo", "OffentligSans-RegularItalic.ufo", "OffentligSans-BlackItalic.ufo"])
+@pytest.mark.parametrize("ufo", [f"{FAMILY}-ThinItalic.ufo", f"{FAMILY}-RegularItalic.ufo", f"{FAMILY}-BlackItalic.ufo"])
 def test_italic_marks_sit_on_anchors(ufo):
     font = ufoLib2.Font.open(SOURCES / ufo)
     bad = _misplaced(font)
     # Black Italic `aringacute.cv04` carries its ring 60 units above the anchor on purpose (see test_outline_fixes.py).
-    if ufo == "OffentligSans-BlackItalic.ufo":
+    if ufo == f"{FAMILY}-BlackItalic.ufo":
         bad = [b for b in bad if not (b[0] == "aringacute.cv04" and abs(b[2]) <= TOLERANCE and abs(b[3] - 60) <= TOLERANCE)]
     assert not bad, f"{ufo}: marks more than {TOLERANCE} units from their anchor (glyph, mark, dx, dy): {bad}"
 
@@ -108,7 +108,7 @@ def _ink_centre_off_the_slant_line(font, name):
     return (bounds.bounds[0] + bounds.bounds[2]) / 2 - (anchor.x - slant * anchor.y)
 
 
-@pytest.mark.parametrize("ufo", ["OffentligSans-ThinItalic.ufo", "OffentligSans-RegularItalic.ufo", "OffentligSans-BlackItalic.ufo"])
+@pytest.mark.parametrize("ufo", [f"{FAMILY}-ThinItalic.ufo", f"{FAMILY}-RegularItalic.ufo", f"{FAMILY}-BlackItalic.ufo"])
 @pytest.mark.parametrize("mark", ["dotbelowcomb", "macronbelowcomb", "brevebelowcomb"])
 def test_italic_marks_below_are_centred_on_the_slant_line_through_their_anchor(ufo, mark):
     """U+0323, U+0331 and U+032E: the ink centre is on the slant line through `_bottom`, as in the upright (within 5 units).

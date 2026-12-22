@@ -4,7 +4,7 @@ The floor is measured from the font, so a change that tightens the italic `oo` w
 """
 import pytest
 
-from test_ink_floor import static_floor
+from floor import static_floor
 
 FLOORS = {
     "Thin": 54.6, "ExtraLight": 50.8, "Light": 48.3, "Regular": 45.9, "Medium": 43.9,

@@ -4,9 +4,9 @@ import plistlib
 
 import pytest
 
-from conftest import SOURCES
+from conftest import FAMILY, SOURCES
 
-UFOS = sorted(SOURCES.glob("OffentligSans*.ufo"))
+UFOS = sorted(SOURCES.glob(f"{FAMILY}*.ufo"))
 
 
 def load(ufo, name):

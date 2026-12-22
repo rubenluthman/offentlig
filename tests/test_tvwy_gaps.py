@@ -10,7 +10,8 @@ import pytest
 
 from conftest import static_path
 from pairs import PairTable
-from test_spacing import ALL_FONTS, ALL_IDS, source
+from conftest import ALL_FONTS, ALL_IDS
+from ufo import source
 
 FEATURE_SETS = [{}, {"ss03": True}]
 

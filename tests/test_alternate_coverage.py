@@ -12,7 +12,7 @@ import ufoLib2
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from conftest import SOURCES, STATICS, STATIC_IDS, built_name, static_path
+from conftest import STATICS, STATIC_IDS, built_name, static_path, ufo_path
 
 MASTERS = ["Thin", "Regular", "Black", "ThinItalic", "RegularItalic", "BlackItalic"]
 LETTER_FEATURES = {"cv03": "G", "cv04": "a", "cv05": "I", "ss01": "g", "ss02": "l"}
@@ -51,7 +51,7 @@ def has_square_dot(font, name):
 
 @pytest.fixture(scope="module")
 def regular_source():
-    return ufoLib2.Font.open(SOURCES / "OffentligSans-Regular.ufo")
+    return ufoLib2.Font.open(ufo_path("Regular"))
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
@@ -87,7 +87,7 @@ def test_salt_follows_ss01_and_ss02(weight, italic):
 @pytest.mark.parametrize("master", MASTERS)
 def test_every_alternate_is_built_from_the_alternate_base(master):
     """Each `.cvNN`, `.ss01` or `.ss02` accented letter is the alternate base plus the marks of its default letter, in the same order."""
-    font = ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
+    font = ufoLib2.Font.open(ufo_path(master))
     bad = []
     for name in font.keys():
         match = re.fullmatch(r"(.+)\.(cv0[345]|ss0[12])", name)

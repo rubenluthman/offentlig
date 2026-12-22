@@ -8,7 +8,7 @@ from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
 from conftest import static_path
-from test_spacing import ALL_FONTS, ALL_IDS
+from conftest import ALL_FONTS, ALL_IDS
 
 
 def outlines(weight, italic, text, features=None):

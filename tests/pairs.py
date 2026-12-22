@@ -1,13 +1,13 @@
 """Whole-font pair measurements: kerning and ink gap of every pair of a list of texts at one static font.
 
-`Shaper.gap` in test_spacing.py measures one pair; this does the same for hundreds of thousands. Texts are shaped in
+`Shaper.gap` in spans.py measures one pair; this does the same for hundreds of thousands. Texts are shaped in
 batches (each pair followed by a space, which no pair kerns with) and the gaps are taken with numpy over 4-unit rows.
 """
 import numpy as np
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 
-from test_spacing import Shaper
+from spans import Shaper
 
 
 def glyph_codepoints(cmap):

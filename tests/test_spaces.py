@@ -8,8 +8,7 @@ import pytest
 import ufoLib2
 from fontTools.ttLib import TTFont
 
-from conftest import BUILD, STATIC_IDS, STATICS, static_path
-from test_spacing import MASTERS, SOURCES
+from conftest import BUILD, MASTERS, STATICS, STATIC_IDS, static_path, ufo_path, variable_file
 
 # Figure space = the tabular figure advance, thin space and narrow no-break space = a sixth of an em (2000 / 6), as
 # Noto Sans. The punctuation space (U+2008) is the width of the period, so it follows the period at every weight.
@@ -19,7 +18,7 @@ SPACES = [0x2007, 0x2008, 0x2009, 0x202F]
 
 def fonts():
     yield from ((id_, TTFont(static_path(w, i))) for (w, i), id_ in zip(STATICS, STATIC_IDS))
-    for name in ("OffentligSans[wght].ttf", "OffentligSans-Italic[wght].ttf"):
+    for name in (variable_file(False), variable_file(True)):
         yield name, TTFont(BUILD / "variable" / name)
 
 
@@ -34,7 +33,7 @@ def test_the_spaces_are_mapped_with_their_advances_and_no_outline(font):
 
 @pytest.mark.parametrize("master", MASTERS)
 def test_the_spaces_are_in_no_kerning_group_or_pair(master):
-    ufo = ufoLib2.Font.open(SOURCES / f"OffentligSans-{master}.ufo")
+    ufo = ufoLib2.Font.open(ufo_path(master))
     names = {g.name for g in ufo if set(g.unicodes) & set(SPACES)}
     assert len(names) == len(SPACES)
     assert all(g.width == FIXED.get(g.unicodes[0], ufo["period"].width) for g in ufo if g.name in names)

@@ -8,8 +8,8 @@ import pytest
 from fontTools.ttLib import TTFont
 
 from conftest import built_name, static_path
-from test_accent_pairs import TOP_MARKS
-from test_spacing import ALL_FONTS, ALL_IDS
+from accent_lists import TOP_MARKS
+from conftest import ALL_FONTS, ALL_IDS
 
 LANGUAGES = ["ro", "ca", "tr", "az", "kk", "tt", "crh", "mo", "lt", "en", "sv"]  # the declared ones and two that are not
 MARKS = TOP_MARKS + "̏"
