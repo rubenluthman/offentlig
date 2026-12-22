@@ -22,7 +22,8 @@ def files():
         ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *TRACKED],
         cwd=ROOT, check=True, capture_output=True,
     ).stdout.decode().split("\0")
-    names = {n for n in listed if n}
+    # The index lists a deleted file until its deletion is staged; only files on disk count, so staging changes nothing.
+    names = {n for n in listed if n and (ROOT / n).is_file()}
     names |= {p.relative_to(ROOT).as_posix() for p in (ROOT / BUILT).rglob("*") if p.is_file()}
     return sorted(names)
 
@@ -30,9 +31,8 @@ def files():
 def tree_hash():
     digest = hashlib.sha256()
     for name in files():
-        path = ROOT / name
         digest.update(name.encode() + b"\0")
-        digest.update(hashlib.sha256(path.read_bytes()).digest() if path.is_file() else b"missing")
+        digest.update(hashlib.sha256((ROOT / name).read_bytes()).digest())
     return digest.hexdigest()
 
 

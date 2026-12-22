@@ -15,7 +15,7 @@ from accents import accent_violation, base_of, encoded_texts, is_accented
 from conftest import static_path, shaper
 from typeface_production.checks.pairs import PairTable
 from plain import plain_violation
-from ufo import source, ufo_glyph_name
+from ufo import source
 
 ALL_FEATURES = ["ss01", "ss02", "ss03", "cv01", "cv03", "cv04", "cv05", "cv06", "zero", "onum", "tnum", "case"]
 # Each alternate on its own, then the combinations where two alternates meet in one pair.

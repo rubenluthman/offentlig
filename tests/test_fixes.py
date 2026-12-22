@@ -1,7 +1,6 @@
 """The three upstream bug fixes, checked on every static and on the variable fonts."""
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 
-from conftest import STATICS, WEIGHTS, static_path
 from typeface_production.checks.spans import shape
 
 SUBSCRIPTS = range(0x2080, 0x208A)

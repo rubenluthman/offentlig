@@ -1,8 +1,6 @@
 """`typeface_production.checks.ink.fast_distance` gives the numbers of its `outline_distance`, which the pair-floor test relies on for speed."""
 import random
-import unicodedata
 
-import numpy as np
 import pytest
 import uharfbuzz as hb
 from fontTools.pens.transformPen import TransformPen

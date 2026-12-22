@@ -9,7 +9,7 @@ import pytest
 from fontTools.pens.areaPen import AreaPen
 from fontTools.ttLib import TTFont
 
-from conftest import BUILD, STATICS, STATIC_IDS, static_path
+from conftest import BUILD, static_path
 from typeface_production.checks.outlines import h_stem, polygons, runs
 
 CHECKED = {"Thin": 100, "Regular": 400, "Bold": 700, "Black": 900}

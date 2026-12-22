@@ -75,3 +75,13 @@ def test_a_profile_changes_no_hash(tree):
     assert sources_stamp.sources_hash() == before
     (tree / "sources" / "Fam" / "Fam.designspace").write_text("x")
     assert sources_stamp.sources_hash() != before
+
+
+def test_the_stamp_of_a_deletion_holds_when_it_is_staged(tree):
+    subprocess.run(["git", "-C", str(tree), "add", "sources"], check=True)
+    assert check() == 0
+    (tree / "sources" / "a.designspace").unlink()
+    assert check() == 1  # the fonts were built with the file
+    sources_stamp.main(["sources_stamp.py", "write"])
+    subprocess.run(["git", "-C", str(tree), "add", "sources/a.designspace"], check=True)
+    assert check() == 0
