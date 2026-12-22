@@ -12,8 +12,10 @@ from fontTools.ttLib import TTFont
 from conftest import STATIC_IDS, STATICS, built_name, static_path
 
 HOOKED = [("T_horncomb", "T"), ("t_horncomb", "t"), ("K_horncomb", "K"), ("k_horncomb", "k"),
-          ("S_horncomb_macroncomb", "S"), ("s_horncomb_macroncomb", "s"), ("tmod_horncomb", "tmod"), ("smod_horncomb_macroncomb", "smod")]
-BAR_HOOKS = [("T_horncomb", "T"), ("t_horncomb", "t")]
+          ("S_horncomb_macroncomb", "S"), ("s_horncomb_macroncomb", "s"), ("tmod_horncomb", "tmod"), ("smod_horncomb_macroncomb", "smod"),
+          ("S_horncomb", "S"), ("s_horncomb", "s"), ("smod_horncomb", "smod"), ("dmod_horncomb", "dmod"), ("l_horncomb", "l"), ("l_horncomb.ss02", "l.ss02")]
+BAR_HOOKS = [("T_horncomb", "T"), ("t_horncomb", "t"), ("tmod_horncomb", "tmod")]
+RAISED = 0.624  # the raised t is t at this size, with its bar's top between 1380 and 1415
 SIDE_LIMIT = 2.0  # font units: the longest straight vertical side a hook may have in the italics
 STEP_LIMIT = 1.0  # font units: the largest step between the hook's edge and the bar's edge
 STEP_REACH = 45  # a step is searched this far from the bar's edge, and this far each side of the bar's end
@@ -45,9 +47,10 @@ def outline(font, name):
 def bar(font, letter):
     """(top, bottom, end) of the letter's bar: the y of its right-hand top corner, the y of its bottom edge, the x of that corner."""
     lines, points = outline(font, letter)
-    zone = [p for p in points if (1020 < p[1] < 1050 if letter == "t" else 1430 < p[1] < 1460)]
+    low, high, size = {"t": (1020, 1050, 1.0), "tmod": (1380, 1415, RAISED)}.get(letter, (1430, 1460, 1.0))
+    zone = [p for p in points if low < p[1] < high]
     end, top = max(zone)
-    bottom = max(y for x, y in points if end - 120 <= x <= end + 5 and top - 400 < y < top - 60)  # the bar's lower right corner
+    bottom = max(y for x, y in points if end - 120 * size <= x <= end + 5 and top - 400 * size < y < top - 60 * size)  # the bar's lower right corner
     return top, bottom, end
 
 

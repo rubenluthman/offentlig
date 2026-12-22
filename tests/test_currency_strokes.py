@@ -4,11 +4,13 @@ Stroke thickness is the horizontal run at the top edge of the stroke, over the s
 quarter of the cap height), in the built static fonts. Inter, Noto Sans and Source Sans 3 keep these strokes
 between 0.30 and 0.65 of the stem in Black; Offentlig stays at or under 0.52.
 """
+import math
+
 import pytest
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTFont
 
-from conftest import static_path
+from conftest import WEIGHT, WEIGHTS, static_path
 
 
 def polygons(font, name):
@@ -78,7 +80,7 @@ def test_currency_strokes_stay_lighter_than_the_stem(weight, italic):
 # 2000 per em) at the nine weights, upright then italic. The bars sit apart so that no counter is a pinhole: before the bars were
 # redrawn the smallest counter of ₩ was 13.
 SMALLEST_COUNTER = {
-    "₩": {False: [56, 86, 100, 60, 119, 107, 53, 54, 203], True: [56, 86, 89, 54, 106, 95, 48, 53, 196]},
+    "₩": {False: [56, 86, 100, 60, 120, 106, 82, 55, 203], True: [56, 86, 89, 54, 107, 94, 72, 54, 196]},
     "₦": {False: [56, 96, 114, 80, 58, 35, 173, 141, 108], True: [56, 96, 104, 76, 57, 32, 169, 143, 108]},
 }
 COUNTER_SLACK = 1
@@ -147,3 +149,36 @@ def test_won_and_naira_keep_their_smallest_counter(ch, italic):
         if min(sizes) < want - COUNTER_SLACK:
             found[weight] = (round(min(sizes)), want)
     assert found == {}, f"smallest counter of {ch} (found, today's value): {found}"
+
+
+def white_between_bars(font, ch):
+    """The white between the two bars of the sign, on a vertical line 12 units inside the bars' left end (in an italic
+    after the slant is taken out, so that one line crosses both bars)."""
+    slant = math.tan(math.radians(-font["post"].italicAngle))
+    polys = [[(x - y * slant, y) for x, y in poly] for poly in polygons(font, font.getBestCmap()[ord(ch)])]
+    ys = [y for poly in polys for _, y in poly]
+    low, high = min(ys) + 0.3 * (max(ys) - min(ys)), min(ys) + 0.75 * (max(ys) - min(ys))
+    left = min(x for poly in polys for x, y in poly if low < y < high)  # the bars reach further left than the letter
+    runs = hruns([[(y, x) for x, y in poly] for poly in polys], left + 12)
+    assert len(runs) == 2, runs
+    return runs[1][0] - runs[0][1]
+
+
+BAR_LINE_SLACK = 2  # units: rounding of the two bars' edges
+
+
+@pytest.mark.parametrize("italic", [False, True], ids=["roman", "italic"])
+@pytest.mark.parametrize("ch", ["₩", "₦"])
+def test_the_white_between_the_bars_grows_evenly(ch, italic):
+    """Between two masters the white between the bars lies on the straight line from one master to the next, so it grows
+    with the weight and never jumps: a drawing of its own at an in-between weight that holds the bars apart fails."""
+    white = {w: white_between_bars(TTFont(static_path(w, italic)), ch) for w in WEIGHTS}
+    off = {}
+    for a, b in (("Thin", "Regular"), ("Regular", "Black")):
+        for w in WEIGHTS:
+            if WEIGHT[a] < WEIGHT[w] < WEIGHT[b]:
+                line = white[a] + (white[b] - white[a]) * (WEIGHT[w] - WEIGHT[a]) / (WEIGHT[b] - WEIGHT[a])
+                if abs(white[w] - line) > BAR_LINE_SLACK:
+                    off[w] = (round(white[w]), round(line))
+    assert off == {}, f"white between the bars of {ch} off the line between the masters (found, on the line): {off}"
+    assert white["Thin"] < white["Regular"] < white["Black"], white

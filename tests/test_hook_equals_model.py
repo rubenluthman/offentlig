@@ -1,5 +1,5 @@
 """The hook on `K S k s` is a copy of the hook on `Ư ư` or `Ơ ơ`, at its own size, only moved (rule A, D44).
-The hook on the raised letters `ᵗ ˢ` is the same copy scaled by one ratio, the height of the superscript over its letter.
+The hook on the raised `ˢ` is the same copy scaled by one ratio, the height of the superscript over its letter.
 
 The hook's outer tip is the model's points 3 to 5 of the run (the top end, the flat top, the first point of the way
 down). In every master the `horncomb.*` glyph holds them scaled by the ratio (1 for the letters) and moved by one
@@ -8,7 +8,8 @@ placed on the letter's own edges, so the test leaves them to `tests/test_outline
 
 The hook on `T t` is the model hook drawn as heavy as the letter's bar along its whole length (D44): the stroke that
 leaves the bar is as tall as the bar, and the arm is at least as wide as the bar. Its lower and left edges stay where
-the placed model hook's are.
+the placed model hook's are. The hook on the raised `ᵗ` follows the same rule against the raised letter's own bar,
+inside the box of the scaled model hook: a tip copied from the model is lighter than the bar and leaves a step.
 """
 from pathlib import Path
 
@@ -50,12 +51,14 @@ def tip_misfit(copy, run, scale, at):
     return wrong
 
 
-BAR_HOOKS = ("T", "t")
-# The left and top edge of the placed model hook on T and t, per master (the lower edge is the bar's).
+BAR_HOOKS = ("T", "t", "tmod")
+# The left and top edge of the placed model hook on T, t and the raised t, per master (the lower edge is the bar's).
 MODEL_LEFT = {"T": {"Thin": 1026, "Regular": 1080, "Black": 1184, "ThinItalic": 1067, "RegularItalic": 1133, "BlackItalic": 1258},
-              "t": {"Thin": 549, "Regular": 619, "Black": 752, "ThinItalic": 578, "RegularItalic": 648, "BlackItalic": 783}}
+              "t": {"Thin": 549, "Regular": 619, "Black": 752, "ThinItalic": 578, "RegularItalic": 648, "BlackItalic": 783},
+              "tmod": {"Thin": 384, "Regular": 412, "Black": 496, "ThinItalic": 477, "RegularItalic": 495, "BlackItalic": 567}}
 MODEL_TOP = {"T": {"Thin": 1628, "Regular": 1588, "Black": 1510, "ThinItalic": 1628, "RegularItalic": 1588, "BlackItalic": 1510},
-             "t": {"Thin": 1228, "Regular": 1210, "Black": 1175, "ThinItalic": 1228, "RegularItalic": 1210, "BlackItalic": 1176}}
+             "t": {"Thin": 1228, "Regular": 1210, "Black": 1175, "ThinItalic": 1228, "RegularItalic": 1210, "BlackItalic": 1176},
+             "tmod": {"Thin": 1501, "Regular": 1499, "Black": 1492, "ThinItalic": 1516, "RegularItalic": 1514, "BlackItalic": 1505}}
 
 
 class Flat(BasePen):
@@ -106,13 +109,14 @@ def bar_hook_misfit(host, letter, hook, model_top, tolerance=2):
     """What is wrong with the hook `hook` (a pathops path) on `letter` (a path): the stroke that leaves the bar must be
     as tall as the bar, the arm at least as wide, in the list's own words."""
     x0, y0, x1, y1 = letter.bounds
-    stem = runs(letter, 600 if host == "T" else 300, True)[0][0]
-    x = (x0 + stem) / 2 if host == "T" else stem - 40
+    size = SCALE.get(host, 1.0)  # the raised t is measured at the same places, scaled
+    stem = runs(letter, 600 if host == "T" else (y0 if size != 1.0 else 0) + 300 * size, True)[0][0]
+    x = (x0 + stem) / 2 if host == "T" else stem - 40 * size
     low, high = runs(letter, x, False)[-1]
     bar_end = runs(letter, (low + high) / 2, True)[-1][1]
-    high = runs(letter, bar_end - 10, False)[-1][1]  # the top of the bar at its right-hand end: left of the stem it is a unit or two lower on `t`
+    high = runs(letter, bar_end - 10 * size, False)[-1][1]  # the top of the bar at its right-hand end: left of the stem it is a unit or two lower on `t`
     ink = pathops.op(letter, hook, pathops.PathOp.UNION, fix_winding=True)
-    leaving = [r for r in runs(ink, bar_end + 8, False) if r[0] <= low + 1 and r[1] >= low + 2]
+    leaving = [r for r in runs(ink, bar_end + 8 * size, False) if r[0] <= low + 1 and r[1] >= low + 2]
     wrong = []
     if not leaving or abs(leaving[0][0] - low) > tolerance or abs(leaving[0][1] - high) > tolerance:
         wrong.append(("the stroke leaving the bar is not as tall as the bar", leaving, (low, high)))

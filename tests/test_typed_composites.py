@@ -229,7 +229,8 @@ def test_a_further_mark_above_stays_above_the_composite(weight, italic):
     assert not bad, (len(bad), bad[:10])
 
 
-RAISED_HORN = [("\u1d57\u031b", "tmod_horncomb"), ("\u02e2\u031b\u0304", "smod_horncomb_macroncomb"), ("\u02e2\u0304\u031b", "smod_horncomb_macroncomb")]  # the last has its marks in the other order
+RAISED_HORN = [("\u1d57\u031b", "tmod_horncomb"), ("\u02e2\u031b\u0304", "smod_horncomb_macroncomb"), ("\u02e2\u0304\u031b", "smod_horncomb_macroncomb"),  # the last has its marks in the other order
+               ("\u02e2\u031b", "smod_horncomb"), ("\u1d48\u031b", "dmod_horncomb")]
 
 
 def shaped_names(path, text):

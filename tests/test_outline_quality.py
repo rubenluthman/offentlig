@@ -54,7 +54,9 @@ EXEMPT = {
 # A letter with a hook piece is decomposed in the static fonts, and Public Sans has no glyph of that name. It may have the
 # cases its base letter has in the same font at the same points (within `LIMITS.inherit_distance`), and no other.
 HOOKED = {"K_horncomb": "K", "T_horncomb": "T", "k_horncomb": "k", "t_horncomb": "t", "tmod_horncomb": "uni1D57",
-          "S_horncomb_macroncomb": "S", "s_horncomb_macroncomb": "s", "smod_horncomb_macroncomb": "uni02E2"}
+          "S_horncomb_macroncomb": "S", "s_horncomb_macroncomb": "s", "smod_horncomb_macroncomb": "uni02E2",
+          "S_horncomb": "S", "s_horncomb": "s", "smod_horncomb": "uni02E2", "dmod_horncomb": "uni1D48",
+          "l_horncomb": "l", "l_horncomb.ss02": "l.ss02"}
 
 def base_name(name):
     """The glyph an alternate is built on: j.ss03 -> j, one.cv06.dnom -> one.dnom."""

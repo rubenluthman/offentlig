@@ -157,7 +157,7 @@ def test_sups_leaves_ordinary_words_alone(weight, italic):
 RAISED = [("d̂", "dmod_circumflexcomb"), ("t̀", "tmod_gravecomb"), ("t̄", "tmod_macroncomb"),
           ("t̛", "tmod_horncomb"), ("t̕", "tmod_commaaboverightcomb"), ("r̥", "rmod_ringbelowcomb"),
           ("r̥̄", "rmod_ringbelowcomb_macroncomb"), ("s̱", "smod_macronbelowcomb"),
-          ("s̛̄", "smod_horncomb_macroncomb")]
+          ("s̛̄", "smod_horncomb_macroncomb"), ("s̛", "smod_horncomb")]
 
 
 @pytest.mark.parametrize("weight, italic", STATICS, ids=STATIC_IDS)

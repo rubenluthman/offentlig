@@ -18,7 +18,7 @@ def sequences():
     for parts, name in re.findall(r"sub ([^;\[\]']+?) by (\S+);", lookup):
         # `dblgravecomb.narrow` is the double grave `ccmp` has already narrowed
         out[name] = "".join(chr(font[p.split(".")[0]].unicodes[0]) for p in parts.split())
-    assert len(out) == 72, len(out)  # a new composite belongs in D42 and here
+    assert len(out) == 77, len(out)  # a new composite belongs in D42 and here
     return out
 
 

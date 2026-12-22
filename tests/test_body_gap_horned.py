@@ -6,7 +6,8 @@ from body_gap import Body
 from conftest import built_name, static_path
 from typeface_production.checks.ink import Polyline, fast_distance
 
-HOSTS = ["K_horncomb", "T_horncomb", "k_horncomb", "t_horncomb", "tmod_horncomb", "S_horncomb_macroncomb", "s_horncomb_macroncomb", "smod_horncomb_macroncomb"]
+HOSTS = ["K_horncomb", "T_horncomb", "k_horncomb", "t_horncomb", "tmod_horncomb", "S_horncomb_macroncomb", "s_horncomb_macroncomb", "smod_horncomb_macroncomb",
+         "S_horncomb", "s_horncomb", "smod_horncomb", "dmod_horncomb", "l_horncomb"]
 NEXT = ["H", "I", "E", "n", "o", "l", "x"]
 
 
