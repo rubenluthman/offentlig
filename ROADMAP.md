@@ -58,7 +58,7 @@
 
 ## Waiting
 
-- Discussion point for the owner: whether the joined `ff ft tt tf` ligatures and their three-letter forms are on by default in `liga` or turned on by choice in `dlig`. The owner decides from realistic text examples before the 1.0.0 release; the ligatures stay in the font either way. Options: on by default, as G27 says now (Recommended: most apps have no switch for `dlig`, so few readers would ever see them); by choice in `dlig`. The 1.0.0 release waits on it.
+- Discussion point for the owner: whether the joined `ff ft tt tf` ligatures and their three-letter forms are on by default in `liga` or turned on by choice in `dlig`. The owner decides from realistic text examples before the 1.0.0 release; the ligatures stay in the font either way. Options: on by default, as G27 says now (Recommended: most apps have no switch for `dlig`, so few readers would ever see them); by choice in `dlig`. Watch: the 1.0.0 release, which cannot ship without the answer.
 
 ## Icebox
 
