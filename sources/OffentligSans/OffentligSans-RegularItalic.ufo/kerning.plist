@@ -92558,6 +92558,8 @@
       <integer>0</integer>
       <key>iogonek_tildecomb</key>
       <integer>0</integer>
+      <key>questiondown</key>
+      <integer>-1</integer>
     </dict>
     <key>x</key>
     <dict>
@@ -93773,11 +93775,15 @@
     <dict>
       <key>franc</key>
       <integer>1</integer>
+      <key>won</key>
+      <integer>-47</integer>
     </dict>
     <key>questiondown.ss03.case</key>
     <dict>
       <key>franc</key>
       <integer>1</integer>
+      <key>won</key>
+      <integer>-48</integer>
     </dict>
     <key>slash.case</key>
     <dict>
@@ -131997,6 +132003,23 @@
       <real>13.125</real>
       <key>public.kern2.rdblgrave</key>
       <real>13.125</real>
+    </dict>
+    <key>Germandbls</key>
+    <dict>
+      <key>one.osf</key>
+      <integer>-8</integer>
+      <key>braceright.case</key>
+      <real>-13.125</real>
+      <key>bracketright.case</key>
+      <real>-13.125</real>
+      <key>four.numr</key>
+      <integer>-10</integer>
+      <key>seven.dnom</key>
+      <integer>-1</integer>
+      <key>cedilla</key>
+      <integer>-2</integer>
+      <key>ogonek</key>
+      <integer>-1</integer>
     </dict>
   </dict>
 </plist>

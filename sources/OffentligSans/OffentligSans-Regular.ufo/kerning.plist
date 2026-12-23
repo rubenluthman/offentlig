@@ -68215,6 +68215,8 @@
       <integer>0</integer>
       <key>iogonek_circumflexcomb</key>
       <integer>60</integer>
+      <key>questiondown</key>
+      <integer>-10</integer>
     </dict>
     <key>x</key>
     <dict>
@@ -69496,6 +69498,8 @@
       <integer>0</integer>
       <key>jdotless</key>
       <integer>0</integer>
+      <key>won</key>
+      <integer>-47</integer>
     </dict>
     <key>questiondown.ss03.case</key>
     <dict>
@@ -69505,6 +69509,8 @@
       <integer>0</integer>
       <key>jdotless</key>
       <integer>0</integer>
+      <key>won</key>
+      <integer>-53</integer>
     </dict>
     <key>slash.case</key>
     <dict>
@@ -105343,6 +105349,15 @@
       <real>13.125</real>
       <key>public.kern2.rdblgrave</key>
       <real>13.125</real>
+    </dict>
+    <key>Germandbls</key>
+    <dict>
+      <key>one.osf</key>
+      <integer>-10</integer>
+      <key>four.numr</key>
+      <integer>-10</integer>
+      <key>seven.dnom</key>
+      <integer>-1</integer>
     </dict>
   </dict>
 </plist>
