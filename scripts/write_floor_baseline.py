@@ -5,8 +5,9 @@
 
     heavy-run venv/bin/python scripts/write_floor_baseline.py [--jobs 3]
 
-The list only shrinks. `--accept-new "reason"` also adds every other pair under the floor and takes the closer distances; use it only when
-the pairs are known and meant to be fixed later.
+The list only shrinks. `--new-to FILE` writes every new and closer entry to FILE and changes no list. Once FILE is read and cut to what may
+enter, `--accept-new "reason" --from FILE` lists what it names, and writes nothing if any other entry is new or closer. Accept only pairs that
+are known and meant to be fixed later.
 """
 import sys
 from pathlib import Path

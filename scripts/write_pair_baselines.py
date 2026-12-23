@@ -6,8 +6,9 @@ past what the floor needs (`overkerned`, by master, valued by kerning) from the 
     heavy-run venv/bin/python scripts/write_pair_baselines.py marked [--jobs 3]
     heavy-run venv/bin/python scripts/write_pair_baselines.py overkerned [--jobs 3]
 
-The list only shrinks. `--accept-new "reason"` takes the file from the fonts as they are (`--only-first a,b` takes only the new or worse pairs
-whose first glyph is listed, so each group gets its own reason); use it only when the pairs are known and meant to be fixed later.
+The list only shrinks. `--new-to FILE` writes every new and worse entry to FILE and changes no list. Once FILE is read and cut to what may
+enter, `--accept-new "reason" --from FILE` lists what it names, and writes nothing if any other entry is new or worse. The first line of
+FILE names its list, so each list has its own file. Accept only pairs that are known and meant to be fixed later.
 """
 import sys
 from pathlib import Path
