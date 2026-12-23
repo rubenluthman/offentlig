@@ -81,7 +81,12 @@ def test_composite_matches_the_anchored_letter_and_marks(weight, italic):
                 own = [c for c in outlines.contours(gid)]
                 anchored = placed(text, dict(features, ccmp=False))
                 letter = outlines.contours(order.index(anchored[0][0]))
-                piece = outlines.contours(order.index(built_name("horncomb." + name.split("_")[0])))
+                drawn = built_name("horncomb." + name.split("_")[0])
+                if drawn in order:
+                    piece = outlines.contours(order.index(drawn))
+                else:  # no horn of its own: the letter carries the plain horn where its anchor puts it (`l̛`)
+                    _, x, y = next(leaf for leaf in leaves(anchored) if leaf[0] == horn)
+                    piece = [c + (x, y) for c in outlines.contours(order.index(horn))]
                 if "macroncomb" in name:
                     macron = next(a for a in leaves(anchored) if a[0] == built_name("macroncomb"))
                     top = max(range(len(own)), key=lambda i: own[i][:, 1].min())

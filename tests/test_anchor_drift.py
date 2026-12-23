@@ -162,8 +162,8 @@ def test_ss03_marks_sit_on_their_anchors_or_where_the_plain_glyph_has_them(ufo):
 
 WIDTH_BASES = {"cv01": "J", "cv03": "G", "cv04": "a", "cv05": "I", "ss01": "g", "ss02": "l"}
 WIDTH_TOLERANCE = 0.5  # font units
-# `ss02` letters whose width is set by their own mark, not by `l.ss02`: the acute, the caron, the middle dot and the bar are wider than the stem.
-OWN_WIDTH = {"lacute.ss02", "lcaron.ss02", "ldot.ss02", "lslash.ss02"}
+# `ss02` letters whose width is set by their own mark, not by `l.ss02`: the acute, the caron, the middle dot, the bar and the horn are wider than the stem.
+OWN_WIDTH = {"lacute.ss02", "lcaron.ss02", "ldot.ss02", "lslash.ss02", "l_horncomb.ss02"}
 
 
 def _expected_width(font, name):
