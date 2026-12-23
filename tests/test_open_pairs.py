@@ -1,7 +1,8 @@
 """Kerning and spacing open no pair past its word-space limit beyond what is listed, and no accented pair is kerned past its floor (K24).
 
 A real-word pair may open up to half a word space, an artificial pair up to 80 % of one. Two tests hold that; this font's values are in
-`tests/open_pairs.py`, the measure in `typeface_production.checks.open_pairs`.
+`tests/open_pairs.py`, the measure in `typeface_production.checks.open_pairs`; those of the over-kerned pairs are in
+`tests/kerning_values.py`, their check in `typeface_production.checks.overkerned`.
 
 The white of a pair is the narrowest white between the ink of the two glyphs over the heights both inks share, with the pair's kerning. A
 word space is the white in `i i` at y = 250 (the x-height band). A pair of two letters that words of some language put side by side is a
@@ -20,12 +21,12 @@ The kerning past the floor: where the floor needs more than the limit allows, th
 whose kerning is more than 6 units above the smallest that clears the floor plus 10 at the master is over-kerned, and the test fails on it,
 unless lowering it to that value would close a static between two masters under its floor plus 1.5 (the kerning of those statics is the
 interpolation of the two masters, so a pair that a middle weight needs keeps the value that weight needs). It runs at the three masters of
-each slant, on the source kerning with the built outlines, and only for pairs where the accents are what opens the pair (the same pair
+each slant, on the compiled kerning and outlines, and only for pairs where the accents are what opens the pair (the same pair
 without them is within the limit). It covers every positive kern, measures a quote or the underscore only beside a glyph that faces 80 % of its height, and leaves a pair alone when lowering
 it to its need would break the marked-letter rule of `test_marked_letter_gaps.py` at the master or at a static between two masters, in which case it may keep the smallest kerning that keeps that rule (found by search with the same check), and is over-kerned when
 kerned more than 6 units above that (a marked pair with no gap from before the fit is held by the gap of its base pair alone, as that test holds it). A hook sequence
 (`test_horn_room.py`) before a text that test measures is held the same way: its need is also what that test asks at the master and at the statics
-between (`horn_need`); before any other text it keeps its floor need only.
+between (the `Roomy` of `kerning_values.over_rules`); before any other text it keeps its floor need only.
 The pairs that fail it today are listed in `data/overkerned-baseline.tsv.xz` by master, with their kerning (`scripts/write_pair_baselines.py
 overkerned`): a pair not listed, or listed and kerned more than a unit more, fails, and so does a listed pair that no longer fails, so the list only shrinks.
 When the topmost CHANGELOG heading is a dated release of 1.0.0 or later, the list must be empty.
@@ -35,11 +36,11 @@ from pathlib import Path
 
 import pytest
 
+import kerning_values
 from conftest import MASTER_FILES, STATICS, STATIC_IDS, static_path
-from open_pairs import (LIMIT_BASELINE, Font, Kerning, Measure, base_name, baseline_failure,
-                        file_counts, is_real_pair, load_listed, read_counts, text_of, OVERKERNED_BASELINE)
-from floor import font_floor, release_needs_empty_baseline
-from overkerned import horn_letter, horn_need, over_kerned_pairs, smallest_kerning
+from open_pairs import (LIMIT_BASELINE, Font, Measure, base_name, baseline_failure,
+                        file_counts, is_real_pair, load_listed, read_counts, OVERKERNED_BASELINE)
+from floor import release_needs_empty_baseline
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,22 +48,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 @pytest.mark.parametrize("master", MASTER_FILES)
 def test_no_pair_over_its_word_space_limit_is_kerned_past_what_the_floor_needs(master):
-    found = {(x, y): math.ceil(value) for x, y, value, *_ in over_kerned_pairs(master)}
+    found = {(x, y): math.ceil(value) for (x, y), value in kerning_values.overkerned_found(master).items()}
     failure = baseline_failure("overkerned", found, load_listed(OVERKERNED_BASELINE, master), 1)
     assert not failure, failure
-
-
-def test_the_horn_need_covers_a_second_letter_stored_in_the_other_mark_order():
-    """`ṛ̏` is stored decomposed in the text list and composed in the kerning: the horn room still counts toward the need (K24)."""
-    path = static_path("Thin", False)
-    font, kerning = Font(path), Kerning("Thin")
-    a, b = "T_horncomb", "rdotbelow_dblgravecomb"
-    t1, t2 = text_of(a, font.rev, kerning.names), text_of(b, font.rev, kerning.names)
-    letter = horn_letter(font, a, t1, t2, path)
-    assert letter is not None, f"{t1}{t2} is not measured against the horn room"
-    floor_need = smallest_kerning(font.contours, (font.order[a], font.order[b]), font.hm[a][0], font_floor(path) + 10)
-    need = horn_need(font, path, a, b, letter, kerning.effective(kerning.source.get(letter, letter), kerning.source.get(b, b)))
-    assert need > floor_need, f"horn need {need} is not above the floor need {floor_need}"
 
 
 def test_the_overkerned_baseline_is_counted():

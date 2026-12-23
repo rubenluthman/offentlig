@@ -5,9 +5,10 @@ from functools import lru_cache
 from typeface_production.checks import baselines as B
 from typeface_production.checks import open_pairs as P
 from typeface_production.checks import words as W
-from typeface_production.checks.baselines import baseline_counts, dump_pairs as dump_baseline, file_counts, load_listed, load_pairs as load_baseline
-from typeface_production.checks.open_pairs import base_name, has_no_ink_at_x_height, text_of
-from typeface_production.checks.words import is_letter
+from typeface_production.checks.baselines import file_counts, load_listed
+from typeface_production.checks.open_pairs import base_name
+from typeface_production.checks.pairs import text_of
+from typeface_production.kerning.sources import Kerning
 
 from accent_lists import TOP_MARKS
 from accents import TYPED as ACCENT_TYPED
@@ -25,42 +26,6 @@ WORDS = W.WordCounts(ordinary=3, capital=10)  # words with a letter pair that ma
 
 def is_real_pair(first, second):
     return W.is_real_pair(first, second, WORDS)
-
-
-def shaper(weight, italic):
-    return P.cached_shaper(static_path(weight, italic))
-
-
-class Kerning:
-    """The source kerning of one master, resolved the way the compiler does (glyph, glyph-to-group, group-to-glyph, group pair)."""
-
-    def __init__(self, name):
-        folder = ufo_path(name)
-        self.kern = plistlib.loads((folder / "kerning.plist").read_bytes())
-        self.groups = plistlib.loads((folder / "groups.plist").read_bytes())
-        self.g1 = {x: n for n, ms in self.groups.items() if n.startswith("public.kern1.") for x in ms}
-        self.g2 = {x: n for n, ms in self.groups.items() if n.startswith("public.kern2.") for x in ms}
-        self.names = plistlib.loads((ufo_path("Regular") / "lib.plist").read_bytes())["public.postscriptNames"]
-        self.source = {v: k for k, v in self.names.items()}
-
-    def effective(self, a, b):
-        for x, y in ((a, b), (a, self.g2.get(b)), (self.g1.get(a), b), (self.g1.get(a), self.g2.get(b))):
-            if x is not None and y is not None and y in self.kern.get(x, {}):
-                return self.kern[x][y]
-        return 0
-
-    def pairs_from(self, minimum):
-        """Every (first, second) source glyph pair whose effective kerning is at least `minimum`."""
-        seen = set()
-        for a, d in self.kern.items():
-            for b, v in d.items():
-                if v < minimum:
-                    continue
-                for x in (self.groups[a] if a.startswith("public.kern1.") else [a]):
-                    for y in (self.groups[b] if b.startswith("public.kern2.") else [b]):
-                        if (x, y) not in seen and self.effective(x, y) == v:
-                            seen.add((x, y))
-                            yield x, y, v
 
 
 # The feature sets the pair measures run over: each alternate and the combinations of `feature_pairs.py`, the square dots, and the
@@ -81,15 +46,9 @@ def _source_pairs(italic):
     style = "Italic" if italic else ""
     found = set()
     for master in ("Thin", "Regular", "Black"):
-        kerning = Kerning(master + style)
+        kerning = Kerning(ufo_path(master + style), names())
         found.update((kerning.names.get(x, x), kerning.names.get(y, y)) for x, y, _ in kerning.pairs_from(-10**6))
     return frozenset(found)
-
-
-def source_pairs(italic, order):
-    """The (first, second) built glyph names of every pair the three masters of a slant kern, by group or by exception, whose glyphs the
-    font has. The pair texts do not shape all of them (a square dot on one letter of the pair only), so the measures add them by glyph."""
-    return sorted((a, b) for a, b in _source_pairs(italic) if a in order and b in order)
 
 
 def names():
@@ -101,14 +60,6 @@ def spacing(italic, sets=PAIR_SETS):
     return P.Spacing(real=REAL_LIMIT, artificial=ART_LIMIT, facing=FACING, space_row=SPACE_ROW, words=WORDS, feature_sets=sets,
                      typed=ACCENT_TYPED + TYPED, helper_texts=tuple(c + s for s in SCOPE for c in CAPS),
                      helper_sets=({}, {"cv04": True}, {"ss03": True}), kerned=tuple(sorted(_source_pairs(italic))), names=names())
-
-
-def pair_texts(weight, italic):
-    return P.pair_texts(static_path(weight, italic), spacing(italic))
-
-
-def table_of(weight, italic, features, texts):
-    return P.table_of(static_path(weight, italic), features, texts)
 
 
 class Font(P.Font):
@@ -133,14 +84,6 @@ LIST_RULES = B.ListRules(slack=1.0)
 
 def read_counts():
     return B.read_counts(BASELINE_COUNTS)
-
-
-def write_counts(accepted, counts):
-    B.write_counts(BASELINE_COUNTS, COUNTS_HEADER, accepted, counts)
-
-
-def against_baseline(found, listed, worse):
-    return B.against_baseline(found, listed, worse, LIST_RULES)
 
 
 def baseline_failure(kind, found, listed, worse):
