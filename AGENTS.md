@@ -19,7 +19,7 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 - Keep the vertical metrics in `ARCHITECTURE.md` (`typo`/`hhea` shared; each family sets `win` to cover its own glyphs); a test enforces them.
 - Keep `docs/design-decisions.md` and `ARCHITECTURE.md` in sync with code and test changes. Superfamily feature tags follow Sans (`ss01=g`, `ss02=l`, `ss03=square dots`, `cv04=a`, `zero=slashed 0`).
 - Noto Serif's Glyphs sources and Plex Mono's `sources.zip` use `1000` UPM (scale 2× to `2000` UPM) and true italics (`12°` Serif, `9.5°` Mono; Mono has no `kern` table).
-- Fix bugs here. When uswds/public-sans has no issue for the bug, open one.
+- Fix bugs here, those inherited from Public Sans too. Open no issue at uswds/public-sans: its README says the font is not actively developed or maintained.
 - Remote CI (`ubuntu-latest`) is the only clean-build and Fontspector gate. Never remove it or gate it on repository visibility.
 - One version covers all families. Bump the minor version for anything that moves existing text (widths, kerning, metrics, redrawn glyphs, renamed features), the patch version for fixes and additions that leave layout unchanged.
 - Commits, PR descriptions and public docs state the change, its reason and its measurements, with PR and upstream links. Notes on process and review history go in `docs/private/`.
