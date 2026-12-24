@@ -11,9 +11,7 @@ Offentlig is a planned open-source font superfamily. Offentlig Sans is the first
 
 *Offentlig* is Swedish for "public", so Offentlig Sans is Public Sans in Swedish. The name is Swedish because the project began with Swedish text: in Public Sans italic, `å` is drawn as `ǻ`, with an acute on the ring ([public-sans #262](https://github.com/uswds/public-sans/issues/262)), so Swedish words such as `på` and `år` come out misspelled in italics. Offentlig Sans began as a fork to fix that letter, and went on to the other Swedish letters and to wider coverage.
 
-<!-- vale HouseStyle.Headings = NO -->
 ## Offentlig Sans
-<!-- vale HouseStyle.Headings = YES -->
 
 - Nine weights (Thin to Black) in upright and italic, plus variable fonts on the `wght` axis (default 400).
 - Swedish letters `å ä ö` with a thicker ring, lower diaeresis dots and a drawn capital sharp s `ẞ` (U+1E9E). Uppercasing `ß` still produces `SS`; `ẞ` appears only when typed as U+1E9E.

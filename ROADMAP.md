@@ -2,9 +2,7 @@
 
 ## Active
 
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Sans
-<!-- vale HouseStyle.Headings = YES -->
 
 - Give the `ff` and `tf` ligatures the same kerning before `i.ss03` and `l.ss02` as before plain `i` and `l`: with `ss03`, or with `ss02` or `salt`, `ffi tfi ffl tfl` and the longer chains ending in `f` set 13 to 30 units wider than in the default style at Thin and Regular, upright and italic, because `scripts/add_ft_ligatures.py` writes the ligature's own pairs for plain `i` and `l` only. Done: a test shapes each chain with every alternate of `i` and `l` on and finds the default style's advance, less any difference between the letters' own advances. It blocks 1.0.0, since no release holds the ligatures yet.
 - Bring four texts in line with the fonts before 1.0.0: `docs/differences.md` lacks the dot heights and sizes, the Thin caron heights, the `yen.tf` arms, the italic `i` stem and the joined horns; the docstrings in `tests/test_feature_and_mark_fixes.py` still call the accent dot smaller than the dot of `i`; `@caronCap` in the six `features.fea` files cites D40 where the rule is D41; and D41 stands above D40 in `docs/design-decisions.md`.
@@ -28,9 +26,7 @@
 - Before the 1.0.0 release, list in `docs/private/lessons.md` every rare letter, mark and sequence that needed its own drawing, placement or spacing work: the typed sequences composed in `ccmp` (D42), the horn and comma above right, the typed `i` forms and the other letters `docs/design-decisions.md` gives a decision of their own. For each, name the comparison font whose approach it started from, how ours differs from that font even where it helped, and mark the ones no comparison font handled cleanly. Done: every such letter, mark and sequence has a line. Mono and Serif each keep a list of their own (see their items), since they may need other comparison fonts.
 - The final review of Offentlig Sans checks whether marks and parts that do the same job follow one rule across the font or were settled case by case: the horn on `ơ ư` against the horn on `K̛ T̛ k̛ t̛ S̛̄ s̛̄`, the comma above right, the hooks, and every other mark more than one base takes. Done: each place where two bases follow different rules is either brought into line or given its reason in `docs/design-decisions.md`.
 
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Mono
-<!-- vale HouseStyle.Headings = YES -->
 
 - Make Offentlig Mono from IBM Plex Mono, weights 100 – 700, after Offentlig Sans 1.0.0: the round Offentlig dot in place of the Plex dot (D1), the shared line metrics, the superfamily's feature tags, and every character Offentlig Sans has (the DIN 91379 Latin letters and pinyin) plus Plex Mono's code and terminal characters, every spacing glyph 1,200 units wide. The extraction from Plex Mono's sources and the box drawing fitted to the shared line are done and not yet merged. Done: the Offentlig Sans drawing tests that apply to a monospace font pass on Mono, and no known-failure list holds an entry at its release. Prior work: IBM Plex (OFL-1.1, pushed 2026-12-03) is the base; fontbakery (Apache-2.0) `Lib/fontbakery/checks/opentype/monospace.py` lines 4 – 75 holds the PANOSE and fixed-pitch flag rules a monospace font must meet, to copy into a test; Iosevka (OFL-1.1) `packages/font-glyphs/src/symbol/mosaic/box-drawing.ptl` lines 7 – 538 draws light, heavy and double box lines at one cell width from a few parameters, and Cascadia Code (OFL-1.1) `sources/CascadiaCode-Bold.ufo/glyphs/boxD_*.glif` has the same set drawn by hand: compare the joins and weights with ours. Plex Mono ships Cyrillic (`packages/plex-mono/fonts/split/woff2/IBMPlexMono-Regular-Cyrillic.woff2`), which D15 leaves out.
 
@@ -45,9 +41,7 @@
   - Measured on Offentlig Sans (2026-12-18, fontc 2.0.1 with gftools builder 0.10.8): fontc refuses the sources until `featureNames` and `cvParameters` come before the rules in 8 feature blocks per master (feaLib accepts either order), and five `cvParameters` blocks lack `ParamUiLabelNameId`. Through gftools builder it builds only the variable fonts; `--instance` builds only instances at a master (12 of 18 statics sit between masters); it removes no overlaps in statics (446 of 1,324 Regular outlines differ) and writes no `cvt`, `fpgm`, `gasp` or `prep`. Its variable fonts shaped like fontmake's on 120,000 random pairs. Mono's test starts from these facts.
   - Prior work: `googlefonts/fontc` (Apache-2.0), release 2.0.1 on 2026-11-09; it reads UFO plus designspace directly ([D-001](docs/decisions/001-ufo-designspace-sources.md)), and its `fontc_crater` tracks how closely it matches fontmake across thousands of fonts. Read for design until the test is in.
 
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Serif
-<!-- vale HouseStyle.Headings = YES -->
 
 - Make Offentlig Serif from Noto Serif, weights 100 – 900, after Mono: Noto Serif's full-width upright and italic masters as Thin, Regular and Black; the round Offentlig dot (D1) and the other changes the look study chose (capitals raised to the Sans cap height, the `Å` ring and the descenders fitted to the shared line, the `t`-foot `l`, round-headed commas and quotes); the alternates the superfamily offers, with a single-storey `a`, an alternate `g` and an alternate `ß` drawn new; the shared line metrics and feature tags; and every character Offentlig Sans has. Noto Serif kerns fewer Latin pairs than Offentlig Sans, so Serif gets a kerning pass of its own. Done: the Offentlig Sans tests that apply pass on Serif, and no known-failure list holds an entry at its release. With Serif released, the repository's GitHub description changes from "forked from Public Sans" to name the whole family and its bases, Public Sans, Noto Serif and IBM Plex Mono. Prior work: Noto Serif (OFL-1.1, notofonts/latin-greek-cyrillic) is the base; its sources are Glyphs files, converted once to UFO with glyphsLib (Apache-2.0); it ships Greek and Cyrillic, which D15 leaves out; no other tool found, searched 2026-12-10.
 - Teach the kerning solver, before Serif's first fit, to close a marked letter along with its base pair where the mark turns the white beside it into a mouth (`ṟ` before the em dash, beside `r` before it). The word-space limit counts no white inside a mouth, so today such a pair breaks no rule and keeps its old value. The rule: a pair above zero whose base pair the fit closed takes the larger of the base pair's value and what its own floor needs. Done: a fit of Sans from the kerning before the refit gives the five pairs set by hand there the same values, and a test holds the rule on a small font. Prior work: none beyond the solver.
@@ -59,16 +53,12 @@
 
 ## Icebox
 
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Sans
-<!-- vale HouseStyle.Headings = YES -->
 
 - Two small faults at weights no static font has: `ǥ` keeps a small corner at some weights where its bar leaves the bowl, and the italic `₩` has a spike at 5 units under Black. Only a variable font set to such a weight shows them.
 - Latin letters for African languages and the long s, outside the DIN 91379 set the font claims: shaperglot 1.2.2 finds `ſ Ɔ ɔ Ɛ ɛ Ꞌ ꞌ ɲ Ɲ Ḅ ḅ ʉ Ʉ` missing for 158 Latin languages (2026-12-18), and `ſ` alone keeps German and French at "nearly supported". Mono and Serif would need them too.
 - Greek and Cyrillic, to complete DIN 91379 (see public-sans issue #17); D15 leaves them out today. Before drawing, find OFL fonts closer to Public Sans than Inter that have Greek and Cyrillic, to measure proportions from, check their licences, and check whether issue #17 points to existing work. Reuse the letters each script shares with Latin, and build the Cyrillic lowercase letters shaped like small capitals from Offentlig's capitals, with the stroke weight corrected. For the rest, above all the Greek lowercase, make a first draft: measure stem width, x-height, contrast, width and slant in the reference font and in Offentlig, apply those ratios to the reference font's letters as whole-letter changes, then redraw the curves and stroke ends in Offentlig's details. Offentlig Mono and Serif then need them too, since each family keeps Offentlig Sans's character set. Prior work: public-sans issue #17 has six comments from 2018 to 2025, all requests, and the maintainers wrote on 2025-06-12 that it is unlikely to be prioritized, so there is no draft to reuse; IBM Plex (OFL-1.1) `packages/plex-serif/fonts/split/woff2/IBMPlexSerif-Text-Greek.woff2` and the Plex Mono and Sans Cyrillic files are OFL Greek and Cyrillic in a family we already derive from, and Inter (OFL-1.1) has both; glyphsets (Apache-2.0) `Lib/glyphsets/results/txt/nice-names/GF_Cyrillic_Core.txt` and `GF_Greek_Core.txt` list the letters a set needs. No tool that drafts Greek or Cyrillic from Latin was found; fonts closer to Public Sans than Inter were not found (searched 2026-12-10).
 
-<!-- vale HouseStyle.Headings = NO -->
 ### Offentlig Serif
-<!-- vale HouseStyle.Headings = YES -->
 
 - A Black master of our own, extending the weight axis from 700 to 900 to match Offentlig Sans. Prior work: searched 2026-12-10, none found; no tool extends a weight axis from the sources, and Source Serif (OFL-1.1) is an unread reference for a Black serif. Rechecked 2026-12-16 with `find-existing --github` (log cd7416): none found.
