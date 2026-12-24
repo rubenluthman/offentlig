@@ -38,8 +38,8 @@ import pytest
 
 import kerning_values
 from conftest import MASTER_FILES, STATICS, STATIC_IDS, static_path
-from open_pairs import (LIMIT_BASELINE, Font, Measure, base_name, baseline_failure,
-                        file_counts, is_real_pair, load_listed, read_counts, OVERKERNED_BASELINE)
+from open_pairs import (LIMIT_BASELINE, Font, base_name, baseline_failure,
+                        file_counts, is_real_pair, load_listed, over_limit, read_counts, OVERKERNED_BASELINE)
 from floor import release_needs_empty_baseline
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -65,10 +65,10 @@ def test_a_release_of_1_0_0_or_later_has_an_empty_overkerned_baseline():
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
 def test_no_pair_is_over_its_word_space_limit_unless_listed(weight, italic):
-    measure = Measure(weight, italic)
+    over, measured = over_limit(weight, italic)
     static = STATIC_IDS[STATICS.index((weight, italic))]
-    assert measure.measured.sum() > 1_000_000, f"only {measure.measured.sum()} pairs measured"
-    failure = baseline_failure("limit", measure.over, load_listed(LIMIT_BASELINE, static), 1)
+    assert measured > 1_000_000, f"only {measured} pairs measured"
+    failure = baseline_failure("limit", over, load_listed(LIMIT_BASELINE, static), 1)
     assert not failure, failure
 
 

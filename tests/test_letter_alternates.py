@@ -4,6 +4,7 @@ Each feature maps exactly its letters (with every accented form), no feature cha
 and `salt` still swaps only g and l.
 """
 import unicodedata
+from functools import lru_cache
 
 import pytest
 import uharfbuzz as hb
@@ -24,8 +25,13 @@ SHAPED = [("Thin", False), ("Regular", False), ("Black", False), ("Thin", True),
 IDS = [f"{w}{'-italic' if i else ''}" for w, i in SHAPED]
 
 
+@lru_cache(maxsize=2)
+def _hb_font(path):
+    return hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+
+
 def shape(path, text, features):
-    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+    font = _hb_font(path)
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()
@@ -226,7 +232,7 @@ def _ink_rows(ttf, name, cache):
 
 def _pair_gap(path, ttf, text, features, cache):
     """Closest horizontal distance between the ink of two shaped letters, kerning applied, per 1000 em."""
-    font = hb.Font(hb.Face(hb.Blob.from_file_path(str(path))))
+    font = _hb_font(path)
     buf = hb.Buffer()
     buf.add_str(text)
     buf.guess_segment_properties()

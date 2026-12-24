@@ -64,18 +64,64 @@ def _give_back_memory():
     gc.collect()
     if sys.platform == "darwin":
         ctypes.CDLL("/usr/lib/libSystem.B.dylib").malloc_zone_pressure_relief(None, 0)
+    elif hasattr(ctypes.CDLL(None), "malloc_trim"):
+        ctypes.CDLL(None).malloc_trim(0)
+
+
+def _forget_tables():
+    """Empty the bounded caches of the modules in this folder. They hold whole tables, and the pairs of one font take over 100 MB."""
+    here = str(Path(__file__).parent)
+    for module in list(sys.modules.values()):
+        if (getattr(module, "__file__", None) or "").startswith(here):
+            for value in vars(module).values():
+                if hasattr(value, "cache_parameters") and value.cache_parameters()["maxsize"] is not None:
+                    value.cache_clear()
 
 
 def pytest_runtest_teardown(item, nextitem):
-    if nextitem is None or nextitem.module is not item.module or item.name.startswith("test_marked_pairs_keep"):
+    if nextitem is None or nextitem.module is not item.module:
+        _forget_tables()
+    if nextitem is None or nextitem.module is not item.module or item.name.startswith(LONGEST):
         _give_back_memory()
 
 
+def _font_of(item):
+    """The parameters of a test that name its font: all of one font's tests share them."""
+    given = getattr(item, "callspec", None)
+    return tuple((name, str(value)) for name, value in sorted(given.params.items()) if name in FONT_PARAMETERS) if given else ()
+
+
+def _spread(items, prefix):
+    """`items` with the tests whose name starts with `prefix` at even distances."""
+    some = [item for item in items if item.name.startswith(prefix)]
+    others = [item for item in items if not item.name.startswith(prefix)]
+    cuts = [n * len(others) // max(len(some), 1) for n in range(len(some) + 1)]
+    return [item for one, start, end in zip(some, cuts, cuts[1:]) for item in (one, *others[start:end])] or others
+
+
+def pytest_collection_modifyitems(items):
+    """The tests of one font run after each other within each file, so a table that two of them read is worked out once. The longest tests
+    take up to 100 seconds each: they are spread over the run, or some workers would wait at its end while another finishes them."""
+    order = {}
+    for item in items:
+        order.setdefault((item.path, _font_of(item)), len(order))
+    files = {}
+    for item in items:
+        files.setdefault(item.path, len(files))
+    items.sort(key=lambda item: (files[item.path], order[item.path, _font_of(item)]))
+    items[:] = _spread(items, LONGEST)
+
+
 def pytest_configure(config):
+    if not hasattr(config, "workerinput"):  # once a run, not once a worker
+        from saved import forget_old  # here, since `saved` imports this module
+        forget_old()
     if not (BUILD / "ttf").is_dir():
         raise pytest.UsageError(f"fonts/{FAMILY} is missing: run `make build` before `make test`.")
 
 
+LONGEST = "test_marked_pairs_keep"  # the tests that measure every marked letter of a font
+FONT_PARAMETERS = {"weight", "italic", "master", "target", "static_ttf", "variable_path"}
 STATICS = [(w, i) for i in (False, True) for w in WEIGHTS]
 STATIC_IDS = [f"{w}{'-italic' if i else ''}" for w, i in STATICS]
 

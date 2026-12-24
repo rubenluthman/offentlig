@@ -21,13 +21,22 @@ def loaded(path):
     return tt, hb.Font(hb.Face(hb.Blob.from_file_path(str(path)))), tt.getGlyphOrder()
 
 
-def shaped(font, order, text, features, language):
+def buffer(font, text, features, language):
     buf = hb.Buffer()
     buf.add_str(text)
     buf.direction, buf.script, buf.language = "ltr", "Latn", language
     hb.shape(font, buf, features)
+    return buf
+
+
+def glyphs(buf, order):
     return [(order[i.codepoint], i.cluster, p.x_advance, p.y_advance, p.x_offset, p.y_offset)
             for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
+
+
+def serialized(buf, font):
+    """Every glyph number, cluster, advance and offset of a shaped text as HarfBuzz writes them: faster to compare than the glyphs."""
+    return buf.serialize(font, flags=hb.BufferSerializeFlags.NO_GLYPH_NAMES)
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
@@ -52,10 +61,12 @@ def test_cff_static_shapes_as_the_truetype_static(weight, italic):
     short = ["".join(chars), CONTEXTS] + single
     runs += [(text, {tag: True}, "en") for tag in tags for text in short]
     runs += [(text, {}, language) for language in LANGUAGES for text in short]
-    different = []
+    same_order, different = order == cff_order, []
     for text, features, language in runs:
-        a = shaped(ttf, order, text, features, language)
-        b = shaped(cff, cff_order, text, features, language)
+        a, b = buffer(ttf, text, features, language), buffer(cff, text, features, language)
+        if same_order and serialized(a, ttf) == serialized(b, cff):
+            continue
+        a, b = glyphs(a, order), glyphs(b, cff_order)
         if a != b:
             first = next(((x, y) for x, y in zip(a, b) if x != y), (len(a), len(b)))
             different.append((text[:6], sorted(features), language, first))

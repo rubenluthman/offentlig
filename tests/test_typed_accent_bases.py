@@ -5,13 +5,13 @@ These bases had no `top` anchor, so a typed U+0301 stayed at the pen position be
 import functools
 import unicodedata
 
+import numpy as np
 import pytest
 import uharfbuzz as hb
-from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATIC_IDS, STATICS, static_path
-from typeface_production.checks.ink import Polyline, outline_distance
+from typeface_production.checks.ink import Polyline, fast_distance
 from accent_lists import CLOSING_PUNCTUATION
 
 BASES = "VvQqðþÞŋĸƏƒɨẞị"
@@ -35,13 +35,19 @@ def shape(weight, italic, text, features=None):
     return [(order[i.codepoint], p.x_advance, p.x_offset, p.y_offset) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
 
 
-def placed(weight, italic, text):
+@functools.lru_cache(maxsize=1024)
+def outlines(weight, italic, name):
+    """The contours of a glyph at the origin."""
     tt, gs, _, _ = _load(weight, italic)
+    poly = Polyline(gs, tt["head"].unitsPerEm)
+    gs[name].draw(poly)
+    return [np.array(c, dtype=float) for c in poly.contours if len(c)]
+
+
+def placed(weight, italic, text, features=None):
     out, x = [], 0
-    for name, adv, dx, dy in shape(weight, italic, text):
-        poly = Polyline(gs, tt["head"].unitsPerEm)
-        gs[name].draw(TransformPen(poly, (1, 0, 0, 1, x + dx, dy)))
-        out.append(poly.contours)
+    for name, adv, dx, dy in shape(weight, italic, text, features):
+        out.append([c + (x + dx, dy) for c in outlines(weight, italic, name)])
         x += adv
     return out
 
@@ -86,15 +92,7 @@ def test_every_basic_letter_takes_marks_above_and_below(weight, italic, feature)
             if on[1][2:] == off[1][2:]:
                 bad.append((seq, "not positioned"))
                 continue
-            tt, gs, _, _ = _load(weight, italic)
-            glyphs = []
-            x = 0
-            for name, adv, dx, dy in on:
-                poly = Polyline(gs, tt["head"].unitsPerEm)
-                gs[name].draw(TransformPen(poly, (1, 0, 0, 1, x + dx, dy)))
-                glyphs.append(poly.contours)
-                x += adv
-            gap = outline_distance(glyphs[0], glyphs[1])
+            gap = fast_distance(*placed(weight, italic, seq, feats or None))
             if gap < MIN_GAP:
                 bad.append((seq, round(gap)))
     assert sequences_run and checked + composed == sequences_run, (checked, composed, sequences_run)  # a run over nothing fails
@@ -135,7 +133,7 @@ NEXT = LETTERS + CLOSING_PUNCTUATION
 
 def _x_gap(left, right):
     """Horizontal distance between the boxes of two placed glyphs: never more than their outline distance."""
-    return min(p[0] for c in right for p in c) - max(p[0] for c in left for p in c)
+    return min(c[:, 0].min() for c in right) - max(c[:, 0].max() for c in left)
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
@@ -150,7 +148,7 @@ def test_mark_attaches_and_clears_base_and_next_letter(weight, italic, seq):
     assert len(with_mark) == len(without) == 2, with_mark
     assert with_mark[1][2:] != without[1][2:], f"{seq!r}: the mark is not positioned by GPOS"
     glyphs = placed(weight, italic, seq)
-    assert outline_distance(glyphs[0], glyphs[1]) >= MIN_GAP, f"{seq!r} touches its base"
+    assert fast_distance(glyphs[0], glyphs[1]) >= MIN_GAP, f"{seq!r} touches its base"
     static = STATIC_IDS[STATICS.index((weight, italic))]
     bad = []
     for nxt in NEXT:
@@ -159,7 +157,7 @@ def test_mark_attaches_and_clears_base_and_next_letter(weight, italic, seq):
         known = NEXT_TOO_CLOSE.get((seq, nxt), {}).get(static)
         if known is None and _x_gap(g[1], g[2]) >= MIN_GAP:
             continue
-        gap = outline_distance(g[1], g[2])
+        gap = fast_distance(g[1], g[2])
         if known is None:
             if gap < MIN_GAP:
                 bad.append((nxt, round(gap, 1)))
@@ -195,7 +193,7 @@ TOP_MARKS = {"\u0301": "í", "\u0300": "ì", "\u0304": "ī", "\u0303": "ĩ", "\u
 
 def gap_to_next(weight, italic, text):
     g = placed(weight, italic, text)
-    return outline_distance([c for glyph in g[:-1] for c in glyph], g[-1])
+    return fast_distance([c for glyph in g[:-1] for c in glyph], g[-1])
 
 
 @pytest.mark.parametrize("weight,italic", STATICS, ids=STATIC_IDS)
