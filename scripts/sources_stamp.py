@@ -6,7 +6,6 @@
 `git stash apply` that rewrites a source file unchanged does not ask for a rebuild, and a changed byte does. Only
 tracked and untracked files that git does not ignore count: the build writes ignored files into `sources/`.
 Commands: `hash` (print it), `write [HASH]` (store HASH, or the current hash), `clean` (delete a stopped build's leftovers), `check` (exit 0 on a match).
-`sources/<Family>/profile.toml` and `sources/<Family>/kerning.toml` are left out of the hash: they change no font.
 
 `check` also fails while a build's intermediates exist: a finished build deletes them (`cleanUp: true`), so their presence
 means a build stopped midway (or is running), and the fonts may be older than the sources.
@@ -31,7 +30,7 @@ def intermediates():
 
 def sources_hash():
     listed = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "sources", ":(exclude,glob)sources/*/profile.toml", ":(exclude,glob)sources/*/kerning.toml"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "sources"],
         cwd=ROOT, check=True, capture_output=True,
     ).stdout.decode().split("\0")
     digest = hashlib.sha256()

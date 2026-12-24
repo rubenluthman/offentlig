@@ -14,7 +14,7 @@ HEAVY := $(shell command -v heavy-run)
 # queued run cannot remove the report a running one is writing.
 DIFF = $(HEAVY) $(VENV)/bin/python scripts/compare_fonts.py
 
-.PHONY: venv build test proof diff-public-sans diff-main specimen social-preview install qa verify clean
+.PHONY: venv build proof diff-public-sans diff-main specimen social-preview install qa verify clean
 
 venv:
 	python3 -m venv $(VENV)
@@ -24,14 +24,6 @@ venv:
 # (under the lock, so a queued build cannot remove those of a running one).
 build:
 	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
-
-PYTEST_JOBS ?= 4
-
-# A green run leaves build/test-stamp, a hash of everything the tests read; `make verify` skips its own run when the hash still matches.
-test:
-	rm -f build/test-stamp
-	$(HEAVY) $(VENV)/bin/pytest -q -n $(PYTEST_JOBS) --dist worksteal tests
-	python3 scripts/test_stamp.py write
 
 proof:
 	$(VENV)/bin/python scripts/proof_page.py

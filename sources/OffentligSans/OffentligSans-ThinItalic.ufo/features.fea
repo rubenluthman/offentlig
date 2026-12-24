@@ -972,7 +972,7 @@ featureNames {
 
 } ss03;
 
-# Case-sensitive punctuation (docs/design-decisions.md, F4 and F18).
+# Case-sensitive punctuation.
 # `case` raises the hyphen, dashes, brackets, braces, guillemets, `¡ ¿`, the slash, `@` and the colon to the capital centre. `calt` does it for the hyphen,
 # dashes and colon only between capitals and figures, and for `@` before a capital, never for brackets, guillemets, `¡ ¿` or the slash. Both run after `ss03`, so the square-dot colon has its own raised form.
 
@@ -996,7 +996,7 @@ feature calt {
     sub at' @caseCap by at.case;
 } calt;
 
-# Typed-accent kerning: helper capitals (docs/design-decisions.md).
+# Typed-accent kerning: helper capitals.
 # A capital followed by a lowercase base and a top mark is swapped for a copy that draws the same and has its own kerning groups.
 
 @tkMid = [horncomb ogonekcomb ringbelowcomb];

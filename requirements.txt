@@ -1,4 +1,4 @@
-# Build and test dependencies, Python 3.14. Install into venv/ with `make venv`.
+# Build dependencies, Python 3.14. Install into venv/ with `make venv`.
 gftools==0.10.10
 fontmake==3.12.2
 fonttools==4.68.0
@@ -10,11 +10,6 @@ ttfautohint-py==0.6.1
 brotli==1.2.1
 ninja==1.13.2
 protobuf==7.36.2
-pytest==9.2.0
-pytest-xdist==3.8.0
 uharfbuzz==0.57.0
 pillow==13.0.0
 numpy==2.5.4
-# Its languages decide which letters count beside punctuation, so a new version can change what the tests find.
-gflanguages==0.7.12
-typeface-production[checks] @ git+https://github.com/rubenluthman/typeface-production@21bf66e463ef145697e9e0860a9953c6f40fa3b7

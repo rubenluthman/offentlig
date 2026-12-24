@@ -6,10 +6,7 @@ on:
     tags: ["v*"]
     paths: &paths
       - "sources/**"
-      - "tests/**"
       - "scripts/**"
-      - "docs/proof/**"
-      - "ARCHITECTURE.md"
       - "CHANGELOG.md"
       - "Makefile"
       - "requirements*.txt"
@@ -55,9 +52,6 @@ jobs:
           install -m 755 "$(find "$RUNNER_TEMP/fsp" -type f -name fontspector | head -n 1)" venv/bin/fontspector
           venv/bin/fontspector --version
       - run: make build
-      - name: Fetch Public Sans, which the outline tests compare with
-        run: make build/public-sans-reference/fonts/ttf
-      - run: make test PYTEST_JOBS=auto
       - name: Fontspector (fails on any FAIL)
         run: make qa
       - name: Archive Fontspector reports

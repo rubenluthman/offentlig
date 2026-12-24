@@ -1,6 +1,6 @@
 # Differences from Public Sans
 
-Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in font units of 2000 per em. The table lists what a reader of text sees. The floor of a weight is a quarter of the ink distance in `oo` at that weight: 55 units at Thin, 30 at Black (K3 in [design-decisions.md](design-decisions.md)); the pairs still under it are listed for the 1.0.0 review.
+Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in font units of 2000 per em. The table lists what a reader of text sees. The floor of a weight is a quarter of the ink distance in `oo` at that weight: 55 units at Thin, 30 at Black; the pairs still under it are listed for the 1.0.0 review.
 
 | | Public Sans | Offentlig Sans |
 | --- | --- | --- |
