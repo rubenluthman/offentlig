@@ -28,13 +28,14 @@ scripts/release_notes.sh           CHANGELOG.md section for one version, used as
 scripts/proof_page.py              tester page from docs/proof/allemansratten.txt (make proof)
 scripts/specimen.py                docs/specimen.png, docs/specimen-dark.png and the social preview (make specimen, make social-preview)
 scripts/sources_stamp.py           hash of the content of sources/ (profile.toml and kerning.toml left out) that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
+scripts/compare_fonts.py           compares two builds of a family font by font: tables, outlines, kerning, words (make diff-public-sans, make diff-main)
 scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile, then the FAIL checks (make qa)
 .github/workflows/ci.yaml          CI: build, test, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
 CONTRIBUTING.md                    contributor guide
 docs/                              docs/design-decisions.md (decision register), docs/decisions/, docs/proof/ (tester text) and the README specimens
 fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
-build/                             Fontspector, proof and Diffenator2 output and the reference builds they compare against, gitignored
+build/                             Fontspector, proof and diffenator3 output and the reference builds they compare against, gitignored
 ```
 
 Later families add `sources/OffentligSerif/` and `sources/OffentligMono/`, each with its `sources/config-<Family>.yaml`, and `fonts/OffentligSerif/` and `fonts/OffentligMono/` in the output. `make build` needs no edit for that. The tests in `tests/` take the family's folders from `SOURCES` and `BUILD` in `tests/conftest.py`.
@@ -45,7 +46,7 @@ The template cannot hold these, so they stay here:
 
 - `make test` runs pytest and `make qa` runs Fontspector. The template's `test` runs Fontspector only, and the pytest suite measures this font's drawing.
 - Extra targets (`qa`, `diff-main`, `diff-public-sans`, `specimen`, `social-preview`, `install`, `verify`): the template has none of them.
-- A second virtual environment with `requirements-qa.txt` (`venv/diffenator`): Diffenator2 needs dependencies that differ from the build's. The template uses diffenator3 from `requirements.in`.
+- `requirements-qa.txt` holds diffenator3, which the template keeps in `requirements.in`: CI installs `requirements.txt` only and does not run it.
 - `build/` for reports and reference builds where the template has `out/`: the tests, the stamps and the CI report upload read it.
 - Hinting and OTF in the config (`autohintTTF`, `buildOTF`, WOFF2, `extraStaticFontmakeArgs`): the sample config builds variable and static TTFs only.
 - `ci.yaml` in place of the template's `build.yaml`: it also runs the tests, builds the zip and drafts the release.

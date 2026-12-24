@@ -8,7 +8,7 @@ Python 3.14 on macOS.
 make venv
 ```
 
-QA tools: Diffenator2 is installed by `make venv` into `venv/diffenator`. Fontspector 1.9.3 is a release binary from https://github.com/fonttools/fontspector/releases, saved as `venv/bin/fontspector`.
+QA tools: `make venv` installs diffenator3 (`requirements-qa.txt`). Fontspector 1.9.3 is a release binary from https://github.com/fonttools/fontspector/releases, saved as `venv/bin/fontspector`.
 
 ## Build, test, verify
 
@@ -16,11 +16,11 @@ QA tools: Diffenator2 is installed by `make venv` into `venv/diffenator`. Fontsp
 make build     # fonts/OffentligSans/{otf,ttf,variable,webfonts}
 make test      # pytest -n 4 --dist worksteal against the built fonts (override with PYTEST_JOBS=auto)
 make qa        # Fontspector universal and OpenType profiles, expected 0 FAIL
-make proof     # tester page (docs/proof/allemansratten.txt) and Diffenator2 proof pages in build/proof
+make proof     # tester page (docs/proof/allemansratten.txt) and a diffenator3 proof page per font in build/proof
 make specimen  # docs/specimen.png and specimen-dark.png from the built TTFs and the Allemansrätten text
 make social-preview  # build/social-preview.png, 1280 x 640, uploaded by hand under Settings > General > Social preview
-make diff-public-sans  # Diffenator2 comparison with Public Sans at e40fcf567 (cloned into build/public-sans-reference), in build/diff-public-sans
-make diff-main  # Diffenator2 comparison with origin/main (a plain copy of its files built in build/main-reference, rebuilt when origin/main moves), in build/diff-main. Both comparisons delete their own output folder first, because Diffenator2 keeps an old report when the folder exists
+make diff-public-sans  # diffenator3 comparison with Public Sans at e40fcf567 (cloned into build/public-sans-reference), in build/diff-public-sans
+make diff-main  # diffenator3 comparison with origin/main (a plain copy of its files built in build/main-reference, rebuilt when origin/main moves), in build/diff-main. Both comparisons replace their earlier report. summary.txt has a line per font, and each font's folder has changes.txt and a page
 make install   # copies the OTF files to ~/Library/Fonts
 make clean     # deletes fonts/ and build/
 make verify    # tests, links, house style, conflict markers, paths and secrets
