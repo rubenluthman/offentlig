@@ -12,6 +12,7 @@ from typeface_production.checks.floor import features_of, font_of, glyph_contour
 from conftest import ALL_FONTS, BUILD, ROOT, static_path, variable_file
 from floor_lists import (CASES, CHANGED_IN_CONTEXT, EXEMPT, FRACTION_SIGNS, VARIABLE_CASES, VARIABLE_WEIGHTS, sequences,
                          slash_left_out, typed_rows)
+from saved import saved
 
 BASELINE = ROOT / "tests" / "data" / "floor-baseline.tsv.xz"
 COUNTS = ROOT / "tests" / "data" / "floor-baseline-counts.tsv"
@@ -63,7 +64,7 @@ def changed_units(path, wght, name, units):
 
 
 def suite_found(target, suite, name):
-    return F.suite_found(*targets()[target], suite, name, RULES)
+    return saved(F.suite_found, *targets()[target], suite, name, RULES)
 
 
 def baseline_lines():

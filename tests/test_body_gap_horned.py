@@ -1,4 +1,6 @@
 """The body gap helper takes the body of a letter with a drawn horn (D44) as its base letter, and checks that base lies inside the glyph."""
+from functools import lru_cache
+
 import numpy as np
 import pytest
 
@@ -11,6 +13,11 @@ HOSTS = ["K_horncomb", "T_horncomb", "k_horncomb", "t_horncomb", "tmod_horncomb"
 NEXT = ["H", "I", "E", "n", "o", "l", "x"]
 
 
+@lru_cache(maxsize=1)
+def regular():
+    return Body(static_path("Regular", False))
+
+
 def own_ink(body, name):
     pen = Polyline(body.gs, body.tt["head"].unitsPerEm)
     body.gs[name].draw(pen)
@@ -19,7 +26,7 @@ def own_ink(body, name):
 
 @pytest.mark.parametrize("name", HOSTS)
 def test_the_body_of_a_horned_letter_is_its_base_letter(name):
-    body = Body(static_path("Regular", False))
+    body = regular()
     base = body.by_name(built_name(name))
     assert base is not None, name
     assert body.contours(built_name(name)) is not None and len(body.contours(built_name(name))) == len(body.contours(base))
@@ -29,7 +36,7 @@ def test_the_body_of_a_horned_letter_is_its_base_letter(name):
 def test_a_body_with_the_horn_would_change_the_gap(name):
     """Planted fault: the hooked glyph's own ink as the body moves the gap to some neighbor by more than 10 units, so the helper would
     have measured the hook as body."""
-    body = Body(static_path("Regular", False))
+    body = regular()
     horned = built_name(name)
     own, base = own_ink(body, horned), body.contours(horned)
     worst = 0.0

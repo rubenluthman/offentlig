@@ -8,6 +8,7 @@ from typeface_production.checks.body_gap import Bodies, ink_distance
 from conftest import ROOT, static_path
 from open_pairs import PAIR_SETS, TYPED, _source_pairs, names
 from accents import TYPED as ACCENT_TYPED
+from saved import saved
 
 TOLERANCE = 2.0  # 1 unit of the rule and 1 for the compiled rounding
 WEIGHTS = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"]
@@ -36,5 +37,11 @@ class Body(G.Body):
         super().__init__(path, marked(weight, italic))
 
 
+def _violations(path, values):
+    found, measured = G.marked_violations(path, values)
+    return found, len(measured)
+
+
 def marked_violations(weight, italic, sets=LETTER_SETS):
-    return G.marked_violations(static_path(weight, italic), marked(weight, italic, sets))
+    """The pairs of one static under the rule, and how many were measured."""
+    return saved(_violations, static_path(weight, italic), marked(weight, italic, sets))

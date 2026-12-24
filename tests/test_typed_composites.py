@@ -69,7 +69,7 @@ def test_composite_matches_the_anchored_letter_and_marks(weight, italic):
     on_r = next(leaf for leaf in leaves(placed("\u0211", {})) if leaf[0] == narrow)
 
     horn = built_name("horncomb")
-    bad = []
+    bad, gaps = [], {}  # feature sets mostly give the same outlines, and the gap depends on nothing else
     for name, text in sequences().items():
         assert [i[0] for i in placed(text, {})] == [built_name(name)], name
         for features in FEATURES:
@@ -99,7 +99,10 @@ def test_composite_matches_the_anchored_letter_and_marks(weight, italic):
                     rise = edge(built_name("horncomb." + name.split("_")[0]), "yMax") + MACRON_OVER_HORN - macron[2] - edge(macron[0], "yMin")
                     if not (abs(shift) <= TOLERANCE or 0 < shift <= max(rise, 0) + INTERPOLATION):
                         bad.append((name, list(features), "macron height", round(float(shift))))
-                worst = ink_gap(own, letter + piece)
+                drawing = tuple(tuple(c.tobytes() for c in ink) for ink in (own, letter, piece))
+                if drawing not in gaps:
+                    gaps[drawing] = ink_gap(own, letter + piece)
+                worst = gaps[drawing]
                 if worst > INK_TOLERANCE:
                     bad.append((name, list(features), "ink", round(float(worst), 1)))
                 continue

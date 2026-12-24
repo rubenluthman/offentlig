@@ -8,7 +8,7 @@ import pytest
 
 import numpy as np
 
-from conftest import static_path
+from conftest import shaper, static_path
 from typeface_production.checks.pairs import PairTable
 from accent_lists import FEATURE_SETS, FLOOR
 from accents import cmap_characters, is_accented
@@ -27,7 +27,7 @@ def plain_texts(weight, italic):
 @pytest.mark.parametrize("features_name", list(FEATURE_SETS))
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_plain_pairs_keep_30_units(weight, italic, features_name):
-    table = PairTable(static_path(weight, italic), FEATURE_SETS[features_name], plain_texts(weight, italic))
+    table = PairTable(static_path(weight, italic), FEATURE_SETS[features_name], plain_texts(weight, italic), shaper=shaper(weight, italic))
     everything = np.arange(len(table.texts))
     kern = table.kerning(everything, everything)
     gap = table.gaps(everything, everything, kern)

@@ -18,7 +18,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
 from conftest import STATICS, STATIC_IDS, static_path, ufo_path
-from typeface_production.checks.ink import Polyline, outline_distance
+from typeface_production.checks.ink import Polyline, fast_distance
 from typeface_production.checks.spans import Shaper
 from typed_lists import CAPS, FEATURES, FLOOR, SCOPE
 
@@ -56,10 +56,10 @@ def _rows(sh, gid, dx, dy, side):
     return rows
 
 
-def _gap_and_distance(weight, italic, char, seq, features):
+@functools.lru_cache(maxsize=4096)
+def _clearance(weight, italic, cap, mark):
+    """The row gap and the outline distance of a capital and a mark, each given as (glyph id, x, y); None for one that isn't measured."""
     tt, gs, order, sh = _font(weight, italic)
-    glyphs = _shape(sh, char + seq, features)
-    cap = glyphs[0]
     cap_rows = _rows(sh, cap[0], cap[1], 0, "hi")
 
     def contours(g):
@@ -67,14 +67,15 @@ def _gap_and_distance(weight, italic, char, seq, features):
         gs[order[g[0]]].draw(TransformPen(poly, (1, 0, 0, 1, g[1], g[2])))
         return poly.contours
 
-    gaps, distances = [], []
-    for mark in glyphs[2:]:  # every glyph after the base is a mark
-        mark_rows = _rows(sh, mark[0], mark[1], mark[2], "lo")
-        gap = min((mark_rows[y] - cap_rows[y] for y in cap_rows if y in mark_rows), default=None)
-        if gap is not None:
-            gaps.append(gap)
-        if gap is None or gap < 80:
-            distances.append(outline_distance(contours(cap), contours(mark)))
+    mark_rows = _rows(sh, mark[0], mark[1], mark[2], "lo")
+    gap = min((mark_rows[y] - cap_rows[y] for y in cap_rows if y in mark_rows), default=None)
+    return gap, fast_distance(contours(cap), contours(mark)) if gap is None or gap < 80 else None
+
+
+def _gap_and_distance(weight, italic, char, seq, features):
+    glyphs = _shape(_font(weight, italic)[3], char + seq, features)
+    cleared = [_clearance(weight, italic, glyphs[0], mark) for mark in glyphs[2:]]  # every glyph after the base is a mark
+    gaps, distances = ([v for v in values if v is not None] for values in zip(*cleared)) if cleared else ([], [])
     return min(gaps, default=None), min(distances, default=None)
 
 

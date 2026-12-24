@@ -21,7 +21,7 @@ from typeface_production.checks.pairs import PairTable
 @lru_cache(maxsize=3)
 def whole_table(weight, italic, features_name):
     """The pair table of every encoded text at one static: (table, kerning matrix, gap matrix)."""
-    table = PairTable(static_path(weight, italic), FEATURE_SETS[features_name], encoded_texts(weight, italic))
+    table = PairTable(static_path(weight, italic), FEATURE_SETS[features_name], encoded_texts(weight, italic), shaper=shaper(weight, italic))
     everything = np.arange(len(table.texts))
     kern = table.kerning(everything, everything)
     return table, kern, table.gaps(everything, everything, kern)
@@ -36,7 +36,8 @@ def test_an_accent_never_closes_a_pair_below_the_unaccented_pair(weight, italic,
     texts = table.texts
     accented = np.array([is_accented(t) for t in texts])
     reference = np.array([table.index.get(base_of(t), -1) if a else i for i, (t, a) in enumerate(zip(texts, accented))])
-    xs, ys = np.nonzero((accented[:, None] | accented[None, :]) & ~np.isnan(kern))
+    # no rule holds a pair to more than FLOOR, so a pair at FLOOR or more cannot fail
+    xs, ys = np.nonzero((accented[:, None] | accented[None, :]) & ~np.isnan(kern) & (gap < FLOOR))
     tight = []
     for x, y in zip(xs, ys):
         ref = np.inf
@@ -51,16 +52,16 @@ def test_an_accent_never_closes_a_pair_below_the_unaccented_pair(weight, italic,
 ROUND_DOT_SLACK = 2
 
 
-@lru_cache(maxsize=1)
 def round_dot_tables(weight, italic):
-    """Every encoded character (no marks, no spaces), shaped with and without `ss03`, and the ones `ss03` swaps."""
-    path = static_path(weight, italic)
+    """Every encoded character (no marks, no spaces), which ones `ss03` swaps, and the gap of every pair without and with `ss03`."""
     chars = [chr(c) for c in cmap_characters(weight, italic) if c > 32 and chr(c).isprintable() and not unicodedata.category(chr(c)).startswith("M")]
-    plain, rounded = PairTable(path, {}, chars), PairTable(path, {"ss03": True}, chars)
-    everything = np.arange(len(chars))
-    k1, k2 = plain.kerning(everything, everything), rounded.kerning(everything, everything)
-    dotted = np.array([plain.gids[i] != rounded.gids[i] for i in range(len(chars))])
-    return chars, dotted, plain.gaps(everything, everything, k1), rounded.gaps(everything, everything, k2)
+    gids, gaps = [], []
+    for features_name in ("default", "ss03"):
+        table, _, gap = whole_table(weight, italic, features_name)
+        at = np.array([table.index[c] for c in chars])
+        gids.append(np.array(table.gids)[at])
+        gaps.append(gap[np.ix_(at, at)])
+    return chars, gids[0] != gids[1], *gaps
 
 
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
@@ -69,7 +70,7 @@ def test_round_dot_pairs_keep_the_gap_of_the_default_pairs(weight, italic):
     pair's gap and 30 units, less 2: `ss03` shares the default glyph's groups but not its glyph-to-glyph exceptions, so each
     exception needs a copy for the `.ss03` sibling."""
     chars, dotted, plain, rounded = round_dot_tables(weight, italic)
-    xs, ys = np.nonzero((dotted[:, None] | dotted[None, :]) & ~np.isnan(plain) & ~np.isnan(rounded))
+    xs, ys = np.nonzero((dotted[:, None] | dotted[None, :]) & ~np.isnan(plain) & (rounded < FLOOR))
     tight = []
     for x, y in zip(xs, ys):
         a, b = chars[x], chars[y]

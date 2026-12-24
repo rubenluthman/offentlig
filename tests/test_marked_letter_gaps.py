@@ -27,7 +27,7 @@ from floor import release_needs_empty_baseline
 def test_marked_pairs_keep_the_body_gap_of_their_base_pair(weight, italic):
     found, measured = marked_violations(weight, italic)
     static = STATIC_IDS[STATICS.index((weight, italic))]
-    assert len(measured) > 500_000, f"only {len(measured)} marked pairs measured"
+    assert measured > 500_000, f"only {measured} marked pairs measured"
     failure = baseline_failure("marked", found, load_listed(MARKED_BASELINE, static), -1)
     assert not failure, failure
 

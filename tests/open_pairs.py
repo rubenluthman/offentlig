@@ -15,6 +15,7 @@ from accents import TYPED as ACCENT_TYPED
 from conftest import ROOT, static_path, ufo_path
 from feature_pairs import ALTERNATE_SETS
 from floor_lists import DOUBLE_GRAVE, FEATURE_SETS as FLOOR_SETS, TYPED_BASES, TYPED_CAPITALS
+from saved import saved
 from typed_lists import CAPS, SCOPE
 
 REAL_LIMIT, ART_LIMIT = 0.5, 0.8  # K24: the share of a word space a real-word and an artificial pair may open to
@@ -67,9 +68,14 @@ class Font(P.Font):
         super().__init__(path, spacing(False), shaper)
 
 
-class Measure(P.Measure):
-    def __init__(self, weight, italic, sets=PAIR_SETS):
-        super().__init__(static_path(weight, italic), spacing(italic, sets))
+def _over_limit(path, values):
+    measure = P.Measure(path, values)
+    return measure.over, int(measure.measured.sum())
+
+
+def over_limit(weight, italic, sets=PAIR_SETS):
+    """The pairs of one static over their word-space limit, and how many were measured."""
+    return saved(_over_limit, static_path(weight, italic), spacing(italic, sets))
 
 
 DATA = ROOT / "tests" / "data"

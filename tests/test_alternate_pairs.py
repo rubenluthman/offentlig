@@ -18,12 +18,10 @@ tabular figures and signs were measured by no pair test before, and the list has
 import itertools
 from functools import lru_cache
 
-import numpy as np
 import pytest
 
-from accent_lists import FLOOR, diaeresis_pair
 from conftest import ALL_FONTS, ALL_IDS, MASTERS
-from feature_pairs import ALTERNATE_SETS, FeaturePairs, combination_texts
+from feature_pairs import ALTERNATE_SETS, FeaturePairs, alternate_result, combination_texts, tight_against_default
 from floor import baseline, static_id
 from ufo import source
 
@@ -40,36 +38,9 @@ def listed_with_tnum(weight, italic, features):
 @pytest.mark.parametrize("features_name", list(ALTERNATE_SETS))
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_pairs_with_an_alternate_keep_the_gap_of_the_rules(weight, italic, features_name):
-    features = ALTERNATE_SETS[features_name]
-    found = FeaturePairs(weight, italic, features).violations()
-    listed = listed_with_tnum(weight, italic, features)
+    found, _ = alternate_result(weight, italic, features_name)
+    listed = listed_with_tnum(weight, italic, ALTERNATE_SETS[features_name])
     assert [(text, gap, ref, rule) for _, _, text, gap, ref, rule in found if text not in listed] == []
-
-
-def closed_below_default(weight, italic, features_name):
-    """Pairs with an alternate that sit closer than the default pair of the same characters (see the test below), as (pair, gap, default gap)."""
-    on = FeaturePairs(weight, italic, ALTERNATE_SETS[features_name])
-    return tight_against_default(on, FeaturePairs(weight, italic, {}))
-
-
-def tight_against_default(on, off, focus=()):
-    """The pairs of `on` (a `FeaturePairs` with features) closer than the same characters in `off` (the same texts, no feature), as
-    (pair, gap, default gap)."""
-    texts = on.table.texts
-    tight = []
-    for todo in on.pair_chunks(focus):
-        todo = [(a, b) for a, b in todo if texts[a] in off.table.index and texts[b] in off.table.index]
-        gap_on = on.table.gaps_pairs(todo, on.table.kerning_pairs(todo))
-        pairs_off = [(off.table.index[texts[a]], off.table.index[texts[b]]) for a, b in todo]
-        gap_off = off.table.gaps_pairs(pairs_off, off.table.kerning_pairs(pairs_off))
-        for (a, b), x, y in zip(todo, gap_on, gap_off):
-            if np.isnan(x) or np.isnan(y) or np.isinf(y):
-                continue
-            if any(c in texts[a] + texts[b] for c in "⁄") or diaeresis_pair(texts[a], texts[b], on.weight, on.italic):
-                continue  # the fraction slash overlaps figures (`frac` builds fractions); the diaeresis pairs keep 8 (above)
-            if x < min(y, FLOOR) - 2 and on.ruled(a, b):
-                tight.append((texts[a] + texts[b], round(float(x)), round(float(y))))
-    return tight
 
 
 @pytest.mark.parametrize("features_name", list(ALTERNATE_SETS))
@@ -79,7 +50,8 @@ def test_an_alternate_never_closes_a_pair_below_the_default_pair(weight, italic,
     less 2. This is the outcome the kerning groups of the alternates serve: an alternate that shares the groups of its default
     form but not its glyph-to-glyph exceptions would close the pair."""
     listed = listed_with_tnum(weight, italic, ALTERNATE_SETS[features_name])
-    assert [t for t in closed_below_default(weight, italic, features_name) if t[0] not in listed] == []
+    _, closed = alternate_result(weight, italic, features_name)
+    assert [t for t in closed if t[0] not in listed] == []
 
 
 @pytest.mark.parametrize("master", MASTERS)

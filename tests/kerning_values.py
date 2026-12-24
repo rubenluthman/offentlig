@@ -18,6 +18,7 @@ import open_pairs
 import opening_marks
 import typed_lists
 from accent_lists import OPENING_PUNCTUATION
+from saved import saved
 
 MASTERS = ("Thin", "Regular", "Black")  # one slant's, lightest first
 # the first glyphs whose rows a typed `ị ɨ į ı i̇` shares with its letter
@@ -99,7 +100,7 @@ def over_rules(italic):
 
 
 def limit_found(unit):
-    return open_pairs.Measure(*unit).over
+    return open_pairs.over_limit(*unit)[0]
 
 
 def marked_found(unit):
@@ -111,7 +112,7 @@ def overkerned_found(master):
     weight, italic = conftest.MASTER_FILES[master]
     statics = {w: (conftest.WEIGHT[w], conftest.static_path(w, italic)) for w in conftest.WEIGHTS}
     source = {built: name for name, built in open_pairs.names().items()}
-    found = overkerned.over_kerned(statics, MASTERS, weight, over_rules(italic))
+    found = saved(overkerned.over_kerned, statics, MASTERS, weight, over_rules(italic))
     return {(source.get(a, a), source.get(b, b)): value for a, b, value, *_ in found}
 
 

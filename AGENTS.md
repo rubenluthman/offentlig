@@ -8,7 +8,7 @@ Open-source font superfamily. Offentlig Sans is a renamed fork of Public Sans (u
 - `make verify` (`scripts/verify_commit.sh`) is the full gate (needs `vale`). CI runs the shared commit checks too.
 - `make venv` creates `venv/` and `venv/diffenator`. Activate nothing: the Makefile puts `venv/bin` on `PATH`.
 - `make build` runs gftools builder from the repository root on every `sources/config-*.yaml` and writes `fonts/<Family>/`.
-- `make test` runs `pytest -n 4 --dist worksteal` locally (`PYTEST_JOBS=auto` in CI) against the built fonts. Build first. Each worker peaks at up to about 0.85 GB of process footprint, so a full run is a heavy job (see `CONTRIBUTING.md`). A green run writes `build/test-stamp`; `make verify` skips pytest when the stamp matches the tree exactly, and runs it after any change.
+- `make test` runs `pytest -n 4 --dist worksteal` locally (`PYTEST_JOBS=auto` in CI) against the built fonts. Build first. Each worker peaks at up to about 0.85 GB of process footprint, so a full run is a heavy job (see `CONTRIBUTING.md`). Slow measures are saved in `build/measures/` under a hash of the font and the measuring code (`tests/saved.py`). A green run writes `build/test-stamp`; `make verify` skips pytest when the stamp matches the tree exactly, and runs it after any change.
 - `make qa` runs Fontspector (`venv/bin/fontspector`, universal and opentype profiles). `make proof` runs Diffenator2.
 - A doc a test or script reads (`ARCHITECTURE.md`, `CHANGELOG.md`) sits in `TRACKED` in `scripts/test_stamp.py` as well as under `docs_only.except`.
 

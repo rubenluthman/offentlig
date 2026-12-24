@@ -23,6 +23,7 @@ its reason in the counts file. Once the topmost CHANGELOG heading is a dated rel
 `typeface_production.checks.ink.fast_distance` measures.
 """
 import unicodedata
+from functools import lru_cache
 from itertools import groupby
 
 import numpy as np
@@ -50,18 +51,26 @@ def test_every_pair_clears_the_nearest_ink_floor(target, suite, name):
     assert not problems, f"floor {font_of(path, wght).floor(FLOOR_SHARE):.1f}\n" + "\n".join(problems)
 
 
+@lru_cache(maxsize=1)
+def default_shapes(path):
+    """The default units of a static, and every pair of them as `shaped_pairs` returns it: the numbers of the shapes hold for these units only."""
+    units = default_units(path)
+    everything = np.arange(len(units.texts))
+    return units, units.shaped_pairs(np.repeat(everything, len(everything)), np.tile(everything, len(everything)))
+
+
 @pytest.mark.parametrize("italic", [False, True], ids=["Regular", "Regular-italic"])
 @pytest.mark.parametrize("name", PAIR_SETS[1:])
 def test_a_feature_set_leaves_the_other_pairs_as_the_default_shapes_them(name, italic):
     """A set measures only the pairs with a text its features change. Every other pair has to shape as with no feature:
     the same glyphs at the same places. A contextual rule that broke this would leave pairs unmeasured."""
     path = static_path("Regular", italic)
-    default, units = default_units(path), units_of(path, None, name)
+    (default, every), units = default_shapes(path), units_of(path, None, name)
     same = np.setdiff1d(np.arange(len(units.texts)), changed_units(path, None, name, units))
-    left, right = np.repeat(same, len(same)), np.tile(same, len(same))
+    kept = np.isin(every[0], same) & np.isin(every[1], same)
     results = []
-    for table in (default, units):
-        a, b, sa, sb, offset = table.shaped_pairs(left, right)
+    for table, shaped in ((default, [part[kept] for part in every]), (units, units.shaped_pairs(np.repeat(same, len(same)), np.tile(same, len(same))))):
+        a, b, sa, sb, offset = shaped
         # a shape beyond the units' own is compared by its glyphs, not by its number
         swapped = {(int(a[n]), int(b[n])): (table.shapes[sa[n]], table.shapes[sb[n]]) for n in np.nonzero((sa != a) | (sb != b))[0]}
         results.append((a, b, offset, swapped))
@@ -137,7 +146,7 @@ def test_ogonek_neighbors_clear_the_floor(weight, italic):
             continue
         (first, advance), (second, _) = shaped
         checked += 1
-        d = pair_distance(contours, first, second, advance)
+        d = pair_distance(contours, first, second, advance, cap=floor + 1)
         if d < floor:
             tight.append((text, features, round(float(d), 1)))
     assert checked >= 15
@@ -171,11 +180,17 @@ def lowercase_with_top_marks(path):
     return letters + typed_forms()
 
 
+@lru_cache(maxsize=2**14)
+def glyphs_apart(path, first, second, advance, cap):
+    """`pair_distance` of two glyphs of a font: the feature sets of one font mostly set the same glyphs at the same places."""
+    return pair_distance(glyph_contours(path)[0], first, second, advance, cap=cap)
+
+
 def short_pairs(weight, italic, features_name, lefts, rights, limit):
     """[(text, distance)] of the pairs `left + right` (each side one glyph, kerning on) closer than `limit` units, nearest ink."""
     path = static_path(weight, italic)
     sh, features = shaper(weight, italic), FEATURE_SETS[features_name]
-    contours, bounds = glyph_contours(path)
+    _, bounds = glyph_contours(path)
     one = {t: sh.shape(t, features) for t in dict.fromkeys(list(lefts) + list(rights))}
     out = []
     for a in lefts:
@@ -193,7 +208,7 @@ def short_pairs(weight, italic, features_name, lefts, rights, limit):
             gap_y = max(0.0, b2[1] - b1[3], b1[1] - b2[3])
             if gap_x**2 + gap_y**2 >= limit**2:
                 continue
-            d = pair_distance(contours, g1, g2, advance, cap=limit + 1)
+            d = glyphs_apart(path, g1, g2, advance, limit + 1)
             if d < limit:
                 out.append((a + b, round(float(d), 1)))
     return out

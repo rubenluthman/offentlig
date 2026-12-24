@@ -1,7 +1,7 @@
 """No two glyphs of a pair touch, at every static.
 
 The pair tests measure the horizontal gap in rows 4 units tall, which cannot see two shapes that meet along a near-vertical edge
-or sit one above the other (the diaeresis of `ḯ` on the bar of `Ħ`). `outline_distance` measures the outlines themselves and returns 0
+or sit one above the other (the diaeresis of `ḯ` on the bar of `Ħ`). `fast_distance` measures the outlines themselves and returns 0
 for outlines that cross, share an edge or lie inside each other. Two tests use it: the pairs that touched before they were
 kerned, and a scan of every pair of encoded characters, both at all 18 statics.
 """
@@ -9,10 +9,11 @@ import numpy as np
 import pytest
 
 from conftest import static_path, shaper
-from typeface_production.checks.ink import outline_distance, placed_contours
+from typeface_production.checks.ink import fast_distance, placed_contours
 from typeface_production.checks.pairs import PairTable
 from accents import encoded_texts
 from conftest import ALL_FONTS, ALL_IDS
+from floor import font_of
 
 MIN_DISTANCE = 30
 # Pairs that touched in Regular or Black Italic before their exceptions were fitted, and `ŀ` with `t f ﬁ ﬂ`.
@@ -39,7 +40,7 @@ def test_the_pairs_that_touched_keep_clear(weight, italic):
     for text in TOUCHING[italic]:
         glyphs = placed_contours(static_path(weight, italic), text)
         assert len(glyphs) == 2, (text, len(glyphs))
-        d = outline_distance(*glyphs)
+        d = fast_distance(*glyphs)
         if d < MIN_DISTANCE:
             close.append((text, round(d)))
     assert close == []
@@ -51,9 +52,18 @@ def test_pairs_with_a_feature_on_keep_clear_by_outline_distance(weight, italic):
     for features, text in FEATURE_PAIRS:
         glyphs = placed_contours(static_path(weight, italic), text, features)
         assert len(glyphs) == 2, (text, features, len(glyphs))
-        if outline_distance(*glyphs) < MIN_DISTANCE:
-            close.append((sorted(features), text, round(outline_distance(*glyphs), 1)))
+        if fast_distance(*glyphs) < MIN_DISTANCE:
+            close.append((sorted(features), text, round(fast_distance(*glyphs), 1)))
     assert close == []
+
+
+def outlines(font, text):
+    """One list of contours per glyph of `text`, moved to where it is drawn, as `placed_contours` gives them, from a font that is open."""
+    out, pen = [], 0
+    for gid, advance, x, y in font.shape(text):
+        out.append([c + (pen + x, y) for c in font.contours(gid)])
+        pen += advance
+    return out
 
 
 def dilated(rows, widest, steps=5):
@@ -67,6 +77,7 @@ def dilated(rows, widest, steps=5):
 
 @pytest.mark.parametrize("weight,italic", ALL_FONTS, ids=ALL_IDS)
 def test_no_two_glyphs_touch(weight, italic):
+    font = font_of(static_path(weight, italic))
     table = PairTable(static_path(weight, italic), {}, encoded_texts(weight, italic), shaper=shaper(weight, italic))
     n = len(table.texts)
     everything = np.arange(n)
@@ -80,8 +91,8 @@ def test_no_two_glyphs_touch(weight, italic):
             text = table.texts[a] + table.texts[b]
             if np.isnan(kern[a, b]) or any(c in text for c in LEFT_OUT):
                 continue
-            glyphs = placed_contours(static_path(weight, italic), text)
+            glyphs = outlines(font, text)
             assert len(glyphs) == 2, (text, len(glyphs))
-            if outline_distance(*glyphs) <= 0:
+            if fast_distance(*glyphs, cap=1) <= 0:
                 touching.append(text)
     assert touching == []
