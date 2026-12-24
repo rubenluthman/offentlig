@@ -10,17 +10,15 @@ SANS_REF_COMMIT ?= e40fcf567
 MAIN_REF ?= build/main-reference
 # Heavy targets queue on the machine-wide lock when a `heavy-run` command is installed, and run directly where it is not (CI).
 HEAVY := $(shell command -v heavy-run)
-# `$(DIFF) ARGS...` compares into build/<target name>, deleting that folder first: Diffenator2 skips its run and keeps the old
-# report when it exists. The delete runs under the lock, so a queued run cannot remove the report a running one is writing.
-DIFF = $(HEAVY) sh -c 'rm -rf build/$@ && PATH="$(CURDIR)/$(VENV)/diffenator/bin:$$PATH" diffenator2 diff "$$@" -o build/$@' diff
+# `$(DIFF) BEFORE AFTER OUT` compares two builds of a family and replaces the earlier report in OUT. It does so under the lock, so a
+# queued run cannot remove the report a running one is writing.
+DIFF = $(HEAVY) $(VENV)/bin/python scripts/compare_fonts.py
 
 .PHONY: venv build test proof diff-public-sans diff-main specimen social-preview install qa verify clean
 
 venv:
 	python3 -m venv $(VENV)
-	$(VENV)/bin/pip install -r requirements.txt
-	python3 -m venv $(VENV)/diffenator
-	$(VENV)/diffenator/bin/pip install -r requirements-qa.txt
+	$(VENV)/bin/pip install -r requirements.txt -r requirements-qa.txt
 
 # A build that stopped midway leaves intermediates that the next one would make the statics from, so they are deleted first
 # (under the lock, so a queued build cannot remove those of a running one).
@@ -37,7 +35,7 @@ test:
 
 proof:
 	$(VENV)/bin/python scripts/proof_page.py
-	$(HEAVY) env PATH="$(CURDIR)/$(VENV)/diffenator/bin:$$PATH" diffenator2 proof $(FONTS)/ttf/*.ttf -o build/proof/diffenator2
+	$(HEAVY) sh -c 'for f in $(FONTS)/ttf/*.ttf $(FONTS)/variable/*.ttf; do out="build/proof/diffenator3/$$(basename "$$f" .ttf)" && mkdir -p "$$out" && diff3proof --output "$$out" "$$f" || exit 1; done'
 
 # Public Sans at SANS_REF_COMMIT, cloned once into SANS_REF (its fonts/ttf holds the built TTFs).
 $(SANS_REF)/fonts/ttf:
@@ -48,7 +46,7 @@ $(SANS_REF)/fonts/ttf:
 # Compare the current build with Public Sans. Output: build/diff-public-sans
 diff-public-sans: $(SANS_REF)/fonts/ttf
 	@test -d $(FONTS)/ttf || (echo "Run 'make build' first" && exit 1)
-	$(DIFF) -fb $(SANS_REF)/fonts/ttf/*.ttf -fa $(FONTS)/ttf/*.ttf
+	$(DIFF) $(SANS_REF)/fonts $(FONTS) build/$@
 
 # Build origin/main in a plain copy of its files (MAIN_REF, made with git archive rather than
 # a registered worktree, which would outlive the checkout it sits in), then compare the
@@ -66,7 +64,7 @@ diff-main:
 	  else (cd "$(MAIN_REF)/sources" && $(HEAVY) gftools builder config-$(FAMILY).yaml); fi && \
 	  echo "$$ref" > "$(MAIN_REF)/.main-commit" || exit 1; \
 	fi
-	$(DIFF) -fb $(MAIN_REF)/$(FONTS)/ttf/*.ttf -fa $(FONTS)/ttf/*.ttf
+	$(DIFF) $(MAIN_REF)/$(FONTS) $(FONTS) build/$@
 
 specimen:
 	$(VENV)/bin/python scripts/specimen.py
