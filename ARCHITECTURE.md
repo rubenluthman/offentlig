@@ -49,7 +49,6 @@ The template cannot hold these, so they stay here:
 - `build/` for reports and reference builds where the template has `out/`: the tests, the stamps and the CI report upload read it.
 - Hinting and OTF in the config (`autohintTTF`, `buildOTF`, WOFF2, `extraStaticFontmakeArgs`): the sample config builds variable and static TTFs only.
 - `ci.yaml` in place of the template's `build.yaml`: it also runs the tests, builds the zip and drafts the release.
-- `requirements.txt` pins an older gftools than the template. A newer one changes the fonts, so the upgrade is its own step.
 
 ## Build pipeline
 
