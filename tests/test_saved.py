@@ -1,5 +1,6 @@
 """A saved measure is read again only for the same font, arguments and code, and the screen of the alternate pairs hides no finding."""
 import os
+import pickle
 import shutil
 import time
 from dataclasses import replace
@@ -60,6 +61,13 @@ def test_the_code_hash_covers_the_helpers(tmp_path, monkeypatch, name):
     assert before != saved._code()
 
 
+@pytest.mark.parametrize("library", saved.LIBRARIES)
+def test_the_code_hash_covers_the_libraries(monkeypatch, library):
+    version = saved.metadata.version
+    monkeypatch.setattr(saved.metadata, "version", lambda name: "0" if name == library else version(name))
+    assert saved._code() != saved.CODE
+
+
 def test_the_order_of_a_set_does_not_matter_and_an_unnamed_value_is_refused():
     assert saved._spelled({"b", "a"}) == saved._spelled({"a", "b"})
     assert saved._spelled((1, "1")) != saved._spelled(("1", 1))
@@ -78,7 +86,8 @@ def test_a_file_cut_short_is_measured_again():
     whole = saved.saved(open_pairs.spacing, True)
     file = saved.place(open_pairs.spacing, True)
     data = file.read_bytes()
-    for cut in (b"", data[: len(data) // 2], bytes(len(data))):
+    damaged = pickle.dumps("e").replace(b"\x01e", b"\x01\xff")  # raises UnicodeDecodeError
+    for cut in (b"", data[: len(data) // 2], bytes(len(data)), damaged):
         file.write_bytes(cut)
         assert saved.saved(open_pairs.spacing, True) == whole
         assert file.read_bytes() == data

@@ -12,7 +12,7 @@ diffenator3 draws characters and words and passes over small changes, glyphs tha
 of a lookup. fontTools adds those: every glyph whose outline or hinting differs, the lookup flags and feature parameters, and any
 other table whose bytes differ. "no change" means that every table is the same, but for the date and checksum in `head`.
 
-Exits 1 when no fonts pair up or a comparison fails.
+Exits 1 when no fonts pair up, a comparison fails or, after the rest are compared, a style is in one of the folders only.
 """
 import json
 import os
@@ -224,6 +224,8 @@ def main(before, after, out):
         print(f"{style}: {line}", flush=True)
         with summary.open("a", encoding="utf-8") as file:
             file.write(f"{style}: {line}\n")
+    if alone := sorted(old.keys() ^ new.keys()):
+        sys.exit(f"In one of the folders only: {', '.join(alone)}")
 
 
 if __name__ == "__main__":

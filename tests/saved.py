@@ -3,7 +3,7 @@
 A measure is a function at the top level of a helper module (not of a `test_` file) whose result depends on its arguments
 alone. Its file is named after a hash of everything that can change the result: the content of every font given as a path, the
 other arguments, every helper module of `tests/`, the `typeface_production` package, and the versions of Python and of the
-libraries that shape and measure. A build, an edit to a rule or a new library therefore finds nothing saved, and the measure runs.
+libraries that shape and measure or hold their letters. A build, an edit to a rule or a new library therefore finds nothing saved, and the measure runs.
 
 The files are in `build/measures/`; delete the folder to measure from nothing.
 """
@@ -25,7 +25,7 @@ import conftest
 
 HERE = Path(__file__).parent
 FOLDER = conftest.ROOT / "build" / "measures"
-LIBRARIES = ("fonttools", "numpy", "uharfbuzz")
+LIBRARIES = ("fonttools", "gflanguages", "numpy", "uharfbuzz")  # gflanguages: the letters that count beside punctuation
 KEPT_DAYS = 3
 
 
@@ -89,7 +89,7 @@ def saved(measure, *args):
         result = pickle.loads(file.read_bytes())
         os.utime(file)  # `forget_old` keeps what is still read
         return result
-    except (FileNotFoundError, EOFError, pickle.UnpicklingError):
+    except Exception:  # damaged bytes can raise any error in pickle
         pass  # not saved yet, or cut short by a power loss: measure, which writes the file anew
     result = measure(*args)
     FOLDER.mkdir(parents=True, exist_ok=True)

@@ -15,4 +15,6 @@ pytest-xdist==3.8.0
 uharfbuzz==0.57.0
 pillow==13.0.0
 numpy==2.5.4
+# Its languages decide which letters count beside punctuation, so a new version can change what the tests find.
+gflanguages==0.7.12
 typeface-production[checks] @ git+https://github.com/rubenluthman/typeface-production@21bf66e463ef145697e9e0860a9953c6f40fa3b7
