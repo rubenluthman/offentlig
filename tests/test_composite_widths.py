@@ -27,7 +27,7 @@ KEEP = {
                      "fi", "fi.ss03", "fl", "fl.ss02"], TWO_LETTERS),
     **dict.fromkeys(["dcaron", "lcaron", "tcaron"], CARON),
     "lcaron.ss02": CARON_SS02,
-    **dict.fromkeys(["Ldot", "Ldot.ss03", "ldot", "ldot.ss03"], DOT),
+    **dict.fromkeys(["ldot", "ldot.ss03"], DOT),
     **dict.fromkeys(["ldot.ss02", "ldot.ss02.ss03"], DOT_SS02),
     **dict.fromkeys(["idieresis", "idieresis.ss03", "imacron", "itilde", "uni020B", "imacron_acutecomb",
                      "idotbelow_macroncomb", "idotbelow_macroncomb.ss03", "idotbelow_tildecomb",
