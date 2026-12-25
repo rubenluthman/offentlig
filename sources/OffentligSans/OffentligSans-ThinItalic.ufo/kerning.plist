@@ -22561,6 +22561,8 @@
       <integer>-90</integer>
       <key>rdotbelowmacron.ss03</key>
       <integer>-90</integer>
+      <key>i.ss03</key>
+      <integer>-90</integer>
     </dict>
     <key>Uhungarumlaut</key>
     <dict>
@@ -46229,10 +46231,6 @@
       <integer>20</integer>
       <key>idieresis.ss03</key>
       <integer>20</integer>
-      <key>idieresis</key>
-      <integer>20</integer>
-      <key>idotbelow</key>
-      <integer>20</integer>
       <key>idotbelow_brevecomb.ss03</key>
       <integer>20</integer>
       <key>idotbelow_brevecomb</key>
@@ -46245,21 +46243,13 @@
       <integer>20</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
       <integer>20</integer>
-      <key>idotbelow_dieresiscomb</key>
-      <integer>20</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
-      <key>idotbelow_macroncomb.ss03</key>
-      <integer>20</integer>
-      <key>idotbelow_tildecomb.ss03</key>
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
       <key>igrave</key>
       <integer>20</integer>
       <key>iinvertedbreve</key>
-      <integer>20</integer>
-      <key>imacron</key>
       <integer>20</integer>
       <key>istroke_brevecomb</key>
       <integer>20</integer>
@@ -46269,15 +46259,7 @@
       <integer>20</integer>
       <key>istroke_dieresiscomb.ss03</key>
       <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>20</integer>
       <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>20</integer>
-      <key>istroke_tildecomb</key>
-      <integer>20</integer>
-      <key>itilde</key>
       <integer>20</integer>
       <key>odblgrave</key>
       <integer>0</integer>
@@ -46291,13 +46273,9 @@
       <integer>20</integer>
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>20</integer>
-      <key>iogonek_dieresiscomb</key>
-      <integer>20</integer>
       <key>iogonek_gravecomb</key>
       <integer>20</integer>
-      <key>iogonek_macroncomb</key>
-      <integer>20</integer>
-      <key>iogonek_tildecomb</key>
+      <key>idotbelow_circumflexcomb</key>
       <integer>20</integer>
     </dict>
     <key>i</key>
@@ -46777,8 +46755,6 @@
       <integer>0</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>i</key>
       <integer>20</integer>
       <key>ibreve</key>
@@ -52323,10 +52299,6 @@
       <integer>105</integer>
       <key>h</key>
       <integer>20</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
-      <key>i</key>
-      <integer>20</integer>
       <key>ibreve</key>
       <integer>20</integer>
       <key>icircumflex</key>
@@ -55316,8 +55288,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>ibreve</key>
       <integer>83</integer>
       <key>icaron</key>
@@ -56121,8 +56091,6 @@
       <integer>20</integer>
       <key>bracketright</key>
       <integer>33</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>idieresis.ss03</key>
       <integer>59</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -62054,6 +62022,8 @@
       <integer>77</integer>
       <key>dmod_horncomb</key>
       <integer>0</integer>
+      <key>i.ss03</key>
+      <integer>20</integer>
     </dict>
     <key>idotbelow_tildecomb</key>
     <dict>
@@ -62707,6 +62677,8 @@
       <integer>77</integer>
       <key>dmod_horncomb</key>
       <integer>0</integer>
+      <key>i.ss03</key>
+      <integer>20</integer>
     </dict>
     <key>idotlessdieresisacute.ss03</key>
     <dict>
@@ -69263,8 +69235,6 @@
       <integer>20</integer>
       <key>bracketright</key>
       <integer>33</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>quotedblright.ss03</key>
@@ -74656,8 +74626,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>1</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>i</key>
       <integer>20</integer>
       <key>ibreve</key>
@@ -76227,6 +76195,8 @@
       <integer>14</integer>
       <key>imacron_acutecomb</key>
       <integer>79</integer>
+      <key>i.ss03</key>
+      <integer>20</integer>
     </dict>
     <key>k</key>
     <dict>
@@ -83662,8 +83632,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>0</integer>
       <key>ibreve</key>
       <integer>0</integer>
       <key>icaron</key>
@@ -88204,8 +88172,6 @@
       <integer>-125</integer>
       <key>h</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>0</integer>
       <key>ibreve</key>
       <integer>-46</integer>
       <key>icaron</key>
@@ -88491,8 +88457,6 @@
       <key>etilde</key>
       <integer>-40</integer>
       <key>h</key>
-      <integer>-90</integer>
-      <key>i.ss03</key>
       <integer>-90</integer>
       <key>idotbelow.ss03</key>
       <integer>-90</integer>
@@ -91578,8 +91542,6 @@
       <key>grave</key>
       <integer>0</integer>
       <key>hmod</key>
-      <integer>0</integer>
-      <key>i.ss03</key>
       <integer>0</integer>
       <key>i</key>
       <integer>0</integer>
@@ -101886,8 +101848,6 @@
       <integer>0</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>i</key>
       <integer>20</integer>
       <key>ibreve</key>
@@ -109179,8 +109139,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>1</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
       <key>i</key>
       <integer>20</integer>
       <key>ibreve</key>

@@ -3,6 +3,7 @@
 ## [1.0.0] - Unreleased
 
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
+- Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
 - Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
 - Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.

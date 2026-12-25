@@ -22859,6 +22859,8 @@
       <integer>-110</integer>
       <key>rdotbelowmacron.ss03</key>
       <integer>-110</integer>
+      <key>i.ss03</key>
+      <integer>-111</integer>
     </dict>
     <key>Uhungarumlaut</key>
     <dict>
@@ -46722,8 +46724,6 @@
       <integer>13</integer>
       <key>idieresis</key>
       <integer>13</integer>
-      <key>idotbelow</key>
-      <integer>13</integer>
       <key>idotbelow_brevecomb.ss03</key>
       <integer>13</integer>
       <key>idotbelow_brevecomb</key>
@@ -46791,6 +46791,8 @@
       <key>iogonek_tildecomb</key>
       <integer>13</integer>
       <key>imacron_acutecomb</key>
+      <integer>13</integer>
+      <key>idotbelow_circumflexcomb</key>
       <integer>13</integer>
     </dict>
     <key>i</key>
@@ -53036,10 +53038,6 @@
       <integer>45</integer>
       <key>h</key>
       <integer>13</integer>
-      <key>i.ss03</key>
-      <integer>13</integer>
-      <key>i</key>
-      <integer>13</integer>
       <key>ibreve</key>
       <real>13.125</real>
       <key>icircumflex</key>
@@ -56114,7 +56112,7 @@
       <key>hungarumlaut</key>
       <integer>0</integer>
       <key>i.ss03</key>
-      <real>13.125</real>
+      <integer>13</integer>
       <key>ibreve</key>
       <integer>129</integer>
       <key>icaron</key>
@@ -56929,7 +56927,7 @@
       <key>bracketright</key>
       <integer>57</integer>
       <key>i.ss03</key>
-      <real>13.125</real>
+      <integer>13</integer>
       <key>idieresis.ss03</key>
       <integer>150</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -63087,6 +63085,8 @@
       <integer>22</integer>
       <key>dmod_horncomb</key>
       <integer>0</integer>
+      <key>i.ss03</key>
+      <integer>13</integer>
     </dict>
     <key>idotbelow_tildecomb</key>
     <dict>
@@ -63750,6 +63750,8 @@
       <integer>22</integer>
       <key>dmod_horncomb</key>
       <integer>0</integer>
+      <key>i.ss03</key>
+      <integer>13</integer>
     </dict>
     <key>idotlessdieresisacute.ss03</key>
     <dict>
@@ -70471,7 +70473,7 @@
       <key>bracketright</key>
       <integer>57</integer>
       <key>i.ss03</key>
-      <real>13.125</real>
+      <integer>13</integer>
       <key>parenright</key>
       <integer>41</integer>
       <key>quotedblright.ss03</key>
@@ -77712,6 +77714,8 @@
       <integer>31</integer>
       <key>tmod_horncomb</key>
       <integer>31</integer>
+      <key>i.ss03</key>
+      <integer>13</integer>
     </dict>
     <key>k</key>
     <dict>
@@ -85263,8 +85267,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>0</integer>
       <key>ibreve</key>
       <integer>13</integer>
       <key>icaron</key>
@@ -90095,8 +90097,6 @@
       <integer>-139</integer>
       <key>h</key>
       <integer>0</integer>
-      <key>i.ss03</key>
-      <integer>0</integer>
       <key>ibreve</key>
       <integer>80</integer>
       <key>icaron</key>
@@ -90509,8 +90509,6 @@
       <key>egrave</key>
       <integer>-91</integer>
       <key>h</key>
-      <integer>0</integer>
-      <key>i.ss03</key>
       <integer>0</integer>
       <key>ibreve</key>
       <integer>5</integer>
@@ -93792,8 +93790,6 @@
       <key>grave</key>
       <integer>0</integer>
       <key>hmod</key>
-      <integer>0</integer>
-      <key>i.ss03</key>
       <integer>0</integer>
       <key>i</key>
       <integer>0</integer>
