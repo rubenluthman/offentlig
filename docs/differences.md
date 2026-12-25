@@ -40,7 +40,8 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | `₩ ₦` | Heavy bars close to each other, small counters | Lighter bars set apart, so no counter is a pinhole |
 | Diaeresis pairs `ïï ïĩ ïī īï` and thin doubled daggers `†† †‡ ‡† ‡‡` | Marks run into each other in the italic; the daggers meet in Thin | Kerned to at least the floor of the weight |
 | Stylistic sets | `ss01` switches `g` and `l` | `ss01` switches `g`, `ss02` switches `l`, `salt` both |
-| `ff ft tt tf` in `liga` | Separate letters | Joined crossbars, also in their three-letter chains; the letters keep their spacing |
+| `ff` in `liga` | Separate letters | Joined crossbars, also in `fff`; the letters keep their spacing |
+| `ft tt tf` in `dlig` | Separate letters | Separate letters; `dlig` joins the crossbars, also in three-letter chains such as `fft` |
 | `frac` | Every figure becomes a numerator and every slash a fraction slash, so `1984` and `and/or` change | Only a slash between two figures becomes a fraction slash, and only the figures beside it change |
 | Hyphen U+2010, non-breaking hyphen U+2011, figure dash U+2012, horizontal bar U+2015 | Missing | Added |
 | Backslash in all-capital text (`case`) | No case form | Case form, kerned wider beside `Æ Ǣ Ǽ £ ₤` |
