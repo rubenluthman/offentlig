@@ -3,6 +3,7 @@
 ## [1.0.0] - Unreleased
 
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
+- Gave italic `ĵ` the width of `ȷ`, which the typed form already has.
 - Raised the bar of italic `ŧ` to the height of the upright one in the lighter styles and gave the letter the width of `t`.
 - Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
 - Centered the marks over upright `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem; they stood up to 52 units to the right at Black.
