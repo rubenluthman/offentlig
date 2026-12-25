@@ -45,7 +45,8 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | `frac` | Every figure becomes a numerator and every slash a fraction slash, so `1984` and `and/or` change | Only a slash between two figures becomes a fraction slash, and only the figures beside it change |
 | Hyphen U+2010, non-breaking hyphen U+2011, figure dash U+2012, horizontal bar U+2015 | Missing | Added |
 | Backslash in all-capital text (`case`) | No case form | Case form, kerned wider beside `Æ Ǣ Ǽ £ ₤` |
-| `usWinAscent` | 2315, so Windows clips typed `Ṏ` in Black | 2333 |
+| `usWinAscent` | 2315, so Windows clips typed `Ṏ` in Black | 2370 |
+| `usWinDescent` | 495 | 638, so Windows does not clip the hook of typed `y̨` |
 | PANOSE | All zero | Set in the Thin, Regular and Black masters |
 | Variable font default | Thin (100) | Regular (400) |
 

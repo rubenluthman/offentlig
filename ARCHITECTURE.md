@@ -74,12 +74,12 @@ These values are identical in every master. They stay as in Public Sans and beco
 | `hheaAscender` | 1900 |
 | `hheaDescender` | -450 |
 | `hheaLineGap` | 0 |
-| `winAscent` | 2333 |
-| `winDescent` | 495 |
+| `winAscent` | 2370 |
+| `winDescent` | 638 |
 
 `USE_TYPO_METRICS` is set in every font. With it set, `win` controls clipping on Windows only.
 
-`winAscent` and `winDescent` cover every encoded letter typed as a base and combining marks, with the alternate forms on, at every static and along both variable fonts. The highest is typed `Ṏ` (`O`, U+0303, U+0308) in Black, which reaches 2333 (2326 in Black Italic); the lowest is typed `Ģ` (`G`, U+0327) in Black, which reaches -495. Public Sans sets 2315, which that stack and typed `Ṧ` pass in Black.
+`winAscent` covers every encoded letter typed as a base and combining marks, and every letter of the Latin languages the fonts support that has no code point of its own, with the alternate forms on, at every static and along both variable fonts. The highest is Lithuanian `J̇̃` (`J`, U+0307, U+0303) in Black Italic, which reaches 2370. Public Sans sets 2315. `winDescent` covers every encoded letter and Elfdalian `y̨` (`y`, U+0328), the lowest, which reaches -638 in Thin. A dot typed under `g`, `j` or `p` (`g̣ j̣ p̣`) reaches lower, to -810 at Black: covering it would open the line spacing of Windows programs that read `winDescent`, for three rare letters.
 
 PANOSE is set in the Thin, Regular and Black masters (Public Sans leaves it all zero). Values, in order (family, serif, weight, proportion, contrast, stroke variation, arm style, letterform, midline, x-height): Thin `2 11 3 4 2 2 2 2 2 4`, Regular `2 11 5 4 3 5 2 2 2 4`, Black `2 11 8 4 3 5 2 2 2 4`; the italics are the same with letterform `9` (oblique, contact). The italics take the roman proportion and contrast because the measured ratios of the deskewed italics sit on the borders of the PANOSE classes. The build copies the values of the Regular master to both variable fonts, and the default master's values with weight, contrast and stroke variation set to `0` (any) to the seven statics between masters, which keep proportion, arm style, midline, x-height and letterform. A test pins all three groups.
 
