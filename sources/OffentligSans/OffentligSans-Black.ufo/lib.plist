@@ -35,8 +35,11 @@
     <key>public.glyphOrder</key>
     <array>
       <string>A</string>
+      <string>Aringbelow</string>
       <string>Adotaccent</string>
       <string>Adotaccent.ss03</string>
+      <string>Adotaccentmacron</string>
+      <string>Adotaccentmacron.ss03</string>
       <string>Adieresismacron</string>
       <string>Adieresismacron.ss03</string>
       <string>Acaron</string>
@@ -72,6 +75,8 @@
       <string>AEmacron</string>
       <string>AEacute</string>
       <string>B</string>
+      <string>Bdotbelow</string>
+      <string>Bdotbelow.ss03</string>
       <string>Blinebelow</string>
       <string>Bdotaccent</string>
       <string>Bdotaccent.ss03</string>
@@ -80,6 +85,7 @@
       <string>Cacute</string>
       <string>Ccaron</string>
       <string>Ccedilla</string>
+      <string>Ccedillaacute</string>
       <string>Ccircumflex</string>
       <string>Cdotaccent</string>
       <string>Cdotaccent.ss03</string>
@@ -118,6 +124,7 @@
       <string>Ehookabove</string>
       <string>Einvertedbreve</string>
       <string>Emacron</string>
+      <string>Emacrongrave</string>
       <string>Eogonek</string>
       <string>Etilde</string>
       <string>F</string>
@@ -185,6 +192,8 @@
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
       <string>Ldotbelow.ss03</string>
+      <string>Ldotbelowmacron</string>
+      <string>Ldotbelowmacron.ss03</string>
       <string>Lacute</string>
       <string>Lcaron</string>
       <string>Lcommaaccent</string>
@@ -248,10 +257,14 @@
       <string>Ohungarumlaut</string>
       <string>Oinvertedbreve</string>
       <string>Omacron</string>
+      <string>Omacrongrave</string>
       <string>Oogonek</string>
       <string>Oslash</string>
       <string>Oslashacute</string>
       <string>Otilde</string>
+      <string>Otildedieresis</string>
+      <string>Otildedieresis.ss03</string>
+      <string>Otildeacute</string>
       <string>OE</string>
       <string>P</string>
       <string>Pdotaccent</string>
@@ -270,18 +283,26 @@
       <string>Rdblgrave</string>
       <string>Rdotbelow</string>
       <string>Rdotbelow.ss03</string>
+      <string>Rdotbelowmacron</string>
+      <string>Rdotbelowmacron.ss03</string>
       <string>Rinvertedbreve</string>
       <string>S</string>
       <string>Sdotaccent</string>
       <string>Sdotaccent.ss03</string>
       <string>Sacute</string>
+      <string>Sacutedotaccent</string>
+      <string>Sacutedotaccent.ss03</string>
       <string>Scaron</string>
+      <string>Scarondotaccent</string>
+      <string>Scarondotaccent.ss03</string>
       <string>Scedilla</string>
       <string>Scircumflex</string>
       <string>Scommaaccent</string>
       <string>Scommaaccent.ss03</string>
       <string>Sdotbelow</string>
       <string>Sdotbelow.ss03</string>
+      <string>Sdotbelowdotaccent</string>
+      <string>Sdotbelowdotaccent.ss03</string>
       <string>Schwa</string>
       <string>T</string>
       <string>Tlinebelow</string>
@@ -324,11 +345,19 @@
       <string>Uhungarumlaut</string>
       <string>Uinvertedbreve</string>
       <string>Umacron</string>
+      <string>Umacrondieresis</string>
+      <string>Umacrondieresis.ss03</string>
       <string>Uogonek</string>
       <string>Uring</string>
       <string>Utilde</string>
+      <string>Utildeacute</string>
       <string>V</string>
+      <string>Vdotbelow</string>
+      <string>Vdotbelow.ss03</string>
+      <string>Vtilde</string>
       <string>W</string>
+      <string>Wdotbelow</string>
+      <string>Wdotbelow.ss03</string>
       <string>Wdotaccent</string>
       <string>Wdotaccent.ss03</string>
       <string>Wacute</string>
@@ -337,6 +366,8 @@
       <string>Wdieresis.ss03</string>
       <string>Wgrave</string>
       <string>X</string>
+      <string>Xdotaccent</string>
+      <string>Xdotaccent.ss03</string>
       <string>Xdieresis</string>
       <string>Xdieresis.ss03</string>
       <string>Y</string>
@@ -364,8 +395,14 @@
       <string>Zdotbelow</string>
       <string>Zdotbelow.ss03</string>
       <string>a</string>
+      <string>aringbelow</string>
+      <string>aringbelow.cv04</string>
       <string>adotaccent</string>
       <string>adotaccent.ss03</string>
+      <string>adotaccentmacron</string>
+      <string>adotaccentmacron.ss03</string>
+      <string>adotaccentmacron.cv04</string>
+      <string>adotaccentmacron.cv04.ss03</string>
       <string>adieresismacron</string>
       <string>adieresismacron.ss03</string>
       <string>acaron</string>
@@ -401,6 +438,8 @@
       <string>aemacron</string>
       <string>aeacute</string>
       <string>b</string>
+      <string>bdotbelow</string>
+      <string>bdotbelow.ss03</string>
       <string>blinebelow</string>
       <string>bdotaccent</string>
       <string>bdotaccent.ss03</string>
@@ -409,6 +448,7 @@
       <string>cacute</string>
       <string>ccaron</string>
       <string>ccedilla</string>
+      <string>ccedillaacute</string>
       <string>ccircumflex</string>
       <string>cdotaccent</string>
       <string>cdotaccent.ss03</string>
@@ -447,6 +487,7 @@
       <string>ehookabove</string>
       <string>einvertedbreve</string>
       <string>emacron</string>
+      <string>emacrongrave</string>
       <string>eogonek</string>
       <string>etilde</string>
       <string>schwa</string>
@@ -594,6 +635,10 @@
       <string>ldotbelow.ss03</string>
       <string>ldotbelow.ss02.ss03</string>
       <string>ldotbelow.ss02</string>
+      <string>ldotbelowmacron</string>
+      <string>ldotbelowmacron.ss03</string>
+      <string>ldotbelowmacron.ss02</string>
+      <string>ldotbelowmacron.ss02.ss03</string>
       <string>lacute</string>
       <string>lacute.ss02</string>
       <string>lcaron</string>
@@ -666,10 +711,14 @@
       <string>ohungarumlaut</string>
       <string>oinvertedbreve</string>
       <string>omacron</string>
+      <string>omacrongrave</string>
       <string>oogonek</string>
       <string>oslash</string>
       <string>oslashacute</string>
       <string>otilde</string>
+      <string>otildedieresis</string>
+      <string>otildedieresis.ss03</string>
+      <string>otildeacute</string>
       <string>oe</string>
       <string>p</string>
       <string>pdotaccent</string>
@@ -688,18 +737,26 @@
       <string>rdblgrave</string>
       <string>rdotbelow</string>
       <string>rdotbelow.ss03</string>
+      <string>rdotbelowmacron</string>
+      <string>rdotbelowmacron.ss03</string>
       <string>rinvertedbreve</string>
       <string>s</string>
       <string>sdotaccent</string>
       <string>sdotaccent.ss03</string>
       <string>sacute</string>
+      <string>sacutedotaccent</string>
+      <string>sacutedotaccent.ss03</string>
       <string>scaron</string>
+      <string>scarondotaccent</string>
+      <string>scarondotaccent.ss03</string>
       <string>scedilla</string>
       <string>scircumflex</string>
       <string>scommaaccent</string>
       <string>scommaaccent.ss03</string>
       <string>sdotbelow</string>
       <string>sdotbelow.ss03</string>
+      <string>sdotbelowdotaccent</string>
+      <string>sdotbelowdotaccent.ss03</string>
       <string>germandbls</string>
       <string>t</string>
       <string>tdieresis</string>
@@ -744,11 +801,20 @@
       <string>uhungarumlaut</string>
       <string>uinvertedbreve</string>
       <string>umacron</string>
+      <string>umacrondieresis</string>
+      <string>umacrondieresis.ss03</string>
       <string>uogonek</string>
       <string>uring</string>
       <string>utilde</string>
+      <string>utildeacute</string>
       <string>v</string>
+      <string>vdotbelow</string>
+      <string>vdotbelow.ss03</string>
+      <string>vtilde</string>
       <string>w</string>
+      <string>wring</string>
+      <string>wdotbelow</string>
+      <string>wdotbelow.ss03</string>
       <string>wdotaccent</string>
       <string>wdotaccent.ss03</string>
       <string>wacute</string>
@@ -757,9 +823,12 @@
       <string>wdieresis.ss03</string>
       <string>wgrave</string>
       <string>x</string>
+      <string>xdotaccent</string>
+      <string>xdotaccent.ss03</string>
       <string>xdieresis</string>
       <string>xdieresis.ss03</string>
       <string>y</string>
+      <string>yring</string>
       <string>ydotaccent</string>
       <string>ydotaccent.ss03</string>
       <string>ymacron</string>
@@ -1273,9 +1342,24 @@
       <string>V.tk01</string>
       <string>V.tk02</string>
       <string>V.tk03</string>
+      <string>Vtilde.tk01</string>
+      <string>Vtilde.tk02</string>
+      <string>Vtilde.tk03</string>
+      <string>Vdotbelow.tk01</string>
+      <string>Vdotbelow.tk02</string>
+      <string>Vdotbelow.tk03</string>
+      <string>Vdotbelow.ss03.tk01</string>
+      <string>Vdotbelow.ss03.tk02</string>
+      <string>Vdotbelow.ss03.tk03</string>
       <string>W.tk01</string>
       <string>W.tk02</string>
       <string>W.tk03</string>
+      <string>Wdotbelow.tk01</string>
+      <string>Wdotbelow.tk02</string>
+      <string>Wdotbelow.tk03</string>
+      <string>Wdotbelow.ss03.tk01</string>
+      <string>Wdotbelow.ss03.tk02</string>
+      <string>Wdotbelow.ss03.tk03</string>
       <string>Wacute.tk01</string>
       <string>Wacute.tk02</string>
       <string>Wacute.tk03</string>
@@ -1545,6 +1629,10 @@
       <string>base</string>
       <key>Adotaccent.ss03</key>
       <string>base</string>
+      <key>Adotaccentmacron</key>
+      <string>base</string>
+      <key>Adotaccentmacron.ss03</key>
+      <string>base</string>
       <key>Adotbelow</key>
       <string>base</string>
       <key>Adotbelow.ss03</key>
@@ -1563,6 +1651,8 @@
       <string>base</string>
       <key>Aringacute</key>
       <string>base</string>
+      <key>Aringbelow</key>
+      <string>base</string>
       <key>Atilde</key>
       <string>base</string>
       <key>B</key>
@@ -1571,15 +1661,33 @@
       <string>base</string>
       <key>Bdotaccent.ss03</key>
       <string>base</string>
+      <key>Bdotbelow</key>
+      <string>base</string>
+      <key>Bdotbelow.ss03</key>
+      <string>base</string>
       <key>Blinebelow</key>
       <string>base</string>
       <key>C</key>
+      <string>base</string>
+      <key>C_commaaboverightcomb</key>
+      <string>base</string>
+      <key>C_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>C_ogonekcomb_brevecomb</key>
       <string>base</string>
       <key>Cacute</key>
       <string>base</string>
       <key>Ccaron</key>
       <string>base</string>
+      <key>Ccaron_commaaboverightcomb</key>
+      <string>base</string>
+      <key>Ccaron_commaaboverightcomb.ss03</key>
+      <string>base</string>
       <key>Ccedilla</key>
+      <string>base</string>
+      <key>Ccedilla_brevecomb</key>
+      <string>base</string>
+      <key>Ccedillaacute</key>
       <string>base</string>
       <key>Ccircumflex</key>
       <string>base</string>
@@ -1621,6 +1729,10 @@
       <string>base</string>
       <key>Ecircumflex</key>
       <string>base</string>
+      <key>Ecircumflex_caroncomb</key>
+      <string>base</string>
+      <key>Ecircumflex_macroncomb</key>
+      <string>base</string>
       <key>Ecircumflexacute</key>
       <string>base</string>
       <key>Ecircumflexdotbelow</key>
@@ -1657,6 +1769,8 @@
       <string>base</string>
       <key>Emacronacute</key>
       <string>base</string>
+      <key>Emacrongrave</key>
+      <string>base</string>
       <key>Eng</key>
       <string>base</string>
       <key>Eogonek</key>
@@ -1670,6 +1784,10 @@
       <key>Ezhcaron</key>
       <string>base</string>
       <key>F</key>
+      <string>base</string>
+      <key>F_gravecomb</key>
+      <string>base</string>
+      <key>F_macroncomb</key>
       <string>base</string>
       <key>Fdotaccent</key>
       <string>base</string>
@@ -1722,6 +1840,8 @@
       <key>Gstroke.cv03</key>
       <string>base</string>
       <key>H</key>
+      <string>base</string>
+      <key>H_macronbelowcomb</key>
       <string>base</string>
       <key>Hbar</key>
       <string>base</string>
@@ -1801,6 +1921,14 @@
       <string>base</string>
       <key>Idotaccent.ss03</key>
       <string>base</string>
+      <key>Idotaccent_dblgravecomb</key>
+      <string>base</string>
+      <key>Idotaccent_dblgravecomb.cv05</key>
+      <string>base</string>
+      <key>Idotaccent_dblgravecomb.cv05.ss03</key>
+      <string>base</string>
+      <key>Idotaccent_dblgravecomb.ss03</key>
+      <string>base</string>
       <key>Idotbelow</key>
       <string>base</string>
       <key>Idotbelow.cv05</key>
@@ -1808,6 +1936,14 @@
       <key>Idotbelow.cv05.ss03</key>
       <string>base</string>
       <key>Idotbelow.ss03</key>
+      <string>base</string>
+      <key>Idotbelow_dblgravecomb</key>
+      <string>base</string>
+      <key>Idotbelow_dblgravecomb.cv05</key>
+      <string>base</string>
+      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
+      <string>base</string>
+      <key>Idotbelow_dblgravecomb.ss03</key>
       <string>base</string>
       <key>Igrave</key>
       <string>base</string>
@@ -1825,13 +1961,25 @@
       <string>base</string>
       <key>Imacron.cv05</key>
       <string>base</string>
+      <key>Imacron_acutecomb</key>
+      <string>base</string>
+      <key>Imacron_acutecomb.cv05</key>
+      <string>base</string>
       <key>Iogonek</key>
       <string>base</string>
       <key>Iogonek.cv05</key>
       <string>base</string>
+      <key>Iogonek_dblgravecomb</key>
+      <string>base</string>
+      <key>Iogonek_dblgravecomb.cv05</key>
+      <string>base</string>
       <key>Istroke</key>
       <string>base</string>
       <key>Istroke.cv05</key>
+      <string>base</string>
+      <key>Istroke_dblgravecomb</key>
+      <string>base</string>
+      <key>Istroke_dblgravecomb.cv05</key>
       <string>base</string>
       <key>Itilde</key>
       <string>base</string>
@@ -1847,6 +1995,12 @@
       <string>base</string>
       <key>K</key>
       <string>base</string>
+      <key>K_commaaboverightcomb</key>
+      <string>base</string>
+      <key>K_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>K_horncomb</key>
+      <string>base</string>
       <key>Kacute</key>
       <string>base</string>
       <key>Kcaron</key>
@@ -1859,9 +2013,17 @@
       <string>base</string>
       <key>Kdotbelow.ss03</key>
       <string>base</string>
+      <key>Kdotbelow_macroncomb</key>
+      <string>base</string>
+      <key>Kdotbelow_macroncomb.ss03</key>
+      <string>base</string>
       <key>Klinebelow</key>
       <string>base</string>
       <key>L</key>
+      <string>base</string>
+      <key>L_ringbelowcomb</key>
+      <string>base</string>
+      <key>L_ringbelowcomb_macroncomb</key>
       <string>base</string>
       <key>Lacute</key>
       <string>base</string>
@@ -1879,11 +2041,25 @@
       <string>base</string>
       <key>Ldotbelow.ss03</key>
       <string>base</string>
+      <key>Ldotbelowmacron</key>
+      <string>base</string>
+      <key>Ldotbelowmacron.ss03</key>
+      <string>base</string>
       <key>Llinebelow</key>
       <string>base</string>
       <key>Lslash</key>
       <string>base</string>
       <key>M</key>
+      <string>base</string>
+      <key>M_brevecomb</key>
+      <string>base</string>
+      <key>M_candrabinducomb</key>
+      <string>base</string>
+      <key>M_candrabinducomb.ss03</key>
+      <string>base</string>
+      <key>M_circumflexcomb</key>
+      <string>base</string>
+      <key>M_gravecomb</key>
       <string>base</string>
       <key>Macute</key>
       <string>base</string>
@@ -1991,6 +2167,8 @@
       <string>base</string>
       <key>Omacronacute</key>
       <string>base</string>
+      <key>Omacrongrave</key>
+      <string>base</string>
       <key>Oogonek</key>
       <string>base</string>
       <key>Oogonekmacron</key>
@@ -2001,9 +2179,27 @@
       <string>base</string>
       <key>Otilde</key>
       <string>base</string>
+      <key>Otildeacute</key>
+      <string>base</string>
+      <key>Otildedieresis</key>
+      <string>base</string>
+      <key>Otildedieresis.ss03</key>
+      <string>base</string>
       <key>Otildemacron</key>
       <string>base</string>
       <key>P</key>
+      <string>base</string>
+      <key>P_commaaboverightcomb</key>
+      <string>base</string>
+      <key>P_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>P_dotbelowcomb</key>
+      <string>base</string>
+      <key>P_dotbelowcomb.ss03</key>
+      <string>base</string>
+      <key>P_gravecomb</key>
+      <string>base</string>
+      <key>P_macroncomb</key>
       <string>base</string>
       <key>Pacute</key>
       <string>base</string>
@@ -2014,6 +2210,10 @@
       <key>Q</key>
       <string>base</string>
       <key>R</key>
+      <string>base</string>
+      <key>R_ringbelowcomb</key>
+      <string>base</string>
+      <key>R_ringbelowcomb_macroncomb</key>
       <string>base</string>
       <key>Racute</key>
       <string>base</string>
@@ -2033,15 +2233,33 @@
       <string>base</string>
       <key>Rdotbelow.ss03</key>
       <string>base</string>
+      <key>Rdotbelowmacron</key>
+      <string>base</string>
+      <key>Rdotbelowmacron.ss03</key>
+      <string>base</string>
       <key>Rinvertedbreve</key>
       <string>base</string>
       <key>Rlinebelow</key>
       <string>base</string>
       <key>S</key>
       <string>base</string>
+      <key>S_horncomb</key>
+      <string>base</string>
+      <key>S_horncomb_macroncomb</key>
+      <string>base</string>
+      <key>S_macronbelowcomb</key>
+      <string>base</string>
       <key>Sacute</key>
       <string>base</string>
+      <key>Sacutedotaccent</key>
+      <string>base</string>
+      <key>Sacutedotaccent.ss03</key>
+      <string>base</string>
       <key>Scaron</key>
+      <string>base</string>
+      <key>Scarondotaccent</key>
+      <string>base</string>
+      <key>Scarondotaccent.ss03</key>
       <string>base</string>
       <key>Scedilla</key>
       <string>base</string>
@@ -2061,6 +2279,10 @@
       <string>base</string>
       <key>Sdotbelow.ss03</key>
       <string>base</string>
+      <key>Sdotbelowdotaccent</key>
+      <string>base</string>
+      <key>Sdotbelowdotaccent.ss03</key>
+      <string>base</string>
       <key>T</key>
       <string>base</string>
       <key>T.tk01</key>
@@ -2068,6 +2290,12 @@
       <key>T.tk02</key>
       <string>base</string>
       <key>T.tk03</key>
+      <string>base</string>
+      <key>T_commaaboverightcomb</key>
+      <string>base</string>
+      <key>T_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>T_horncomb</key>
       <string>base</string>
       <key>Tbar</key>
       <string>base</string>
@@ -2161,6 +2389,8 @@
       <string>base</string>
       <key>Ucircumflex</key>
       <string>base</string>
+      <key>Ucircumflex_macroncomb</key>
+      <string>base</string>
       <key>Udblgrave</key>
       <string>base</string>
       <key>Udieresis</key>
@@ -2211,11 +2441,17 @@
       <string>base</string>
       <key>Umacron</key>
       <string>base</string>
+      <key>Umacrondieresis</key>
+      <string>base</string>
+      <key>Umacrondieresis.ss03</key>
+      <string>base</string>
       <key>Uogonek</key>
       <string>base</string>
       <key>Uring</key>
       <string>base</string>
       <key>Utilde</key>
+      <string>base</string>
+      <key>Utildeacute</key>
       <string>base</string>
       <key>V</key>
       <string>base</string>
@@ -2224,6 +2460,30 @@
       <key>V.tk02</key>
       <string>base</string>
       <key>V.tk03</key>
+      <string>base</string>
+      <key>Vdotbelow</key>
+      <string>base</string>
+      <key>Vdotbelow.ss03</key>
+      <string>base</string>
+      <key>Vdotbelow.ss03.tk01</key>
+      <string>base</string>
+      <key>Vdotbelow.ss03.tk02</key>
+      <string>base</string>
+      <key>Vdotbelow.ss03.tk03</key>
+      <string>base</string>
+      <key>Vdotbelow.tk01</key>
+      <string>base</string>
+      <key>Vdotbelow.tk02</key>
+      <string>base</string>
+      <key>Vdotbelow.tk03</key>
+      <string>base</string>
+      <key>Vtilde</key>
+      <string>base</string>
+      <key>Vtilde.tk01</key>
+      <string>base</string>
+      <key>Vtilde.tk02</key>
+      <string>base</string>
+      <key>Vtilde.tk03</key>
       <string>base</string>
       <key>W</key>
       <string>base</string>
@@ -2281,6 +2541,22 @@
       <string>base</string>
       <key>Wdotaccent.tk03</key>
       <string>base</string>
+      <key>Wdotbelow</key>
+      <string>base</string>
+      <key>Wdotbelow.ss03</key>
+      <string>base</string>
+      <key>Wdotbelow.ss03.tk01</key>
+      <string>base</string>
+      <key>Wdotbelow.ss03.tk02</key>
+      <string>base</string>
+      <key>Wdotbelow.ss03.tk03</key>
+      <string>base</string>
+      <key>Wdotbelow.tk01</key>
+      <string>base</string>
+      <key>Wdotbelow.tk02</key>
+      <string>base</string>
+      <key>Wdotbelow.tk03</key>
+      <string>base</string>
       <key>Wgrave</key>
       <string>base</string>
       <key>Wgrave.tk01</key>
@@ -2294,6 +2570,10 @@
       <key>Xdieresis</key>
       <string>base</string>
       <key>Xdieresis.ss03</key>
+      <string>base</string>
+      <key>Xdotaccent</key>
+      <string>base</string>
+      <key>Xdotaccent.ss03</key>
       <string>base</string>
       <key>Y</key>
       <string>base</string>
@@ -2521,6 +2801,14 @@
       <string>base</string>
       <key>adotaccent.ss03</key>
       <string>base</string>
+      <key>adotaccentmacron</key>
+      <string>base</string>
+      <key>adotaccentmacron.cv04</key>
+      <string>base</string>
+      <key>adotaccentmacron.cv04.ss03</key>
+      <string>base</string>
+      <key>adotaccentmacron.ss03</key>
+      <string>base</string>
       <key>adotbelow</key>
       <string>base</string>
       <key>adotbelow.cv04</key>
@@ -2563,6 +2851,10 @@
       <string>base</string>
       <key>aringacute.cv04</key>
       <string>base</string>
+      <key>aringbelow</key>
+      <string>base</string>
+      <key>aringbelow.cv04</key>
+      <string>base</string>
       <key>atilde</key>
       <string>base</string>
       <key>atilde.cv04</key>
@@ -2572,6 +2864,10 @@
       <key>bdotaccent</key>
       <string>base</string>
       <key>bdotaccent.ss03</key>
+      <string>base</string>
+      <key>bdotbelow</key>
+      <string>base</string>
+      <key>bdotbelow.ss03</key>
       <string>base</string>
       <key>bitcoin</key>
       <string>base</string>
@@ -2595,6 +2891,12 @@
       <string>mark</string>
       <key>c</key>
       <string>base</string>
+      <key>c_commaaboverightcomb</key>
+      <string>base</string>
+      <key>c_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>c_ogonekcomb_brevecomb</key>
+      <string>base</string>
       <key>cacute</key>
       <string>base</string>
       <key>candrabinducomb</key>
@@ -2609,7 +2911,15 @@
       <string>mark</string>
       <key>ccaron</key>
       <string>base</string>
+      <key>ccaron_commaaboverightcomb</key>
+      <string>base</string>
+      <key>ccaron_commaaboverightcomb.ss03</key>
+      <string>base</string>
       <key>ccedilla</key>
+      <string>base</string>
+      <key>ccedilla_brevecomb</key>
+      <string>base</string>
+      <key>ccedillaacute</key>
       <string>base</string>
       <key>ccircumflex</key>
       <string>base</string>
@@ -2619,11 +2929,11 @@
       <string>base</string>
       <key>cedillacomb</key>
       <string>mark</string>
+      <key>cedillacomb.H</key>
+      <string>mark</string>
       <key>cedillacomb.d</key>
       <string>mark</string>
       <key>cedillacomb.h</key>
-      <string>mark</string>
-      <key>cedillacomb.H</key>
       <string>mark</string>
       <key>cent</key>
       <string>base</string>
@@ -2659,6 +2969,8 @@
       <string>mark</string>
       <key>d</key>
       <string>base</string>
+      <key>d_circumflexcomb</key>
+      <string>base</string>
       <key>dblgravecomb</key>
       <string>mark</string>
       <key>dblgravecomb.narrow</key>
@@ -2689,6 +3001,10 @@
       <string>base</string>
       <key>dmod</key>
       <string>base</string>
+      <key>dmod_circumflexcomb</key>
+      <string>base</string>
+      <key>dmod_horncomb</key>
+      <string>base</string>
       <key>dotaccentcomb</key>
       <string>mark</string>
       <key>dotaccentcomb.ss03</key>
@@ -2710,6 +3026,10 @@
       <key>ecedillabreve</key>
       <string>base</string>
       <key>ecircumflex</key>
+      <string>base</string>
+      <key>ecircumflex_caroncomb</key>
+      <string>base</string>
+      <key>ecircumflex_macroncomb</key>
       <string>base</string>
       <key>ecircumflexacute</key>
       <string>base</string>
@@ -2747,6 +3067,8 @@
       <string>base</string>
       <key>emacronacute</key>
       <string>base</string>
+      <key>emacrongrave</key>
+      <string>base</string>
       <key>eng</key>
       <string>base</string>
       <key>eogonek</key>
@@ -2761,6 +3083,22 @@
       <string>base</string>
       <key>f</key>
       <string>base</string>
+      <key>f_f</key>
+      <string>ligature</string>
+      <key>f_f_f</key>
+      <string>ligature</string>
+      <key>f_f_t</key>
+      <string>ligature</string>
+      <key>f_gravecomb</key>
+      <string>base</string>
+      <key>f_macroncomb</key>
+      <string>base</string>
+      <key>f_t</key>
+      <string>ligature</string>
+      <key>f_t_f</key>
+      <string>ligature</string>
+      <key>f_t_t</key>
+      <string>ligature</string>
       <key>fdotaccent</key>
       <string>base</string>
       <key>fdotaccent.ss03</key>
@@ -2772,30 +3110,6 @@
       <key>fl</key>
       <string>ligature</string>
       <key>fl.ss02</key>
-      <string>ligature</string>
-      <key>f_f</key>
-      <string>ligature</string>
-      <key>f_t</key>
-      <string>ligature</string>
-      <key>t_f</key>
-      <string>ligature</string>
-      <key>t_t</key>
-      <string>ligature</string>
-      <key>f_f_f</key>
-      <string>ligature</string>
-      <key>f_f_t</key>
-      <string>ligature</string>
-      <key>f_t_f</key>
-      <string>ligature</string>
-      <key>f_t_t</key>
-      <string>ligature</string>
-      <key>t_f_f</key>
-      <string>ligature</string>
-      <key>t_f_t</key>
-      <string>ligature</string>
-      <key>t_t_f</key>
-      <string>ligature</string>
-      <key>t_t_t</key>
       <string>ligature</string>
       <key>florin</key>
       <string>base</string>
@@ -2881,21 +3195,23 @@
       <string>mark</string>
       <key>horncomb</key>
       <string>mark</string>
-      <key>horncomb.smod</key>
-      <string>mark</string>
-      <key>horncomb.s</key>
+      <key>horncomb.K</key>
       <string>mark</string>
       <key>horncomb.S</key>
       <string>mark</string>
+      <key>horncomb.T</key>
+      <string>mark</string>
+      <key>horncomb.dmod</key>
+      <string>mark</string>
       <key>horncomb.k</key>
       <string>mark</string>
-      <key>horncomb.K</key>
+      <key>horncomb.s</key>
       <string>mark</string>
-      <key>horncomb.tmod</key>
+      <key>horncomb.smod</key>
       <string>mark</string>
       <key>horncomb.t</key>
       <string>mark</string>
-      <key>horncomb.T</key>
+      <key>horncomb.tmod</key>
       <string>mark</string>
       <key>hungarumlautcomb</key>
       <string>mark</string>
@@ -2969,39 +3285,39 @@
       <string>base</string>
       <key>idotless_dotaccentcomb_acutecomb</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_gravecomb</key>
-      <string>base</string>
-      <key>idotless_dotaccentcomb_circumflexcomb</key>
-      <string>base</string>
-      <key>idotless_dotaccentcomb_macroncomb</key>
-      <string>base</string>
-      <key>idotless_dotaccentcomb_tildecomb</key>
+      <key>idotless_dotaccentcomb_acutecomb.ss03</key>
       <string>base</string>
       <key>idotless_dotaccentcomb_brevecomb</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_dieresiscomb</key>
+      <key>idotless_dotaccentcomb_brevecomb.ss03</key>
       <string>base</string>
       <key>idotless_dotaccentcomb_caroncomb</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_dblgravecomb</key>
+      <key>idotless_dotaccentcomb_caroncomb.ss03</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_acutecomb.ss03</key>
-      <string>base</string>
-      <key>idotless_dotaccentcomb_gravecomb.ss03</key>
+      <key>idotless_dotaccentcomb_circumflexcomb</key>
       <string>base</string>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_macroncomb.ss03</key>
+      <key>idotless_dotaccentcomb_dblgravecomb</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
+      <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_brevecomb.ss03</key>
+      <key>idotless_dotaccentcomb_dieresiscomb</key>
       <string>base</string>
       <key>idotless_dotaccentcomb_dieresiscomb.ss03</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_caroncomb.ss03</key>
+      <key>idotless_dotaccentcomb_gravecomb</key>
       <string>base</string>
-      <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
+      <key>idotless_dotaccentcomb_gravecomb.ss03</key>
+      <string>base</string>
+      <key>idotless_dotaccentcomb_macroncomb</key>
+      <string>base</string>
+      <key>idotless_dotaccentcomb_macroncomb.ss03</key>
+      <string>base</string>
+      <key>idotless_dotaccentcomb_tildecomb</key>
+      <string>base</string>
+      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <string>base</string>
       <key>idotlessdieresisacute</key>
       <string>base</string>
@@ -3019,11 +3335,33 @@
       <string>base</string>
       <key>imacron</key>
       <string>base</string>
+      <key>imacron_acutecomb</key>
+      <string>base</string>
       <key>iogonek</key>
       <string>base</string>
       <key>iogonek.dotless</key>
       <string>base</string>
       <key>iogonek.ss03</key>
+      <string>base</string>
+      <key>iogonek_acutecomb</key>
+      <string>base</string>
+      <key>iogonek_brevecomb</key>
+      <string>base</string>
+      <key>iogonek_caroncomb</key>
+      <string>base</string>
+      <key>iogonek_circumflexcomb</key>
+      <string>base</string>
+      <key>iogonek_dblgravecomb</key>
+      <string>base</string>
+      <key>iogonek_dieresiscomb</key>
+      <string>base</string>
+      <key>iogonek_dieresiscomb.ss03</key>
+      <string>base</string>
+      <key>iogonek_gravecomb</key>
+      <string>base</string>
+      <key>iogonek_macroncomb</key>
+      <string>base</string>
+      <key>iogonek_tildecomb</key>
       <string>base</string>
       <key>istroke</key>
       <string>base</string>
@@ -3065,6 +3403,22 @@
       <string>base</string>
       <key>k</key>
       <string>base</string>
+      <key>k_circumflexcomb</key>
+      <string>base</string>
+      <key>k_commaaboverightcomb</key>
+      <string>base</string>
+      <key>k_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>k_dotaccentcomb</key>
+      <string>base</string>
+      <key>k_dotaccentcomb.ss03</key>
+      <string>base</string>
+      <key>k_gravecomb</key>
+      <string>base</string>
+      <key>k_horncomb</key>
+      <string>base</string>
+      <key>k_macroncomb</key>
+      <string>base</string>
       <key>kacute</key>
       <string>base</string>
       <key>kcaron</key>
@@ -3077,6 +3431,10 @@
       <string>base</string>
       <key>kdotbelow.ss03</key>
       <string>base</string>
+      <key>kdotbelow_macroncomb</key>
+      <string>base</string>
+      <key>kdotbelow_macroncomb.ss03</key>
+      <string>base</string>
       <key>kgreenlandic</key>
       <string>base</string>
       <key>klinebelow</key>
@@ -3084,6 +3442,18 @@
       <key>l</key>
       <string>base</string>
       <key>l.ss02</key>
+      <string>base</string>
+      <key>l_horncomb</key>
+      <string>base</string>
+      <key>l_horncomb.ss02</key>
+      <string>base</string>
+      <key>l_ringbelowcomb</key>
+      <string>base</string>
+      <key>l_ringbelowcomb.ss02</key>
+      <string>base</string>
+      <key>l_ringbelowcomb_macroncomb</key>
+      <string>base</string>
+      <key>l_ringbelowcomb_macroncomb.ss02</key>
       <string>base</string>
       <key>lacute</key>
       <string>base</string>
@@ -3117,6 +3487,14 @@
       <string>base</string>
       <key>ldotbelow.ss03</key>
       <string>base</string>
+      <key>ldotbelowmacron</key>
+      <string>base</string>
+      <key>ldotbelowmacron.ss02</key>
+      <string>base</string>
+      <key>ldotbelowmacron.ss02.ss03</key>
+      <string>base</string>
+      <key>ldotbelowmacron.ss03</key>
+      <string>base</string>
       <key>llinebelow</key>
       <string>base</string>
       <key>llinebelow.ss02</key>
@@ -3126,6 +3504,16 @@
       <key>lslash.ss02</key>
       <string>base</string>
       <key>m</key>
+      <string>base</string>
+      <key>m_brevecomb</key>
+      <string>base</string>
+      <key>m_candrabinducomb</key>
+      <string>base</string>
+      <key>m_candrabinducomb.ss03</key>
+      <string>base</string>
+      <key>m_circumflexcomb</key>
+      <string>base</string>
+      <key>m_gravecomb</key>
       <string>base</string>
       <key>macronbelowcomb</key>
       <string>mark</string>
@@ -3251,9 +3639,15 @@
       <string>base</string>
       <key>omacronacute</key>
       <string>base</string>
+      <key>omacrongrave</key>
+      <string>base</string>
       <key>oogonek</key>
       <string>base</string>
       <key>oogonekmacron</key>
+      <string>base</string>
+      <key>ordfeminine</key>
+      <string>base</string>
+      <key>ordmasculine</key>
       <string>base</string>
       <key>oslash</key>
       <string>base</string>
@@ -3261,9 +3655,23 @@
       <string>base</string>
       <key>otilde</key>
       <string>base</string>
+      <key>otildeacute</key>
+      <string>base</string>
+      <key>otildedieresis</key>
+      <string>base</string>
+      <key>otildedieresis.ss03</key>
+      <string>base</string>
       <key>otildemacron</key>
       <string>base</string>
       <key>p</key>
+      <string>base</string>
+      <key>p_commaaboverightcomb</key>
+      <string>base</string>
+      <key>p_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>p_gravecomb</key>
+      <string>base</string>
+      <key>p_macroncomb</key>
       <string>base</string>
       <key>pacute</key>
       <string>base</string>
@@ -3277,6 +3685,10 @@
       <string>base</string>
       <key>r</key>
       <string>base</string>
+      <key>r_ringbelowcomb</key>
+      <string>base</string>
+      <key>r_ringbelowcomb_macroncomb</key>
+      <string>base</string>
       <key>racute</key>
       <string>base</string>
       <key>rcaron</key>
@@ -3284,6 +3696,10 @@
       <key>rcommaaccent</key>
       <string>base</string>
       <key>rcommaaccent.ss03</key>
+      <string>base</string>
+      <key>rcommaaccent_dblgravecomb</key>
+      <string>base</string>
+      <key>rcommaaccent_dblgravecomb.ss03</key>
       <string>base</string>
       <key>rdblgrave</key>
       <string>base</string>
@@ -3294,6 +3710,14 @@
       <key>rdotbelow</key>
       <string>base</string>
       <key>rdotbelow.ss03</key>
+      <string>base</string>
+      <key>rdotbelow_dblgravecomb</key>
+      <string>base</string>
+      <key>rdotbelow_dblgravecomb.ss03</key>
+      <string>base</string>
+      <key>rdotbelowmacron</key>
+      <string>base</string>
+      <key>rdotbelowmacron.ss03</key>
       <string>base</string>
       <key>ringbelowcomb</key>
       <string>mark</string>
@@ -3307,13 +3731,33 @@
       <string>base</string>
       <key>rlinebelow</key>
       <string>base</string>
+      <key>rlinebelow_dblgravecomb</key>
+      <string>base</string>
       <key>rmod</key>
+      <string>base</string>
+      <key>rmod_ringbelowcomb</key>
+      <string>base</string>
+      <key>rmod_ringbelowcomb_macroncomb</key>
       <string>base</string>
       <key>s</key>
       <string>base</string>
+      <key>s_horncomb</key>
+      <string>base</string>
+      <key>s_horncomb_macroncomb</key>
+      <string>base</string>
+      <key>s_macronbelowcomb</key>
+      <string>base</string>
       <key>sacute</key>
       <string>base</string>
+      <key>sacutedotaccent</key>
+      <string>base</string>
+      <key>sacutedotaccent.ss03</key>
+      <string>base</string>
       <key>scaron</key>
+      <string>base</string>
+      <key>scarondotaccent</key>
+      <string>base</string>
+      <key>scarondotaccent.ss03</key>
       <string>base</string>
       <key>scedilla</key>
       <string>base</string>
@@ -3333,14 +3777,46 @@
       <string>base</string>
       <key>sdotbelow.ss03</key>
       <string>base</string>
+      <key>sdotbelowdotaccent</key>
+      <string>base</string>
+      <key>sdotbelowdotaccent.ss03</key>
+      <string>base</string>
       <key>second</key>
       <string>base</string>
       <key>servicemark</key>
       <string>base</string>
       <key>smod</key>
       <string>base</string>
+      <key>smod_horncomb</key>
+      <string>base</string>
+      <key>smod_horncomb_macroncomb</key>
+      <string>base</string>
+      <key>smod_macronbelowcomb</key>
+      <string>base</string>
       <key>t</key>
       <string>base</string>
+      <key>t_commaaboverightcomb</key>
+      <string>base</string>
+      <key>t_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>t_f</key>
+      <string>ligature</string>
+      <key>t_f_f</key>
+      <string>ligature</string>
+      <key>t_f_t</key>
+      <string>ligature</string>
+      <key>t_gravecomb</key>
+      <string>base</string>
+      <key>t_horncomb</key>
+      <string>base</string>
+      <key>t_macroncomb</key>
+      <string>base</string>
+      <key>t_t</key>
+      <string>ligature</string>
+      <key>t_t_f</key>
+      <string>ligature</string>
+      <key>t_t_t</key>
+      <string>ligature</string>
       <key>tbar</key>
       <string>base</string>
       <key>tcaron</key>
@@ -3363,6 +3839,10 @@
       <string>base</string>
       <key>tdotbelow.ss03</key>
       <string>base</string>
+      <key>tdotbelow_macroncomb</key>
+      <string>base</string>
+      <key>tdotbelow_macroncomb.ss03</key>
+      <string>base</string>
       <key>thorn</key>
       <string>base</string>
       <key>tildecomb</key>
@@ -3370,6 +3850,16 @@
       <key>tlinebelow</key>
       <string>base</string>
       <key>tmod</key>
+      <string>base</string>
+      <key>tmod_commaaboverightcomb</key>
+      <string>base</string>
+      <key>tmod_commaaboverightcomb.ss03</key>
+      <string>base</string>
+      <key>tmod_gravecomb</key>
+      <string>base</string>
+      <key>tmod_horncomb</key>
+      <string>base</string>
+      <key>tmod_macroncomb</key>
       <string>base</string>
       <key>trademark</key>
       <string>base</string>
@@ -3384,6 +3874,8 @@
       <key>ucaron</key>
       <string>base</string>
       <key>ucircumflex</key>
+      <string>base</string>
+      <key>ucircumflex_macroncomb</key>
       <string>base</string>
       <key>udblgrave</key>
       <string>base</string>
@@ -3435,19 +3927,31 @@
       <string>base</string>
       <key>umacron</key>
       <string>base</string>
+      <key>umacrondieresis</key>
+      <string>base</string>
+      <key>umacrondieresis.ss03</key>
+      <string>base</string>
       <key>uogonek</key>
       <string>base</string>
       <key>uring</key>
       <string>base</string>
       <key>utilde</key>
       <string>base</string>
+      <key>utildeacute</key>
+      <string>base</string>
       <key>v</key>
+      <string>base</string>
+      <key>vdotbelow</key>
+      <string>base</string>
+      <key>vdotbelow.ss03</key>
       <string>base</string>
       <key>verticallineabovecomb</key>
       <string>mark</string>
       <key>verticallinelowmod</key>
       <string>base</string>
       <key>verticallinemod</key>
+      <string>base</string>
+      <key>vtilde</key>
       <string>base</string>
       <key>w</key>
       <string>base</string>
@@ -3463,15 +3967,25 @@
       <string>base</string>
       <key>wdotaccent.ss03</key>
       <string>base</string>
+      <key>wdotbelow</key>
+      <string>base</string>
+      <key>wdotbelow.ss03</key>
+      <string>base</string>
       <key>wgrave</key>
       <string>base</string>
       <key>won</key>
+      <string>base</string>
+      <key>wring</key>
       <string>base</string>
       <key>x</key>
       <string>base</string>
       <key>xdieresis</key>
       <string>base</string>
       <key>xdieresis.ss03</key>
+      <string>base</string>
+      <key>xdotaccent</key>
+      <string>base</string>
+      <key>xdotaccent.ss03</key>
       <string>base</string>
       <key>y</key>
       <string>base</string>
@@ -3482,6 +3996,10 @@
       <key>ydieresis</key>
       <string>base</string>
       <key>ydieresis.ss03</key>
+      <string>base</string>
+      <key>ydieresis_acutecomb</key>
+      <string>base</string>
+      <key>ydieresis_acutecomb.ss03</key>
       <string>base</string>
       <key>ydotaccent</key>
       <string>base</string>
@@ -3496,6 +4014,8 @@
       <key>yhookabove</key>
       <string>base</string>
       <key>ymacron</key>
+      <string>base</string>
+      <key>yring</key>
       <string>base</string>
       <key>ytilde</key>
       <string>base</string>
@@ -3516,274 +4036,6 @@
       <key>zdotbelow.ss03</key>
       <string>base</string>
       <key>zlinebelow</key>
-      <string>base</string>
-      <key>iogonek_acutecomb</key>
-      <string>base</string>
-      <key>iogonek_gravecomb</key>
-      <string>base</string>
-      <key>iogonek_circumflexcomb</key>
-      <string>base</string>
-      <key>iogonek_macroncomb</key>
-      <string>base</string>
-      <key>iogonek_tildecomb</key>
-      <string>base</string>
-      <key>iogonek_brevecomb</key>
-      <string>base</string>
-      <key>iogonek_dieresiscomb</key>
-      <string>base</string>
-      <key>iogonek_caroncomb</key>
-      <string>base</string>
-      <key>iogonek_dblgravecomb</key>
-      <string>base</string>
-      <key>iogonek_dieresiscomb.ss03</key>
-      <string>base</string>
-      <key>Idotbelow_dblgravecomb</key>
-      <string>base</string>
-      <key>Idotbelow_dblgravecomb.cv05</key>
-      <string>base</string>
-      <key>Idotbelow_dblgravecomb.ss03</key>
-      <string>base</string>
-      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
-      <string>base</string>
-      <key>Iogonek_dblgravecomb</key>
-      <string>base</string>
-      <key>Iogonek_dblgravecomb.cv05</key>
-      <string>base</string>
-      <key>Istroke_dblgravecomb</key>
-      <string>base</string>
-      <key>Istroke_dblgravecomb.cv05</key>
-      <string>base</string>
-      <key>Idotaccent_dblgravecomb</key>
-      <string>base</string>
-      <key>Idotaccent_dblgravecomb.cv05</key>
-      <string>base</string>
-      <key>Idotaccent_dblgravecomb.ss03</key>
-      <string>base</string>
-      <key>Idotaccent_dblgravecomb.cv05.ss03</key>
-      <string>base</string>
-      <key>F_gravecomb</key>
-      <string>base</string>
-      <key>F_macroncomb</key>
-      <string>base</string>
-      <key>M_gravecomb</key>
-      <string>base</string>
-      <key>M_circumflexcomb</key>
-      <string>base</string>
-      <key>M_brevecomb</key>
-      <string>base</string>
-      <key>P_gravecomb</key>
-      <string>base</string>
-      <key>P_macroncomb</key>
-      <string>base</string>
-      <key>P_dotbelowcomb</key>
-      <string>base</string>
-      <key>P_dotbelowcomb.ss03</key>
-      <string>base</string>
-      <key>d_circumflexcomb</key>
-      <string>base</string>
-      <key>f_gravecomb</key>
-      <string>base</string>
-      <key>f_macroncomb</key>
-      <string>base</string>
-      <key>k_gravecomb</key>
-      <string>base</string>
-      <key>k_circumflexcomb</key>
-      <string>base</string>
-      <key>k_macroncomb</key>
-      <string>base</string>
-      <key>k_dotaccentcomb</key>
-      <string>base</string>
-      <key>k_dotaccentcomb.ss03</key>
-      <string>base</string>
-      <key>m_gravecomb</key>
-      <string>base</string>
-      <key>m_circumflexcomb</key>
-      <string>base</string>
-      <key>m_brevecomb</key>
-      <string>base</string>
-      <key>p_gravecomb</key>
-      <string>base</string>
-      <key>p_macroncomb</key>
-      <string>base</string>
-      <key>t_gravecomb</key>
-      <string>base</string>
-      <key>t_macroncomb</key>
-      <string>base</string>
-      <key>K_horncomb</key>
-      <string>base</string>
-      <key>T_horncomb</key>
-      <string>base</string>
-      <key>k_horncomb</key>
-      <string>base</string>
-      <key>t_horncomb</key>
-      <string>base</string>
-      <key>Ccedilla_brevecomb</key>
-      <string>base</string>
-      <key>ccedilla_brevecomb</key>
-      <string>base</string>
-      <key>tdotbelow_macroncomb</key>
-      <string>base</string>
-      <key>tdotbelow_macroncomb.ss03</key>
-      <string>base</string>
-      <key>Kdotbelow_macroncomb</key>
-      <string>base</string>
-      <key>Kdotbelow_macroncomb.ss03</key>
-      <string>base</string>
-      <key>kdotbelow_macroncomb</key>
-      <string>base</string>
-      <key>kdotbelow_macroncomb.ss03</key>
-      <string>base</string>
-      <key>C_commaaboverightcomb</key>
-      <string>base</string>
-      <key>C_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>c_commaaboverightcomb</key>
-      <string>base</string>
-      <key>c_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>K_commaaboverightcomb</key>
-      <string>base</string>
-      <key>K_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>k_commaaboverightcomb</key>
-      <string>base</string>
-      <key>k_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>P_commaaboverightcomb</key>
-      <string>base</string>
-      <key>P_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>p_commaaboverightcomb</key>
-      <string>base</string>
-      <key>p_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>T_commaaboverightcomb</key>
-      <string>base</string>
-      <key>T_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>t_commaaboverightcomb</key>
-      <string>base</string>
-      <key>t_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>Ccaron_commaaboverightcomb</key>
-      <string>base</string>
-      <key>Ccaron_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>ccaron_commaaboverightcomb</key>
-      <string>base</string>
-      <key>ccaron_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>L_ringbelowcomb</key>
-      <string>base</string>
-      <key>l_ringbelowcomb</key>
-      <string>base</string>
-      <key>l_ringbelowcomb.ss02</key>
-      <string>base</string>
-      <key>R_ringbelowcomb</key>
-      <string>base</string>
-      <key>r_ringbelowcomb</key>
-      <string>base</string>
-      <key>L_ringbelowcomb_macroncomb</key>
-      <string>base</string>
-      <key>l_ringbelowcomb_macroncomb</key>
-      <string>base</string>
-      <key>l_ringbelowcomb_macroncomb.ss02</key>
-      <string>base</string>
-      <key>R_ringbelowcomb_macroncomb</key>
-      <string>base</string>
-      <key>r_ringbelowcomb_macroncomb</key>
-      <string>base</string>
-      <key>H_macronbelowcomb</key>
-      <string>base</string>
-      <key>S_macronbelowcomb</key>
-      <string>base</string>
-      <key>s_macronbelowcomb</key>
-      <string>base</string>
-      <key>M_candrabinducomb</key>
-      <string>base</string>
-      <key>M_candrabinducomb.ss03</key>
-      <string>base</string>
-      <key>m_candrabinducomb</key>
-      <string>base</string>
-      <key>m_candrabinducomb.ss03</key>
-      <string>base</string>
-      <key>C_ogonekcomb_brevecomb</key>
-      <string>base</string>
-      <key>c_ogonekcomb_brevecomb</key>
-      <string>base</string>
-      <key>S_horncomb_macroncomb</key>
-      <string>base</string>
-      <key>s_horncomb_macroncomb</key>
-      <string>base</string>
-      <key>Ucircumflex_macroncomb</key>
-      <string>base</string>
-      <key>ucircumflex_macroncomb</key>
-      <string>base</string>
-      <key>ydieresis_acutecomb</key>
-      <string>base</string>
-      <key>ydieresis_acutecomb.ss03</key>
-      <string>base</string>
-      <key>Imacron_acutecomb</key>
-      <string>base</string>
-      <key>Imacron_acutecomb.cv05</key>
-      <string>base</string>
-      <key>imacron_acutecomb</key>
-      <string>base</string>
-      <key>Ecircumflex_macroncomb</key>
-      <string>base</string>
-      <key>ecircumflex_macroncomb</key>
-      <string>base</string>
-      <key>Ecircumflex_caroncomb</key>
-      <string>base</string>
-      <key>ecircumflex_caroncomb</key>
-      <string>base</string>
-      <key>rdotbelow_dblgravecomb</key>
-      <string>base</string>
-      <key>rdotbelow_dblgravecomb.ss03</key>
-      <string>base</string>
-      <key>rlinebelow_dblgravecomb</key>
-      <string>base</string>
-      <key>rcommaaccent_dblgravecomb</key>
-      <string>base</string>
-      <key>rcommaaccent_dblgravecomb.ss03</key>
-      <string>base</string>
-      <key>dmod_circumflexcomb</key>
-      <string>base</string>
-      <key>tmod_gravecomb</key>
-      <string>base</string>
-      <key>tmod_macroncomb</key>
-      <string>base</string>
-      <key>tmod_horncomb</key>
-      <string>base</string>
-      <key>tmod_commaaboverightcomb</key>
-      <string>base</string>
-      <key>tmod_commaaboverightcomb.ss03</key>
-      <string>base</string>
-      <key>rmod_ringbelowcomb</key>
-      <string>base</string>
-      <key>rmod_ringbelowcomb_macroncomb</key>
-      <string>base</string>
-      <key>smod_macronbelowcomb</key>
-      <string>base</string>
-      <key>smod_horncomb_macroncomb</key>
-      <string>base</string>
-      <key>S_horncomb</key>
-      <string>base</string>
-      <key>s_horncomb</key>
-      <string>base</string>
-      <key>smod_horncomb</key>
-      <string>base</string>
-      <key>dmod_horncomb</key>
-      <string>base</string>
-      <key>l_horncomb.ss02</key>
-      <string>base</string>
-      <key>l_horncomb</key>
-      <string>base</string>
-      <key>horncomb.dmod</key>
-      <string>mark</string>
-      <key>ordfeminine</key>
-      <string>base</string>
-      <key>ordmasculine</key>
       <string>base</string>
     </dict>
     <key>public.postscriptNames</key>
@@ -3818,16 +4070,24 @@
       <string>uni01DE</string>
       <key>Adotaccent</key>
       <string>uni0226</string>
+      <key>Adotaccentmacron</key>
+      <string>uni01E0</string>
       <key>Adotbelow</key>
       <string>uni1EA0</string>
       <key>Ahookabove</key>
       <string>uni1EA2</string>
       <key>Ainvertedbreve</key>
       <string>uni0202</string>
+      <key>Aringbelow</key>
+      <string>uni1E00</string>
       <key>Bdotaccent</key>
       <string>uni1E02</string>
+      <key>Bdotbelow</key>
+      <string>uni1E04</string>
       <key>Blinebelow</key>
       <string>uni1E06</string>
+      <key>Ccedillaacute</key>
+      <string>uni1E08</string>
       <key>Chook</key>
       <string>uni0187</string>
       <key>Dcedilla</key>
@@ -3862,6 +4122,8 @@
       <string>uni0206</string>
       <key>Emacronacute</key>
       <string>uni1E16</string>
+      <key>Emacrongrave</key>
+      <string>uni1E14</string>
       <key>Etilde</key>
       <string>uni1EBC</string>
       <key>Ezh</key>
@@ -3908,14 +4170,38 @@
       <string>uni0208</string>
       <key>Idieresisacute</key>
       <string>uni1E2E</string>
+      <key>Idotaccent_dblgravecomb</key>
+      <string>uni00490307030F</string>
+      <key>Idotaccent_dblgravecomb.cv05</key>
+      <string>uni00490307030F.cv05</string>
+      <key>Idotaccent_dblgravecomb.cv05.ss03</key>
+      <string>uni00490307030F.cv05.ss03</string>
+      <key>Idotaccent_dblgravecomb.ss03</key>
+      <string>uni00490307030F.ss03</string>
       <key>Idotbelow</key>
       <string>uni1ECA</string>
+      <key>Idotbelow_dblgravecomb</key>
+      <string>uni1ECA030F</string>
+      <key>Idotbelow_dblgravecomb.cv05</key>
+      <string>uni1ECA030F.cv05</string>
+      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
+      <string>uni1ECA030F.cv05.ss03</string>
+      <key>Idotbelow_dblgravecomb.ss03</key>
+      <string>uni1ECA030F.ss03</string>
       <key>Ihookabove</key>
       <string>uni1EC8</string>
       <key>Iinvertedbreve</key>
       <string>uni020A</string>
+      <key>Iogonek_dblgravecomb</key>
+      <string>uni012E030F</string>
+      <key>Iogonek_dblgravecomb.cv05</key>
+      <string>uni012E030F.cv05</string>
       <key>Istroke</key>
       <string>uni0197</string>
+      <key>Istroke_dblgravecomb</key>
+      <string>uni0197030F</string>
+      <key>Istroke_dblgravecomb.cv05</key>
+      <string>uni0197030F.cv05</string>
       <key>Kacute</key>
       <string>uni1E30</string>
       <key>Kcaron</key>
@@ -3930,6 +4216,8 @@
       <string>uni013B</string>
       <key>Ldotbelow</key>
       <string>uni1E36</string>
+      <key>Ldotbelowmacron</key>
+      <string>uni1E38</string>
       <key>Llinebelow</key>
       <string>uni1E3A</string>
       <key>Macute</key>
@@ -3988,10 +4276,16 @@
       <string>uni020E</string>
       <key>Omacronacute</key>
       <string>uni1E52</string>
+      <key>Omacrongrave</key>
+      <string>uni1E50</string>
       <key>Oogonek</key>
       <string>uni01EA</string>
       <key>Oogonekmacron</key>
       <string>uni01EC</string>
+      <key>Otildeacute</key>
+      <string>uni1E4C</string>
+      <key>Otildedieresis</key>
+      <string>uni1E4E</string>
       <key>Otildemacron</key>
       <string>uni022C</string>
       <key>Pacute</key>
@@ -4006,10 +4300,16 @@
       <string>uni1E58</string>
       <key>Rdotbelow</key>
       <string>uni1E5A</string>
+      <key>Rdotbelowmacron</key>
+      <string>uni1E5C</string>
       <key>Rinvertedbreve</key>
       <string>uni0212</string>
       <key>Rlinebelow</key>
       <string>uni1E5E</string>
+      <key>Sacutedotaccent</key>
+      <string>uni1E64</string>
+      <key>Scarondotaccent</key>
+      <string>uni1E66</string>
       <key>Schwa</key>
       <string>uni018F</string>
       <key>Scommaaccent</key>
@@ -4018,6 +4318,8 @@
       <string>uni1E60</string>
       <key>Sdotbelow</key>
       <string>uni1E62</string>
+      <key>Sdotbelowdotaccent</key>
+      <string>uni1E68</string>
       <key>Tcedilla</key>
       <string>uni0162</string>
       <key>Tcommaaccent</key>
@@ -4056,10 +4358,22 @@
       <string>uni1EEE</string>
       <key>Uinvertedbreve</key>
       <string>uni0216</string>
+      <key>Umacrondieresis</key>
+      <string>uni1E7A</string>
+      <key>Utildeacute</key>
+      <string>uni1E78</string>
+      <key>Vdotbelow</key>
+      <string>uni1E7E</string>
+      <key>Vtilde</key>
+      <string>uni1E7C</string>
       <key>Wdotaccent</key>
       <string>uni1E86</string>
+      <key>Wdotbelow</key>
+      <string>uni1E88</string>
       <key>Xdieresis</key>
       <string>uni1E8C</string>
+      <key>Xdotaccent</key>
+      <string>uni1E8A</string>
       <key>Ydotaccent</key>
       <string>uni1E8E</string>
       <key>Ydotbelow</key>
@@ -4106,6 +4420,8 @@
       <string>uni01DF</string>
       <key>adotaccent</key>
       <string>uni0227</string>
+      <key>adotaccentmacron</key>
+      <string>uni01E1</string>
       <key>adotbelow</key>
       <string>uni1EA1</string>
       <key>aemacron</key>
@@ -4116,8 +4432,12 @@
       <string>uni0203</string>
       <key>apostrophemod</key>
       <string>uni02BC</string>
+      <key>aringbelow</key>
+      <string>uni1E01</string>
       <key>bdotaccent</key>
       <string>uni1E03</string>
+      <key>bdotbelow</key>
+      <string>uni1E05</string>
       <key>blinebelow</key>
       <string>uni1E07</string>
       <key>brevebelowcomb</key>
@@ -4144,14 +4464,16 @@
       <string>uni030C.alt</string>
       <key>caroncomb.case</key>
       <string>uni030C.case</string>
+      <key>ccedillaacute</key>
+      <string>uni1E09</string>
       <key>cedillacomb</key>
       <string>uni0327</string>
+      <key>cedillacomb.H</key>
+      <string>uni0327.H</string>
       <key>cedillacomb.d</key>
       <string>uni0327.d</string>
       <key>cedillacomb.h</key>
       <string>uni0327.h</string>
-      <key>cedillacomb.H</key>
-      <string>uni0327.H</string>
       <key>chook</key>
       <string>uni0188</string>
       <key>circumflexcomb</key>
@@ -4224,6 +4546,8 @@
       <string>uni0207</string>
       <key>emacronacute</key>
       <string>uni1E17</string>
+      <key>emacrongrave</key>
+      <string>uni1E15</string>
       <key>etilde</key>
       <string>uni1EBD</string>
       <key>euro</key>
@@ -4274,24 +4598,24 @@
       <string>uni02B0</string>
       <key>horncomb</key>
       <string>uni031B</string>
-      <key>horncomb.smod</key>
-      <string>uni031B.smod</string>
-      <key>horncomb.s</key>
-      <string>uni031B.s</string>
-      <key>horncomb.S</key>
-      <string>uni031B.S</string>
-      <key>horncomb.k</key>
-      <string>uni031B.k</string>
       <key>horncomb.K</key>
       <string>uni031B.K</string>
-      <key>horncomb.tmod</key>
-      <string>uni031B.tmod</string>
-      <key>horncomb.dmod</key>
-      <string>uni031B.dmod</string>
-      <key>horncomb.t</key>
-      <string>uni031B.t</string>
+      <key>horncomb.S</key>
+      <string>uni031B.S</string>
       <key>horncomb.T</key>
       <string>uni031B.T</string>
+      <key>horncomb.dmod</key>
+      <string>uni031B.dmod</string>
+      <key>horncomb.k</key>
+      <string>uni031B.k</string>
+      <key>horncomb.s</key>
+      <string>uni031B.s</string>
+      <key>horncomb.smod</key>
+      <string>uni031B.smod</string>
+      <key>horncomb.t</key>
+      <string>uni031B.t</string>
+      <key>horncomb.tmod</key>
+      <string>uni031B.tmod</string>
       <key>hungarumlautcomb</key>
       <string>uni030B</string>
       <key>icaron</key>
@@ -4370,6 +4694,8 @@
       <string>uni013C</string>
       <key>ldotbelow</key>
       <string>uni1E37</string>
+      <key>ldotbelowmacron</key>
+      <string>uni1E39</string>
       <key>liraTurkish</key>
       <string>uni20BA</string>
       <key>liraTurkish.tf</key>
@@ -4452,6 +4778,8 @@
       <string>uni020F</string>
       <key>omacronacute</key>
       <string>uni1E53</string>
+      <key>omacrongrave</key>
+      <string>uni1E51</string>
       <key>onesuperior</key>
       <string>uni00B9</string>
       <key>onethird</key>
@@ -4460,6 +4788,10 @@
       <string>uni01EB</string>
       <key>oogonekmacron</key>
       <string>uni01ED</string>
+      <key>otildeacute</key>
+      <string>uni1E4D</string>
+      <key>otildedieresis</key>
+      <string>uni1E4F</string>
       <key>otildemacron</key>
       <string>uni022D</string>
       <key>pacute</key>
@@ -4480,6 +4812,8 @@
       <string>uni1E59</string>
       <key>rdotbelow</key>
       <string>uni1E5B</string>
+      <key>rdotbelowmacron</key>
+      <string>uni1E5D</string>
       <key>ringbelowcomb</key>
       <string>uni0325</string>
       <key>ringcomb</key>
@@ -4498,6 +4832,10 @@
       <string>uni20B9</string>
       <key>rupeeIndian.tf</key>
       <string>uni20B9.tf</string>
+      <key>sacutedotaccent</key>
+      <string>uni1E65</string>
+      <key>scarondotaccent</key>
+      <string>uni1E67</string>
       <key>schwa</key>
       <string>uni0259</string>
       <key>scommaaccent</key>
@@ -4506,6 +4844,8 @@
       <string>uni1E61</string>
       <key>sdotbelow</key>
       <string>uni1E63</string>
+      <key>sdotbelowdotaccent</key>
+      <string>uni1E69</string>
       <key>servicemark</key>
       <string>uni2120</string>
       <key>sevensuperior</key>
@@ -4568,18 +4908,32 @@
       <string>uni1EEF</string>
       <key>uinvertedbreve</key>
       <string>uni0217</string>
+      <key>umacrondieresis</key>
+      <string>uni1E7B</string>
+      <key>utildeacute</key>
+      <string>uni1E79</string>
+      <key>vdotbelow</key>
+      <string>uni1E7F</string>
       <key>verticallineabovecomb</key>
       <string>uni030D</string>
       <key>verticallinelowmod</key>
       <string>uni02CC</string>
       <key>verticallinemod</key>
       <string>uni02C8</string>
+      <key>vtilde</key>
+      <string>uni1E7D</string>
       <key>wdotaccent</key>
       <string>uni1E87</string>
+      <key>wdotbelow</key>
+      <string>uni1E89</string>
       <key>won</key>
       <string>uni20A9</string>
+      <key>wring</key>
+      <string>uni1E98</string>
       <key>xdieresis</key>
       <string>uni1E8D</string>
+      <key>xdotaccent</key>
+      <string>uni1E8B</string>
       <key>ydotaccent</key>
       <string>uni1E8F</string>
       <key>ydotbelow</key>
@@ -4588,6 +4942,8 @@
       <string>uni1EF7</string>
       <key>ymacron</key>
       <string>uni0233</string>
+      <key>yring</key>
+      <string>uni1E99</string>
       <key>ytilde</key>
       <string>uni1EF9</string>
       <key>zcircumflex</key>
@@ -4598,30 +4954,6 @@
       <string>uni2070</string>
       <key>zlinebelow</key>
       <string>uni1E95</string>
-      <key>Idotaccent_dblgravecomb</key>
-      <string>uni00490307030F</string>
-      <key>Idotaccent_dblgravecomb.cv05</key>
-      <string>uni00490307030F.cv05</string>
-      <key>Idotaccent_dblgravecomb.ss03</key>
-      <string>uni00490307030F.ss03</string>
-      <key>Idotaccent_dblgravecomb.cv05.ss03</key>
-      <string>uni00490307030F.cv05.ss03</string>
-      <key>Idotbelow_dblgravecomb</key>
-      <string>uni1ECA030F</string>
-      <key>Idotbelow_dblgravecomb.cv05</key>
-      <string>uni1ECA030F.cv05</string>
-      <key>Idotbelow_dblgravecomb.ss03</key>
-      <string>uni1ECA030F.ss03</string>
-      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
-      <string>uni1ECA030F.cv05.ss03</string>
-      <key>Iogonek_dblgravecomb</key>
-      <string>uni012E030F</string>
-      <key>Iogonek_dblgravecomb.cv05</key>
-      <string>uni012E030F.cv05</string>
-      <key>Istroke_dblgravecomb</key>
-      <string>uni0197030F</string>
-      <key>Istroke_dblgravecomb.cv05</key>
-      <string>uni0197030F.cv05</string>
     </dict>
   </dict>
 </plist>

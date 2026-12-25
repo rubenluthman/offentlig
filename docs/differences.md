@@ -16,7 +16,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Double grave on `ȉ ȑ Ȉ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least the floor of the weight |
 | Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least the floor of the weight |
 | `A` before `m n r p h b` | Not kerned | Kerned, never tighter than before `o` |
-| Pinyin and DIN 91379 | Pinyin tone letters, many Latin Extended letters and several combining marks missing | 20 pinyin tone letters, 108 composite letters, drawn Ƈ ƈ Ɨ ɨ Ǥ ǥ Ʒ ʒ and the combining marks they need; stacked marks land where the precomposed letter puts them |
+| Pinyin and DIN 91379 | Pinyin tone letters, many Latin Extended letters and several combining marks missing | 20 pinyin tone letters, 148 composite letters, drawn Ƈ ƈ Ɨ ɨ Ǥ ǥ Ʒ ʒ and the combining marks they need; stacked marks land where the precomposed letter puts them |
 | Dotless `ı` and the Turkish `i` | Narrower than `i` (17 units at Thin, 11 at Regular), so Turkish text sets `i` narrower | Same advance as `i` at every weight |
 | `ẞ` and Black `5` | No drawn `ẞ`; Black `5` has a notch at the join | `ẞ` drawn in every weight; clean `5` |
 | Oldstyle figures (`onum`) | Components of the lining figures, so nothing changes | Ten drawn oldstyle figures, also on the tabular width with `tnum` |

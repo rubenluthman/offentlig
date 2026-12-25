@@ -19,8 +19,11 @@
     <key>public.kern1.A</key>
     <array>
       <string>A</string>
+      <string>Aringbelow</string>
       <string>Adotaccent</string>
+      <string>Adotaccentmacron</string>
       <string>Adotaccent.ss03</string>
+      <string>Adotaccentmacron.ss03</string>
       <string>Acaron</string>
       <string>Adieresismacron</string>
       <string>Adieresismacron.ss03</string>
@@ -56,6 +59,8 @@
     <key>public.kern1.B</key>
     <array>
       <string>B</string>
+      <string>Bdotbelow</string>
+      <string>Bdotbelow.ss03</string>
       <string>Blinebelow</string>
       <string>Bdotaccent</string>
       <string>Bdotaccent.ss03</string>
@@ -67,6 +72,7 @@
       <string>Cacute</string>
       <string>Ccaron</string>
       <string>Ccedilla</string>
+      <string>Ccedillaacute</string>
       <string>Ccircumflex</string>
       <string>Cdotaccent</string>
       <string>Cdotaccent.ss03</string>
@@ -124,6 +130,7 @@
       <string>Ehookabove</string>
       <string>Einvertedbreve</string>
       <string>Emacron</string>
+      <string>Emacrongrave</string>
       <string>Eogonek</string>
       <string>Etilde</string>
       <string>OE</string>
@@ -220,7 +227,9 @@
       <string>L_ringbelowcomb</string>
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
+      <string>Ldotbelowmacron</string>
       <string>Ldotbelow.ss03</string>
+      <string>Ldotbelowmacron.ss03</string>
       <string>Lacute</string>
       <string>Lcaron</string>
       <string>Lcommaaccent</string>
@@ -330,8 +339,12 @@
       <string>Ohungarumlaut</string>
       <string>Oinvertedbreve</string>
       <string>Omacron</string>
+      <string>Omacrongrave</string>
       <string>Oogonek</string>
       <string>Otilde</string>
+      <string>Otildeacute</string>
+      <string>Otildedieresis</string>
+      <string>Otildedieresis.ss03</string>
       <string>Q</string>
       <string>Schwa</string>
     </array>
@@ -378,7 +391,9 @@
       <string>Rcommaaccent.ss03</string>
       <string>Rdblgrave</string>
       <string>Rdotbelow</string>
+      <string>Rdotbelowmacron</string>
       <string>Rdotbelow.ss03</string>
+      <string>Rdotbelowmacron.ss03</string>
       <string>Rinvertedbreve</string>
     </array>
     <key>public.kern1.S</key>
@@ -390,13 +405,19 @@
       <string>Sdotaccent</string>
       <string>Sdotaccent.ss03</string>
       <string>Sacute</string>
+      <string>Sacutedotaccent</string>
+      <string>Sacutedotaccent.ss03</string>
       <string>Scaron</string>
+      <string>Scarondotaccent</string>
+      <string>Scarondotaccent.ss03</string>
       <string>Scedilla</string>
       <string>Scircumflex</string>
       <string>Scommaaccent</string>
       <string>Scommaaccent.ss03</string>
       <string>Sdotbelow</string>
+      <string>Sdotbelowdotaccent</string>
       <string>Sdotbelow.ss03</string>
+      <string>Sdotbelowdotaccent.ss03</string>
     </array>
     <key>public.kern1.T</key>
     <array>
@@ -445,9 +466,12 @@
       <string>Uhungarumlaut</string>
       <string>Uinvertedbreve</string>
       <string>Umacron</string>
+      <string>Umacrondieresis</string>
+      <string>Umacrondieresis.ss03</string>
       <string>Uogonek</string>
       <string>Uring</string>
       <string>Utilde</string>
+      <string>Utildeacute</string>
       <string>IJ</string>
       <string>IJ.cv01</string>
       <string>IJ.cv05</string>
@@ -466,7 +490,12 @@
     <key>public.kern1.V</key>
     <array>
       <string>V</string>
+      <string>Vtilde</string>
+      <string>Vdotbelow</string>
+      <string>Vdotbelow.ss03</string>
       <string>W</string>
+      <string>Wdotbelow</string>
+      <string>Wdotbelow.ss03</string>
       <string>Wdotaccent</string>
       <string>Wdotaccent.ss03</string>
       <string>Wacute</string>
@@ -478,6 +507,8 @@
     <key>public.kern1.X</key>
     <array>
       <string>X</string>
+      <string>Xdotaccent</string>
+      <string>Xdotaccent.ss03</string>
       <string>Xdieresis</string>
       <string>Xdieresis.ss03</string>
     </array>
@@ -629,7 +660,9 @@
       <string>l_ringbelowcomb</string>
       <string>llinebelow</string>
       <string>ldotbelow</string>
+      <string>ldotbelowmacron</string>
       <string>ldotbelow.ss03</string>
+      <string>ldotbelowmacron.ss03</string>
       <string>lacute</string>
       <string>lcaron</string>
       <string>lcommaaccent</string>
@@ -640,15 +673,21 @@
     <key>public.kern1.n</key>
     <array>
       <string>a</string>
+      <string>aringbelow</string>
       <string>a.cv04</string>
+      <string>aringbelow.cv04</string>
       <string>adotaccent.cv04</string>
+      <string>adotaccentmacron.cv04</string>
       <string>adotaccent.cv04.ss03</string>
+      <string>adotaccentmacron.cv04.ss03</string>
       <string>adieresismacron.cv04</string>
       <string>adieresismacron.cv04.ss03</string>
       <string>acaron.cv04</string>
       <string>acaron</string>
       <string>adotaccent</string>
+      <string>adotaccentmacron</string>
       <string>adotaccent.ss03</string>
+      <string>adotaccentmacron.ss03</string>
       <string>adieresismacron</string>
       <string>adieresismacron.ss03</string>
       <string>aacute</string>
@@ -757,6 +796,8 @@
       <string>aemacron</string>
       <string>aeacute</string>
       <string>b</string>
+      <string>bdotbelow</string>
+      <string>bdotbelow.ss03</string>
       <string>blinebelow</string>
       <string>bdotaccent</string>
       <string>bdotaccent.ss03</string>
@@ -764,6 +805,7 @@
       <string>cacute</string>
       <string>ccaron</string>
       <string>ccedilla</string>
+      <string>ccedillaacute</string>
       <string>ccircumflex</string>
       <string>cdotaccent</string>
       <string>cdotaccent.ss03</string>
@@ -793,6 +835,7 @@
       <string>ehookabove</string>
       <string>einvertedbreve</string>
       <string>emacron</string>
+      <string>emacrongrave</string>
       <string>eogonek</string>
       <string>etilde</string>
       <string>schwa</string>
@@ -826,10 +869,14 @@
       <string>ohungarumlaut</string>
       <string>oinvertedbreve</string>
       <string>omacron</string>
+      <string>omacrongrave</string>
       <string>oogonek</string>
       <string>oslash</string>
       <string>oslashacute</string>
       <string>otilde</string>
+      <string>otildeacute</string>
+      <string>otildedieresis</string>
+      <string>otildedieresis.ss03</string>
       <string>oe</string>
       <string>p</string>
       <string>pdotaccent</string>
@@ -975,8 +1022,10 @@
       <string>rcommaaccent.ss03</string>
       <string>rcommaaccent_dblgravecomb.ss03</string>
       <string>rdotbelow</string>
+      <string>rdotbelowmacron</string>
       <string>rdotbelow_dblgravecomb</string>
       <string>rdotbelow.ss03</string>
+      <string>rdotbelowmacron.ss03</string>
       <string>rdotbelow_dblgravecomb.ss03</string>
       <string>rinvertedbreve</string>
     </array>
@@ -993,13 +1042,19 @@
       <string>sdotaccent</string>
       <string>sdotaccent.ss03</string>
       <string>sacute</string>
+      <string>sacutedotaccent</string>
+      <string>sacutedotaccent.ss03</string>
       <string>scaron</string>
+      <string>scarondotaccent</string>
+      <string>scarondotaccent.ss03</string>
       <string>scedilla</string>
       <string>scircumflex</string>
       <string>scommaaccent</string>
       <string>scommaaccent.ss03</string>
       <string>sdotbelow</string>
+      <string>sdotbelowdotaccent</string>
       <string>sdotbelow.ss03</string>
+      <string>sdotbelowdotaccent.ss03</string>
       <string>germandbls</string>
     </array>
     <key>public.kern1.seven</key>
@@ -1061,7 +1116,12 @@
     <key>public.kern1.tk01V0</key>
     <array>
       <string>V.tk01</string>
+      <string>Vtilde.tk01</string>
+      <string>Vdotbelow.tk01</string>
+      <string>Vdotbelow.ss03.tk01</string>
       <string>W.tk01</string>
+      <string>Wdotbelow.tk01</string>
+      <string>Wdotbelow.ss03.tk01</string>
       <string>Wacute.tk01</string>
       <string>Wcircumflex.tk01</string>
       <string>Wdieresis.tk01</string>
@@ -1103,7 +1163,12 @@
     <key>public.kern1.tk02V0</key>
     <array>
       <string>V.tk02</string>
+      <string>Vtilde.tk02</string>
+      <string>Vdotbelow.tk02</string>
+      <string>Vdotbelow.ss03.tk02</string>
       <string>W.tk02</string>
+      <string>Wdotbelow.tk02</string>
+      <string>Wdotbelow.ss03.tk02</string>
       <string>Wacute.tk02</string>
       <string>Wcircumflex.tk02</string>
       <string>Wdieresis.tk02</string>
@@ -1145,7 +1210,12 @@
     <key>public.kern1.tk03V0</key>
     <array>
       <string>V.tk03</string>
+      <string>Vtilde.tk03</string>
+      <string>Vdotbelow.tk03</string>
+      <string>Vdotbelow.ss03.tk03</string>
       <string>W.tk03</string>
+      <string>Wdotbelow.tk03</string>
+      <string>Wdotbelow.ss03.tk03</string>
       <string>Wacute.tk03</string>
       <string>Wcircumflex.tk03</string>
       <string>Wdieresis.tk03</string>
@@ -1269,9 +1339,12 @@
       <string>uhungarumlaut</string>
       <string>uinvertedbreve</string>
       <string>umacron</string>
+      <string>umacrondieresis</string>
+      <string>umacrondieresis.ss03</string>
       <string>uogonek</string>
       <string>uring</string>
       <string>utilde</string>
+      <string>utildeacute</string>
       <string>l.ss02</string>
       <string>l_ringbelowcomb_macroncomb.ss02</string>
       <string>l_ringbelowcomb.ss02</string>
@@ -1286,9 +1359,11 @@
       <string>lcaron.ss02</string>
       <string>lcommaaccent.ss02</string>
       <string>ldotbelow.ss02</string>
+      <string>ldotbelowmacron.ss02</string>
       <string>llinebelow.ss02</string>
       <string>lcommaaccent.ss02.ss03</string>
       <string>ldotbelow.ss02.ss03</string>
+      <string>ldotbelowmacron.ss02.ss03</string>
       <string>lslash.ss02</string>
       <string>dcroat</string>
       <string>iogonek_acutecomb</string>
@@ -1314,7 +1389,13 @@
     <key>public.kern1.v</key>
     <array>
       <string>v</string>
+      <string>vtilde</string>
+      <string>vdotbelow</string>
+      <string>vdotbelow.ss03</string>
       <string>w</string>
+      <string>wdotbelow</string>
+      <string>wdotbelow.ss03</string>
+      <string>wring</string>
       <string>wdotaccent</string>
       <string>wdotaccent.ss03</string>
       <string>wacute</string>
@@ -1323,6 +1404,7 @@
       <string>wdieresis.ss03</string>
       <string>wgrave</string>
       <string>y</string>
+      <string>yring</string>
       <string>ydotaccent</string>
       <string>ydotaccent.ss03</string>
       <string>ymacron</string>
@@ -1341,6 +1423,8 @@
     <key>public.kern1.x</key>
     <array>
       <string>x</string>
+      <string>xdotaccent</string>
+      <string>xdotaccent.ss03</string>
       <string>xdieresis</string>
       <string>xdieresis.ss03</string>
     </array>
@@ -1403,8 +1487,11 @@
     <key>public.kern2.A</key>
     <array>
       <string>A</string>
+      <string>Aringbelow</string>
       <string>Adotaccent</string>
+      <string>Adotaccentmacron</string>
       <string>Adotaccent.ss03</string>
+      <string>Adotaccentmacron.ss03</string>
       <string>Acaron</string>
       <string>Adieresismacron</string>
       <string>Adieresismacron.ss03</string>
@@ -1496,6 +1583,8 @@
     <key>public.kern2.N</key>
     <array>
       <string>B</string>
+      <string>Bdotbelow</string>
+      <string>Bdotbelow.ss03</string>
       <string>Blinebelow</string>
       <string>Bdotaccent</string>
       <string>Bdotaccent.ss03</string>
@@ -1536,6 +1625,7 @@
       <string>Ehookabove</string>
       <string>Einvertedbreve</string>
       <string>Emacron</string>
+      <string>Emacrongrave</string>
       <string>Eogonek</string>
       <string>Etilde</string>
       <string>F</string>
@@ -1602,7 +1692,9 @@
       <string>L_ringbelowcomb</string>
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
+      <string>Ldotbelowmacron</string>
       <string>Ldotbelow.ss03</string>
+      <string>Ldotbelowmacron.ss03</string>
       <string>Lacute</string>
       <string>Lcaron</string>
       <string>Lcommaaccent</string>
@@ -1657,7 +1749,9 @@
       <string>Rcommaaccent.ss03</string>
       <string>Rdblgrave</string>
       <string>Rdotbelow</string>
+      <string>Rdotbelowmacron</string>
       <string>Rdotbelow.ss03</string>
+      <string>Rdotbelowmacron.ss03</string>
       <string>Rinvertedbreve</string>
       <string>won</string>
       <string>yen</string>
@@ -1679,6 +1773,7 @@
       <string>Ccaron_commaaboverightcomb.ss03</string>
       <string>Ccaron_commaaboverightcomb</string>
       <string>Ccedilla</string>
+      <string>Ccedillaacute</string>
       <string>Ccedilla_brevecomb</string>
       <string>Ccircumflex</string>
       <string>Cdotaccent</string>
@@ -1741,8 +1836,12 @@
       <string>Ohungarumlaut</string>
       <string>Oinvertedbreve</string>
       <string>Omacron</string>
+      <string>Omacrongrave</string>
       <string>Oogonek</string>
       <string>Otilde</string>
+      <string>Otildeacute</string>
+      <string>Otildedieresis</string>
+      <string>Otildedieresis.ss03</string>
       <string>OE</string>
       <string>Q</string>
       <string>Schwa</string>
@@ -1762,13 +1861,19 @@
       <string>Sdotaccent</string>
       <string>Sdotaccent.ss03</string>
       <string>Sacute</string>
+      <string>Sacutedotaccent</string>
+      <string>Sacutedotaccent.ss03</string>
       <string>Scaron</string>
+      <string>Scarondotaccent</string>
+      <string>Scarondotaccent.ss03</string>
       <string>Scedilla</string>
       <string>Scircumflex</string>
       <string>Scommaaccent</string>
       <string>Scommaaccent.ss03</string>
       <string>Sdotbelow</string>
+      <string>Sdotbelowdotaccent</string>
       <string>Sdotbelow.ss03</string>
+      <string>Sdotbelowdotaccent.ss03</string>
     </array>
     <key>public.kern2.T</key>
     <array>
@@ -1853,14 +1958,22 @@
       <string>Uhungarumlaut</string>
       <string>Uinvertedbreve</string>
       <string>Umacron</string>
+      <string>Umacrondieresis</string>
+      <string>Umacrondieresis.ss03</string>
       <string>Uogonek</string>
       <string>Uring</string>
       <string>Utilde</string>
+      <string>Utildeacute</string>
     </array>
     <key>public.kern2.V</key>
     <array>
       <string>V</string>
+      <string>Vtilde</string>
+      <string>Vdotbelow</string>
+      <string>Vdotbelow.ss03</string>
       <string>W</string>
+      <string>Wdotbelow</string>
+      <string>Wdotbelow.ss03</string>
       <string>Wdotaccent</string>
       <string>Wdotaccent.ss03</string>
       <string>Wacute</string>
@@ -1869,11 +1982,26 @@
       <string>Wdieresis.ss03</string>
       <string>Wgrave</string>
       <string>V.tk01</string>
+      <string>Vtilde.tk01</string>
+      <string>Vdotbelow.tk01</string>
+      <string>Vdotbelow.ss03.tk01</string>
       <string>V.tk02</string>
+      <string>Vtilde.tk02</string>
+      <string>Vdotbelow.tk02</string>
+      <string>Vdotbelow.ss03.tk02</string>
       <string>V.tk03</string>
+      <string>Vtilde.tk03</string>
+      <string>Vdotbelow.tk03</string>
+      <string>Vdotbelow.ss03.tk03</string>
       <string>W.tk01</string>
+      <string>Wdotbelow.tk01</string>
+      <string>Wdotbelow.ss03.tk01</string>
       <string>W.tk02</string>
+      <string>Wdotbelow.tk02</string>
+      <string>Wdotbelow.ss03.tk02</string>
       <string>W.tk03</string>
+      <string>Wdotbelow.tk03</string>
+      <string>Wdotbelow.ss03.tk03</string>
       <string>Wacute.tk01</string>
       <string>Wacute.tk02</string>
       <string>Wacute.tk03</string>
@@ -1899,6 +2027,8 @@
     <key>public.kern2.X</key>
     <array>
       <string>X</string>
+      <string>Xdotaccent</string>
+      <string>Xdotaccent.ss03</string>
       <string>Xdieresis</string>
       <string>Xdieresis.ss03</string>
     </array>
@@ -1972,15 +2102,21 @@
     <key>public.kern2.a</key>
     <array>
       <string>a</string>
+      <string>aringbelow</string>
       <string>a.cv04</string>
+      <string>aringbelow.cv04</string>
       <string>adotaccent.cv04</string>
+      <string>adotaccentmacron.cv04</string>
       <string>adotaccent.cv04.ss03</string>
+      <string>adotaccentmacron.cv04.ss03</string>
       <string>adieresismacron.cv04</string>
       <string>adieresismacron.cv04.ss03</string>
       <string>acaron.cv04</string>
       <string>acaron</string>
       <string>adotaccent</string>
+      <string>adotaccentmacron</string>
       <string>adotaccent.ss03</string>
+      <string>adotaccentmacron.ss03</string>
       <string>adieresismacron</string>
       <string>adieresismacron.ss03</string>
       <string>aacute</string>
@@ -2149,6 +2285,8 @@
     <key>public.kern2.n</key>
     <array>
       <string>b</string>
+      <string>bdotbelow</string>
+      <string>bdotbelow.ss03</string>
       <string>blinebelow</string>
       <string>bdotaccent</string>
       <string>bdotaccent.ss03</string>
@@ -2244,7 +2382,9 @@
       <string>l_horncomb</string>
       <string>llinebelow</string>
       <string>ldotbelow</string>
+      <string>ldotbelowmacron</string>
       <string>ldotbelow.ss03</string>
+      <string>ldotbelowmacron.ss03</string>
       <string>lacute</string>
       <string>lcaron</string>
       <string>lcommaaccent</string>
@@ -2300,8 +2440,10 @@
       <string>rcommaaccent.ss03</string>
       <string>rcommaaccent_dblgravecomb.ss03</string>
       <string>rdotbelow</string>
+      <string>rdotbelowmacron</string>
       <string>rdotbelow_dblgravecomb</string>
       <string>rdotbelow.ss03</string>
+      <string>rdotbelowmacron.ss03</string>
       <string>rdotbelow_dblgravecomb.ss03</string>
       <string>rinvertedbreve</string>
       <string>germandbls</string>
@@ -2316,9 +2458,11 @@
       <string>lcaron.ss02</string>
       <string>lcommaaccent.ss02</string>
       <string>ldotbelow.ss02</string>
+      <string>ldotbelowmacron.ss02</string>
       <string>llinebelow.ss02</string>
       <string>lcommaaccent.ss02.ss03</string>
       <string>ldotbelow.ss02.ss03</string>
+      <string>ldotbelowmacron.ss02.ss03</string>
       <string>lslash.ss02</string>
       <string>iogonek_acutecomb</string>
       <string>iogonek_gravecomb</string>
@@ -2346,6 +2490,7 @@
       <string>ccaron_commaaboverightcomb.ss03</string>
       <string>ccaron_commaaboverightcomb</string>
       <string>ccedilla</string>
+      <string>ccedillaacute</string>
       <string>ccedilla_brevecomb</string>
       <string>ccircumflex</string>
       <string>cdotaccent</string>
@@ -2388,6 +2533,7 @@
       <string>ehookabove</string>
       <string>einvertedbreve</string>
       <string>emacron</string>
+      <string>emacrongrave</string>
       <string>eogonek</string>
       <string>etilde</string>
       <string>schwa</string>
@@ -2428,10 +2574,14 @@
       <string>ohungarumlaut</string>
       <string>oinvertedbreve</string>
       <string>omacron</string>
+      <string>omacrongrave</string>
       <string>oogonek</string>
       <string>oslash</string>
       <string>oslashacute</string>
       <string>otilde</string>
+      <string>otildeacute</string>
+      <string>otildedieresis</string>
+      <string>otildedieresis.ss03</string>
       <string>oe</string>
       <string>q</string>
       <string>g.ss01</string>
@@ -2552,13 +2702,19 @@
       <string>sdotaccent</string>
       <string>sdotaccent.ss03</string>
       <string>sacute</string>
+      <string>sacutedotaccent</string>
+      <string>sacutedotaccent.ss03</string>
       <string>scaron</string>
+      <string>scarondotaccent</string>
+      <string>scarondotaccent.ss03</string>
       <string>scedilla</string>
       <string>scircumflex</string>
       <string>scommaaccent</string>
       <string>scommaaccent.ss03</string>
       <string>sdotbelow</string>
+      <string>sdotbelowdotaccent</string>
       <string>sdotbelow.ss03</string>
+      <string>sdotbelowdotaccent.ss03</string>
     </array>
     <key>public.kern2.seven</key>
     <array>
@@ -2646,16 +2802,25 @@
       <string>uhungarumlaut</string>
       <string>uinvertedbreve</string>
       <string>umacron</string>
+      <string>umacrondieresis</string>
+      <string>umacrondieresis.ss03</string>
       <string>uogonek</string>
       <string>uring</string>
       <string>utilde</string>
+      <string>utildeacute</string>
       <string>micro</string>
       <string>ucaron</string>
     </array>
     <key>public.kern2.v</key>
     <array>
       <string>v</string>
+      <string>vtilde</string>
+      <string>vdotbelow</string>
+      <string>vdotbelow.ss03</string>
       <string>w</string>
+      <string>wdotbelow</string>
+      <string>wdotbelow.ss03</string>
+      <string>wring</string>
       <string>wdotaccent</string>
       <string>wdotaccent.ss03</string>
       <string>wacute</string>
@@ -2664,6 +2829,7 @@
       <string>wdieresis.ss03</string>
       <string>wgrave</string>
       <string>y</string>
+      <string>yring</string>
       <string>ydotaccent</string>
       <string>ydotaccent.ss03</string>
       <string>ymacron</string>
@@ -2682,6 +2848,8 @@
     <key>public.kern2.x</key>
     <array>
       <string>x</string>
+      <string>xdotaccent</string>
+      <string>xdotaccent.ss03</string>
       <string>xdieresis</string>
       <string>xdieresis.ss03</string>
     </array>
