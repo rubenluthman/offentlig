@@ -3,6 +3,7 @@
 ## [1.0.0] - Unreleased
 
 - Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
+- Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.
 - Gave upright `ě` and `Ữ` the width of `e` and `Ư`.
 - Joined the horn U+031B to `K T k t S s` (`K̛ T̛ k̛ t̛ S̛̄ s̛̄` and the raised `ˢ̛ ᵗ̛`): it is the horn of `Ư ư` or `Ơ ơ` moved to the stroke, with no white or step at the join, as heavy as the crossbar on `T t`, leaning along its own curve in the italics, and with room kept to the letter after it; typed DIN 91379 sequences and the typed `ṛ̏ ṟ̏ ŗ̏` now shape as single kerned glyphs (`ccmp`), so they are kerned like their letter; gave the `ff ft tf tt` ligatures and the letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ ª º ß ĳ ŉ Æ Ø Ĳ Œ Ǣ Ǽ Ǿ œ ǥ` the mark anchors a typed accent needs, so a mark typed after them sits on the letter; the pair kerning moved with these forms.
 - Put every dot over a letter at the height of the diaeresis (`i j` and the dot accents move down in the light and regular styles), gave `j` and the dot accents the size of the `i` dot, and lined up the dots of the semicolon, colon and `ṭ` with their neighbors. The spacing dot `˙` widens with its dot (by up to 29 units), and kerning opens about 260 pairs beside accented letters, typed sequences and spacing marks, mostly by 30 units or less and by up to 173 beside `T` and `Y`.
