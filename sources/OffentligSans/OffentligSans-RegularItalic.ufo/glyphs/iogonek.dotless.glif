@@ -5,7 +5,29 @@
   <anchor x="240.28125" y="23.25" name="ogonek"/>
   <anchor x="325.93755" y="1034" name="top"/>
   <outline>
+    <contour>
+      <point x="79.406" y="-339.031" type="curve" smooth="yes"/>
+      <point x="154.438" y="-339.031"/>
+      <point x="215.835" y="-317.594"/>
+      <point x="244.318" y="-298.156" type="curve"/>
+      <point x="256.438" y="-210.086" type="line"/>
+      <point x="232.148" y="-223.552"/>
+      <point x="190.267" y="-237.969"/>
+      <point x="134.938" y="-237.969" type="curve" smooth="yes"/>
+      <point x="74" y="-237.969"/>
+      <point x="52.185" y="-220.707"/>
+      <point x="58.75" y="-169.32" type="curve" smooth="yes"/>
+      <point x="68.126" y="-95.926"/>
+      <point x="127.062" y="-51.25"/>
+      <point x="265.375" y="0" type="curve"/>
+      <point x="92.372" y="40" type="line"/>
+      <point x="84.75" y="0" type="line"/>
+      <point x="-35.216" y="-47.699"/>
+      <point x="-75.117" y="-105.488"/>
+      <point x="-86.625" y="-187.274" type="curve" smooth="yes"/>
+      <point x="-99.482" y="-278.646"/>
+      <point x="-44.875" y="-339.031"/>
+    </contour>
     <component base="idotless"/>
-    <component base="ogonekcomb" xOffset="-19.21875" yOffset="0.625"/>
   </outline>
 </glyph>

@@ -110,6 +110,14 @@ lookup ccmp_Other_1 {
 	sub [idotbelow istroke]' @CombiningNonTopAccents @CombiningTopAccents by [idotbelow.dotless istroke.dotless];
 } ccmp_Other_1;
 
+# The ogonek typed on `Y` hangs from the foot of a stem, as on `Į`, so it is drawn to that foot. Every other letter takes the plain mark.
+lookup ccmp_ogonek_Y {
+	@YForms = [Y Yacute Ycircumflex Ydieresis Ydotaccent Ydotbelow Ygrave Yhookabove Ymacron Ytilde];
+	sub @YForms ogonekcomb' by ogonekcomb.Y;
+	sub @YForms [@CombiningTopAccents @CombiningNonTopAccents] ogonekcomb' by ogonekcomb.Y;
+	sub @YForms [@CombiningTopAccents @CombiningNonTopAccents] [@CombiningTopAccents @CombiningNonTopAccents] ogonekcomb' by ogonekcomb.Y;
+} ccmp_ogonek_Y;
+
 lookup ccmp_Other_2 {
 	# The double grave is as wide as two letters over `ı` and `r`: the narrow mark sits on them, as on ȉ ȑ and Ȉ, also
 	# when the base has a mark below (`ị į ɨ ṛ ṟ ŗ Ị Į Ɨ İ`; `i` has become `ı` or one of these bases by now).
@@ -1063,7 +1071,7 @@ feature calt {
 # Typed-accent kerning: helper capitals.
 # A capital followed by a lowercase base and a top mark is swapped for a copy that draws the same and has its own kerning groups.
 
-@tkMid = [horncomb ogonekcomb ringbelowcomb];
+@tkMid = [horncomb ogonekcomb ogonekcomb.Y ringbelowcomb];
 @tkTop01 = [brevecomb caroncomb];
 @tkTop02 = [gravecomb];
 @tkTop03 = [macroncomb tildecomb];

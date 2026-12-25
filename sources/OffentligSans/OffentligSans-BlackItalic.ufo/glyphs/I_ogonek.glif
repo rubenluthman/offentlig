@@ -6,7 +6,29 @@
   <anchor x="403" y="9" name="ogonek"/>
   <anchor x="477" y="1446" name="top"/>
   <outline>
+    <contour>
+      <point x="183" y="-341" type="curve" smooth="yes"/>
+      <point x="281" y="-341"/>
+      <point x="369.364" y="-313"/>
+      <point x="405.364" y="-287" type="curve"/>
+      <point x="425" y="-111.526" type="line"/>
+      <point x="382.455" y="-135.285"/>
+      <point x="348.091" y="-153.952"/>
+      <point x="293" y="-153.952" type="curve" smooth="yes"/>
+      <point x="257" y="-153.952"/>
+      <point x="241.478" y="-138.453"/>
+      <point x="247" y="-106.435" type="curve" smooth="yes"/>
+      <point x="253.489" y="-68.808"/>
+      <point x="293" y="-46.532"/>
+      <point x="451" y="0" type="curve"/>
+      <point x="69.622" y="40" type="line"/>
+      <point x="62" y="0" type="line"/>
+      <point x="-8.629" y="-45.867"/>
+      <point x="-18.863" y="-96.821"/>
+      <point x="-27" y="-152.255" type="curve" smooth="yes"/>
+      <point x="-46.743" y="-286.756"/>
+      <point x="41" y="-341"/>
+    </contour>
     <component base="I"/>
-    <component base="ogonekcomb" xOffset="28" yOffset="-11"/>
   </outline>
 </glyph>
