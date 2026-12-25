@@ -43,6 +43,15 @@ feature case;
 
 } aalt;
 
+lookup ring_letter_to_ogonek_letter {
+	sub Aring by Aogonek;
+	sub aring by aogonek;
+} ring_letter_to_ogonek_letter;
+
+lookup ogonek_to_ring {
+	sub ogonekcomb by ringcomb;
+} ogonek_to_ring;
+
 feature ccmp {
 # automatic
 lookup ccmp_Other_0 {
@@ -83,6 +92,11 @@ lookup ccmp_Other_0 {
 	sub idotless caroncomb by icaron;
 	sub idotless dblgravecomb by idblgrave;
 } ccmp_Other_0;
+
+# Core Text composes the ring before the ogonek, so `Ą̊` reaches the font as `Å` + ogonek: the marks change places.
+lookup ccmp_ring_ogonek {
+	sub [Aring aring]' lookup ring_letter_to_ogonek_letter ogonekcomb' lookup ogonek_to_ring;
+} ccmp_ring_ogonek;
 
 lookup ccmp_Other_1 {
 	@CombiningTopAccents = [acutecomb brevecomb breveinvertedcomb candrabinducomb caroncomb circumflexcomb commaaboverightcomb commaturnedabovecomb dblgravecomb dieresiscomb dotaccentcomb gravecomb hookabovecomb hungarumlautcomb macroncomb ringcomb tildecomb verticallineabovecomb];
@@ -234,6 +248,14 @@ lookup locl_ro {
 	sub tcedilla by tcommaaccent;
 } locl_ro;
 
+# Core Text hands `locl` the letter and its cedilla apart.
+lookup locl_ro_marks {
+	sub S cedillacomb by Scommaaccent;
+	sub s cedillacomb by scommaaccent;
+	sub T cedillacomb by Tcommaaccent;
+	sub t cedillacomb by tcommaaccent;
+} locl_ro_marks;
+
 lookup locl_ca {
 	sub  l' periodcentered' l by ldot;
 	sub  L' periodcentered' L by Ldot;
@@ -254,8 +276,10 @@ language TRK;
 lookup locl_tr;
 language ROM;
 lookup locl_ro;
+lookup locl_ro_marks;
 language MOL;
 lookup locl_ro;
+lookup locl_ro_marks;
 language CAT;
 lookup locl_ca;
 } locl;
