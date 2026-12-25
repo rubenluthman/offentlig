@@ -3,6 +3,7 @@
 ## [1.0.0] - Unreleased
 
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
+- Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
 - Centered the marks over upright `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem; they stood up to 52 units to the right at Black.
 - Lowered the bowl of `µ` onto the baseline, where that of `u` stands; its width is unchanged.
 - Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `∞ þ j £ @ { }`; no stroke moves by more than 2 units.
