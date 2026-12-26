@@ -3,6 +3,11 @@
 ## [1.0.0] - Unreleased
 
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
+- Gave italic `ĵ` the width of `ȷ`, which the typed form already has.
+- Raised the bar of italic `ŧ` to the height of the upright one in the lighter styles and gave the letter the width of `t`.
+- Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
+- Centered the marks over upright `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem; they stood up to 52 units to the right at Black.
+- Lowered the bowl of `µ` onto the baseline, where that of `u` stands; its width is unchanged.
 - Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `∞ þ j £ @ { }`; no stroke moves by more than 2 units.
 - Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
@@ -26,7 +31,7 @@
 - Gave upright `ě` and `Ữ` the width of `e` and `Ư`.
 - Joined the horn U+031B to `K T k t S s` (`K̛ T̛ k̛ t̛ S̛̄ s̛̄` and the raised `ˢ̛ ᵗ̛`): it is the horn of `Ư ư` or `Ơ ơ` moved to the stroke, with no white or step at the join, on `T t` as heavy as the crossbar where it leaves it and with the same tip, leaning along its own curve in the italics, and with room kept to the letter after it; typed DIN 91379 sequences and the typed `ṛ̏ ṟ̏ ŗ̏` now shape as single kerned glyphs (`ccmp`), so they are kerned like their letter; gave the `ff ft tf tt` ligatures and the letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ ª º ß ĳ ŉ Æ Ø Ĳ Œ Ǣ Ǽ Ǿ œ ǥ` the mark anchors a typed accent needs, so a mark typed after them sits on the letter; the pair kerning moved with these forms.
 - Put every dot over a letter at the height of the diaeresis (`i j` and the dot accents move down in the light and regular styles), gave `j` and the dot accents the size of the `i` dot, and lined up the dots of the semicolon, colon and `ṭ` with their neighbors. The spacing dot `˙` widens with its dot (by up to 29 units), and kerning opens about 260 pairs beside accented letters, typed sequences and spacing marks, mostly by 30 units or less and by up to 173 beside `T` and `Y`.
-- Raised the caron over lowercase letters in the Thin, ExtraLight and Light styles and their italics by up to 25 units, so that `T` closes up to `ř ǐ`; capitals keep their caron height, a typed caron after a capital now takes the capital form, and the kerning of the Thin, ExtraLight and Light styles opens pairs beside the caron letters, mostly by 6 to 20 units, to keep the new height clear of its neighbors.
+- Closed `T` up to `ř ǐ` in the Thin, ExtraLight and Light styles and their italics, where the caron now passes over the arm of `T`; a typed caron after a capital takes the capital form.
 - Added ligatures that join crossbars: `ff` and `fff` in `liga`, on by default, and `ft tt tf` and the three-letter chains with a `t` in `dlig`, for those who turn it on; the letters keep their spacing, exactly at the six master styles and within 2 units of 2000 per joined pair at the weights between them.
 - Changed the yen sign `¥` with `tnum` (`yen.tf`) in Black, ExtraBold and their italics to be narrower at the tips of its arms, so that two of them side by side no longer touch (`¥¥` measured 0 at Black) and `₣¥` clears the minimum gap; the other weights change by at most their interpolation, and the width stays 1400.
 - Changed `frac` to make a fraction slash only between two figures and to raise or lower only the figures beside it, so `1984` and `and/or` stay as typed; a mark typed on `f` now stays on `f` instead of moving under the `i` of the `fi` ligature; and typed accents are now placed in text that starts with a Greek letter such as `Ω`.
