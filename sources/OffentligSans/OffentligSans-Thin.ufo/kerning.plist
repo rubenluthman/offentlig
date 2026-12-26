@@ -8234,7 +8234,7 @@
       <key>ldotbelowmacron</key>
       <integer>17</integer>
       <key>ldotbelowmacron.ss03</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>Ldotbelowmacron</key>
       <integer>0</integer>
       <key>Ldotbelowmacron.ss03</key>
@@ -8764,6 +8764,66 @@
       <integer>-60</integer>
       <key>ytilde</key>
       <integer>-60</integer>
+      <key>fi.ss03</key>
+      <integer>-120</integer>
+      <key>fl</key>
+      <integer>-120</integer>
+      <key>t</key>
+      <integer>-120</integer>
+      <key>tbar</key>
+      <integer>-120</integer>
+      <key>tcaron</key>
+      <integer>-120</integer>
+      <key>tcedilla</key>
+      <integer>-120</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-120</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-120</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-120</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-120</integer>
+      <key>tlinebelow</key>
+      <integer>-120</integer>
+      <key>fi</key>
+      <integer>-120</integer>
+      <key>fl.ss02</key>
+      <integer>-120</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-120</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-120</integer>
+      <key>t_f</key>
+      <integer>-120</integer>
+      <key>t_f_f</key>
+      <integer>-120</integer>
+      <key>t_f_t</key>
+      <integer>-120</integer>
+      <key>t_gravecomb</key>
+      <integer>-120</integer>
+      <key>t_horncomb</key>
+      <integer>-120</integer>
+      <key>t_macroncomb</key>
+      <integer>-120</integer>
+      <key>t_t</key>
+      <integer>-120</integer>
+      <key>t_t_f</key>
+      <integer>-120</integer>
+      <key>t_t_t</key>
+      <integer>-120</integer>
+      <key>tcommaaccent</key>
+      <integer>-120</integer>
+      <key>tdieresis</key>
+      <integer>-120</integer>
+      <key>tdotaccent</key>
+      <integer>-120</integer>
+      <key>tdotbelow</key>
+      <integer>-120</integer>
+      <key>tdotbelow_macroncomb</key>
+      <integer>-120</integer>
+      <key>tdotbelow_macroncomb.ss03</key>
+      <integer>-120</integer>
     </dict>
     <key>Ldot</key>
     <dict>
@@ -8858,6 +8918,32 @@
       <key>yring</key>
       <integer>-60</integer>
       <key>ytilde</key>
+      <integer>-60</integer>
+      <key>fi.ss03</key>
+      <integer>-120</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-120</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-120</integer>
+      <key>t_gravecomb</key>
+      <integer>-120</integer>
+      <key>t_horncomb</key>
+      <integer>-120</integer>
+      <key>t_macroncomb</key>
+      <integer>-120</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-120</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-120</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-120</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-120</integer>
+      <key>tdotbelow_macroncomb</key>
+      <integer>-120</integer>
+      <key>tdotbelow_macroncomb.ss03</key>
+      <integer>-120</integer>
+      <key>ydotbelow.ss03</key>
       <integer>-60</integer>
     </dict>
     <key>Ldotbelow.ss03</key>
@@ -33464,11 +33550,11 @@
       <key>idieresis</key>
       <integer>20</integer>
       <key>idotbelow_brevecomb.ss03</key>
-      <integer>20</integer>
+      <integer>33</integer>
       <key>idotbelow_brevecomb</key>
       <integer>33</integer>
       <key>idotbelow_caroncomb.ss03</key>
-      <integer>49</integer>
+      <integer>57</integer>
       <key>idotbelow_caroncomb</key>
       <integer>57</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -34245,7 +34331,7 @@
       <key>Ycircumflex.tk03</key>
       <integer>0</integer>
       <key>Ydieresis.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydieresis</key>
       <integer>5</integer>
       <key>Ydieresis.tk01</key>
@@ -34261,7 +34347,7 @@
       <key>Ydieresis.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotaccent</key>
       <integer>5</integer>
       <key>Ydotaccent.tk01</key>
@@ -34277,7 +34363,7 @@
       <key>Ydotaccent.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotbelow.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotbelow</key>
       <integer>5</integer>
       <key>Ydotbelow.tk01</key>
@@ -34459,7 +34545,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>79</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
+      <integer>28</integer>
       <key>idotbelow_gravecomb</key>
       <integer>28</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -35124,7 +35210,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>92</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>48</integer>
+      <integer>53</integer>
       <key>idotbelow_gravecomb</key>
       <integer>53</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -37873,19 +37959,19 @@
       <key>hmod</key>
       <integer>0</integer>
       <key>ibreve</key>
-      <integer>20</integer>
+      <integer>33</integer>
       <key>icaron</key>
-      <integer>49</integer>
+      <integer>57</integer>
       <key>idblgrave</key>
       <integer>210</integer>
       <key>idieresis.ss03</key>
       <integer>20</integer>
       <key>idotbelow_brevecomb.ss03</key>
-      <integer>20</integer>
+      <integer>33</integer>
       <key>idotbelow_brevecomb</key>
       <integer>20</integer>
       <key>idotbelow_caroncomb.ss03</key>
-      <integer>49</integer>
+      <integer>57</integer>
       <key>idotbelow_caroncomb</key>
       <integer>49</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -37901,9 +37987,9 @@
       <key>imacron</key>
       <integer>27</integer>
       <key>istroke_brevecomb</key>
-      <integer>20</integer>
+      <integer>31</integer>
       <key>istroke_caroncomb</key>
-      <integer>49</integer>
+      <integer>57</integer>
       <key>istroke_dieresiscomb.ss03</key>
       <integer>20</integer>
       <key>istroke_gravecomb</key>
@@ -37973,7 +38059,7 @@
       <key>zerosuperior.slash</key>
       <integer>0</integer>
       <key>iogonek_brevecomb</key>
-      <integer>20</integer>
+      <integer>30</integer>
       <key>iogonek_caroncomb</key>
       <integer>70</integer>
       <key>iogonek_dblgravecomb</key>
@@ -38959,7 +39045,7 @@
       <key>Yacute.tk03</key>
       <integer>6</integer>
       <key>Ycircumflex</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ycircumflex.tk01</key>
       <integer>0</integer>
       <key>Ycircumflex.tk02</key>
@@ -38967,7 +39053,7 @@
       <key>Ycircumflex.tk03</key>
       <integer>0</integer>
       <key>Ydieresis.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydieresis.ss03.tk01</key>
       <integer>0</integer>
       <key>Ydieresis.ss03.tk02</key>
@@ -38975,7 +39061,7 @@
       <key>Ydieresis.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotaccent.ss03.tk01</key>
       <integer>0</integer>
       <key>Ydotaccent.ss03.tk02</key>
@@ -38983,7 +39069,7 @@
       <key>Ydotaccent.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotbelow.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotbelow.ss03.tk01</key>
       <integer>0</integer>
       <key>Ydotbelow.ss03.tk02</key>
@@ -38991,7 +39077,7 @@
       <key>Ydotbelow.ss03.tk03</key>
       <integer>0</integer>
       <key>Ygrave</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ygrave.tk01</key>
       <integer>0</integer>
       <key>Ygrave.tk02</key>
@@ -38999,7 +39085,7 @@
       <key>Ygrave.tk03</key>
       <integer>0</integer>
       <key>Yhookabove</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Yhookabove.tk01</key>
       <integer>0</integer>
       <key>Yhookabove.tk02</key>
@@ -39007,7 +39093,7 @@
       <key>Yhookabove.tk03</key>
       <integer>0</integer>
       <key>Ymacron</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ymacron.tk01</key>
       <integer>0</integer>
       <key>Ymacron.tk02</key>
@@ -39015,7 +39101,7 @@
       <key>Ymacron.tk03</key>
       <integer>0</integer>
       <key>Ytilde</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ytilde.tk01</key>
       <integer>0</integer>
       <key>Ytilde.tk02</key>
@@ -39137,7 +39223,7 @@
       <key>idotbelow_dieresiscomb.ss03</key>
       <integer>60</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
+      <integer>28</integer>
       <key>idotbelow_macroncomb.ss03</key>
       <integer>105</integer>
       <key>idotbelow_tildecomb.ss03</key>
@@ -39145,7 +39231,7 @@
       <key>idotlessdieresisacute.ss03</key>
       <integer>66</integer>
       <key>igrave</key>
-      <integer>20</integer>
+      <integer>28</integer>
       <key>iinvertedbreve</key>
       <integer>86</integer>
       <key>ij.ss03</key>
@@ -39165,7 +39251,7 @@
       <key>istroke_dieresiscomb.ss03</key>
       <integer>60</integer>
       <key>istroke_gravecomb</key>
-      <integer>20</integer>
+      <integer>27</integer>
       <key>istroke_macroncomb</key>
       <integer>105</integer>
       <key>istroke_tildecomb</key>
@@ -39309,7 +39395,7 @@
       <key>tmod</key>
       <integer>1</integer>
       <key>trademark</key>
-      <integer>19</integer>
+      <integer>24</integer>
       <key>tripleprime</key>
       <integer>0</integer>
       <key>twosuperior</key>
@@ -39323,7 +39409,7 @@
       <key>ydieresis.ss03</key>
       <integer>0</integer>
       <key>yen</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>ygrave</key>
       <integer>0</integer>
       <key>zcaron</key>
@@ -39367,7 +39453,7 @@
       <key>iogonek_dieresiscomb.ss03</key>
       <integer>60</integer>
       <key>iogonek_gravecomb</key>
-      <integer>20</integer>
+      <integer>27</integer>
       <key>iogonek_macroncomb</key>
       <integer>105</integer>
       <key>iogonek_tildecomb</key>
@@ -40657,7 +40743,7 @@
       <key>idotbelow_dieresiscomb.ss03</key>
       <integer>72</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>48</integer>
+      <integer>53</integer>
       <key>idotbelow_macroncomb.ss03</key>
       <integer>106</integer>
       <key>idotbelow_tildecomb.ss03</key>
@@ -40665,7 +40751,7 @@
       <key>idotlessdieresisacute.ss03</key>
       <integer>76</integer>
       <key>igrave</key>
-      <integer>48</integer>
+      <integer>53</integer>
       <key>iinvertedbreve</key>
       <integer>74</integer>
       <key>imacron</key>
@@ -40677,7 +40763,7 @@
       <key>istroke_dieresiscomb.ss03</key>
       <integer>72</integer>
       <key>istroke_gravecomb</key>
-      <integer>48</integer>
+      <integer>52</integer>
       <key>istroke_macroncomb</key>
       <integer>106</integer>
       <key>istroke_tildecomb</key>
@@ -40795,7 +40881,7 @@
       <key>ydieresis.ss03</key>
       <integer>0</integer>
       <key>yen</key>
-      <integer>23</integer>
+      <integer>25</integer>
       <key>ygrave</key>
       <integer>0</integer>
       <key>zcaron</key>
@@ -41865,7 +41951,7 @@
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
       <key>iinvertedbreve</key>
-      <integer>80</integer>
+      <integer>90</integer>
       <key>ij.ss03</key>
       <integer>20</integer>
       <key>imacron</key>
@@ -46009,7 +46095,7 @@
       <key>idotbelow_caroncomb</key>
       <integer>58</integer>
       <key>idotbelow_circumflexcomb.ss03</key>
-      <integer>66</integer>
+      <integer>77</integer>
       <key>idotbelow_circumflexcomb</key>
       <integer>77</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -46676,7 +46762,7 @@
       <key>edblgrave</key>
       <integer>0</integer>
       <key>euro</key>
-      <integer>0</integer>
+      <integer>2</integer>
       <key>ibreve</key>
       <integer>20</integer>
       <key>icircumflex</key>
@@ -47094,11 +47180,11 @@
       <key>idieresis</key>
       <integer>20</integer>
       <key>idotbelow_brevecomb.ss03</key>
-      <integer>20</integer>
+      <integer>33</integer>
       <key>idotbelow_brevecomb</key>
       <integer>33</integer>
       <key>idotbelow_caroncomb.ss03</key>
-      <integer>50</integer>
+      <integer>58</integer>
       <key>idotbelow_caroncomb</key>
       <integer>58</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -47889,7 +47975,7 @@
       <key>Ycircumflex.tk03</key>
       <integer>0</integer>
       <key>Ydieresis.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydieresis</key>
       <integer>5</integer>
       <key>Ydieresis.tk01</key>
@@ -47905,7 +47991,7 @@
       <key>Ydieresis.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotaccent.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotaccent</key>
       <integer>5</integer>
       <key>Ydotaccent.tk01</key>
@@ -47921,7 +48007,7 @@
       <key>Ydotaccent.ss03.tk03</key>
       <integer>0</integer>
       <key>Ydotbelow.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>Ydotbelow</key>
       <integer>5</integer>
       <key>Ydotbelow.tk01</key>
@@ -48105,7 +48191,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>79</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
+      <integer>30</integer>
       <key>idotbelow_gravecomb</key>
       <integer>30</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -48327,7 +48413,7 @@
       <key>ydieresis.ss03</key>
       <integer>0</integer>
       <key>yen</key>
-      <integer>1</integer>
+      <integer>3</integer>
       <key>ygrave</key>
       <integer>0</integer>
       <key>zcaron</key>
@@ -48774,7 +48860,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>92</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>48</integer>
+      <integer>53</integer>
       <key>idotbelow_gravecomb</key>
       <integer>53</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -50247,6 +50333,8 @@
       <integer>28</integer>
       <key>l_ringbelowcomb_macroncomb.ss02</key>
       <integer>28</integer>
+      <key>euro</key>
+      <integer>1</integer>
     </dict>
     <key>istroke_dieresiscomb</key>
     <dict>
@@ -52722,7 +52810,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>100</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>47</integer>
+      <integer>53</integer>
       <key>idotbelow_gravecomb</key>
       <integer>53</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -73321,11 +73409,11 @@
       <key>idieresis.ss03</key>
       <integer>0</integer>
       <key>idotbelow_brevecomb.ss03</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>idotbelow_brevecomb</key>
       <integer>5</integer>
       <key>idotbelow_caroncomb.ss03</key>
-      <integer>23</integer>
+      <integer>28</integer>
       <key>idotbelow_caroncomb</key>
       <integer>28</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
@@ -75621,7 +75709,7 @@
       <key>iogonek_dieresiscomb</key>
       <integer>20</integer>
       <key>idotbelow_brevecomb.ss03</key>
-      <integer>20</integer>
+      <integer>30</integer>
       <key>idotbelow_brevecomb</key>
       <integer>30</integer>
       <key>idotbelow_caroncomb.ss03</key>
@@ -76610,7 +76698,7 @@
       <key>idotbelow_dieresiscomb</key>
       <integer>79</integer>
       <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
+      <integer>27</integer>
       <key>idotbelow_gravecomb</key>
       <integer>27</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -88304,6 +88392,8 @@
       <integer>-10</integer>
       <key>adotaccentmacron.cv04.ss03</key>
       <integer>-10</integer>
+      <key>hungarumlaut</key>
+      <integer>0</integer>
     </dict>
     <key>M_brevecomb</key>
     <dict>
@@ -88934,6 +89024,8 @@
       <integer>20</integer>
       <key>xdotaccent.ss03</key>
       <integer>-10</integer>
+      <key>ohungarumlaut</key>
+      <integer>10</integer>
     </dict>
     <key>S_macronbelowcomb</key>
     <dict>
@@ -100824,6 +100916,8 @@
       <integer>0</integer>
       <key>ldotbelowmacron.ss02</key>
       <integer>0</integer>
+      <key>ohungarumlaut</key>
+      <integer>10</integer>
     </dict>
     <key>s_horncomb</key>
     <dict>
@@ -104380,6 +104474,8 @@
       <integer>86</integer>
       <key>iogonek_circumflexcomb</key>
       <integer>85</integer>
+      <key>iinvertedbreve</key>
+      <integer>82</integer>
     </dict>
     <key>l_horncomb.ss02</key>
     <dict>
