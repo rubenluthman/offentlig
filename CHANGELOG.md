@@ -15,16 +15,16 @@
 - Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.
 - Set the marks over `l ł ŀ` as high as those over `b d h k`, also with the alternate `l`.
 - Removed doubled points and small steps from `Ǻ ¬ ∞ c̨̆` and from the hook of `Ą Ę Į į ų`.
-- Drew one hook for `Ą ą Ę Į į ų` and typed `Y̨`: it has one size and height, runs on from the corner of the foot without a step, and starts at the right end of the bar of `Ę`.
+- Drew one hook for `Ą ą Ę Į į ų` and typed `Y̨`: it has one size and height, runs on from the corner of the foot without a step, and starts at the right end of the bar of `Ę`. The spacing `˛` has the same hook.
 - Moved the typed ogonek of `ə̨` from the middle of the letter to the foot of its bowl, as on `Ə̨`.
 - Cut the lower end of `5` level, as on `3` and `S`, in every form of the figure.
 - Gave the slashes of `Ł ł` one slope and a stroke close to the bars of `Ħ đ`.
 - Made the bars of `Đ Ð Ŧ` as thin as those of `Ħ đ ħ`, and the slash of `Ø` in Thin as thin as that of `ø`.
-- Gave every letter, capital and typed accent the narrow, steep acute and grave of `í ì`, also in the stacked accents of Vietnamese and Pinyin.
-- Let the circumflex, the caron and the breve end as high as the acute in the light and regular styles, over small letters and capitals.
+- Gave every letter, capital and typed accent the narrow, steep acute and grave of `í ì`, also in the stacked accents of Vietnamese and Pinyin; the double acute of `ő ű ˝` in the upright styles and the double grave of `ȁ ȅ ȍ ȕ` are two of them.
+- Let the circumflex, the caron and the breve end as high as the acute in the light and regular styles, over small letters and capitals, and turned the same breve over for `ȃ ȇ ȋ ȏ ȓ ȗ`.
 - Made every ring of the italics an upright circle: `Å Ů °` in all weights, `å ů ẘ ẙ` in Black Italic too.
 - Drew the lower part of `;` as the ordinary comma, and the comma over `ģ` as the one below `ķ`, turned over.
-- Made the middle dot `·` and the dot of `ŀ Ŀ` as large as the period, and the dot below a letter as large as the dot of `i`.
+- Made the middle dot `·` and the dot of `ŀ Ŀ` as large as the period, and the dot below a letter as large as the dot of `i`; `ŀ` is wider in the heavy styles (82 units in Black, 44 in Black Italic) so that the dot stands clear of both stems.
 - Set `‘` at the height of `“`.
 - Lengthened the bars of `Ɨ ɨ` in the light weights to reach as far out of the stem as those of `Đ đ`.
 - Made the raised and lowered `+ − =` and `™ ℠` in Thin nearly as heavy as the small figures beside them.
