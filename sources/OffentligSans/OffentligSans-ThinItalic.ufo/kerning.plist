@@ -46114,7 +46114,7 @@
       <key>ibreve</key>
       <integer>0</integer>
       <key>icaron</key>
-      <integer>26</integer>
+      <integer>33</integer>
       <key>idblgrave</key>
       <integer>23</integer>
       <key>idieresis.ss03</key>
@@ -46126,9 +46126,9 @@
       <key>idotbelow_brevecomb</key>
       <integer>0</integer>
       <key>idotbelow_caroncomb.ss03</key>
-      <integer>26</integer>
+      <integer>33</integer>
       <key>idotbelow_caroncomb</key>
-      <integer>26</integer>
+      <integer>33</integer>
       <key>idotbelow_dieresiscomb.ss03</key>
       <integer>0</integer>
       <key>idotbelow_dieresiscomb</key>
@@ -46156,7 +46156,7 @@
       <key>istroke_brevecomb</key>
       <integer>0</integer>
       <key>istroke_caroncomb</key>
-      <integer>26</integer>
+      <integer>33</integer>
       <key>istroke_dieresiscomb.ss03</key>
       <integer>0</integer>
       <key>istroke_dieresiscomb</key>
@@ -46190,7 +46190,7 @@
       <key>iogonek_brevecomb</key>
       <integer>0</integer>
       <key>iogonek_caroncomb</key>
-      <integer>26</integer>
+      <integer>33</integer>
       <key>iogonek_dblgravecomb</key>
       <integer>23</integer>
       <key>iogonek_dieresiscomb.ss03</key>
@@ -77989,6 +77989,8 @@
       <key>onesuperior.cv06</key>
       <integer>14</integer>
       <key>Istroke_dblgravecomb</key>
+      <integer>0</integer>
+      <key>liraTurkish.tf</key>
       <integer>0</integer>
     </dict>
     <key>ldotbelow.ss03</key>
@@ -121070,6 +121072,8 @@
       <integer>7</integer>
       <key>jdotlesscaron</key>
       <integer>16</integer>
+      <key>idotless_dotaccentcomb_dieresiscomb.ss03</key>
+      <integer>0</integer>
     </dict>
     <key>f_macroncomb</key>
     <dict>
@@ -130556,6 +130560,11 @@
     <key>adotaccentmacron.ss03</key>
     <dict>
       <key>hdieresis.ss03</key>
+      <integer>0</integer>
+    </dict>
+    <key>d_circumflexcomb</key>
+    <dict>
+      <key>ring</key>
       <integer>0</integer>
     </dict>
   </dict>
