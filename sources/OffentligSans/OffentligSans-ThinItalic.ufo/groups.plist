@@ -924,6 +924,8 @@
       <string>ntilde</string>
       <string>napostrophe</string>
       <string>napostrophe.ss03</string>
+      <string>eng_acutecomb</string>
+      <string>eng_circumflexcomb</string>
     </array>
     <key>public.kern1.n__abreveacute</key>
     <array>
@@ -969,6 +971,14 @@
     <key>public.kern1.n__adieresismacron_ss03</key>
     <array>
       <string>adieresismacron.ss03</string>
+    </array>
+    <key>public.kern1.n__eng_macroncomb</key>
+    <array>
+      <string>eng_macroncomb</string>
+    </array>
+    <key>public.kern1.n__eng_tildecomb</key>
+    <array>
+      <string>eng_tildecomb</string>
     </array>
     <key>public.kern1.nine</key>
     <array>
@@ -1821,6 +1831,8 @@
       <string>ygrave</string>
       <string>yhookabove</string>
       <string>ytilde</string>
+      <string>v_circumflexcomb</string>
+      <string>v_macroncomb</string>
     </array>
     <key>public.kern1.x</key>
     <array>
@@ -2826,6 +2838,10 @@
       <string>ij.ss03</string>
       <string>lslash.ss02</string>
       <string>iogonek_acutecomb</string>
+      <string>eng_acutecomb</string>
+      <string>eng_circumflexcomb</string>
+      <string>eng_tildecomb</string>
+      <string>eng_macroncomb</string>
     </array>
     <key>public.kern2.n__bdotbelow</key>
     <array>
@@ -3432,6 +3448,8 @@
       <string>ygrave</string>
       <string>yhookabove</string>
       <string>ytilde</string>
+      <string>v_circumflexcomb</string>
+      <string>v_macroncomb</string>
     </array>
     <key>public.kern2.v__vtilde</key>
     <array>
