@@ -25,6 +25,7 @@
 - Made every ring of the italics an upright circle: `Å Ů °` in all weights, `å ů ẘ ẙ` in Black Italic too.
 - Drew the lower part of `;` as the ordinary comma, and the comma over `ģ` as the one below `ķ`, turned over.
 - Made the middle dot `·` and the dot of `ŀ Ŀ` as large as the period, and the dot below a letter as large as the dot of `i`; `ŀ` is wider in the heavy styles (82 units in Black, 44 in Black Italic) so that the dot stands clear of both stems.
+- Kerned `î ĭ ǐ ȋ ǰ ĵ` and the middle dot clear of the letters and signs beside them, such as `Yĭ`, `Tî`, `¥ǐ`, `ǐ¹` and `P·`, now that these marks and the dot are larger.
 - Set `‘` at the height of `“`.
 - Lengthened the bars of `Ɨ ɨ` in the light weights to reach as far out of the stem as those of `Đ đ`.
 - Made the raised and lowered `+ − =` and `™ ℠` in Thin nearly as heavy as the small figures beside them.
