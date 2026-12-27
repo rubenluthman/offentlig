@@ -277,11 +277,6 @@
       <string>Iacute</string>
       <string>Ibreve</string>
       <string>Icircumflex</string>
-      <string>Idblgrave</string>
-      <string>Idotbelow_dblgravecomb</string>
-      <string>Idotbelow_dblgravecomb.ss03</string>
-      <string>Iogonek_dblgravecomb</string>
-      <string>Istroke_dblgravecomb</string>
       <string>Idotaccent_dblgravecomb</string>
       <string>Idotaccent_dblgravecomb.ss03</string>
       <string>Idieresis</string>
@@ -324,6 +319,14 @@
       <string>won</string>
       <string>yen</string>
       <string>yen.tf</string>
+    </array>
+    <key>public.kern1.N__Idblgrave</key>
+    <array>
+      <string>Idblgrave</string>
+      <string>Idotbelow_dblgravecomb</string>
+      <string>Idotbelow_dblgravecomb.ss03</string>
+      <string>Iogonek_dblgravecomb</string>
+      <string>Istroke_dblgravecomb</string>
     </array>
     <key>public.kern1.O</key>
     <array>
@@ -2041,20 +2044,13 @@
       <string>I</string>
       <string>Istroke</string>
       <string>Idieresisacute</string>
-      <string>Idieresisacute.ss03</string>
       <string>Icaron</string>
       <string>Iacute</string>
       <string>Ibreve</string>
       <string>Icircumflex</string>
-      <string>Idblgrave</string>
-      <string>Idotbelow_dblgravecomb</string>
-      <string>Idotbelow_dblgravecomb.ss03</string>
-      <string>Iogonek_dblgravecomb</string>
-      <string>Istroke_dblgravecomb</string>
       <string>Idotaccent_dblgravecomb</string>
       <string>Idotaccent_dblgravecomb.ss03</string>
       <string>Idieresis</string>
-      <string>Idieresis.ss03</string>
       <string>Idotaccent</string>
       <string>Idotaccent.ss03</string>
       <string>Idotbelow</string>
@@ -2062,8 +2058,6 @@
       <string>Igrave</string>
       <string>Ihookabove</string>
       <string>Iinvertedbreve</string>
-      <string>Imacron</string>
-      <string>Imacron_acutecomb</string>
       <string>Iogonek</string>
       <string>Itilde</string>
       <string>K</string>
@@ -2080,13 +2074,10 @@
       <string>Kcommaaccent</string>
       <string>Kcommaaccent.ss03</string>
       <string>L</string>
-      <string>L_ringbelowcomb_macroncomb</string>
       <string>L_ringbelowcomb</string>
       <string>Llinebelow</string>
       <string>Ldotbelow</string>
-      <string>Ldotbelowmacron</string>
       <string>Ldotbelow.ss03</string>
-      <string>Ldotbelowmacron.ss03</string>
       <string>Lacute</string>
       <string>Lcaron</string>
       <string>Lcommaaccent</string>
@@ -2152,6 +2143,21 @@
       <string>Germandbls</string>
       <string>IJ</string>
       <string>IJ.cv01</string>
+    </array>
+    <key>public.kern2.N__Idieresisacute_ss03</key>
+    <array>
+      <string>Idieresisacute.ss03</string>
+      <string>Idblgrave</string>
+      <string>Idotbelow_dblgravecomb</string>
+      <string>Idotbelow_dblgravecomb.ss03</string>
+      <string>Iogonek_dblgravecomb</string>
+      <string>Istroke_dblgravecomb</string>
+      <string>Idieresis.ss03</string>
+      <string>Imacron</string>
+      <string>Imacron_acutecomb</string>
+      <string>L_ringbelowcomb_macroncomb</string>
+      <string>Ldotbelowmacron</string>
+      <string>Ldotbelowmacron.ss03</string>
     </array>
     <key>public.kern2.O</key>
     <array>

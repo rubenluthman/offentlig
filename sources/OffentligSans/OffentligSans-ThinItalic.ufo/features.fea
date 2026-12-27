@@ -91,6 +91,8 @@ lookup ccmp_Other_0 {
 	sub idotless dieresiscomb by idieresis;
 	sub idotless caroncomb by icaron;
 	sub idotless dblgravecomb by idblgrave;
+	sub jdotless circumflexcomb by jcircumflex;
+	sub jdotless caroncomb by jdotlesscaron;
 } ccmp_Other_0;
 
 # Core Text composes the ring before the ogonek, so `Ą̊` reaches the font as `Å` + ogonek: the marks change places.
