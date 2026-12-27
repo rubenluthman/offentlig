@@ -30,7 +30,12 @@
 - Set `‘` at the height of `“`.
 - Lengthened the bars of `Ɨ ɨ` in the light weights to reach as far out of the stem as those of `Đ đ`.
 - Made the raised and lowered `+ − =` and `™ ℠` in Thin nearly as heavy as the small figures beside them.
-- Gave upright `ě` and `Ữ` the width of `e` and `Ư`.
+- Gave every accented italic letter the width of its plain letter, so `när` is spaced like `nar`; `å ä` were up to 44 units wider in Thin Italic. In the upright styles `ï ĩ ī ȋ ě Ữ` and the typed forms on `i` take the width of `i e Ư`. `ď ľ ť ŀ` keep room for their mark.
+- Fitted the kerning of all styles again. A letter with an accent now has the kerning of its plain letter, opened only where the accent needs room; every pair keeps the minimum gap of its weight; and pairs that kerning had pushed far apart close up.
+- Closed up a few loose pairs of ordinary text: `ut` and `uf`, `T-` and `F-`, the em dash after `V W Y L T`, `A"`, `L'`, and `KO KC` in the heavy styles; and gave `JA` more room, which was tight.
+- Widened the middle dot `·` by up to 52 units in the heavy styles, so its larger dot has the room the smaller one had; Regular and lighter are unchanged.
+- Made the typed `v̂ v̄ ŋ́ ŋ̂ ŋ̃ ŋ̄` one glyph each, so a following `T`, `Y` or `?` no longer slides under the accent.
+- Made the kerning table a fifth to two fifths smaller, so the web fonts are about 12 % smaller.
 - Joined the horn U+031B to `K T k t S s` (`K̛ T̛ k̛ t̛ S̛̄ s̛̄` and the raised `ˢ̛ ᵗ̛`): it is the horn of `Ư ư` or `Ơ ơ` moved to the stroke, with no white or step at the join, on `T t` as heavy as the crossbar where it leaves it and with the same tip, leaning along its own curve in the italics, and with room kept to the letter after it; typed DIN 91379 sequences and the typed `ṛ̏ ṟ̏ ŗ̏` now shape as single kerned glyphs (`ccmp`), so they are kerned like their letter; gave the `ff ft tf tt` ligatures and the letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ ª º ß ĳ ŉ Æ Ø Ĳ Œ Ǣ Ǽ Ǿ œ ǥ` the mark anchors a typed accent needs, so a mark typed after them sits on the letter; the pair kerning moved with these forms.
 - Put every dot over a letter at the height of the diaeresis (`i j` and the dot accents move down in the light and regular styles), gave `j` and the dot accents the size of the `i` dot, and lined up the dots of the semicolon, colon and `ṭ` with their neighbors. The spacing dot `˙` widens with its dot (by up to 29 units), and kerning opens about 260 pairs beside accented letters, typed sequences and spacing marks, mostly by 30 units or less and by up to 173 beside `T` and `Y`.
 - Closed `T` up to `ř ǐ` in the Thin, ExtraLight and Light styles and their italics, where the caron now passes over the arm of `T`; a typed caron after a capital takes the capital form.
