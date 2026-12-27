@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="imacron" format="2">
-  <advance width="820"/>
+  <advance width="570"/>
   <unicode hex="012B"/>
-  <anchor x="542.0" y="18.0" name="ogonek"/>
-  <anchor x="410.0" y="1347.0" name="top"/>
-  <anchor x="404" y="0" name="bottom"/>
+  <anchor x="424" y="18.0" name="ogonek"/>
+  <anchor x="292" y="1347.0" name="top"/>
+  <anchor x="286" y="0" name="bottom"/>
   <outline>
-    <component base="idotless" xOffset="118"/>
-    <component base="macroncomb" xOffset="-32"/>
+    <component base="idotless"/>
+    <component base="macroncomb" xOffset="-150"/>
   </outline>
   <lib>
     <dict>

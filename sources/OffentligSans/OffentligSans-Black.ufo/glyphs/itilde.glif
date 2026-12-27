@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="itilde" format="2">
-  <advance width="790"/>
+  <advance width="570"/>
   <unicode hex="0129"/>
-  <anchor x="520.0" y="18.0" name="ogonek"/>
-  <anchor x="388" y="1448" name="top"/>
-  <anchor x="382" y="0" name="bottom"/>
+  <anchor x="424" y="18.0" name="ogonek"/>
+  <anchor x="292" y="1448" name="top"/>
+  <anchor x="286" y="0" name="bottom"/>
   <outline>
-    <component base="idotless" xOffset="96"/>
-    <component base="tildecomb" xOffset="-80"/>
+    <component base="idotless"/>
+    <component base="tildecomb" xOffset="-176"/>
   </outline>
   <lib>
     <dict>

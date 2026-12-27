@@ -1,15 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="uhornacute" format="2">
-  <advance width="1095"/>
+  <advance width="1110"/>
   <unicode hex="1EE9"/>
   <anchor x="457" y="0" name="bottom"/>
   <anchor x="875" y="856" name="horn"/>
-  <anchor x="812.0" y="22.0" name="ogonek"/>
+  <anchor x="769" y="22" name="ogonek"/>
   <anchor x="655.546" y="1415" name="top"/>
-  <anchor x="1035" y="936" name="topright"/>
+  <anchor x="1050" y="936" name="topright"/>
   <outline>
-    <component base="u" xOffset="1"/>
-    <component base="__horn" xOffset="810" yOffset="-124"/>
+    <component base="uhorn"/>
     <component base="acutecomb" xOffset="458"/>
   </outline>
   <lib>

@@ -4,12 +4,11 @@
   <unicode hex="1EE9"/>
   <anchor x="522" y="0" name="bottom"/>
   <anchor x="1074" y="714" name="horn"/>
-  <anchor x="993" y="20" name="ogonek"/>
+  <anchor x="973" y="20" name="ogonek"/>
   <anchor x="730.546" y="1415" name="top"/>
   <anchor x="1312" y="894" name="topright"/>
   <outline>
-    <component base="u"/>
-    <component base="__horn" xOffset="1023" yOffset="-166"/>
+    <component base="uhorn"/>
     <component base="acutecomb" xOffset="455"/>
   </outline>
 </glyph>

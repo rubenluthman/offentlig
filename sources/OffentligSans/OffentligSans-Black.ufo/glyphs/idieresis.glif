@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="idieresis" format="2">
-  <advance width="918"/>
+  <advance width="570"/>
   <unicode hex="00EF"/>
-  <anchor x="586.0" y="18.0" name="ogonek"/>
-  <anchor x="459" y="1487.98" name="top"/>
-  <anchor x="448" y="0" name="bottom"/>
+  <anchor x="424" y="18.0" name="ogonek"/>
+  <anchor x="297" y="1487.98" name="top"/>
+  <anchor x="286" y="0" name="bottom"/>
   <outline>
-    <component base="idotless" xOffset="162"/>
-    <component base="dieresiscomb"/>
+    <component base="idotless"/>
+    <component base="dieresiscomb" xOffset="-162"/>
   </outline>
   <lib>
     <dict>
