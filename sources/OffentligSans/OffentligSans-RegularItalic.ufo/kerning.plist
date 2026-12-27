@@ -9811,7 +9811,7 @@
       <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>-27</integer>
       <key>jdotless</key>
-      <integer>40</integer>
+      <integer>0</integer>
       <key>k_gravecomb</key>
       <integer>0</integer>
       <key>k_macroncomb</key>
@@ -9916,7 +9916,7 @@
       <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>-35</integer>
       <key>jdotless</key>
-      <integer>40</integer>
+      <integer>0</integer>
       <key>k_gravecomb</key>
       <integer>0</integer>
       <key>k_macroncomb</key>
@@ -11300,7 +11300,7 @@
       <key>idotless_dotaccentcomb_gravecomb.ss03</key>
       <integer>-66</integer>
       <key>jdotless</key>
-      <integer>40</integer>
+      <integer>0</integer>
     </dict>
     <key>Tcaron.tk01</key>
     <dict>
@@ -11352,6 +11352,8 @@
     <dict>
       <key>Istroke.cv05</key>
       <integer>64</integer>
+      <key>jdotless</key>
+      <integer>0</integer>
     </dict>
     <key>Tcedilla.tk01</key>
     <dict>
@@ -11403,10 +11405,17 @@
       <key>r</key>
       <integer>0</integer>
     </dict>
+    <key>Tcommaaccent</key>
+    <dict>
+      <key>jdotless</key>
+      <integer>0</integer>
+    </dict>
     <key>Tcommaaccent.ss03</key>
     <dict>
       <key>dotaccent</key>
       <integer>2</integer>
+      <key>jdotless</key>
+      <integer>0</integer>
     </dict>
     <key>Tcommaaccent.ss03.tk01</key>
     <dict>
@@ -11503,14 +11512,14 @@
     <key>Tdotaccent</key>
     <dict>
       <key>jdotless</key>
-      <integer>40</integer>
+      <integer>0</integer>
     </dict>
     <key>Tdotaccent.ss03</key>
     <dict>
       <key>dotaccent</key>
       <integer>2</integer>
       <key>jdotless</key>
-      <integer>40</integer>
+      <integer>0</integer>
     </dict>
     <key>Tdotaccent.ss03.tk01</key>
     <dict>
@@ -11614,10 +11623,17 @@
       <key>r</key>
       <integer>0</integer>
     </dict>
+    <key>Tdotbelow</key>
+    <dict>
+      <key>jdotless</key>
+      <integer>0</integer>
+    </dict>
     <key>Tdotbelow.ss03</key>
     <dict>
       <key>dotaccent</key>
       <integer>2</integer>
+      <key>jdotless</key>
+      <integer>0</integer>
     </dict>
     <key>Tdotbelow.ss03.tk01</key>
     <dict>
@@ -11804,6 +11820,11 @@
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
+      <integer>0</integer>
+    </dict>
+    <key>Tlinebelow</key>
+    <dict>
+      <key>jdotless</key>
       <integer>0</integer>
     </dict>
     <key>Tlinebelow.tk01</key>
@@ -35237,8 +35258,6 @@
       <integer>348</integer>
       <key>public.kern2.idotaccent__idotless_dotaccentcomb_circumflexcomb_ss03</key>
       <integer>317</integer>
-      <key>public.kern2.j</key>
-      <integer>40</integer>
       <key>public.kern2.j__jcircumflex</key>
       <integer>170</integer>
       <key>public.kern2.j__jdotlesscaron</key>
