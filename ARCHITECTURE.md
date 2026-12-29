@@ -1,6 +1,6 @@
 # Architecture
 
-Offentlig is one repository and one SemVer version for the whole superfamily. Families share one tree and each have a folder in `sources/` (`sources/<Family>/`), a config (`sources/config-<Family>.yaml`) and a folder in the build output (`fonts/<Family>/`). Units are font units of 2000 per em unless a number says otherwise.
+This repository holds Offentlig Sans and has one SemVer version. Other families of Offentlig get repositories of their own. The build takes any family that has a folder in `sources/` (`sources/<Family>/`), a config (`sources/config-<Family>.yaml`) and a folder in the build output (`fonts/<Family>/`). Units are font units of 2000 per em unless a number says otherwise.
 
 ## Layout
 
@@ -10,7 +10,7 @@ sources/
   OffentligSans/
     OffentligSans.designspace, OffentligSans-Italic.designspace
     OffentligSans-{Thin,Regular,Black}.ufo, OffentligSans-{ThinItalic,RegularItalic,BlackItalic}.ufo
-Makefile                           venv, build, test, qa, proof, diff-public-sans, diff-main, specimen, social-preview, install, verify, clean
+Makefile                           venv, build, qa, proof, diff-public-sans, diff-main, specimen, social-preview, install, verify, clean
 requirements.txt, requirements-qa.txt   Python dependencies for the build and for QA
 scripts/verify_commit.sh           pre-commit verification
 scripts/install-hooks.sh           points Git at the tracked hooks; run once after cloning
@@ -29,7 +29,7 @@ fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
 build/                             Fontspector, proof and diffenator3 output and the reference builds they compare against, gitignored
 ```
 
-Later families add `sources/OffentligSerif/` and `sources/OffentligMono/`, each with its `sources/config-<Family>.yaml`, and `fonts/OffentligSerif/` and `fonts/OffentligMono/` in the output. `make build` needs no edit for that.
+`make build` builds every family that has a `sources/<Family>/` folder and a `sources/config-<Family>.yaml`, so another family needs no edit to it.
 
 ## Build pipeline
 
@@ -45,7 +45,7 @@ flowchart LR
   E --> F[WOFF2]
 ```
 
-- Each style (upright, italic) has three masters on the `wght` axis: Thin (design 100), Regular (design 375) and Black (design 900). The axis map sends user weights 100 – 900 to design coordinates 100, 220, 300, 375, 450, 525, 650, 775 and 900.
+- Each style (upright, italic) has three masters on the `wght` axis: Thin (design 100), Regular (design 375) and Black (design 900). The layers `won-medium` (design 450) and `won-extrabold` (design 775) of the Regular master are two partial sources that correct single glyphs between the masters. The axis map sends user weights 100 – 900 to design coordinates 100, 220, 300, 375, 450, 525, 650, 775 and 900.
 - The variable default is Regular (400). Static instances are declared in each designspace.
 - The `STAT` table comes from `config-OffentligSans.yaml`. Regular links to Bold.
 - Font version is a release counter, not the SemVer digits. `versionMajor` is the SemVer major; `versionMinor` counts releases within that major (0 for `X.0.0`, then one more for each release). The sources carry both in every master's `fontinfo.plist`. Mapping: `0.9.0` is `0.900` (continuing the earlier `0.(X × 100 + Y)` rule), a `0.9.1` would have been `0.901`, and `1.0.0` is `1.000`. Name ID 5 reads `Version X.NNN; X.Y.Z`, followed in hinted fonts by the tag of Hinting below (`NNN` padded to three digits; installers read the first number, the SemVer after `;` is for people) and `head.fontRevision` is `X.NNN`.
@@ -81,7 +81,7 @@ These values are identical in every master. They stay as in Public Sans and beco
 
 `winAscent` covers every encoded letter typed as a base and combining marks, and every letter of the Latin languages the fonts support that has no code point of its own, with the alternate forms on, at every static and along both variable fonts. The highest is Lithuanian `J̇̃` (`J`, U+0307, U+0303) in Black Italic, which reaches 2370. Public Sans sets 2315. `winDescent` covers every encoded letter and Elfdalian `y̨` (`y`, U+0328), the lowest, which reaches -638 in Thin. A mark typed under a letter that has a tail hangs lower: the dot of `g̣`, `j̣` and `p̣` reaches -649, -639 and -629 at Thin and -837, -827 and -817 at Black, and 13 to 20 units less in the italics, and no other single mark reaches below -837. Windows can clip what passes `winDescent`, up to 199 units at Black. Covering it would open the line spacing of Windows programs that read `winDescent`, for a few rare letters.
 
-PANOSE is set in the Thin, Regular and Black masters (Public Sans leaves it all zero). Values, in order (family, serif, weight, proportion, contrast, stroke variation, arm style, letterform, midline, x-height): Thin `2 11 3 4 2 2 2 2 2 4`, Regular `2 11 5 4 3 5 2 2 2 4`, Black `2 11 8 4 3 5 2 2 2 4`; the italics are the same with letterform `9` (oblique, contact). The italics take the roman proportion and contrast because the measured ratios of the deskewed italics sit on the borders of the PANOSE classes. The build copies the values of the Regular master to both variable fonts, and the default master's values with weight, contrast and stroke variation set to `0` (any) to the seven statics between masters, which keep proportion, arm style, midline, x-height and letterform. A test pins all three groups.
+PANOSE is set in the Thin, Regular and Black masters (Public Sans leaves it all zero). Values, in order (family, serif, weight, proportion, contrast, stroke variation, arm style, letterform, midline, x-height): Thin `2 11 3 4 2 2 2 2 2 4`, Regular `2 11 5 4 3 5 2 2 2 4`, Black `2 11 8 4 3 5 2 2 2 4`; the italics are the same with letterform `9` (oblique, contact). The italics take the roman proportion and contrast because the measured ratios of the deskewed italics sit on the borders of the PANOSE classes. The build copies the values of the Regular master to both variable fonts, and the default master's values with weight, contrast and stroke variation set to `0` (any) to the seven statics between masters, which keep proportion, arm style, midline, x-height and letterform.
 
 ## OpenType features
 
@@ -103,7 +103,7 @@ PANOSE is set in the Thin, Regular and Black masters (Public Sans leaves it all 
 | `onum` | Oldstyle figures: `0 1 2` at x-height, `3 4 5 7 9` hanging below the baseline, `6 8` at full height (`zero.osf` to `nine.osf`). With `tnum` also on, the same figures on the tabular advance (`zero.tf.osf` to `nine.tf.osf`) |
 | `case` | Case forms for apps with an all-caps switch: the hyphen, en dash, em dash, `( ) [ ] { }`, `« » ‹ ›`, `¡ ¿` (`.ss03` forms under `ss03`), `/`, `\`, `@` and the colon (`colon.ss03` under `ss03`) swap for their `.case` forms, which have the same advance and sit with their ink centre on the capital centre (723 at every weight) instead of at lowercase height. The exceptions: `¡ ¿` rise until their lowest point is on the baseline (322 and 342 units), and the slash and backslash are the same stroke scaled in height to run from the baseline to the cap height (the plain forms hang 77 units below the baseline at Regular and 118 at Thin). It runs after `ss03`, so the square-dot colon has its own raised form (`colon.ss03.case`). In the italic each `.case` form sits along the slant: it is its base moved up and right by the rise times tan 8° (`« »` 30 units, `¡` 45, `¿` 48, the hyphen 29), and the slash and backslash are the plain italic strokes with the shear taken out, rescaled in height and sheared again |
 | `calt` | The same case forms, applied by context so that default text looks right next to capitals and figures; apps can turn it off. A dash, hyphen or colon is raised when both neighbours are capitals (accented capitals and their `cv` and `ss03` forms included) or lining figures (`ABC-123`, `2026-11-18`, `A–Ö`, `12:30`), not otherwise (`E-post`, `12-tal`, `KL:s`). `@` is raised before a capital. Parentheses, square brackets, braces, guillemets, `¡ ¿`, the slash and the backslash are not in `calt`: raising each by its own neighbours left one of a pair high and the other low (`(9:00)`, `(född 1984)`, `«Hej»`), `¿` would sit on the baseline in nearly every Spanish sentence (`¿Qué?`) and the slash would be clipped in ordinary text (`24/7`, `22/11`), so they rise in `case` only. No comparison font swaps any of them by context. The bullet has no case form: its ink centre is 735 against the capital centre 723 at every weight. Marks between the characters are ignored; oldstyle figures count as lowercase and raise nothing. |
-| `rclt` | Typed-accent helper capitals: a capital of the `T V W Y` kerning groups followed by one of the covered lowercase bases and a grave, macron, tilde, breve or caron is replaced by a copy that draws the same (`T.tk01`, `Y.tk03`; see Typed-accent kerning). It runs after `locl`, `ss03` and the `cv` and `ss` features, so the copy keeps their forms |
+| `rclt` | Typed-accent helper capitals: a capital of the `T V W Y` kerning groups followed by one of the covered lowercase bases and a grave, macron, tilde, breve or caron is replaced by a copy that draws the same (`T.tk01`, `Y.tk03`), which has its own kerning. It runs after `locl`, `ss03` and the `cv` and `ss` features, so the copy keeps their forms |
 | `aalt` | Collects every single-substitution feature in the font (`locl`, `subs`, `sinf`, `sups`, `numr`, `dnom`, `frac`, `ordn`, `lnum`, `pnum`, `tnum`, `onum`, `salt`, `ss01`, `ss02`, `ss03`, `cv01`, `cv03`, `cv04`, `cv05`, `cv06`, `zero`, `case`) |
 
 ## Documents
