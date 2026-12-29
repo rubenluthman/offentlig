@@ -39,7 +39,7 @@ Anyone whose drawings ship in the fonts goes in `AUTHORS.txt` as well as `CONTRI
 
 ## Bug fixes
 
-Fix bugs here, including those that also exist in Public Sans. Open no issue there: its README says the font is not actively developed or maintained.
+Fix bugs here. When the bug also exists in Public Sans and https://github.com/uswds/public-sans has no issue for it, open one.
 
 ## House style
 
