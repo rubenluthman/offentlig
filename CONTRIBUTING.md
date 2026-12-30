@@ -15,8 +15,7 @@ QA tools: `make venv` installs diffenator3 (`requirements-qa.txt`). Fontspector 
 ```bash
 make build     # fonts/OffentligSans/{otf,ttf,variable,webfonts}
 make qa        # Fontspector universal and OpenType profiles, expected 0 FAIL
-make proof     # tester page (docs/proof/allemansratten.txt) and a diffenator3 proof page per font in build/proof
-make specimen  # docs/specimen.png and specimen-dark.png from the built TTFs and the Allemansrätten text
+make proof     # a diffenator3 proof page per font in build/proof
 make social-preview  # build/social-preview.png, 1280 x 640, uploaded by hand under Settings > General > Social preview
 make diff-public-sans  # diffenator3 comparison with Public Sans at e40fcf567 (cloned into build/public-sans-reference), in build/diff-public-sans
 make diff-main  # diffenator3 comparison with origin/main (a plain copy of its files built in build/main-reference, rebuilt when origin/main moves), in build/diff-main. Both comparisons replace their earlier report. summary.txt has a line per font, and each font's folder has changes.txt and a page
@@ -24,6 +23,8 @@ make install   # copies the OTF files to ~/Library/Fonts
 make clean     # deletes fonts/ and build/
 make verify    # the fonts match the sources, links, house style, conflict markers, paths and secrets
 ```
+
+To try the fonts after a build, open `docs/specimen-OffentligSans.html` in a browser: it reads them from `fonts/` and has a text field, sliders for weight and size, and a box per feature.
 
 `make verify` can also run tests kept outside this repository: `git config fonttests.path FOLDER` names their folder, and verify calls `make verify` there with `OFFENTLIG_PATH` set to this checkout.
 
@@ -57,7 +58,7 @@ This project follows a shared house style for wording, punctuation, and headings
 
 1. Check that the version is open. When work on a version starts, one `chore(release): open X.Y.Z` commit sets the version in all six `sources/OffentligSans/*.ufo/fontinfo.plist` files (`versionMajor`, `versionMinor` and `openTypeNameVersion`) and adds `## [X.Y.Z] - Unreleased` to `CHANGELOG.md`. At release, replace `Unreleased` in that heading with the date (`YYYY-MM-DD`). The font version is a release counter: `versionMinor` goes up by one with each release (`0.9.0` is `0.900`, `1.0.0` is `1.000`; see `ARCHITECTURE.md`).
 2. Run `make build verify qa`, and check that name ID 5 of the built fonts has the new version.
-3. Run `make specimen` to refresh `docs/specimen.png` and `docs/specimen-dark.png` and `make social-preview` to write `build/social-preview.png`, and upload the preview by hand.
+3. Refresh the pictures and the tester page in `docs/specimen-OffentligSans*`, and run `make social-preview` to write `build/social-preview.png`, and upload the preview by hand.
 4. Run `scripts/release_notes.sh X.Y.Z` to check the release notes before tagging: the release job fails without them, and a tag is never moved.
 5. Commit the release, then tag it as an annotated tag named `vX.Y.Z` with the release commit's subject as the message (`git tag -a vX.Y.Z -m "<subject>"`), and push the tag. Tags are never moved or reused.
 6. CI builds the fonts, runs Fontspector, zips `fonts/OffentligSans/` and `LICENSE` as `OffentligSans-X.Y.Z.zip` and creates a draft GitHub release with the zip attached (D-002) and that version's `CHANGELOG.md` section as its notes. The release job fails if the section is missing or empty.

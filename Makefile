@@ -14,7 +14,7 @@ HEAVY := $(shell command -v heavy-run)
 # queued run cannot remove the report a running one is writing.
 DIFF = $(HEAVY) $(VENV)/bin/python scripts/compare_fonts.py
 
-.PHONY: venv build proof diff-public-sans diff-main specimen social-preview install qa verify clean
+.PHONY: venv build proof diff-public-sans diff-main social-preview install qa verify clean
 
 venv:
 	python3 -m venv $(VENV)
@@ -27,7 +27,6 @@ build:
 	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do PYTHONPATH=$(CURDIR)/sources gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
 
 proof:
-	$(VENV)/bin/python scripts/proof_page.py
 	$(HEAVY) sh -c 'for f in $(FONTS)/ttf/*.ttf $(FONTS)/variable/*.ttf; do out="build/proof/diffenator3/$$(basename "$$f" .ttf)" && mkdir -p "$$out" && diff3proof --output "$$out" "$$f" || exit 1; done'
 
 # Public Sans at SANS_REF_COMMIT, cloned once into SANS_REF (its fonts/ttf holds the built TTFs).
@@ -59,11 +58,8 @@ diff-main:
 	fi
 	$(DIFF) $(MAIN_REF)/$(FONTS) $(FONTS) build/$@
 
-specimen:
-	$(VENV)/bin/python scripts/specimen.py
-
 social-preview:
-	$(VENV)/bin/python scripts/specimen.py --social
+	$(VENV)/bin/python scripts/social_preview.py
 
 install:
 	@test -d $(FONTS)/otf || (echo "Run 'make build' first" && exit 1)

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offentlig Sans</title>
+<style>
+@font-face { font-family: "Specimen"; src: url("../fonts/OffentligSans/webfonts/OffentligSans%5Bwght%5D.woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Specimen"; src: url("../fonts/OffentligSans/webfonts/OffentligSans-Italic%5Bwght%5D.woff2"); font-weight: 100 900; font-style: italic; }
+:root { color-scheme: light dark; --ground: #fff; --ink: #111; --quiet: #595959; --rule: #d4d4d4; }
+@media (prefers-color-scheme: dark) { :root { --ground: #121212; --ink: #ededed; --quiet: #a6a6a6; --rule: #3a3a3a; } }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 68rem; padding: 2rem 1.25rem 4rem; background: var(--ground); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+h1, .shown, textarea { font-family: "Specimen", serif; }
+h1 { font-size: clamp(2.5rem, 9vw, 5rem); line-height: 1.1; margin: 0 0 1.5rem; overflow-wrap: anywhere; }
+h2 { font-size: 1rem; margin: 3rem 0 1rem; padding-top: .75rem; border-top: 1px solid var(--rule); }
+p { margin: 0 0 .75rem; }
+.quiet { color: var(--quiet); font-size: .875rem; }
+.shown { overflow-wrap: anywhere; }
+.controls { display: flex; flex-wrap: wrap; gap: .75rem 2rem; align-items: center; }
+.controls label { display: flex; gap: .5rem; align-items: center; min-height: 1.75rem; }
+output { min-width: 2.5rem; font-variant-numeric: tabular-nums; }
+fieldset { border: 0; margin: .75rem 0 0; padding: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: .25rem; }
+textarea { display: block; width: 100%; min-height: 9rem; margin-top: 1rem; padding: .75rem; border: 1px solid var(--quiet); border-radius: .25rem;
+  background: transparent; color: inherit; line-height: 1.25; resize: vertical; field-sizing: content; }
+.weight, .feature { display: grid; grid-template-columns: 9rem 1fr; gap: 0 1rem; align-items: baseline; margin-bottom: .5rem; }
+.weight .shown { font-size: 1.75rem; line-height: 1.25; }
+.feature { grid-template-columns: 14rem 1fr 1fr; }
+.feature .shown { font-size: 1.5rem; }
+.texts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 0 3rem; }
+.texts .shown { font-size: 1.125rem; }
+@media (max-width: 40rem) {
+  .weight, .feature { grid-template-columns: 1fr; margin-bottom: 1rem; }
+  .weight .shown { font-size: 1.5rem; }
+}
+</style>
+</head>
+<body>
+<h1>Offentlig Sans</h1>
+<p id="missing" hidden>The fonts are not where this page looks for them: put them in <code>../fonts/OffentligSans</code>, seen from its folder, or build them there.</p>
+<h2>Try it</h2>
+<form id="controls"><div class="controls">
+<label>Weight <input type="range" data-axis="wght" min="100" max="900" step="1" value="400"> <output>400</output></label>
+<label>Size <input type="range" name="size" min="12" max="160" value="40"> <output>40</output></label>
+<label><input type="checkbox" name="italic"> Italic</label>
+</div>
+<fieldset><legend class="quiet">Features</legend><div class="controls">
+<label><input type="checkbox" data-feature="case"> Forms for capitals</label>
+<label><input type="checkbox" data-feature="cv01"> Wider J</label>
+<label><input type="checkbox" data-feature="cv03"> G without spur</label>
+<label><input type="checkbox" data-feature="cv04"> Single-storey a</label>
+<label><input type="checkbox" data-feature="cv05"> I with serifs</label>
+<label><input type="checkbox" data-feature="cv06"> 1 with base</label>
+<label><input type="checkbox" data-feature="dlig"> Rare ligatures</label>
+<label><input type="checkbox" data-feature="frac"> Fractions</label>
+<label><input type="checkbox" data-feature="lnum"> Lining figures</label>
+<label><input type="checkbox" data-feature="onum"> Oldstyle figures</label>
+<label><input type="checkbox" data-feature="ordn"> Ordinals</label>
+<label><input type="checkbox" data-feature="pnum"> Proportional figures</label>
+<label><input type="checkbox" data-feature="salt"> Alternate letters</label>
+<label><input type="checkbox" data-feature="sinf"> Scientific inferiors</label>
+<label><input type="checkbox" data-feature="ss01"> Alternate g</label>
+<label><input type="checkbox" data-feature="ss02"> Alternate l</label>
+<label><input type="checkbox" data-feature="ss03"> Square dots</label>
+<label><input type="checkbox" data-feature="subs"> Subscript</label>
+<label><input type="checkbox" data-feature="sups"> Superscript</label>
+<label><input type="checkbox" data-feature="tnum"> Tabular figures</label>
+<label><input type="checkbox" data-feature="zero"> Slashed zero</label>
+</div></fieldset></form>
+<textarea id="text" aria-label="Your own text" lang="sv" dir="auto" spellcheck="false">Alla ska ha tillgång till naturen enligt allemansrätten.</textarea>
+<h2>Weights</h2>
+<div class="weight"><span class="quiet">Thin 100</span><div class="shown" lang="sv" dir="auto" style="font-weight: 100">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">ExtraLight 200</span><div class="shown" lang="sv" dir="auto" style="font-weight: 200">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">Light 300</span><div class="shown" lang="sv" dir="auto" style="font-weight: 300">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">Regular 400</span><div class="shown" lang="sv" dir="auto" style="font-weight: 400">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">Medium 500</span><div class="shown" lang="sv" dir="auto" style="font-weight: 500">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">SemiBold 600</span><div class="shown" lang="sv" dir="auto" style="font-weight: 600">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">Bold 700</span><div class="shown" lang="sv" dir="auto" style="font-weight: 700">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">ExtraBold 800</span><div class="shown" lang="sv" dir="auto" style="font-weight: 800">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<div class="weight"><span class="quiet">Black 900</span><div class="shown" lang="sv" dir="auto" style="font-weight: 900">Alla ska ha tillgång till naturen enligt allemansrätten.</div></div>
+<h2>Features</h2>
+<p class="quiet">Each is off in the first text and on in the second.</p>
+<div class="feature"><span class="quiet">case Forms for capitals</span><div class="shown" lang="sv" dir="auto">()-/:@[\]{}¡«»¿‐</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;case&#x27;">()-/:@[\]{}¡«»¿‐</div></div>
+<div class="feature"><span class="quiet">cv01 Wider J</span><div class="shown" lang="sv" dir="auto">Jag gjorde jobbet</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;cv01&#x27;">Jag gjorde jobbet</div></div>
+<div class="feature"><span class="quiet">cv03 G without spur</span><div class="shown" lang="sv" dir="auto">Göteborg Gnesta GIG</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;cv03&#x27;">Göteborg Gnesta GIG</div></div>
+<div class="feature"><span class="quiet">cv04 Single-storey a</span><div class="shown" lang="sv" dir="auto">Alla ska ha tillgång</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;cv04&#x27;">Alla ska ha tillgång</div></div>
+<div class="feature"><span class="quiet">cv05 I with serifs</span><div class="shown" lang="sv" dir="auto">Illa Ivar Iris</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;cv05&#x27;">Illa Ivar Iris</div></div>
+<div class="feature"><span class="quiet">cv06 1 with base</span><div class="shown" lang="sv" dir="auto">Il1 11 2026</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;cv06&#x27;">Il1 11 2026</div></div>
+<div class="feature"><span class="quiet">frac Fractions</span><div class="shown" lang="sv" dir="auto">1/2 3/4 5/8</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;frac&#x27;">1/2 3/4 5/8</div></div>
+<div class="feature"><span class="quiet">onum Oldstyle figures</span><div class="shown" lang="sv" dir="auto">0123456789</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;onum&#x27;">0123456789</div></div>
+<div class="feature"><span class="quiet">ordn Ordinals</span><div class="shown" lang="sv" dir="auto">1a 2o</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;ordn&#x27;">1a 2o</div></div>
+<div class="feature"><span class="quiet">salt Alternate letters</span><div class="shown" lang="sv" dir="auto">glĝğġģĺļľŀłǧǵḡḷḹ</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;salt&#x27;">glĝğġģĺļľŀłǧǵḡḷḹ</div></div>
+<div class="feature"><span class="quiet">sinf Scientific inferiors</span><div class="shown" lang="sv" dir="auto">()+0123456789=−</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;sinf&#x27;">()+0123456789=−</div></div>
+<div class="feature"><span class="quiet">ss01 Alternate g</span><div class="shown" lang="sv" dir="auto">gĝğġģǧǵḡ</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;ss01&#x27;">gĝğġģǧǵḡ</div></div>
+<div class="feature"><span class="quiet">ss02 Alternate l</span><div class="shown" lang="sv" dir="auto">lĺļľŀłḷḹḻﬂ</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;ss02&#x27;">lĺļľŀłḷḹḻﬂ</div></div>
+<div class="feature"><span class="quiet">ss03 Square dots</span><div class="shown" lang="sv" dir="auto">!,.:;?ij¡¨·¿ÄËÏÖ</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;ss03&#x27;">!,.:;?ij¡¨·¿ÄËÏÖ</div></div>
+<div class="feature"><span class="quiet">subs Subscript</span><div class="shown" lang="sv" dir="auto">()+0123456789=−</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;subs&#x27;">()+0123456789=−</div></div>
+<div class="feature"><span class="quiet">sups Superscript</span><div class="shown" lang="sv" dir="auto">()+0123456789=−</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;sups&#x27;">()+0123456789=−</div></div>
+<div class="feature"><span class="quiet">tnum Tabular figures</span><div class="shown" lang="sv" dir="auto">$,.0123456789¢£¥</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;tnum&#x27;">$,.0123456789¢£¥</div></div>
+<div class="feature"><span class="quiet">zero Slashed zero</span><div class="shown" lang="sv" dir="auto">0⁰₀</div><div class="shown" lang="sv" dir="auto" style="font-feature-settings: &#x27;zero&#x27;">0⁰₀</div></div>
+<h2>In a text</h2>
+<div class="texts"><div><p class="shown" lang="sv" dir="auto">Alla ska ha tillgång till naturen enligt allemansrätten.</p>
+<p class="quiet" lang="sv">Regeringsformen 2 kap. 15 §</p>
+<p class="shown" lang="sv" dir="auto">Var och en som utnyttjar allemansrätten eller annars vistas i naturen skall visa hänsyn och varsamhet i sitt umgänge med den.</p>
+<p class="quiet" lang="sv">Miljöbalken 7 kap. 1 §</p>
+<p class="shown" lang="sv" dir="auto">Vars och ens egendom är tryggad genom att ingen kan tvingas avstå sin egendom till det allmänna eller till någon enskild genom expropriation eller något annat sådant förfogande eller tåla att det allmänna inskränker användningen av mark eller byggnad utom när det krävs för att tillgodose angelägna allmänna intressen.</p>
+<p class="shown" lang="sv" dir="auto">Den som genom expropriation eller något annat sådant förfogande tvingas avstå sin egendom ska vara tillförsäkrad full ersättning för förlusten. Ersättning ska också vara tillförsäkrad den för vilken det allmänna inskränker användningen av mark eller byggnad på sådant sätt att pågående markanvändning inom berörd del av fastigheten avsevärt försvåras eller att skada uppkommer som är betydande i förhållande till värdet på denna del av fastigheten. Ersättningen ska bestämmas enligt grunder som anges i lag.</p>
+<p class="shown" lang="sv" dir="auto">Vid inskränkningar i användningen av mark eller byggnad som sker av hälsoskydds-, miljöskydds- eller säkerhetsskäl gäller dock vad som följer av lag i fråga om rätt till ersättning.</p>
+<p class="shown" lang="sv" dir="auto">Alla ska ha tillgång till naturen enligt allemansrätten oberoende av vad som föreskrivits ovan. Lag (2010:1408).</p>
+<p class="quiet" lang="sv">Regeringsformen 2 kap. 15 § – Egendomsskydd och allemansrätt</p>
+<p class="shown" lang="sv" dir="auto">Spaced en dash: Åre – Östersund – Älvsjö, sidorna 12 – 18, åren 1994 – 2026.</p>
+<p class="shown" lang="sv" dir="auto">Tabular numerals: 1994 1111 2222 3333 – 1 111,00 kr</p>
+<p class="shown" lang="sv" dir="auto">Subscripts: koldioxid (CO₂), vatten (H₂O), x₀ x₁ x₂ x₃ x₄ x₅ x₆ x₇ x₈ x₉</p>
+<p class="shown" lang="sv" dir="auto">Swedish letters: Å Ä Ö å ä ö É é – Ångström, Västerås, Örebro, Köpenhamn, café</p>
+<p class="shown" lang="sv" dir="auto">Alternates: glad lilla gula igloo – ss01 sets g, ss02 sets l</p></div>
+<div><p class="shown" lang="sv" dir="auto" style="font-style: italic">Alla ska ha tillgång till naturen enligt allemansrätten.</p>
+<p class="quiet" lang="sv">Regeringsformen 2 kap. 15 §</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Var och en som utnyttjar allemansrätten eller annars vistas i naturen skall visa hänsyn och varsamhet i sitt umgänge med den.</p>
+<p class="quiet" lang="sv">Miljöbalken 7 kap. 1 §</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Vars och ens egendom är tryggad genom att ingen kan tvingas avstå sin egendom till det allmänna eller till någon enskild genom expropriation eller något annat sådant förfogande eller tåla att det allmänna inskränker användningen av mark eller byggnad utom när det krävs för att tillgodose angelägna allmänna intressen.</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Den som genom expropriation eller något annat sådant förfogande tvingas avstå sin egendom ska vara tillförsäkrad full ersättning för förlusten. Ersättning ska också vara tillförsäkrad den för vilken det allmänna inskränker användningen av mark eller byggnad på sådant sätt att pågående markanvändning inom berörd del av fastigheten avsevärt försvåras eller att skada uppkommer som är betydande i förhållande till värdet på denna del av fastigheten. Ersättningen ska bestämmas enligt grunder som anges i lag.</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Vid inskränkningar i användningen av mark eller byggnad som sker av hälsoskydds-, miljöskydds- eller säkerhetsskäl gäller dock vad som följer av lag i fråga om rätt till ersättning.</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Alla ska ha tillgång till naturen enligt allemansrätten oberoende av vad som föreskrivits ovan. Lag (2010:1408).</p>
+<p class="quiet" lang="sv">Regeringsformen 2 kap. 15 § – Egendomsskydd och allemansrätt</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Spaced en dash: Åre – Östersund – Älvsjö, sidorna 12 – 18, åren 1994 – 2026.</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Tabular numerals: 1994 1111 2222 3333 – 1 111,00 kr</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Subscripts: koldioxid (CO₂), vatten (H₂O), x₀ x₁ x₂ x₃ x₄ x₅ x₆ x₇ x₈ x₉</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Swedish letters: Å Ä Ö å ä ö É é – Ångström, Västerås, Örebro, Köpenhamn, café</p>
+<p class="shown" lang="sv" dir="auto" style="font-style: italic">Alternates: glad lilla gula igloo – ss01 sets g, ss02 sets l</p></div></div>
+<script>
+const form = document.getElementById("controls"), text = document.getElementById("text");
+function show() {
+  const axes = [], features = [];
+  for (const control of form.elements) {
+    if (control.dataset.axis) axes.push(`"${control.dataset.axis}" ${control.value}`);
+    if (control.dataset.feature && control.checked) features.push(`"${control.dataset.feature}"`);
+    if (control.type === "range") control.nextElementSibling.value = control.value;
+  }
+  text.style.fontVariationSettings = axes.join(", ") || "normal";
+  text.style.fontFeatureSettings = features.join(", ") || "normal";
+  text.style.fontSize = `${form.elements.size.value}px`;
+  if (form.elements.weight) text.style.fontWeight = form.elements.weight.value;
+  if (form.elements.italic) text.style.fontStyle = form.elements.italic.checked ? "italic" : "normal";
+}
+form.addEventListener("input", show);
+window.addEventListener("pageshow", show);
+document.fonts.load('1em "Specimen"').catch(() => { document.getElementById("missing").hidden = false; });
+</script>
+</body>
+</html>

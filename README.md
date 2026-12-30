@@ -3,8 +3,8 @@
 Offentlig is a planned open-source font superfamily. Offentlig Sans is the first member: a renamed fork of [Public Sans](https://github.com/uswds/public-sans) with correct Swedish letters. Mono is in progress, and Serif is planned.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/specimen-dark.png">
-  <img alt="Offentlig Sans specimen" src="docs/specimen.png">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/specimen-OffentligSans-dark.png">
+  <img alt="Offentlig Sans specimen" src="docs/specimen-OffentligSans.png">
 </picture>
 
 ## The name

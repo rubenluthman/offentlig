@@ -11,21 +11,20 @@ sources/
   OffentligSans/
     OffentligSans.designspace, OffentligSans-Italic.designspace
     OffentligSans-{Thin,Regular,Black}.ufo, OffentligSans-{ThinItalic,RegularItalic,BlackItalic}.ufo
-Makefile                           venv, build, qa, proof, diff-public-sans, diff-main, specimen, social-preview, install, verify, clean
+Makefile                           venv, build, qa, proof, diff-public-sans, diff-main, social-preview, install, verify, clean
 requirements.txt, requirements-qa.txt   Python dependencies for the build and for QA
 scripts/verify_commit.sh           pre-commit verification
 scripts/install-hooks.sh           points Git at the tracked hooks; run once after cloning
 scripts/commit-checks              loader for the shared commit-checks package: secrets, home paths, emails, private names, conflict markers, relative links, house style (Vale), hooks (pinned in .commit-checks.json)
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
-scripts/proof_page.py              tester page from docs/proof/allemansratten.txt (make proof)
-scripts/specimen.py                docs/specimen.png, docs/specimen-dark.png and the social preview (make specimen, make social-preview)
+scripts/social_preview.py          build/social-preview.png, the picture of a shared link (make social-preview)
 scripts/sources_stamp.py           hash of the content of sources/ that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
 scripts/compare_fonts.py           compares two builds of a family font by font: tables, outlines, kerning, words (make diff-public-sans, make diff-main)
 scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile, then the FAIL checks (make qa)
 .github/workflows/ci.yaml          CI: build, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
 CONTRIBUTING.md                    contributor guide
-docs/                              docs/decisions/, docs/differences.md, docs/proof/ (tester text) and the README specimens
+docs/                              docs/decisions/, docs/differences.md, docs/proof/ (text the fonts must cover), the README specimens and the tester page docs/specimen-OffentligSans.html
 fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
 build/                             Fontspector, proof and diffenator3 output and the reference builds they compare against, gitignored
 ```
