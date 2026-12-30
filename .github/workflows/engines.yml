@@ -36,7 +36,7 @@ jobs:
           test -n "$run"
           gh run download "$run" --repo "$GITHUB_REPOSITORY" --name release-zip --dir "$RUNNER_TEMP/fonts"
           mkdir -p fonts "$OUT"
-          unzip -q "$RUNNER_TEMP"/fonts/OffentligSans-*.zip -d fonts
+          python -m zipfile -e "$RUNNER_TEMP"/fonts/OffentligSans-*.zip fonts
           ls fonts/OffentligSans/ttf
           echo "Fonts of run $run" >> "$GITHUB_STEP_SUMMARY"
       - name: Build the GDI and DirectWrite programs

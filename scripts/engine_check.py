@@ -9,9 +9,9 @@
 The texts and the layout are in docs/engines.html, which draws them in a browser. `compare` shapes each text with HarfBuzz, draws the
 outlines of the static TTF (or the variable font) at the place the page gives them, and looks for ink that is missing and ink that
 should not be there, farther than `--tolerance` picture pixels from where it belongs. It exits 1 when something differs, 2 when a
-picture is missing or unfinished: a check that saw nothing has not passed.
+picture is missing or unfinished or the script fails: a check that saw nothing has not passed.
 """
-import argparse, base64, collections, functools, http.server, json, os, re, shlex, shutil, subprocess, sys, threading, time, urllib.request
+import argparse, base64, collections, functools, http.server, json, os, re, shlex, shutil, subprocess, sys, threading, time, traceback, urllib.request
 from pathlib import Path
 
 import numpy as np
@@ -546,4 +546,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception:  # Python would exit with 1, which here means that something differs
+        traceback.print_exc()
+        sys.exit(2)
