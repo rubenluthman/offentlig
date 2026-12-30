@@ -25554,6 +25554,8 @@
       <integer>63</integer>
       <key>Lslash</key>
       <integer>0</integer>
+      <key>dotaccent.ss03</key>
+      <integer>0</integer>
       <key>f</key>
       <integer>13</integer>
       <key>f_gravecomb</key>
@@ -25578,10 +25580,14 @@
       <integer>13</integer>
       <key>istroke_tildecomb</key>
       <integer>0</integer>
+      <key>nine.numr</key>
+      <integer>23</integer>
       <key>question</key>
       <integer>26</integer>
       <key>question.ss03</key>
       <integer>26</integer>
+      <key>six.numr</key>
+      <integer>25</integer>
       <key>t_f</key>
       <integer>0</integer>
       <key>t_f_f</key>
@@ -25594,18 +25600,28 @@
       <integer>0</integer>
       <key>t_t_t</key>
       <integer>0</integer>
+      <key>two.numr</key>
+      <integer>22</integer>
       <key>twothirds</key>
       <integer>27</integer>
       <key>w</key>
       <integer>33</integer>
       <key>won</key>
       <integer>63</integer>
+      <key>zero.numr</key>
+      <integer>26</integer>
+      <key>zero.slash.numr</key>
+      <integer>26</integer>
     </dict>
     <key>l_horncomb.ss02</key>
     <dict>
       <key>Hbar</key>
       <integer>62</integer>
       <key>Lslash</key>
+      <integer>0</integer>
+      <key>colon.case</key>
+      <integer>0</integer>
+      <key>dotaccent.ss03</key>
       <integer>0</integer>
       <key>f</key>
       <integer>14</integer>
@@ -25621,20 +25637,26 @@
       <integer>14</integer>
       <key>fi.ss03</key>
       <integer>14</integer>
+      <key>five.numr</key>
+      <integer>0</integer>
       <key>fiveeighths</key>
       <integer>0</integer>
       <key>fl</key>
-      <integer>0</integer>
+      <integer>11</integer>
       <key>fl.ss02</key>
       <integer>14</integer>
       <key>hbar</key>
       <real>17.125</real>
       <key>idotbelow_circumflexcomb.ss03</key>
       <integer>233</integer>
+      <key>nine.numr</key>
+      <integer>23</integer>
       <key>question</key>
       <integer>26</integer>
       <key>question.ss03</key>
       <integer>26</integer>
+      <key>six.numr</key>
+      <integer>25</integer>
       <key>t_f</key>
       <integer>0</integer>
       <key>t_f_f</key>
@@ -25649,12 +25671,18 @@
       <integer>0</integer>
       <key>two</key>
       <integer>0</integer>
+      <key>two.numr</key>
+      <integer>22</integer>
       <key>twothirds</key>
       <integer>27</integer>
       <key>w</key>
       <integer>35</integer>
       <key>won</key>
       <integer>68</integer>
+      <key>zero.numr</key>
+      <integer>26</integer>
+      <key>zero.slash.numr</key>
+      <integer>26</integer>
     </dict>
     <key>l_ringbelowcomb</key>
     <dict>
@@ -33837,6 +33865,8 @@
       <integer>-53</integer>
       <key>eight.subs</key>
       <integer>-53</integer>
+      <key>eight.tf.osf</key>
+      <integer>0</integer>
       <key>eightsuperior</key>
       <integer>111</integer>
       <key>emptyset</key>
@@ -33854,6 +33884,8 @@
       <key>exclamdown</key>
       <integer>-53</integer>
       <key>exclamdown.case</key>
+      <integer>0</integer>
+      <key>exclamdown.ss03.case</key>
       <integer>0</integer>
       <key>ezh</key>
       <integer>-52</integer>
@@ -34255,6 +34287,8 @@
       <integer>100</integer>
       <key>servicemark</key>
       <integer>107</integer>
+      <key>seven.numr</key>
+      <integer>79</integer>
       <key>seven.subs</key>
       <integer>-53</integer>
       <key>sevensuperior</key>
@@ -40779,6 +40813,8 @@
       <integer>71</integer>
       <key>lira</key>
       <integer>5</integer>
+      <key>liraTurkish.tf</key>
+      <integer>0</integer>
       <key>minussuperior</key>
       <integer>13</integer>
       <key>naira</key>
@@ -40801,6 +40837,8 @@
       <real>6.875</real>
       <key>public.kern2.T</key>
       <integer>2</integer>
+      <key>public.kern2.dieresis_ss03</key>
+      <integer>0</integer>
       <key>public.kern2.emdash</key>
       <integer>12</integer>
       <key>public.kern2.euro</key>
@@ -40814,6 +40852,8 @@
       <key>public.kern2.n__icircumflex</key>
       <integer>148</integer>
       <key>public.kern2.n__idieresis</key>
+      <integer>0</integer>
+      <key>public.kern2.n__idieresis_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
       <integer>0</integer>
@@ -40851,6 +40891,8 @@
       <integer>14</integer>
       <key>ringhalfright</key>
       <integer>8</integer>
+      <key>seven.dnom</key>
+      <integer>8</integer>
       <key>sixsuperior</key>
       <integer>31</integer>
       <key>smod</key>
@@ -40861,6 +40903,8 @@
       <integer>8</integer>
       <key>zerosuperior</key>
       <integer>31</integer>
+      <key>zerosuperior.slash</key>
+      <integer>28</integer>
     </dict>
     <key>public.kern1.l_horncomb_ss02</key>
     <dict>
@@ -40890,10 +40934,14 @@
       <integer>26</integer>
       <key>foursuperior</key>
       <integer>43</integer>
+      <key>guilsinglright.case</key>
+      <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>70</integer>
       <key>lira</key>
       <integer>7</integer>
+      <key>liraTurkish.tf</key>
+      <integer>0</integer>
       <key>minussuperior</key>
       <integer>14</integer>
       <key>minute</key>
@@ -40918,6 +40966,8 @@
       <integer>64</integer>
       <key>public.kern2.T</key>
       <integer>2</integer>
+      <key>public.kern2.dieresis_ss03</key>
+      <integer>0</integer>
       <key>public.kern2.euro</key>
       <integer>90</integer>
       <key>public.kern2.idblgrave</key>
@@ -40955,7 +41005,7 @@
       <key>public.kern2.n__idieresis</key>
       <real>13.125</real>
       <key>public.kern2.n__idieresis_ss03</key>
-      <real>13.125</real>
+      <integer>14</integer>
       <key>public.kern2.n__idotbelow</key>
       <real>13.125</real>
       <key>public.kern2.n__idotbelow_dotless</key>
@@ -40977,7 +41027,7 @@
       <key>public.kern2.n__idotlessdieresisacute</key>
       <real>13.125</real>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
-      <real>13.125</real>
+      <integer>13</integer>
       <key>public.kern2.n__iinvertedbreve</key>
       <integer>135</integer>
       <key>public.kern2.n__istroke_circumflexcomb</key>
@@ -40998,6 +41048,8 @@
       <real>13.125</real>
       <key>public.kern2.rupeeIndian</key>
       <integer>68</integer>
+      <key>public.kern2.sevenosf</key>
+      <integer>0</integer>
       <key>public.kern2.t</key>
       <integer>0</integer>
       <key>public.kern2.t__t_macroncomb</key>
@@ -41020,6 +41072,8 @@
       <integer>8</integer>
       <key>second</key>
       <integer>0</integer>
+      <key>seven.dnom</key>
+      <integer>8</integer>
       <key>sixsuperior</key>
       <integer>31</integer>
       <key>smod</key>
@@ -41032,6 +41086,8 @@
       <integer>9</integer>
       <key>zerosuperior</key>
       <integer>31</integer>
+      <key>zerosuperior.slash</key>
+      <integer>28</integer>
     </dict>
     <key>public.kern1.n</key>
     <dict>
@@ -46853,8 +46909,12 @@
       <integer>-12</integer>
       <key>ogonek</key>
       <integer>-162</integer>
+      <key>one.cv06.dnom</key>
+      <integer>0</integer>
       <key>one.cv06.subs</key>
       <integer>-162</integer>
+      <key>one.dnom</key>
+      <integer>0</integer>
       <key>one.subs</key>
       <integer>-162</integer>
       <key>onehalf</key>
@@ -61646,9 +61706,9 @@
       <key>q</key>
       <integer>-64</integer>
       <key>question</key>
-      <integer>111</integer>
+      <integer>-13</integer>
       <key>question.ss03</key>
-      <integer>111</integer>
+      <integer>-13</integer>
       <key>quotedblleft</key>
       <integer>42</integer>
       <key>quotedblright.ss03</key>
