@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Redrew `∞` as one loop turned half round, so that both loops are equal; its width, height and strokes are unchanged.
 - Raised `∞` by 191 units, to the height of `+ − =`, and kerned the typed `k̛ t̛ s̛ s̛̄` before it.
 - Drew both arms of `¥` equally heavy; the left one was 14 to 25 % heavier. The tabular form follows.
 - Gave `π` a sharp corner where its legs meet the bar, in place of a small rounded nick.
@@ -12,13 +13,13 @@
 - Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
 - Centered the marks over upright `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem; they stood up to 52 units to the right at Black. The hook of `Ỷ` stands as high as on the other capitals.
 - Lowered the bowl of `µ` onto the baseline, where that of `u` stands; its width is unchanged.
-- Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `∞ þ j £ @`; no stroke moves by more than 2 units.
+- Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `þ j £ @`; no stroke moves by more than 2 units.
 - Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
 - Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
 - Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.
 - Set the marks over `l ł ŀ` as high as those over `b d h k`, also with the alternate `l`.
-- Removed doubled points and small steps from `Ǻ ¬ ∞ c̨̆` and from the hook of `Ą Ę Į į ų`.
+- Removed doubled points and small steps from `Ǻ ¬ c̨̆` and from the hook of `Ą Ę Į į ų`.
 - Drew one hook for `Ą ą Ę Į į ų` and typed `Y̨`: it has one size and height, runs on from the corner of the foot without a step, and starts at the right end of the bar of `Ę`. The spacing `˛` has the same hook.
 - Moved the typed ogonek of `ə̨` from the middle of the letter to the foot of its bowl, as on `Ə̨`.
 - Cut the lower end of `5` level, as on `3` and `S`, in every form of the figure.
