@@ -24,7 +24,7 @@ scripts/fsp_summary.py             FAIL and WARN counts per Fontspector profile,
 .github/workflows/ci.yaml          CI: build, Fontspector; draft release with zip and LICENSE on v* tags
 .github/workflows/commit-checks.yml   CI: the shared commit checks, including conflict markers and the house style check (Vale)
 CONTRIBUTING.md                    contributor guide
-docs/                              docs/decisions/, docs/differences.md, docs/proof/ (text the fonts must cover), the README specimens and the tester page docs/specimen-OffentligSans.html
+docs/                              docs/decisions/, docs/differences.md, docs/languages.md (the languages the built fonts support), docs/proof/ (text the fonts must cover), the README specimens and the tester page docs/specimen-OffentligSans.html
 fonts/OffentligSans/{otf,ttf,variable,webfonts}/    build output, gitignored
 build/                             Fontspector, proof and diffenator3 output and the reference builds they compare against, gitignored
 ```

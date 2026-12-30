@@ -5,7 +5,7 @@
   "visibility": "public",
   "docs_only": {
     "paths": ["*.md"],
-    "except": ["ARCHITECTURE.md", "CHANGELOG.md"]
+    "except": ["ARCHITECTURE.md", "CHANGELOG.md", "docs/languages.md"]
   },
   "release": {
     "source": {"type": "regex", "path": "sources/OffentligSans/OffentligSans-Regular.ufo/fontinfo.plist", "pattern": "<key>openTypeNameVersion</key>\\s*<string>Version \\d+\\.\\d+; (\\d+\\.\\d+\\.\\d+)</string>"},
