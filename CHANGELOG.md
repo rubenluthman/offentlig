@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Drew both arms of `¥` equally heavy; the left one was 14 to 25 % heavier. The tabular form follows.
 - Gave `π` a sharp corner where its legs meet the bar, in place of a small rounded nick.
 - Opened the inner corner of `{ }` and of their capital forms, so the slit behind the point no longer fills in at text sizes.
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.

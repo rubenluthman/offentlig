@@ -40,6 +40,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Alternates `cv01` `cv03` `cv04` `cv05` `cv06` `zero` | None | Optional forms, with matching accented letters and figure variants |
 | `{ }` | The white behind the point starts as a slit with nearly parallel sides, which fills in at text sizes | It opens at once, 23° to each side |
 | `π` | A small rounded nick where the legs meet the bar | A plain corner |
+| `¥` | The left arm is 14 to 25 % heavier than the right | Both arms have the mean of the two, as in `Y` |
 | `%` `‰` `~` `≈` | Thin slash, thin wave in Black | Thicker slash in Regular and Black, stronger Black wave |
 | Tilde, macron and hook above a breve | Black tilde and macron heavy, tilde close to the macron, hook above a breve taller than above a circumflex | Black strokes of 200, a wider tilde wave, a lower hook above a breve |
 | Italic superior figures | Left of the slant by about 29 units | On the slant, as the subscripts are |
