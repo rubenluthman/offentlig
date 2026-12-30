@@ -9,6 +9,9 @@ The font gives each letter its outline, its place and its kerning; the program t
 | Every browser, in a box with `overflow: hidden` and the normal line height | The hook of typed `y̨` loses its lowest part | The line box ends 450 units (0.225 em) under the baseline and the hook 638 units (0.319 em), so CSS cuts it. A box that cuts nothing shows the whole hook, in a tight line too | A bottom padding of 0.1 em, or a line height of 1.4 |
 | Safari 27.3 | The gap between a space and the next letter is up to 0.03 em wider than the font asks, as in `A V`, most in Thin | Safari leaves out the kerning between a space and the letter after it; Chrome applies it. `text-rendering` and `font-kerning` do not change that | Nothing: the kerning between letters is right |
 | Safari 27.2 and older | Some typed marks stand outside their letter when the text has letter spacing, or is bold without a bold font | A fault in the engine, fixed in [Safari 27.3](https://developer.apple.com/documentation/safari-release-notes/safari-27_3-release-notes) (186013305) | Load the bold file or the variable font, and set no letter spacing on text with typed marks |
+| Windows programs that draw through GDI, mostly older ones | `AV` and `To` stand apart, `ff` is two letters, and the hyphen between capitals stays low, as in `T-V` | GDI sets text without typed marks letter by letter, with no kerning (`kern`), ligatures (`liga`) or other forms (`calt`). Text with typed marks is drawn right | Nothing in the font can change it. A program that draws through DirectWrite shows the text as the font asks |
+
+Edge, Chrome and Firefox on Windows, and DirectWrite, draw every text of the test page as the font asks in all 18 static styles, the cut hook in the first row apart.
 
 A program that draws text without the font's mark positions (`mark`, `mkmk`) puts typed marks in the wrong place. The precomposed letters, such as `å` and `ế`, need no mark positions.
 

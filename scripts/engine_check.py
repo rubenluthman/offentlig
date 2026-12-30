@@ -98,16 +98,18 @@ class Outlines:
         self.font.draw_glyph(glyph, self.pen, found)
         return [np.array(c, float) for c in found if len(c) > 2]
 
-    def line(self, text, spacing=0.0, kerning=True):
-        """The contours of one line in font units, with `spacing` added after each letter and its marks."""
+    def line(self, text, spacing=0.0, kerning=True, pixel=0.0):
+        """The contours of one line in font units, with `spacing` added after each letter and its marks. With `pixel`, the size of a
+        picture pixel in font units, the line is set as GDI sets plain text: letter by letter with no feature on, each on a whole pixel."""
         buffer = hb.Buffer()
         buffer.add_str(text)
         buffer.guess_segment_properties()
-        hb.shape(self.font, buffer, {"kern": kerning, **({"liga": False, "clig": False} if spacing else {})})
+        off = ("calt", "liga", "clig") if pixel else ("liga", "clig") if spacing else ()
+        hb.shape(self.font, buffer, {"kern": kerning and not pixel, **dict.fromkeys(off, False)})
         x, out, infos = 0.0, [], buffer.glyph_infos
         for i, (info, place) in enumerate(zip(infos, buffer.glyph_positions)):
             out += [contour + (x + place.x_offset, place.y_offset) for contour in self.contours(info.codepoint)]
-            x += place.x_advance
+            x += round(place.x_advance / pixel) * pixel if pixel else place.x_advance
             if i + 1 < len(infos) and infos[i + 1].cluster != info.cluster:
                 x += spacing
         return out
@@ -192,7 +194,7 @@ class Sheet:
         return out
 
 
-def wanted(outlines, section, text, box, scale, kerning=True):
+def wanted(outlines, section, text, box, scale, kerning=True, plain=False):
     """The ink the outlines give for a cell in a box of `box` picture pixels, and the line of its first baseline."""
     layout = page()["layout"]
     size, row = layout["size"] * scale, layout["row"] * scale
@@ -205,7 +207,7 @@ def wanted(outlines, section, text, box, scale, kerning=True):
     for number, part in enumerate(text.split("|")):
         base = first + number * section.get("pitch", 0) * size
         contours += [np.column_stack((layout["inset"] * scale + c[:, 0] * unit, base - c[:, 1] * unit))
-                     for c in outlines.line(part, section.get("spacing", 0) * scale / unit, kerning)]
+                     for c in outlines.line(part, section.get("spacing", 0) * scale / unit, kerning, 1 / unit if plain else 0.0)]
     return drawn(contours, *box), first
 
 
@@ -279,7 +281,9 @@ def frame(sheet, section, column, row):
 
 
 def compare_place(folder, place, outlines, tolerance):
-    """(differences as (section name, text, what), number of cells looked at, texts drawn without their kerning)."""
+    """(differences as (section name, text, what), number of cells looked at, texts drawn without their kerning).
+
+    GDI sets a text without marks letter by letter (docs/engines.md), so there such a text counts as one without its kerning."""
     sheet, part = Sheet(picture(folder, place, is_native(folder))), int(place.split("/")[1])
     layout, found, bare = page()["layout"], [], []
     chosen = [cell for cell in cells()[0] if cell[3] // layout["rows"] == part and (cell[0]["kind"] == "run" or not is_native(folder))]
@@ -292,8 +296,8 @@ def compare_place(folder, place, outlines, tolerance):
         # a cell with a line height of its own may round its baseline another way
         shifts = [0] if section["kind"] != "lines" else range(-round(sheet.scale), round(sheet.scale) + 1)
         tries = []
-        for kerning in (True, False):
-            want, baseline = wanted(outlines, section, text, box, sheet.scale, kerning)
+        for kerning, plain in ((True, False), (False, False), *([(False, True)] if is_gdi(folder) else [])):
+            want, baseline = wanted(outlines, section, text, box, sheet.scale, kerning, plain)
             for shift in shifts:
                 here = moved(want, 0, shift)
                 missing, extra = differences(here, have, radius)
@@ -313,6 +317,10 @@ def compare_place(folder, place, outlines, tolerance):
 def is_native(folder):
     """Whether a program in scripts/windows/ drew the pictures: it writes the metrics beside them, and draws only plain text."""
     return (Path(folder) / "metrics.tsv").exists()
+
+
+def is_gdi(folder):
+    return is_native(folder) and "\twin\t" in (Path(folder) / "metrics.tsv").read_text("utf-8")
 
 
 def line_heights(folder):
