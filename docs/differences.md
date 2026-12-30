@@ -26,6 +26,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Letters typed with a horn, an ogonek or a cedilla (`K̛ T̛ k̛ t̛ S̛ s̛ l̛`, `Y̨ y̨ Ə̨ ə̨`, `Ḩ ḩ`) | The horn and the ogonek stand loose after the letter, or on top of `ə`; the cedilla of `Ḩ ḩ` hangs loose between the stems | Each is joined to a stroke of its letter, and the horned letters have room for the horn |
 | `Ş ş Ţ ţ` in Romanian text | Keep the cedilla unless the language is tagged Moldavian | Take the comma below in both, also when typed in parts and in Apple's apps |
 | Dotless `ı` and the Turkish `i` | Narrower than `i` (17 units at Thin, 11 at Regular), so Turkish text sets `i` narrower | Same advance as `i` at every weight |
+| Stem of the italic `i` | Not that of `ı` and `í`: 6 thinner at Regular and 18 at Black, 1 thicker at Thin, so `i` beside `í` looks lighter | One stem for `i ı í` and the letters built on them at every weight |
 | Accented italic letters | Many are wider or narrower than their plain letter, so `när` is spaced unlike `nar` | The width of the plain letter at every weight; `ď ľ ť ŀ` keep room for their mark |
 | Widths of `ȷ ĵ`, upright `ě Ữ` and italic `ŧ` | Up to 47 narrower or wider than `j e Ư t` | The width of `j e Ư t` |
 | `ẞ` and `5` | No drawn `ẞ`; the lower end of `5` is cut at a slant, and Black `5` has a notch at the join | `ẞ` drawn in every weight, with a plain corner at the shoulder; `5` ends level, as `3` and `S` do, with no notch |
@@ -42,6 +43,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | `{ }` | The white behind the point starts as a slit with nearly parallel sides, which fills in at text sizes | It opens at once, 23° to each side |
 | `π` | A small rounded nick where the legs meet the bar | A plain corner |
 | `¥` | The left arm is 14 to 25 % heavier than the right | Both arms have the mean of the two, as in `Y` |
+| `¥` on the tabular width (`tnum`) | The outline of `¥`, uneven arms included, wider than the figure width in Black, so two side by side meet at ExtraBold and overlap by 63 at Black | Even arms too, with their tips up to 52 closer to the stem from Medium up, so two side by side stay 40 apart at Black |
 | `∞` | Its middle is 191 below that of `+ − =`, and its loops differ by up to 18 | On the middle of `+ − =`, with two equal loops |
 | `%` `‰` `~` `≈` | Thin slash, thin wave in Black | Thicker slash in Regular and Black, stronger Black wave |
 | Tilde, macron and hook above a breve | Black tilde and macron heavy, tilde close to the macron, hook above a breve taller than above a circumflex | Black strokes of 200, a wider tilde wave, a lower hook above a breve |
