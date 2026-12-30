@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Closed up the letters typed with a horn (`K̛ T̛ k̛ t̛ S̛ s̛ l̛`) in more than 5,500 pairs a slant: `S̛H` stands as near as `SH` in Regular, and `s̛î` opens only as far as the horn and the accent need.
 - Redrew `∞` as one loop turned half round, so that both loops are equal; its width, height and strokes are unchanged.
 - Raised `∞` by 191 units, to the height of `+ − =`, and kerned the typed `k̛ t̛ s̛ s̛̄` before it.
 - Drew both arms of `¥` equally heavy; the left one was 14 to 25 % heavier. The tabular form follows.
