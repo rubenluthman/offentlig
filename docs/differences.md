@@ -38,6 +38,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Arrows `← ↑ → ↓ ↖ ↗ ↘ ↙` | Missing | Added, drawn by Wayne Shih for Public Sans |
 | `™ ℠ ₿ $ ¢` | Marks sit low, `₿` missing, `$` and `¢` heavy in Bold and Black | Marks at cap height and slightly heavier at Thin (strokes of `™` 59, was 50), `₿` added, lighter `$ ¢ ₿` strokes (about 0.56 of the `H` stem at Bold, 0.50 at Black) |
 | Alternates `cv01` `cv03` `cv04` `cv05` `cv06` `zero` | None | Optional forms, with matching accented letters and figure variants |
+| `{ }` | The white behind the point starts as a slit with nearly parallel sides, which fills in at text sizes | It opens at once, 23° to each side |
 | `%` `‰` `~` `≈` | Thin slash, thin wave in Black | Thicker slash in Regular and Black, stronger Black wave |
 | Tilde, macron and hook above a breve | Black tilde and macron heavy, tilde close to the macron, hook above a breve taller than above a circumflex | Black strokes of 200, a wider tilde wave, a lower hook above a breve |
 | Italic superior figures | Left of the slant by about 29 units | On the slant, as the subscripts are |

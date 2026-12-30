@@ -2,13 +2,14 @@
 
 ## [1.0.0] - Unreleased
 
+- Opened the inner corner of `{ }` and of their capital forms, so the slit behind the point no longer fills in at text sizes.
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
 - Gave italic `ĵ` the width of `ȷ`, which the typed form already has.
 - Raised the bar of italic `ŧ` to the height of the upright one in the lighter styles and gave the letter the width of `t`.
 - Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
 - Centered the marks over upright `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem; they stood up to 52 units to the right at Black. The hook of `Ỷ` stands as high as on the other capitals.
 - Lowered the bowl of `µ` onto the baseline, where that of `u` stands; its width is unchanged.
-- Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `∞ þ j £ @ { }`; no stroke moves by more than 2 units.
+- Smoothed small kinks and steps in the outlines of about 40 glyphs, such as `∞ þ j £ @`; no stroke moves by more than 2 units.
 - Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
 - Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
