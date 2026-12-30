@@ -46,6 +46,8 @@ Self-host the WOFF2 files from the `webfonts` folder of the release.
 }
 ```
 
+Where a browser draws the font another way than it asks, and what to do about it, is in [docs/engines.md](docs/engines.md).
+
 ## Credits and license
 
 - Based on Public Sans by the Public Sans project authors and the [U.S. Web Design System](https://designsystem.digital.gov), commit `e40fcf567` of https://github.com/uswds/public-sans. The U.S. Government's changes are in the public domain; the combined work is used under the OFL.

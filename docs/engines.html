@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offentlig Sans – test page for browsers</title>
+<!-- What a browser draws, for scripts/engine_check.py to compare with the outlines in the font files. The script reads the list
+of texts below and places every cell as this page does, so a change of the layout is made in both.
+
+#Regular         one style, all its rows; any file name of a static font without "OffentligSans-"
+#Regular/2       its third screenful
+#Regular/2/variable   the same from the variable font
+#follow          the page asks its server which of these to show (engine_check.py shoot) -->
+<style>
+:root { color-scheme: only light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #000; font: 16px/1.4 system-ui, sans-serif; }
+nav, header { max-width: 60rem; margin: 0 auto; padding: 1rem 1.25rem; }
+nav a { display: inline-block; padding: .25rem .5rem .25rem 0; color: inherit; }
+#sheet { position: relative; overflow: hidden; background: #fff; }
+#sheet > div { position: absolute; white-space: pre; font-kerning: normal; font-synthesis: none; }
+#sheet > div.synthetic { font-synthesis: weight; font-weight: 700; }
+#sheet > i { position: absolute; background: #f0f; }
+.bare nav, .bare header { display: none; }
+</style>
+</head>
+<body>
+<header><h1>Test page for browsers</h1><p>Every letter with typed marks, the DIN 91379 sequences and kerned pairs, one style at a time.</p></header>
+<nav id="styles"></nav>
+<main id="sheet"></main>
+<script type="application/json" id="cases">
+{
+ "layout": {"size": 56, "column": 88, "columns": 12, "row": 96, "rows": 6, "edge": 8, "inset": 18},
+ "sections": [
+  {"name": "DIN 91379 sequences", "kind": "run", "texts": [
+   "A̋", "C̀", "C̄", "C̆", "C̈", "C̕", "C̣", "C̦", "C̨̆", "D̂", "F̀", "F̄", "G̀", "H̄", "H̦", "H̱", "J́", "J̌", "K̀", "K̂", "K̄", "K̇",
+   "K̕", "K̛", "K̦", "L̂", "L̥", "L̥̄", "L̦", "M̀", "M̂", "M̆", "M̐", "N̂", "N̄", "N̆", "N̦", "P̀", "P̄", "P̕", "P̣", "R̆", "R̥", "R̥̄",
+   "S̀", "S̄", "S̛̄", "S̱", "T̀", "T̄", "T̈", "T̕", "T̛", "U̇", "Z̀", "Z̄", "Z̆", "Z̈", "Z̧", "a̋", "c̀", "c̄", "c̆", "c̈", "c̕", "c̣",
+   "c̦", "c̨̆", "d̂", "f̀", "f̄", "g̀", "h̄", "h̦", "j́", "k̀", "k̂", "k̄", "k̇", "k̕", "k̛", "k̦", "l̂", "l̥", "l̥̄", "l̦", "m̀", "m̂",
+   "m̆", "m̐", "n̂", "n̄", "n̆", "n̦", "p̀", "p̄", "p̕", "p̣", "r̆", "r̥", "r̥̄", "s̀", "s̄", "s̛̄", "s̱", "t̀", "t̄", "t̕", "t̛", "u̇",
+   "z̀", "z̄", "z̆", "z̈", "z̧", "Ç̆", "Û̄", "ç̆", "û̄", "ÿ́", "Č̕", "Č̣", "č̕", "č̣", "ē̍", "Ī́", "ī́", "ō̍", "Ž̦", "Ž̧", "ž̦", "ž̧",
+   "Ḳ̄", "ḳ̄", "Ṣ̄", "ṣ̄", "Ṭ̄", "ṭ̄", "Ạ̈", "ạ̈", "Ọ̈", "ọ̈", "Ụ̄", "Ụ̈", "ụ̄", "ụ̈"]},
+  {"name": "Two letters over one line", "kind": "run", "span": 2, "texts": [
+   "K͟H", "K͟h", "k͟h"]},
+  {"name": "Letters with typed marks", "kind": "run", "texts": [
+   "v̂", "v̄", "ŋ́", "ŋ̂", "ŋ̃", "ŋ̄", "ᵗ̛", "ˢ̛̄", "S̛", "s̛", "ˢ̛", "ᵈ̛", "l̛", "Ê̄", "ê̄", "Ê̌", "ê̌", "ṛ̏", "ṟ̏", "ŗ̏", "Y̨", "y̨",
+   "Ə̨", "ị́", "ị̀", "ị̄", "ị̃", "ị̂", "ị̆", "ị̈", "ị̌", "ị̏", "ɨ́", "ɨ̀", "ɨ̄", "ɨ̃", "ɨ̂", "ɨ̆", "ɨ̈", "ɨ̌", "ɨ̏", "į́", "į̀", "į̄",
+   "į̃", "į̂", "į̆", "į̈", "į̌", "į̏", "ı́", "ı̀", "ı̄", "ı̃", "ı̂", "ı̆", "ı̈", "ı̌", "ı̏", "i̇́", "i̇̀", "i̇̄", "i̇̃", "i̇̂", "i̇̆",
+   "i̇̈", "i̇̌", "i̇̏", "Ȉ", "Ị̏", "Į̏", "Ɨ̏", "İ̏", "E̋", "I̋", "I̧", "I̱", "J̃", "J̇̃", "L̀", "L̃", "L̄", "U̧", "Ì̧", "Í̧", "Í̱",
+   "Î̧", "Ï̃", "Ï̱", "Ù̧", "Ú̧", "Û̧", "Ą̀", "Ą́", "Ę̀", "Ę́", "Ĩ̀", "Ĩ́", "Ĩ̂", "Ĩ̌", "Ĩ̍", "Ī̧", "Į̀", "Į́", "Į̂", "Į̃", "Į̄", "Į̄́",
+   "Į̇́", "Į̇̃", "Į̌", "İ̀", "İ́", "İ̃", "Œ̀", "Œ́", "Œ̂", "Œ̄", "Œ̋", "Œ̏", "Ə̀", "Ə̂", "Ə̌", "Ə̧", "Ə̧̀", "Ə̧́", "Ə̧̂", "Ɨ̀", "Ɨ́",
+   "Ɨ̂", "Ɨ̃", "Ɨ̄", "Ɨ̈", "Ɨ̌", "Ɨ̧", "Ɨ̧̀", "Ɨ̧́", "Ɨ̧̂", "Ɨ̧̌", "Ɨ̱", "Ư̆", "Ǔ̧", "Ȩ̀", "Ȩ́", "Ȩ̂", "Ȩ̌", "Ẽ̀", "Ẽ́", "Ẽ̂", "Ẽ̌",
+   "Ị̀", "Ị́", "Ị̂", "Ị̃", "Ị̄", "Ị̌", "b̀", "e̋", "i̋", "i̧", "i̱", "j̃", "j̇̃", "l̀", "l̃", "l̄", "r̀", "r̂", "r̃", "r̄", "ã̀", "ã́",
+   "ã̂", "ã̌", "æ̏", "ì̧", "í̧", "í̱", "î̧", "ï̃", "ï̱", "õ̀", "õ̂", "ø̀", "ø̂", "ø̃", "ø̃̀", "ø̃́", "ø̃̂", "ø̋", "ø̌", "ą̌", "ę̈",
+   "ę̈̀", "ę̈̂", "ę̈̌", "ĩ̀", "ĩ́", "ĩ̂", "ĩ̌", "ī̧", "į̇́", "į̇̃", "ı̨", "ı̨̀", "ı̨́", "œ̏", "ũ̀", "ũ̂", "ơ̆", "ǎ̧", "ǫ̀", "ǫ̌", "ȩ̀",
+   "ȩ̌", "ə̀", "ə̂", "ə̄", "ə̈", "ə̌", "ə̧̀", "ə̧̂", "ɨ̧", "ɨ̧̀", "ɨ̧́", "ɨ̧̂", "ɨ̧̌", "ɨ̱", "ḵ̄", "ẓ̄", "ẕ̌", "ẽ̀", "ẽ́", "ẽ̂", "ẽ̌",
+   "ỵ̨", "ə̨"]},
+  {"name": "Kerned pairs", "kind": "run", "span": 6, "texts": [
+   "T.7.A-A70 (j", "YCACT4TAS &V", "L'g-Jga71 r’", "YJt's-S.J l’", "L-TTV-V.T O’", "YSATYTZ-X 07", "LAUAVAX-Y B’", "LCXCYVCgc Rg",
+   "LSC—AYYaT DZ", "LVVYf.Ygg Fx", "OAfVZTsXS P—", "LYstffgsx 'z", "Laftt—BTu kv", "OTxSYuYvA GY", "YA'a'b'c Sx", "V&TJ.CV) E—",
+   "PZZbzT’c H—", "l't-tVJ Kv", "LTaVSTc L’", "O.VTgf) 77", "PAguVc b’ rx", "ETz'xc lv Ox", "kavVxs Bg Rc", "EY’a—s ’v DY",
+   "ra’bva Fv Pv", "k'uTj ku GV", "lVaYi Ev Ku", "kVs—C L— b—", "bYxat Ax rv", "XXY—J lu Oa", "lf’As Ra ’s", "RT—Xt Ps kt",
+   "Y..2 GT Et", "T-7) Kt rt", "F-ZJ lt BY", "l-v) RY DV", "b-x- Fs Pg", "FAbJ ks Eg", "P.gj Ks Lx", "bTtc rg OY", "E.’. RV DT",
+   "FSVg Fg kg", "lYtg ZV Kf", "KSXU BV RU", "FTv. vY DJ", "FYz- Fc PY", "KV—V kf Kc", "Faxt Lt bt", "OXuf r. lg", "Ebxx OV kc",
+   "BXvg Lf bf", "DX—x r- OU", "BZvv D. KU", "Y-1 Lc r) lc", "YXJ RC PJ EJ", "F.U OJ R- k-", "O74 KJ FJ E-", "lTi P- K- Yc",
+   "KAc LU b) F)", "bVj LJ T) Y)", "PSg A’z zz—", "RSt Fut LzY", "EXc Avs OZc", "PXs Lvc lls", "DAt"]},
+  {"name": "Dashes and spaces", "kind": "run", "span": 3, "texts": [
+   "n — n", "n – n", "n—n", "T — A", "A – V", "A V T o"]},
+  {"name": "Letter spacing", "kind": "spaced", "span": 2, "spacing": 6, "texts": [
+   "s̄n", "k̛h", "t̛h", "y̨n", "ṛ̏n", "l̥̄n", "į́n", "Ə̨n", "p̣n", "m̐n", "c̕n", "Ạ̈n"]},
+  {"name": "Bold made by the engine", "kind": "synthetic", "texts": [
+   "s̄", "k̛", "y̨", "ṛ̏", "l̥̄", "į́", "Ə̨", "p̣", "m̐", "c̕", "Ạ̈", "M̂"]},
+  {"name": "Lines of normal height", "kind": "lines", "pitch": 1.175, "css": "line-height: normal", "span": 2, "height": 2, "texts": [
+   "H|H|p"]},
+  {"name": "A hook in a tight line", "kind": "lines", "pitch": 1, "css": "line-height: 1", "span": 2, "height": 2, "texts": [
+   "y̨|x"]},
+  {"name": "A hook in a box that cuts its content", "kind": "lines", "pitch": 1.175, "css": "line-height: normal; overflow: hidden", "span": 2, "height": 2, "texts": [
+   "ny̨n"]}
+ ]
+}
+</script>
+<script>
+const { layout, sections } = JSON.parse(document.getElementById("cases").textContent);
+const weights = ["Thin", "ExtraLight", "Light", "Regular", "Medium", "SemiBold", "Bold", "ExtraBold", "Black"];
+const styles = weights.flatMap(w => [w, w === "Regular" ? "Italic" : w + "Italic"]);
+const sheet = document.getElementById("sheet");
+for (const style of styles) {
+  const link = document.createElement("a");
+  link.href = "#" + style;
+  link.textContent = style.replace(/(.)Italic/, "$1 Italic");
+  document.getElementById("styles").append(link);
+}
+
+// The cells in reading order: a cell that does not fit in the row starts the next one, and a row is as high as its first cell.
+function cells() {
+  const out = [];
+  let column = 0, row = 0, height = 1;
+  for (const section of sections) {
+    const span = section.span ?? 1, tall = section.height ?? 1;
+    for (const text of section.texts) {
+      if (column + span > layout.columns || tall !== height) {
+        if (column) row += height;
+        column = 0;
+        if (tall > 1 && row % layout.rows + tall > layout.rows) row += layout.rows - row % layout.rows;
+        height = tall;
+      }
+      out.push({ section, text, column, row });
+      column += span;
+    }
+  }
+  return { cells: out, rows: row + height };
+}
+
+let shown = 0;
+async function show(place) {
+  const turn = ++shown;
+  const [style, part, source] = place.split("/");
+  const slant = style.endsWith("Italic");
+  const weight = 100 * (weights.indexOf(style.replace("Italic", "") || "Regular") + 1);
+  const file = source === "variable" ? `OffentligSans${slant ? "-Italic" : ""}%5Bwght%5D` : `OffentligSans-${style}`;
+  const family = `Engine ${style} ${source ?? "static"}`;
+  document.body.classList.add("bare");
+  const face = new FontFace(family, `url("../fonts/OffentligSans/webfonts/${file}.woff2")`, { weight: "400" });
+  await face.load();
+  if (turn !== shown) return;
+  document.fonts.add(face);
+  const all = cells(), first = part === undefined || part === "" ? 0 : Number(part) * layout.rows;
+  const rows = part === undefined || part === "" ? all.rows : layout.rows;
+  const width = layout.columns * layout.column + 2 * layout.edge, height = rows * layout.row + 2 * layout.edge;
+  sheet.replaceChildren();
+  sheet.style.cssText = `width: ${width}px; height: ${height}px; font: ${layout.size}px "${family}"`;
+  if (source === "variable") sheet.style.fontVariationSettings = `"wght" ${weight}`;
+  for (const { section, text, column, row } of all.cells) {
+    if (row < first || row >= first + rows) continue;
+    const cell = document.createElement("div");
+    cell.className = section.kind;
+    cell.style.cssText = `left: ${layout.edge + column * layout.column + layout.inset}px; top: ${layout.edge + (row - first) * layout.row}px;`
+      + ` line-height: ${layout.row}px; ${section.css ?? ""}`;
+    if (section.spacing) cell.style.letterSpacing = section.spacing + "px";
+    cell.textContent = text.replaceAll("|", "\n");
+    sheet.append(cell);
+  }
+  await document.fonts.ready;
+  if (turn !== shown) return;
+  // Four squares in the corners tell the script that the page is finished, and its place and size in the picture.
+  const mark = layout.edge;
+  for (const [x, y] of [[0, 0], [width - mark, 0], [0, height - mark], [width - mark, height - mark]]) {
+    const square = document.createElement("i");
+    square.style.cssText = `left: ${x}px; top: ${y}px; width: ${mark}px; height: ${mark}px`;
+    sheet.append(square);
+  }
+}
+
+async function follow() {
+  for (let place = ""; ;) {
+    const answer = await fetch("/place", { cache: "no-store" }).then(r => r.text()).catch(() => "");
+    if (answer === "end") return sheet.replaceChildren("Finished. This tab can be closed.");
+    if (answer && answer !== place) await show(place = answer);
+    await new Promise(done => setTimeout(done, 100));
+  }
+}
+
+function open() {
+  const place = decodeURIComponent(location.hash.slice(1));
+  if (place === "follow") follow();
+  else if (place) show(place);
+}
+addEventListener("hashchange", open);
+open();
+</script>
+</body>
+</html>

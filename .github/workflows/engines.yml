@@ -1,0 +1,74 @@
+# Draws docs/engines.html on Windows in Edge, Chrome and Firefox, and its plain texts through GDI and DirectWrite, and compares every
+# picture with the outlines in the font files (scripts/engine_check.py). Started by hand: it takes the fonts of the last green CI run.
+name: Engines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONUTF8: "1"
+      OUT: build/engines
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install what the comparison needs
+        run: |
+          grep -E '^(fonttools|brotli|numpy|pillow|uharfbuzz)==' requirements.txt > "$RUNNER_TEMP/requirements.txt"
+          python -m pip install -r "$RUNNER_TEMP/requirements.txt"
+      - name: Take the fonts of the last green CI run on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yaml --branch main --event push --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          test -n "$run"
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --name release-zip --dir "$RUNNER_TEMP/fonts"
+          mkdir -p fonts "$OUT"
+          unzip -q "$RUNNER_TEMP"/fonts/OffentligSans-*.zip -d fonts
+          ls fonts/OffentligSans/ttf
+          echo "Fonts of run $run" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the GDI and DirectWrite programs
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          mkdir build\windows
+          cl /nologo /std:c++20 /utf-8 /EHsc /W4 /O2 /DUNICODE /D_UNICODE /Fobuild\windows\ /Febuild\windows\gdi.exe scripts\windows\gdi.cpp gdi32.lib user32.lib || exit /b 1
+          cl /nologo /std:c++20 /utf-8 /EHsc /W4 /O2 /DUNICODE /D_UNICODE /Fobuild\windows\ /Febuild\windows\directwrite.exe scripts\windows\directwrite.cpp d2d1.lib dwrite.lib windowscodecs.lib ole32.lib || exit /b 1
+      - name: Draw
+        run: |
+          python scripts/engine_check.py cells "$OUT/cells"
+          build/windows/gdi.exe fonts/OffentligSans/ttf "$OUT/cells" "$OUT/gdi"
+          build/windows/directwrite.exe fonts/OffentligSans/ttf "$OUT/cells" "$OUT/directwrite"
+          for browser in edge chrome firefox; do
+            python scripts/engine_check.py drive "$OUT/$browser" --browser "$browser" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      # hints move horizontal strokes to whole pixels, so ink may stray two pixels here. A difference is a finding to read, not a
+      # failure of the run; a picture that is missing or unfinished is one.
+      - name: Compare with the outlines
+        if: ${{ !cancelled() }}
+        run: |
+          failed=0
+          for engine in edge chrome firefox gdi directwrite; do
+            code=0
+            python scripts/engine_check.py compare "$OUT/$engine" --tolerance 2 > "$OUT/$engine.txt" || code=$?
+            { echo "## $engine"; echo '```text'; cat "$OUT/$engine.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            if [ "$code" -gt 1 ]; then failed=1; fi
+          done
+          exit "$failed"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: engines
+          path: build/engines
