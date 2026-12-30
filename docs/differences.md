@@ -22,6 +22,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least the floor of the weight |
 | `A` before `m n r p h b` | Not kerned | Kerned, never tighter than before `o` |
 | Pinyin and DIN 91379 | Pinyin tone letters, many Latin Extended letters and several combining marks missing | 164 composite letters, the pinyin tone letters among them, drawn `Ƈ ƈ` (hook to the right), `Ɨ ɨ Ǥ ǥ Ʒ ʒ` and the combining marks they need; stacked marks land where the precomposed letter puts them |
+| Typed letters with an accent that have no character of their own (`j̃ į̇̃ Ị́ s̄ ɨ̧̀`) | Spaced as the bare letter, so the accents of two neighbors can touch | 170 of them have room for the accent beside the letters of their languages |
 | Letters typed with a horn, an ogonek or a cedilla (`K̛ T̛ k̛ t̛ S̛ s̛ l̛`, `Y̨ y̨ Ə̨ ə̨`, `Ḩ ḩ`) | The horn and the ogonek stand loose after the letter, or on top of `ə`; the cedilla of `Ḩ ḩ` hangs loose between the stems | Each is joined to a stroke of its letter, and the horned letters have room for the horn |
 | `Ş ş Ţ ţ` in Romanian text | Keep the cedilla unless the language is tagged Moldavian | Take the comma below in both, also when typed in parts and in Apple's apps |
 | Dotless `ı` and the Turkish `i` | Narrower than `i` (17 units at Thin, 11 at Regular), so Turkish text sets `i` narrower | Same advance as `i` at every weight |

@@ -20,10 +20,11 @@ venv:
 	python3 -m venv $(VENV)
 	$(VENV)/bin/pip install -r requirements.txt -r requirements-qa.txt
 
+# PYTHONPATH: the configuration names a filter in sources/, `room_values.py`.
 # A build that stopped midway leaves intermediates that the next one would make the statics from, so they are deleted first
 # (under the lock, so a queued build cannot remove those of a running one).
 build:
-	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
+	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do PYTHONPATH=$(CURDIR)/sources gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
 
 proof:
 	$(VENV)/bin/python scripts/proof_page.py
@@ -52,7 +53,7 @@ diff-main:
 	  git worktree remove --force "$(MAIN_REF)" 2>/dev/null; \
 	  rm -rf "$(MAIN_REF)" && mkdir -p "$(MAIN_REF)" && \
 	  git archive "$$ref" | tar -x -C "$(MAIN_REF)" && \
-	  if [ -d "$(MAIN_REF)/sources/$(FAMILY)" ]; then (cd "$(MAIN_REF)" && for c in sources/config-*.yaml; do $(HEAVY) gftools builder $$c || exit 1; done); \
+	  if [ -d "$(MAIN_REF)/sources/$(FAMILY)" ]; then (cd "$(MAIN_REF)" && for c in sources/config-*.yaml; do PYTHONPATH="$$PWD/sources" $(HEAVY) gftools builder $$c || exit 1; done); \
 	  else (cd "$(MAIN_REF)/sources" && $(HEAVY) gftools builder config-$(FAMILY).yaml); fi && \
 	  echo "$$ref" > "$(MAIN_REF)/.main-commit" || exit 1; \
 	fi
