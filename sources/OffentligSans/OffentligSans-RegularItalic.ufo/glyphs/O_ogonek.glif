@@ -9,33 +9,51 @@
   <anchor x="780.65625" y="18.6875" name="_ogonek"/>
   <outline>
     <contour>
-      <point x="616.4375" y="-336.5625" type="curve" smooth="yes"/>
-      <point x="691.46875" y="-336.5625"/>
-      <point x="752.866477" y="-315.125"/>
-      <point x="781.349432" y="-295.6875" type="curve"/>
-      <point x="793.46875" y="-208.311286" type="line"/>
-      <point x="769.178977" y="-221.083384"/>
-      <point x="727.298295" y="-235.5"/>
-      <point x="671.96875" y="-235.5" type="curve" smooth="yes"/>
-      <point x="611.03125" y="-235.5"/>
-      <point x="590.46875" y="-218.382991"/>
-      <point x="595.78125" y="-167.727727" type="curve" smooth="yes"/>
-      <point x="606.40625" y="-94.831526"/>
-      <point x="664.09375" y="-48.780869"/>
-      <point x="801.03125" y="2.8125" type="curve"/>
-      <point x="670.21875" y="14.625" type="line"/>
-      <point x="513.53125" y="-35.4375"/>
-      <point x="461.71875" y="-96.864208"/>
-      <point x="450.40625" y="-185.601316" type="curve" smooth="yes"/>
-      <point x="436.34375" y="-276"/>
-      <point x="492.15625" y="-336.5625"/>
+      <point x="792.7" y="-0.36" type="curve"/>
+      <point x="1072.28" y="69.55"/>
+      <point x="1269.57" y="323.47"/>
+      <point x="1327.19" y="720" type="curve"/>
+      <point x="1394.84" y="1194.31"/>
+      <point x="1207.81" y="1466"/>
+      <point x="843.62" y="1466" type="curve"/>
+      <point x="478.12" y="1466"/>
+      <point x="207.94" y="1193"/>
+      <point x="139.59" y="717.38" type="curve"/>
+      <point x="74.34" y="266.66"/>
+      <point x="243.56" y="1.95"/>
+      <point x="584.52" y="-18.69" type="curve"/>
+      <point x="493.49" y="-62.55"/>
+      <point x="459.33" y="-115.57"/>
+      <point x="450.41" y="-185.6" type="curve"/>
+      <point x="437.7" y="-276"/>
+      <point x="492.16" y="-336.56"/>
+      <point x="616.44" y="-336.56" type="curve"/>
+      <point x="691.47" y="-336.56"/>
+      <point x="752.87" y="-315.12"/>
+      <point x="781.35" y="-295.69" type="curve"/>
+      <point x="793.47" y="-208.31" type="line"/>
+      <point x="769.18" y="-221.08"/>
+      <point x="727.3" y="-235.5"/>
+      <point x="671.97" y="-235.5" type="curve"/>
+      <point x="611.03" y="-235.5"/>
+      <point x="588.66" y="-218.38"/>
+      <point x="595.78" y="-167.73" type="curve"/>
+      <point x="605.82" y="-96.33"/>
+      <point x="636.18" y="-39.49"/>
     </contour>
-    <component base="O"/>
+    <contour>
+      <point x="653.47" y="141.06" type="curve"/>
+      <point x="403.59" y="141.06"/>
+      <point x="281.28" y="320.62"/>
+      <point x="337.78" y="717.94" type="curve"/>
+      <point x="395.66" y="1120"/>
+      <point x="570.69" y="1304.94"/>
+      <point x="819.59" y="1304.94" type="curve"/>
+      <point x="1068.16" y="1304.94"/>
+      <point x="1187.5" y="1121.31"/>
+      <point x="1129.28" y="717.94" type="curve"/>
+      <point x="1072.78" y="319.31"/>
+      <point x="902.72" y="141.06"/>
+    </contour>
   </outline>
-  <lib>
-    <dict>
-      <key>com.schriftgestaltung.Glyphs.shapeOrder</key>
-      <string>PC</string>
-    </dict>
-  </lib>
 </glyph>

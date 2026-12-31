@@ -2,6 +2,8 @@
 
 ## [1.0.0] - Unreleased
 
+- Drew `Ǫ Ų` as one outline, so the hook runs out of the bowl without a corner, and built `Ǭ ǭ` on `Ǫ ǫ`.
+- Gave the cedilla one plain corner where its neck meets the hook, and let `ţ Ţ` end as low as `Ç`; `ţ` hangs 18 units lower in Black.
 - Centered the marks over italic `Y` (`Ŷ Ÿ Ẏ Ȳ`) on its stem, and let the italic circumflex lean as far as the letters: in Black Italic `Ŷ` had its mark 20 units to the left. Over the other italic letters the point of `ˆ` moves up to 38 units to the right, and `¯` is up to 29 units narrower at its right end. In Thin the marks over `Y` move 2 units to the right, so that all stand within 3 units of the middle of its stem.
 - Set the italic `‘ “` at the height of the capitals, as in the upright; they stood 30 to 36 units higher.
 - Made the bars of `Đ Ħ Ŧ` and the slashes of `Ł Ø ø` in Thin Italic no heavier than the stems: 68 to 71 units, from 78 to 82, against a stem of 72.
