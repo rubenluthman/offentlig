@@ -52,6 +52,7 @@
 - Lowered the bowl of `µ` onto the baseline, where that of `u` stands; its width is unchanged.
 - Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Kerned `ľ.` and `ľ…` in Black like `ľ,`: they stood 129 units further apart. With `ss03`, `!` stands beside `) ] } ?` as the round one does, 60 units closer in Thin.
+- Kerned `fi` and `fl` on the left like `f`, not like `t`: `rfi kfi Tfi` stood 46 to 53 units closer than `rf kf Tf` in Regular. Before an em dash the upright `fl` closes up with `l`, by 105 units in Black.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
 - Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
 - Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.

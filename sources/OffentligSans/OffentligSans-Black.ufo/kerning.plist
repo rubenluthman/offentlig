@@ -319,14 +319,6 @@
       <integer>74</integer>
       <key>dotaccent.ss03</key>
       <integer>128</integer>
-      <key>fi</key>
-      <integer>0</integer>
-      <key>fi.ss03</key>
-      <integer>0</integer>
-      <key>fl</key>
-      <integer>0</integer>
-      <key>fl.ss02</key>
-      <integer>0</integer>
       <key>greaterequal</key>
       <integer>13</integer>
       <key>h</key>
@@ -4143,8 +4135,6 @@
       <integer>80</integer>
       <key>euro</key>
       <integer>5</integer>
-      <key>fl.ss02</key>
-      <integer>-15</integer>
       <key>liraTurkish.tf</key>
       <integer>16</integer>
       <key>public.kern2.t</key>
@@ -4506,8 +4496,6 @@
       <integer>-58</integer>
       <key>fdotaccent.ss03</key>
       <integer>-58</integer>
-      <key>fl.ss02</key>
-      <integer>-58</integer>
       <key>h</key>
       <integer>34</integer>
       <key>i</key>
@@ -4679,8 +4667,6 @@
       <integer>80</integer>
       <key>euro</key>
       <integer>5</integer>
-      <key>fl.ss02</key>
-      <integer>-15</integer>
       <key>liraTurkish.tf</key>
       <integer>16</integer>
       <key>public.kern2.t</key>
@@ -4782,8 +4768,6 @@
       <integer>34</integer>
       <key>eng</key>
       <integer>34</integer>
-      <key>fl.ss02</key>
-      <integer>-58</integer>
       <key>franc</key>
       <integer>30</integer>
       <key>h</key>
@@ -5539,18 +5523,10 @@
       <integer>-40</integer>
       <key>f_macroncomb</key>
       <integer>94</integer>
-      <key>fi</key>
-      <integer>-113</integer>
-      <key>fi.ss03</key>
-      <integer>-113</integer>
       <key>five.numr</key>
       <integer>25</integer>
       <key>fiveeighths</key>
       <integer>25</integer>
-      <key>fl</key>
-      <integer>-113</integer>
-      <key>fl.ss02</key>
-      <integer>-113</integer>
       <key>franc</key>
       <integer>69</integer>
       <key>gbreve.ss01</key>
@@ -15647,14 +15623,6 @@
       <integer>50</integer>
       <key>Jcircumflex.cv01</key>
       <integer>50</integer>
-      <key>fi</key>
-      <integer>30</integer>
-      <key>fi.ss03</key>
-      <integer>30</integer>
-      <key>fl</key>
-      <integer>30</integer>
-      <key>fl.ss02</key>
-      <integer>30</integer>
       <key>oslash</key>
       <integer>56</integer>
       <key>oslashacute</key>
@@ -15664,14 +15632,6 @@
     </dict>
     <key>emdash.case</key>
     <dict>
-      <key>fi</key>
-      <integer>30</integer>
-      <key>fi.ss03</key>
-      <integer>30</integer>
-      <key>fl</key>
-      <integer>30</integer>
-      <key>fl.ss02</key>
-      <integer>30</integer>
       <key>oslash</key>
       <integer>52</integer>
       <key>oslashacute</key>
@@ -16478,6 +16438,8 @@
     </dict>
     <key>fi</key>
     <dict>
+      <key>idotbelow_brevecomb.ss03</key>
+      <integer>33</integer>
       <key>idotlessdieresisacute</key>
       <integer>70</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -16487,7 +16449,7 @@
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
       <integer>24</integer>
       <key>public.kern2.n__ibreve</key>
-      <integer>33</integer>
+      <integer>42</integer>
       <key>public.kern2.n__icaron</key>
       <integer>38</integer>
       <key>public.kern2.n__idieresis</key>
@@ -16745,8 +16707,6 @@
     <dict>
       <key>franc</key>
       <integer>35</integer>
-      <key>public.kern2.emdash</key>
-      <integer>105</integer>
     </dict>
     <key>fl.ss02</key>
     <dict>
@@ -17893,14 +17853,6 @@
     </dict>
     <key>idotbelow_acutecomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -17987,14 +17939,6 @@
     </dict>
     <key>idotbelow_brevecomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -18081,14 +18025,6 @@
     </dict>
     <key>idotbelow_caroncomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -18171,14 +18107,6 @@
     </dict>
     <key>idotbelow_circumflexcomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -18545,14 +18473,6 @@
     </dict>
     <key>idotbelow_gravecomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>fraction</key>
       <integer>293</integer>
       <key>public.kern2.t__t_macroncomb</key>
@@ -18607,14 +18527,6 @@
     </dict>
     <key>idotbelow_macroncomb.ss03</key>
     <dict>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -18701,14 +18613,6 @@
     <dict>
       <key>Istroke_dblgravecomb.cv05</key>
       <integer>37</integer>
-      <key>fi</key>
-      <integer>1</integer>
-      <key>fi.ss03</key>
-      <integer>1</integer>
-      <key>fl</key>
-      <integer>1</integer>
-      <key>fl.ss02</key>
-      <integer>1</integer>
       <key>florin</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -21689,16 +21593,8 @@
       <integer>17</integer>
       <key>eng</key>
       <integer>0</integer>
-      <key>fi</key>
-      <integer>12</integer>
-      <key>fi.ss03</key>
-      <integer>12</integer>
       <key>fiveeighths</key>
       <integer>83</integer>
-      <key>fl</key>
-      <integer>12</integer>
-      <key>fl.ss02</key>
-      <integer>12</integer>
       <key>franc</key>
       <integer>103</integer>
       <key>g.ss01</key>
@@ -23908,16 +23804,8 @@
       <integer>22</integer>
       <key>eng</key>
       <integer>0</integer>
-      <key>fi</key>
-      <integer>17</integer>
-      <key>fi.ss03</key>
-      <integer>17</integer>
       <key>fiveeighths</key>
       <integer>88</integer>
-      <key>fl</key>
-      <integer>17</integer>
-      <key>fl.ss02</key>
-      <integer>17</integer>
       <key>franc</key>
       <integer>108</integer>
       <key>gcaron</key>
@@ -25147,10 +25035,6 @@
       <integer>50</integer>
       <key>f_t_t</key>
       <integer>50</integer>
-      <key>fi</key>
-      <integer>47</integer>
-      <key>fi.ss03</key>
-      <integer>47</integer>
       <key>five</key>
       <integer>-118</integer>
       <key>five.numr</key>
@@ -25159,10 +25043,6 @@
       <integer>-160</integer>
       <key>fiveeighths</key>
       <integer>-26</integer>
-      <key>fl</key>
-      <integer>47</integer>
-      <key>fl.ss02</key>
-      <integer>47</integer>
       <key>franc</key>
       <integer>-4</integer>
       <key>g.ss01</key>
@@ -25462,14 +25342,6 @@
       <integer>0</integer>
       <key>f_t_t</key>
       <integer>0</integer>
-      <key>fi</key>
-      <integer>11</integer>
-      <key>fi.ss03</key>
-      <integer>11</integer>
-      <key>fl</key>
-      <integer>11</integer>
-      <key>fl.ss02</key>
-      <integer>11</integer>
       <key>franc</key>
       <integer>35</integer>
       <key>hbar</key>
@@ -26244,18 +26116,10 @@
       <integer>39</integer>
       <key>fdotaccent.ss03</key>
       <integer>39</integer>
-      <key>fi</key>
-      <integer>61</integer>
-      <key>fi.ss03</key>
-      <integer>-17</integer>
       <key>five.numr</key>
       <integer>0</integer>
       <key>fiveeighths</key>
       <integer>0</integer>
-      <key>fl</key>
-      <integer>61</integer>
-      <key>fl.ss02</key>
-      <integer>-17</integer>
       <key>four.numr</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -26425,18 +26289,10 @@
       <integer>105</integer>
       <key>euro</key>
       <integer>20</integer>
-      <key>fi</key>
-      <integer>38</integer>
-      <key>fi.ss03</key>
-      <integer>-17</integer>
       <key>five.numr</key>
       <integer>0</integer>
       <key>fiveeighths</key>
       <integer>0</integer>
-      <key>fl</key>
-      <integer>-17</integer>
-      <key>fl.ss02</key>
-      <integer>30</integer>
       <key>four.numr</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -26695,14 +26551,6 @@
       <key>fdotaccent</key>
       <integer>-5</integer>
       <key>fdotaccent.ss03</key>
-      <integer>-4</integer>
-      <key>fi</key>
-      <integer>-41</integer>
-      <key>fi.ss03</key>
-      <integer>-4</integer>
-      <key>fl</key>
-      <integer>-41</integer>
-      <key>fl.ss02</key>
       <integer>-4</integer>
       <key>four.numr</key>
       <integer>0</integer>
@@ -27083,14 +26931,6 @@
       <integer>4</integer>
       <key>fdotaccent</key>
       <integer>-5</integer>
-      <key>fi</key>
-      <integer>-41</integer>
-      <key>fi.ss03</key>
-      <integer>-4</integer>
-      <key>fl</key>
-      <integer>-4</integer>
-      <key>fl.ss02</key>
-      <integer>-41</integer>
       <key>four.numr</key>
       <integer>0</integer>
       <key>g.ss01</key>
@@ -31425,14 +31265,6 @@
     </dict>
     <key>public.kern1.F</key>
     <dict>
-      <key>fi</key>
-      <integer>20</integer>
-      <key>fi.ss03</key>
-      <integer>20</integer>
-      <key>fl</key>
-      <integer>20</integer>
-      <key>fl.ss02</key>
-      <integer>20</integer>
       <key>public.kern2.A</key>
       <integer>-140</integer>
       <key>public.kern2.Icv05</key>
@@ -36608,14 +36440,6 @@
       <integer>28</integer>
       <key>Jcircumflex.cv01</key>
       <integer>28</integer>
-      <key>fi</key>
-      <integer>-105</integer>
-      <key>fi.ss03</key>
-      <integer>-105</integer>
-      <key>fl</key>
-      <integer>-105</integer>
-      <key>fl.ss02</key>
-      <integer>-105</integer>
       <key>public.kern2.A</key>
       <integer>40</integer>
       <key>public.kern2.Icv05</key>
@@ -53498,18 +53322,10 @@
       <integer>146</integer>
       <key>exclamdown.ss03.case</key>
       <integer>125</integer>
-      <key>fi</key>
-      <integer>17</integer>
-      <key>fi.ss03</key>
-      <integer>17</integer>
       <key>fiveeighths</key>
       <integer>88</integer>
       <key>fivesuperior</key>
       <integer>103</integer>
-      <key>fl</key>
-      <integer>17</integer>
-      <key>fl.ss02</key>
-      <integer>17</integer>
       <key>foursuperior</key>
       <integer>150</integer>
       <key>franc</key>
@@ -61455,10 +61271,6 @@
       <integer>60</integer>
       <key>f_t_t</key>
       <integer>60</integer>
-      <key>fi</key>
-      <integer>57</integer>
-      <key>fi.ss03</key>
-      <integer>57</integer>
       <key>five</key>
       <integer>-115</integer>
       <key>five.numr</key>
@@ -61467,10 +61279,6 @@
       <integer>-157</integer>
       <key>fiveeighths</key>
       <integer>-10</integer>
-      <key>fl</key>
-      <integer>57</integer>
-      <key>fl.ss02</key>
-      <integer>57</integer>
       <key>franc</key>
       <integer>-1</integer>
       <key>g.ss01</key>
@@ -61924,10 +61732,6 @@
       <integer>60</integer>
       <key>f_t_t</key>
       <integer>60</integer>
-      <key>fi</key>
-      <integer>57</integer>
-      <key>fi.ss03</key>
-      <integer>57</integer>
       <key>five</key>
       <integer>-115</integer>
       <key>five.numr</key>
@@ -61936,10 +61740,6 @@
       <integer>-157</integer>
       <key>fiveeighths</key>
       <integer>-10</integer>
-      <key>fl</key>
-      <integer>57</integer>
-      <key>fl.ss02</key>
-      <integer>57</integer>
       <key>franc</key>
       <integer>-1</integer>
       <key>g.ss01</key>
@@ -63990,10 +63790,6 @@
       <integer>50</integer>
       <key>f_t_t</key>
       <integer>50</integer>
-      <key>fi</key>
-      <integer>43</integer>
-      <key>fi.ss03</key>
-      <integer>43</integer>
       <key>five</key>
       <integer>-121</integer>
       <key>five.numr</key>
@@ -64002,10 +63798,6 @@
       <integer>-166</integer>
       <key>fiveeighths</key>
       <integer>-29</integer>
-      <key>fl</key>
-      <integer>43</integer>
-      <key>fl.ss02</key>
-      <integer>43</integer>
       <key>four</key>
       <integer>-257</integer>
       <key>franc</key>
