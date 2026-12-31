@@ -18,6 +18,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Brackets `( ) [ ] { }`, guillemets `« » ‹ ›`, `¡ ¿` and the slash in all-capital text (`(HEJ)`, `«HEJ»`, `¿QUÉ?`, `A/B`) | At lowercase height (the slash hangs below the baseline), so they look low | Raised to the capital center (`¡ ¿` to the baseline, the slash fitted between baseline and cap height) by the `case` feature (turn it on for capital text); by default they stay as they were, so a pair never mismatches |
 | Em dash | Built-in space of 371 per side at Regular, narrowed by a `calt` rule when spaces are typed around it, so both look the same ([#146](https://github.com/uswds/public-sans/issues/146)); in Safari the rule fails when the dash or a space around it is in another element, such as a link ([#151](https://github.com/uswds/public-sans/issues/151)) | Side bearings of the en dash (124) in every context; no `calt` rule narrows it |
 | Spaced en dash | Kerning removes most of the space in every weight except Black | Spaces kept |
+| Tilde on the small `i` (`ĩ`, and typed on `ị į ɨ`) | Full width, on a letter of up to 790 at Black, so two in a row stand far apart | 83 % of the full width, on the width of `i` |
 | Double grave on `ȉ ȑ Ȉ` | Full-width mark that overhangs the letter by up to 390 units in Black | Narrow mark centered on the letter, so neighbors keep at least the floor of the weight |
 | Plain pairs that touch (`Ax` in Black, `ƒ ₣ ¥ Æ Ł` next to their neighbors) | Some pairs touch or nearly touch in Black and the thinnest weights | At least the floor of the weight |
 | `A` before `m n r p h b` | Not kerned | Kerned, never tighter than before `o` |
@@ -38,7 +39,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Capital `Ǔ` (U+01D3) | Missing | Added |
 | Prime marks `′ ″ ‴` and small letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ` | Missing | Added; the letters have the size and stem weight of `ª º` and stand on the baseline of the superior figures, and `sups` sets typed h r s d t n as them after a superior figure, so `1st 2nd 3rd 4th` becomes ¹ˢᵗ ²ⁿᵈ ³ʳᵈ ⁴ᵗʰ |
 | Arrows `← ↑ → ↓ ↖ ↗ ↘ ↙` | Missing | Added, drawn by Wayne Shih for Public Sans |
-| `™ ℠ ₿ $ ¢` | Marks sit low, `₿` missing, `$` and `¢` heavy in Bold and Black | Marks at cap height and slightly heavier at Thin (strokes of `™` 61, was 50), `₿` added, lighter `$ ¢ ₿` strokes (about 0.56 of the `H` stem at Bold, 0.50 at Black) |
+| `™ ℠ ₿ $ ¢` | Marks sit low, `₿` missing, `$` and `¢` heavy in Bold and Black | Marks at cap height, `™ ℠` as heavy as the small figures, `₿` added, lighter `$ ¢ ₿` strokes (about 0.56 of the `H` stem at Bold, 0.50 at Black) |
 | Alternates `cv01` `cv03` `cv04` `cv05` `cv06` `zero` | None | Optional forms, with matching accented letters and figure variants |
 | `{ }` | The white behind the point starts as a slit with nearly parallel sides, which fills in at text sizes | It opens at once, 23° to each side |
 | `π` | A small rounded nick where the legs meet the bar | A plain corner |
@@ -47,6 +48,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | `∞` | Its middle is 191 below that of `+ − =`, and its loops differ by up to 18 | On the middle of `+ − =`, with two equal loops |
 | `%` `‰` `~` `≈` | Thin slash, thin wave in Black | Thicker slash in Regular and Black, stronger Black wave |
 | Tilde, macron and hook above a breve | Black tilde and macron heavy, tilde close to the macron, hook above a breve taller than above a circumflex | Black strokes of 200, a wider tilde wave, a lower hook above a breve |
+| Weight of the small figures (`m² H₂O ½`) | 0.74 of the full figure's stroke at Thin, 0.67 at Regular and 0.63 at Black; 0.63 in every italic | 0.96 at Thin, 0.79 at Regular and 0.63 at Black, the same in the italic; `ⁿ ª º ™` and the small signs have it too |
 | Italic superior figures | Left of the slant by about 29 units | On the slant, as the subscripts are |
 | `+ − = ( )` as superscript and subscript | Missing | Added |
 | Accents on italic letters | Off their letter in some weights, up to 169 units (`ž ź š ś Ȓ Â` and 32 more) | On the letter's anchor |
