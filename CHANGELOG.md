@@ -3,6 +3,7 @@
 ## [1.0.0] - Unreleased
 
 - Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` stood 36 units too far to the left in Black and 110 in Black Italic.
+- Centered the marks below `ŋ j ƒ` under the hook of the letter, and moved those of `Ŋ` from the baseline, where they ran into its hook, to under it.
 - Set the marks over the single-storey `g` of `ss01` over the middle of its bowl, as over `q`; `ğ` had its breve 40 units too far to the right in Thin and 132 in Black. The dot below the single-storey `a` of `cv04` moves 55 to the right in Black, under the middle.
 - Hung the line below (`ḏ`) and the double one 180 units under the letter in Black as in the other weights, 38 higher than before, and drew the double line as thick as the single one.
 - Set a second mark at one distance above a first one: over a tilde (`ṍ ṏ ȭ`) it stands 6 to 22 units higher, over the dots of `ǘ ǟ` in Black 12 lower.
