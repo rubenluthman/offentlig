@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stamp of the sources a font build read: a hash of the content of `sources/`.
+"""Stamp of what a font build read: a hash of the content of `sources/` and of `scripts/overlap_flag.py`, which changes the built fonts.
 
 `make build` computes the hash before it starts and writes it to `build/sources-stamp` once the build succeeds;
 `scripts/verify_commit.sh` compares it with the hash of the tree it sees. File times play no part, so a rebase or
@@ -30,7 +30,7 @@ def intermediates():
 
 def sources_hash():
     listed = subprocess.run(
-        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "sources"],
+        ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", "sources", "scripts/overlap_flag.py"],
         cwd=ROOT, check=True, capture_output=True,
     ).stdout.decode().split("\0")
     digest = hashlib.sha256()

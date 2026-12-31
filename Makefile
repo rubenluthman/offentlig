@@ -20,11 +20,11 @@ venv:
 	python3 -m venv $(VENV)
 	$(VENV)/bin/pip install -r requirements.txt -r requirements-qa.txt
 
-# PYTHONPATH: the configuration names a filter in sources/, `room_values.py`.
+# PYTHONPATH: the configuration names a filter in sources/, `room_values.py`. The builder has no option for the overlap flag, so a script sets it last.
 # A build that stopped midway leaves intermediates that the next one would make the statics from, so they are deleted first
 # (under the lock, so a queued build cannot remove those of a running one).
 build:
-	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do PYTHONPATH=$(CURDIR)/sources gftools builder $$c || exit 1; done && python3 scripts/sources_stamp.py write "$$h"'
+	$(HEAVY) sh -c 'python3 scripts/sources_stamp.py clean && h=$$(python3 scripts/sources_stamp.py hash) && for c in sources/config-*.yaml; do PYTHONPATH=$(CURDIR)/sources gftools builder $$c || exit 1; done && python3 scripts/overlap_flag.py fonts && python3 scripts/sources_stamp.py write "$$h"'
 
 proof:
 	$(HEAVY) sh -c 'for f in $(FONTS)/ttf/*.ttf $(FONTS)/variable/*.ttf; do out="build/proof/diffenator3/$$(basename "$$f" .ttf)" && mkdir -p "$$out" && diff3proof --output "$$out" "$$f" || exit 1; done'
