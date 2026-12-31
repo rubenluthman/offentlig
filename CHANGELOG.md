@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Drew the small figures of the italics (`¹ ₂ ½`) with the same share of the full stroke as the upright ones, so `m²` keeps its weight from upright to italic; in Thin Italic the stem of `¹` grows from 48 to 58 units, in Italic from 116 to 122. `¹` with a base (`cv06`) is up to 42 units wider in Thin Italic.
 - Opened the pairs in which the accent of a letter typed in parts ran into its neighbor, for 170 letters that languages write but Unicode has no single character for, such as Lithuanian `į̇̃ j̃`, Igbo `Ị́` and the `s̄` of transcribed Thai. In Black Italic `s̄ï` touched; now every such pair keeps the minimum gap of its weight beside the letters of its languages. A web font with one style grows by 4 to 6 KB, a variable one by 6 to 7 KB.
 - Closed up the letters typed with a horn (`K̛ T̛ k̛ t̛ S̛ s̛ l̛`) in more than 5,500 pairs a slant: `S̛H` stands as near as `SH` in Regular, and `s̛î` opens only as far as the horn and the accent need.
 - Redrew `∞` as one loop turned half round, so that both loops are equal; its width, height and strokes are unchanged.
