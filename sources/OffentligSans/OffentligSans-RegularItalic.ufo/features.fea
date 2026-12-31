@@ -123,6 +123,8 @@ lookup ccmp_Other_2 {
 	sub [idotless r idotbelow.dotless istroke.dotless iogonek.dotless rdotbelow rlinebelow rcommaaccent I Idotbelow Iogonek Istroke Idotaccent] dblgravecomb' by dblgravecomb.narrow;
 	sub [idotless r I Idotbelow Iogonek Istroke Idotaccent] @CombiningNonTopAccents dblgravecomb' by dblgravecomb.narrow;
 	sub idotless dotaccentcomb dblgravecomb' by dblgravecomb.narrow;
+	# The tilde on the small `i` is the narrow one of `ĩ`, also when a mark below keeps the two apart.
+	sub [idotless idotbelow.dotless istroke.dotless iogonek.dotless] @CombiningNonTopAccents tildecomb' by tildecomb.narrow;
 	# An acute over a typed ring is the small one of `ǻ`.
 	sub ringcomb acutecomb' by acutecomb.viet;
 } ccmp_Other_2;
