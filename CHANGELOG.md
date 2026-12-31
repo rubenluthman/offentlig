@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Smoothed small unevennesses in the outlines, none by more than about 2 units: the joins in `@ ¤ ß ʳ ∂`, italic `j` and the comma marks that turned in some weights, the left side of `L`, which leaned, and the bar of `t`, whose right half sloped, so that it runs on into the joined `ff ft tt tf`.
 - Opened or closed the pairs whose marks moved: about 3 200, most by less than 40 units.
 - Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` stood 36 units too far to the left in Black and 110 in Black Italic.
 - Centered the marks below `ŋ j ƒ` under the hook of the letter, and moved those of `Ŋ` from the baseline, where they ran into its hook, to under it.
