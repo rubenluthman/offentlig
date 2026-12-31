@@ -2,6 +2,8 @@
 
 ## [1.0.0] - Unreleased
 
+- Centered the marks over italic `Y` (`Ŷ Ÿ Ẏ Ȳ`) on its stem, and let the italic circumflex lean as far as the letters: in Black Italic `Ŷ` had its mark 20 units to the left. Over the other italic letters the point of `ˆ` moves up to 38 units to the right, and `¯` is up to 29 units narrower at its right end. In Thin the marks over `Y` move 2 units to the right, so that all stand within 3 units of the middle of its stem.
+- Set the italic `‘ “` at the height of the capitals, as in the upright; they stood 30 to 36 units higher.
 - Made the bars of `Đ Ħ Ŧ` and the slashes of `Ł Ø ø` in Thin Italic no heavier than the stems: 68 to 71 units, from 78 to 82, against a stem of 72.
 - Gave `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º ™ ℠` and the raised and lowered `+ − = ( )` the weight of the small figures beside them, upright and italic: `ⁿ` in Black Italic grows from 209 to 241 units, `º` in Thin shrinks from 79 to 61. The italic small letters and `№` take the width of the upright ones, up to 66 units more in Black Italic.
 - Drew the small figures of the italics (`¹ ₂ ½`) with the same share of the full stroke as the upright ones, so `m²` keeps its weight from upright to italic; in Thin Italic the stem of `¹` grows from 48 to 58 units, in Italic from 116 to 122. `¹` with a base (`cv06`) is up to 42 units wider in Thin Italic.
