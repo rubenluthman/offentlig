@@ -7036,9 +7036,9 @@
       <key>ograve</key>
       <integer>33</integer>
       <key>ohorngrave</key>
-      <integer>52</integer>
+      <integer>33</integer>
       <key>ohorntilde</key>
-      <integer>-43</integer>
+      <integer>-61</integer>
       <key>omacron</key>
       <integer>-35</integer>
       <key>omacronacute</key>
@@ -7138,7 +7138,9 @@
       <key>ugrave</key>
       <integer>16</integer>
       <key>uhorngrave</key>
-      <integer>6</integer>
+      <integer>16</integer>
+      <key>uhorntilde</key>
+      <integer>-78</integer>
       <key>umacron</key>
       <integer>-52</integer>
       <key>umacrondieresis</key>
@@ -7763,7 +7765,7 @@
       <key>ograve</key>
       <integer>-29</integer>
       <key>ohorngrave</key>
-      <integer>-55</integer>
+      <integer>-74</integer>
       <key>p_gravecomb</key>
       <integer>-175</integer>
       <key>rcaron</key>
@@ -8407,9 +8409,9 @@
       <key>ograve</key>
       <integer>20</integer>
       <key>ohorngrave</key>
-      <integer>39</integer>
+      <integer>20</integer>
       <key>ohorntilde</key>
-      <integer>-3</integer>
+      <integer>-21</integer>
       <key>ohungarumlaut</key>
       <integer>-72</integer>
       <key>oinvertedbreve</key>
@@ -8998,9 +9000,9 @@
       <key>ograve</key>
       <integer>20</integer>
       <key>ohorngrave</key>
-      <integer>39</integer>
+      <integer>20</integer>
       <key>ohorntilde</key>
-      <integer>-3</integer>
+      <integer>-21</integer>
       <key>ohungarumlaut</key>
       <integer>-74</integer>
       <key>oinvertedbreve</key>
@@ -10112,11 +10114,11 @@
       <key>ocircumflextilde</key>
       <integer>230</integer>
       <key>odieresis</key>
-      <integer>216</integer>
+      <integer>218</integer>
       <key>odieresismacron</key>
-      <integer>210</integer>
+      <integer>212</integer>
       <key>odieresismacron.ss03</key>
-      <integer>260</integer>
+      <integer>262</integer>
       <key>odotaccent</key>
       <integer>14</integer>
       <key>odotaccent.ss03</key>
@@ -10130,13 +10132,13 @@
       <key>ohookabove</key>
       <integer>-15</integer>
       <key>ohornacute</key>
-      <integer>-95</integer>
+      <integer>-113</integer>
       <key>ohorngrave</key>
-      <integer>260</integer>
+      <integer>241</integer>
       <key>ohornhookabove</key>
-      <integer>4</integer>
+      <integer>-15</integer>
       <key>ohorntilde</key>
-      <integer>200</integer>
+      <integer>182</integer>
       <key>ohungarumlaut</key>
       <integer>84</integer>
       <key>oinvertedbreve</key>
@@ -10298,11 +10300,11 @@
       <key>uhornacute</key>
       <integer>-130</integer>
       <key>uhorngrave</key>
-      <integer>215</integer>
+      <integer>227</integer>
       <key>uhornhookabove</key>
-      <integer>-47</integer>
+      <integer>-35</integer>
       <key>uhorntilde</key>
-      <integer>155</integer>
+      <integer>165</integer>
       <key>uhungarumlaut</key>
       <integer>67</integer>
       <key>uinvertedbreve</key>
@@ -11311,9 +11313,9 @@
       <key>ograve</key>
       <integer>-35</integer>
       <key>ohorngrave</key>
-      <integer>-61</integer>
+      <integer>-80</integer>
       <key>ohorntilde</key>
-      <integer>-207</integer>
+      <integer>-225</integer>
       <key>omacron</key>
       <integer>-224</integer>
       <key>omacronacute</key>
@@ -14441,7 +14443,7 @@
       <key>nine.tf</key>
       <integer>1</integer>
       <key>ohorngrave</key>
-      <integer>21</integer>
+      <integer>2</integer>
       <key>one</key>
       <integer>79</integer>
       <key>one.cv06</key>
@@ -15678,7 +15680,7 @@
       <key>ograve</key>
       <integer>41</integer>
       <key>ohorngrave</key>
-      <integer>60</integer>
+      <integer>41</integer>
       <key>one</key>
       <integer>63</integer>
       <key>one.cv06</key>
@@ -16655,30 +16657,44 @@
       <integer>-164</integer>
       <key>Tbar.tk03</key>
       <integer>-164</integer>
-      <key>braceright</key>
-      <integer>-2</integer>
-      <key>braceright.case</key>
-      <integer>-4</integer>
+      <key>f_f_t</key>
+      <integer>-18</integer>
+      <key>f_t</key>
+      <integer>-18</integer>
+      <key>f_t_f</key>
+      <integer>-18</integer>
+      <key>f_t_t</key>
+      <integer>-18</integer>
       <key>franc</key>
       <integer>33</integer>
       <key>llinebelow</key>
-      <integer>152</integer>
+      <integer>88</integer>
       <key>llinebelow.ss02</key>
-      <integer>78</integer>
+      <integer>14</integer>
       <key>lslash</key>
       <integer>1</integer>
       <key>lslash.ss02</key>
       <integer>1</integer>
-      <key>parenright.case</key>
-      <integer>6</integer>
       <key>rlinebelow</key>
-      <integer>125</integer>
+      <integer>61</integer>
       <key>rlinebelow_dblgravecomb</key>
-      <integer>125</integer>
+      <integer>61</integer>
+      <key>t_f</key>
+      <integer>-18</integer>
+      <key>t_f_f</key>
+      <integer>-18</integer>
+      <key>t_f_t</key>
+      <integer>-18</integer>
+      <key>t_t</key>
+      <integer>-18</integer>
+      <key>t_t_f</key>
+      <integer>-18</integer>
+      <key>t_t_t</key>
+      <integer>-18</integer>
       <key>tbar</key>
       <integer>-20</integer>
       <key>underscore</key>
-      <integer>29</integer>
+      <integer>1</integer>
       <key>v</key>
       <integer>-38</integer>
     </dict>
@@ -17933,9 +17949,9 @@
       <key>ograve</key>
       <integer>343</integer>
       <key>ohorngrave</key>
-      <integer>317</integer>
+      <integer>298</integer>
       <key>ohorntilde</key>
-      <integer>125</integer>
+      <integer>107</integer>
       <key>ohungarumlaut</key>
       <integer>19</integer>
       <key>omacron</key>
@@ -18087,7 +18103,7 @@
       <key>uhorngrave</key>
       <integer>280</integer>
       <key>uhorntilde</key>
-      <integer>63</integer>
+      <integer>79</integer>
       <key>umacron</key>
       <integer>106</integer>
       <key>umacrondieresis</key>
@@ -23002,10 +23018,6 @@
       <integer>11</integer>
       <key>numero</key>
       <integer>0</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -23117,8 +23129,6 @@
       <integer>19</integer>
       <key>numero</key>
       <integer>0</integer>
-      <key>ohorngrave</key>
-      <integer>13</integer>
       <key>one.numr</key>
       <integer>70</integer>
       <key>oneeighth</key>
@@ -23127,10 +23137,6 @@
       <integer>70</integer>
       <key>onethird</key>
       <integer>70</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -23260,8 +23266,6 @@
       <integer>45</integer>
       <key>numero</key>
       <integer>0</integer>
-      <key>ohorngrave</key>
-      <integer>13</integer>
       <key>one.cv06.numr</key>
       <integer>0</integer>
       <key>one.numr</key>
@@ -23277,10 +23281,6 @@
       <key>onethird</key>
       <integer>20</integer>
       <key>onethird.cv06</key>
-      <integer>0</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
@@ -23465,10 +23465,6 @@
       <integer>97</integer>
       <key>onethird</key>
       <integer>97</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>parenright</key>
       <integer>16</integer>
       <key>question</key>
@@ -23829,10 +23825,6 @@
       <integer>135</integer>
       <key>onethird</key>
       <integer>135</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -24123,7 +24115,7 @@
       <key>ograve</key>
       <integer>44</integer>
       <key>ohorngrave</key>
-      <integer>63</integer>
+      <integer>44</integer>
       <key>one</key>
       <integer>122</integer>
       <key>one.cv06</key>
@@ -24136,10 +24128,6 @@
       <integer>166</integer>
       <key>onethird</key>
       <integer>166</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>26</integer>
       <key>parenright</key>
@@ -24305,10 +24293,6 @@
       <integer>11</integer>
       <key>numero</key>
       <integer>0</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>tbar</key>
       <integer>0</integer>
       <key>w</key>
@@ -24392,8 +24376,6 @@
       <integer>48</integer>
       <key>idotaccent</key>
       <integer>78</integer>
-      <key>idotbelow.dotless</key>
-      <integer>0</integer>
       <key>idotbelow_acutecomb.ss03</key>
       <integer>3</integer>
       <key>ihookabove</key>
@@ -24404,8 +24386,6 @@
       <integer>48</integer>
       <key>iogonek</key>
       <integer>66</integer>
-      <key>iogonek.dotless</key>
-      <integer>0</integer>
       <key>istroke</key>
       <integer>66</integer>
       <key>istroke.dotless</key>
@@ -24421,8 +24401,6 @@
       <key>l</key>
       <integer>37</integer>
       <key>l.ss02</key>
-      <integer>9</integer>
-      <key>l_horncomb.ss02</key>
       <integer>9</integer>
       <key>ldot</key>
       <integer>37</integer>
@@ -24452,10 +24430,6 @@
       <integer>107</integer>
       <key>onethird</key>
       <integer>107</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -24609,10 +24583,6 @@
       <integer>111</integer>
       <key>onethird</key>
       <integer>111</integer>
-      <key>oogonek</key>
-      <integer>0</integer>
-      <key>oogonekmacron</key>
-      <integer>0</integer>
       <key>p_gravecomb</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -25451,7 +25421,7 @@
       <key>ohorngrave</key>
       <integer>-188</integer>
       <key>ohorntilde</key>
-      <integer>-120</integer>
+      <integer>-138</integer>
       <key>ohungarumlaut</key>
       <integer>-139</integer>
       <key>oinvertedbreve</key>
@@ -31573,7 +31543,7 @@
       <key>public.kern2.o__edblgrave</key>
       <integer>270</integer>
       <key>public.kern2.o__odblgrave</key>
-      <integer>273</integer>
+      <integer>275</integer>
       <key>public.kern2.o__odieresismacron_ss03</key>
       <integer>56</integer>
       <key>public.kern2.onehalf</key>
@@ -32362,7 +32332,7 @@
       <key>ograve</key>
       <integer>-153</integer>
       <key>ohorngrave</key>
-      <integer>-134</integer>
+      <integer>-153</integer>
       <key>p_gravecomb</key>
       <integer>-175</integer>
       <key>public.kern2.A</key>
@@ -34087,7 +34057,7 @@
       <key>ograve</key>
       <integer>-152</integer>
       <key>ohorngrave</key>
-      <integer>-133</integer>
+      <integer>-152</integer>
       <key>oinvertedbreve</key>
       <integer>-166</integer>
       <key>public.kern2.A</key>
@@ -34600,7 +34570,7 @@
       <key>public.kern2.o__odblgrave</key>
       <integer>468</integer>
       <key>public.kern2.o__odieresismacron_ss03</key>
-      <integer>264</integer>
+      <integer>266</integer>
       <key>public.kern2.one.numr</key>
       <integer>88</integer>
       <key>public.kern2.onehalf</key>
@@ -35024,9 +34994,9 @@
       <key>ograve</key>
       <integer>-171</integer>
       <key>ohorngrave</key>
-      <integer>-152</integer>
+      <integer>-171</integer>
       <key>ohorntilde</key>
-      <integer>-217</integer>
+      <integer>-235</integer>
       <key>omacron</key>
       <integer>-222</integer>
       <key>omacronacute</key>
@@ -35824,9 +35794,9 @@
       <key>ograve</key>
       <integer>-137</integer>
       <key>ohorngrave</key>
-      <integer>-118</integer>
+      <integer>-137</integer>
       <key>ohorntilde</key>
-      <integer>-226</integer>
+      <integer>-244</integer>
       <key>oinvertedbreve</key>
       <integer>-251</integer>
       <key>omacron</key>
@@ -36038,6 +36008,8 @@
       <key>rinvertedbreve</key>
       <integer>-1</integer>
       <key>ugrave</key>
+      <integer>-153</integer>
+      <key>uhorngrave</key>
       <integer>-153</integer>
       <key>uinvertedbreve</key>
       <integer>-157</integer>
@@ -43613,20 +43585,14 @@
     </dict>
     <key>public.kern1.o__eogonek</key>
     <dict>
-      <key>ezh</key>
-      <integer>1</integer>
-      <key>ezhcaron</key>
-      <integer>1</integer>
       <key>florin.tf</key>
-      <integer>44</integer>
+      <integer>2</integer>
       <key>ordfeminine</key>
       <integer>2</integer>
       <key>ordmasculine</key>
       <integer>1</integer>
       <key>pi</key>
       <integer>2</integer>
-      <key>public.kern2.AE</key>
-      <integer>20</integer>
       <key>public.kern2.Icv05</key>
       <integer>18</integer>
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
@@ -43645,16 +43611,12 @@
       <integer>1</integer>
       <key>public.kern2.O__C_ogonekcomb_brevecomb</key>
       <integer>1</integer>
-      <key>public.kern2.Oslash</key>
-      <integer>4</integer>
       <key>public.kern2.T</key>
       <integer>-165</integer>
       <key>public.kern2.V</key>
       <integer>-118</integer>
       <key>public.kern2.V__Vtilde</key>
       <integer>-118</integer>
-      <key>public.kern2.X</key>
-      <integer>28</integer>
       <key>public.kern2.Y</key>
       <integer>-249</integer>
       <key>public.kern2.a</key>
@@ -43672,21 +43634,15 @@
       <key>public.kern2.f</key>
       <integer>-18</integer>
       <key>public.kern2.florin</key>
-      <integer>53</integer>
+      <integer>13</integer>
       <key>public.kern2.fraction</key>
-      <integer>76</integer>
+      <integer>12</integer>
       <key>public.kern2.g</key>
-      <integer>2</integer>
+      <integer>-20</integer>
       <key>public.kern2.hyphen</key>
       <integer>20</integer>
       <key>public.kern2.i</key>
       <integer>-20</integer>
-      <key>public.kern2.j</key>
-      <integer>46</integer>
-      <key>public.kern2.j__jcircumflex</key>
-      <integer>46</integer>
-      <key>public.kern2.j__jdotlesscaron</key>
-      <integer>46</integer>
       <key>public.kern2.parenright</key>
       <integer>-20</integer>
       <key>public.kern2.quoteleft</key>
@@ -43716,7 +43672,7 @@
       <key>public.kern2.v__ydieresis_ss03</key>
       <integer>-38</integer>
       <key>public.kern2.x</key>
-      <integer>-41</integer>
+      <integer>-83</integer>
       <key>public.kern2.z</key>
       <integer>-30</integer>
       <key>quoteleft</key>
@@ -49216,7 +49172,7 @@
       <key>ograve</key>
       <integer>-137</integer>
       <key>ohorngrave</key>
-      <integer>-118</integer>
+      <integer>-137</integer>
       <key>p</key>
       <integer>0</integer>
       <key>public.kern2.a</key>
@@ -50156,7 +50112,7 @@
       <key>ograve</key>
       <integer>-137</integer>
       <key>ohorngrave</key>
-      <integer>-118</integer>
+      <integer>-137</integer>
       <key>p</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
@@ -51220,8 +51176,6 @@
       <integer>102</integer>
       <key>nsuperior</key>
       <integer>75</integer>
-      <key>ohorngrave</key>
-      <integer>13</integer>
       <key>one.numr</key>
       <integer>70</integer>
       <key>oneeighth</key>
@@ -51571,8 +51525,6 @@
       <integer>102</integer>
       <key>nsuperior</key>
       <integer>63</integer>
-      <key>ohorngrave</key>
-      <integer>13</integer>
       <key>one.cv06.numr</key>
       <integer>2</integer>
       <key>one.numr</key>
@@ -53989,7 +53941,7 @@
       <key>ograve</key>
       <integer>44</integer>
       <key>ohorngrave</key>
-      <integer>63</integer>
+      <integer>44</integer>
       <key>one</key>
       <integer>122</integer>
       <key>one.cv06</key>
@@ -60736,7 +60688,7 @@
       <key>ohorndotbelow.ss03</key>
       <integer>-92</integer>
       <key>ohorngrave</key>
-      <integer>-89</integer>
+      <integer>-90</integer>
       <key>omacrongrave</key>
       <integer>-89</integer>
       <key>one</key>
@@ -62752,8 +62704,6 @@
       <integer>-110</integer>
       <key>ohorngrave</key>
       <integer>-167</integer>
-      <key>ohorntilde</key>
-      <integer>-132</integer>
       <key>oinvertedbreve</key>
       <integer>-128</integer>
       <key>omacron</key>
@@ -62784,16 +62734,6 @@
       <integer>-159</integer>
       <key>oslashacute</key>
       <integer>-159</integer>
-      <key>otilde</key>
-      <integer>-141</integer>
-      <key>otildeacute</key>
-      <integer>-141</integer>
-      <key>otildedieresis</key>
-      <integer>-141</integer>
-      <key>otildedieresis.ss03</key>
-      <integer>-141</integer>
-      <key>otildemacron</key>
-      <integer>-141</integer>
       <key>p</key>
       <integer>-20</integer>
       <key>parenright</key>
@@ -63992,7 +63932,7 @@
       <key>ograve</key>
       <integer>53</integer>
       <key>ohorngrave</key>
-      <integer>72</integer>
+      <integer>53</integer>
       <key>one.numr</key>
       <integer>146</integer>
       <key>oneeighth</key>

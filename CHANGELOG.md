@@ -5,6 +5,11 @@
 - Drew `Ǫ Ų` as one outline, so the hook runs out of the bowl without a corner, and built `Ǭ ǭ` on `Ǫ ǫ`.
 - Gave the cedilla one plain corner where its neck meets the hook, and let `ţ Ţ` end as low as `Ç`; `ţ` hangs 18 units lower in Black.
 - Centered the marks over italic `Y` (`Ŷ Ÿ Ẏ Ȳ`) on its stem, and let the italic circumflex lean as far as the letters: in Black Italic `Ŷ` had its mark 20 units to the left. Over the other italic letters the point of `ˆ` moves up to 38 units to the right, and `¯` is up to 29 units narrower at its right end. In Thin the marks over `Y` move 2 units to the right, so that all stand within 3 units of the middle of its stem.
+- Centered the marks above and below italic `o` along the slant (`ó ö õ ọ` and the others, 28 letters, and typed marks): they stood up to 35 units to the left in Thin Italic and 24 in Italic; Black Italic is unchanged.
+- Set the marks on `ơ ư` where `o u` have them (`ớ ờ ở ỡ ợ ứ ừ ử ữ ự`): they stood up to 34 units to one side. The italic `Ừ Ử Ữ Ứ Ự` move by up to 7 units.
+- Moved the hook of italic `ę` 64 to 71 units to the left, so that it ends just inside the arm as in the upright, that of italic `ǫ ǭ` up to 65 units to the right, and that of `Ų` 49 units to the right in Black Italic.
+- Moved the ring of `Å Ů` up to 9 units to the left in the heavy italics, onto the middle of the letter.
+- Placed a second mark, or a dot below, typed on `ɨ` with an accent where `ï` and `ɨ` have it.
 - Set the italic `‘ “` at the height of the capitals, as in the upright; they stood 30 to 36 units higher.
 - Made the bars of `Đ Ħ Ŧ` and the slashes of `Ł Ø ø` in Thin Italic no heavier than the stems: 68 to 71 units, from 78 to 82, against a stem of 72.
 - Gave `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º ™ ℠` and the raised and lowered `+ − = ( )` the weight of the small figures beside them, upright and italic: `ⁿ` in Black Italic grows from 209 to 241 units, `º` in Thin shrinks from 79 to 61. The italic small letters and `№` take the width of the upright ones, up to 66 units more in Black Italic.

@@ -1292,7 +1292,7 @@ lookup room00 {
   pos [X adieresis.ss03 d exclam exclam.ss03 i i.ss03 istroke.ss03] g (wght=100:0 wght=400:10 wght=900:100);
   pos [Icircumflex istroke] g (wght=100:0 wght=400:10 wght=900:100);
   pos [idieresis idotless_dotaccentcomb_tildecomb.ss03] g (wght=100:0 wght=400:10 wght=900:100);
-  pos [istroke.dotless istroke_caroncomb idotless_dotaccentcomb_acutecomb.ss03] [j j.ss03] (wght=100:40 wght=400:40 wght=900:40);
+  pos [istroke.dotless istroke_caroncomb idotless_dotaccentcomb_acutecomb.ss03] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
   pos [Eng Iacute Idieresis icircumflex iogonek_tildecomb j l.ss02 Istroke Icaron] [j j.ss03] (wght=100:110 wght=400:120 wght=900:150);
   pos [AE H I Igrave J J.cv01 M N Ntilde U Uacute Ucircumflex Udieresis Udieresis.ss03 Ugrave edieresis.ss03 j.ss03 odieresis.ss03 Ucaron] [j j.ss03] (wght=100:110 wght=400:120 wght=900:150);
   pos iacute [j j.ss03] (wght=100:140 wght=400:150 wght=900:170);
@@ -1779,7 +1779,7 @@ lookup room05 {
   pos Istroke Idieresis.ss03 (wght=100:0 wght=400:40 wght=900:230);
   pos [E Eacute Ecaron Ecircumflex Edieresis Edieresis.ss03 Egrave F Iogonek seven] Idieresis.ss03 (wght=100:0 wght=400:0 wght=900:10);
   pos [J J.cv01] Idieresis.ss03 (wght=100:0 wght=400:0 wght=900:30);
-  pos [istroke.dotless Icaron] [j j.ss03] (wght=100:40 wght=400:40 wght=900:40);
+  pos [istroke.dotless Icaron] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
   pos Istroke [j j.ss03] (wght=100:10 wght=400:10 wght=900:20);
   pos Istroke.cv05 [j j.ss03] (wght=100:160 wght=400:120 wght=900:0);
   pos idieresis.ss03 r (wght=100:0 wght=400:0 wght=900:90);
@@ -1824,7 +1824,7 @@ lookup room06 {
   pos parenleft [Idotbelow.ss03 Iogonek Istroke Idotbelow] (wght=100:30 wght=400:0 wght=900:0);
   pos Itilde [Idotbelow.ss03 Iogonek Istroke Idotbelow] (wght=100:0 wght=400:0 wght=900:70);
   pos [Idieresis istroke.dotless] [Idotbelow.ss03 Iogonek Istroke Idotbelow] (wght=100:0 wght=400:0 wght=900:110);
-  pos [Idieresis istroke.dotless] [j j.ss03] (wght=100:40 wght=400:40 wght=900:40);
+  pos [Idieresis istroke.dotless] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
   pos [Icircumflex Istroke.cv05] [j j.ss03] (wght=100:160 wght=400:120 wght=900:0);
   pos [Z braceleft bracketleft f quotedbl quotesingle seven Istroke] [j j.ss03] (wght=100:10 wght=400:10 wght=900:20);
   pos [idieresis.ss03 istroke_dieresiscomb.ss03] r (wght=100:0 wght=400:0 wght=900:140);
@@ -1936,7 +1936,7 @@ lookup room10 {
 lookup room11 {
   lookupflag IgnoreMarks;
   pos [icircumflex iogonek_caroncomb iogonek_circumflexcomb istroke.ss03 icaron istroke] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
-  pos [Aogonek istroke.dotless] [j j.ss03] (wght=100:40 wght=400:40 wght=900:40);
+  pos [Aogonek istroke.dotless] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
   pos [I Iacute Icircumflex Igrave Imacron Istroke] [j j.ss03] (wght=100:10 wght=400:10 wght=900:20);
   pos [Istroke.cv05 idieresis.ss03] [j j.ss03] (wght=100:160 wght=400:120 wght=900:0);
   pos [i i.ss03 iacute igrave] [j j.ss03] (wght=100:30 wght=400:40 wght=900:40);
@@ -2131,7 +2131,7 @@ lookup room25 {
   pos [l Istroke] [Icircumflex Idotaccent Idotaccent.ss03] (wght=100:80 wght=400:110 wght=900:190);
   pos [Iogonek Istroke.cv05 idotless l.ss02] [i.ss03 istroke.ss03] (wght=100:30 wght=400:0 wght=900:0);
   pos [J icircumflex istroke.dotless] [i.ss03 istroke.ss03] (wght=100:0 wght=400:0 wght=900:60);
-  pos [Iogonek Istroke.cv05 idotless l.ss02] istroke.dotless (wght=100:30 wght=400:0 wght=900:0);
+  pos [Iogonek Istroke.cv05 idotless l.ss02] istroke.dotless (wght=100:40 wght=400:0 wght=900:0);
   pos [J icircumflex istroke.dotless] istroke.dotless (wght=100:0 wght=400:0 wght=900:10);
   pos [Iogonek Istroke.cv05 idotless l.ss02] oslash (wght=100:0 wght=400:0 wght=900:10);
   pos [I J.cv01] oslash (wght=100:0 wght=400:0 wght=900:60);
@@ -2227,7 +2227,7 @@ lookup room34 {
 } room34;
 lookup room35 {
   lookupflag IgnoreMarks;
-  pos Istroke.cv05 istroke.dotless (wght=100:30 wght=400:0 wght=900:0);
+  pos Istroke.cv05 istroke.dotless (wght=100:40 wght=400:0 wght=900:0);
 } room35;
 lookup room36 {
   lookupflag IgnoreMarks;
