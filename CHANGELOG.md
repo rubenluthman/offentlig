@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Hung the line below (`ḏ`) and the double one 180 units under the letter in Black as in the other weights, 38 higher than before, and drew the double line as thick as the single one.
 - Set a second mark at one distance above a first one: over a tilde (`ṍ ṏ ȭ`) it stands 6 to 22 units higher, over the dots of `ǘ ǟ` in Black 12 lower.
 - Set the italic marks as high as the upright ones: the hook of `ả` and the hook, acute and grave over a circumflex or breve (`ấ ầ ẩ ắ ằ ẳ`), and the dot below (`ạ`). In Thin Italic the acute of `ấ` rises 38 units off its circumflex and the hook of `ẩ` 56; the dot of `ạ` hangs 12 to 20 units lower.
 - Gave every letter one rule for where its marks stand. A mark below stands under the middle of `M N H I b d ḷ ø`, under the stem of `P F T Þ`, and under the mark above on `B D S s`; the marks over `B P` stand toward the stem, as over `D R`, and those over `Z` nearer the middle. In Black the dot of `ḅ` moves 91 units to the left and that of `ḷ` 104 to the right; in Thin the dot of `Ṃ Ṇ` moves 48 to the right.
