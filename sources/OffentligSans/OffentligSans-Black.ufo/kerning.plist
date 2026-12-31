@@ -18817,6 +18817,8 @@
       <integer>98</integer>
       <key>Icircumflex</key>
       <integer>0</integer>
+      <key>Idblgrave</key>
+      <integer>224</integer>
       <key>Idblgrave.cv05</key>
       <integer>81</integer>
       <key>Idieresis</key>
@@ -18835,6 +18837,8 @@
       <integer>134</integer>
       <key>Idieresisacute.ss03</key>
       <integer>259</integer>
+      <key>Idotbelow_dblgravecomb</key>
+      <integer>224</integer>
       <key>Idotbelow_dblgravecomb.cv05</key>
       <integer>81</integer>
       <key>Idotbelow_dblgravecomb.cv05.ss03</key>
@@ -27773,7 +27777,7 @@
       <key>verticallinelowmod</key>
       <integer>25</integer>
       <key>y</key>
-      <integer>15</integer>
+      <integer>29</integer>
       <key>yacute</key>
       <integer>15</integer>
       <key>ycircumflex</key>
@@ -35202,9 +35206,9 @@
       <key>public.kern2.n__icircumflex</key>
       <integer>405</integer>
       <key>public.kern2.n__idieresis</key>
-      <integer>477</integer>
+      <integer>482</integer>
       <key>public.kern2.n__idieresis_ss03</key>
-      <integer>527</integer>
+      <integer>532</integer>
       <key>public.kern2.n__idotbelow</key>
       <integer>293</integer>
       <key>public.kern2.n__idotbelow_dotless</key>
@@ -60381,6 +60385,8 @@
     </dict>
     <key>radical</key>
     <dict>
+      <key>Ibreve</key>
+      <integer>0</integer>
       <key>Icircumflex</key>
       <integer>86</integer>
       <key>Idieresis</key>
