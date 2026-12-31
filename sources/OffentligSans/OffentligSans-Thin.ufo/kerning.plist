@@ -42,10 +42,6 @@
       <integer>-40</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>-40</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>-40</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>-40</integer>
     </dict>
     <key>AEacute</key>
     <dict>
@@ -755,10 +751,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -795,10 +787,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -1167,8 +1155,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_gravecomb</key>
       <integer>35</integer>
       <key>k_macroncomb</key>
@@ -1373,8 +1359,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>80</integer>
       <key>k_macroncomb</key>
       <integer>80</integer>
@@ -2008,10 +1992,6 @@
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>80</integer>
       <key>k_macroncomb</key>
       <integer>80</integer>
       <key>kcaron</key>
@@ -2583,10 +2563,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>80</integer>
       <key>k_macroncomb</key>
       <integer>80</integer>
@@ -3391,10 +3367,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_macroncomb</key>
       <integer>0</integer>
       <key>kcaron</key>
@@ -3814,10 +3786,6 @@
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>80</integer>
       <key>k_circumflexcomb</key>
       <integer>80</integer>
       <key>k_macroncomb</key>
@@ -4049,10 +4017,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>80</integer>
       <key>k_circumflexcomb</key>
       <integer>80</integer>
@@ -5102,10 +5066,6 @@
       <integer>80</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>80</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>80</integer>
       <key>k_macroncomb</key>
       <integer>80</integer>
       <key>kcaron</key>
@@ -5625,6 +5585,8 @@
       <integer>0</integer>
       <key>idotbelow.ss03</key>
       <integer>0</integer>
+      <key>idotbelow_tildecomb.ss03</key>
+      <integer>7</integer>
       <key>idotless_dotaccentcomb_brevecomb</key>
       <integer>151</integer>
       <key>idotless_dotaccentcomb_brevecomb.ss03</key>
@@ -5667,8 +5629,6 @@
       <integer>0</integer>
       <key>istroke.ss03</key>
       <integer>0</integer>
-      <key>istroke_tildecomb</key>
-      <integer>1</integer>
       <key>j.ss03</key>
       <integer>0</integer>
       <key>k</key>
@@ -6746,10 +6706,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_macroncomb</key>
       <integer>0</integer>
       <key>kcaron</key>
@@ -6826,10 +6782,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>0</integer>
       <key>k_gravecomb</key>
       <integer>0</integer>
@@ -7327,7 +7279,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>34</integer>
+      <integer>36</integer>
       <key>nine.tf</key>
       <integer>0</integer>
       <key>notequal</key>
@@ -7411,7 +7363,7 @@
       <key>seven.tf</key>
       <integer>0</integer>
       <key>seveneighths</key>
-      <integer>54</integer>
+      <integer>63</integer>
       <key>six</key>
       <integer>0</integer>
       <key>six.numr</key>
@@ -7433,13 +7385,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>threequarters</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -7808,7 +7760,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>34</integer>
+      <integer>36</integer>
       <key>nine.tf</key>
       <integer>0</integer>
       <key>notequal</key>
@@ -7892,7 +7844,7 @@
       <key>seven.tf</key>
       <integer>0</integer>
       <key>seveneighths</key>
-      <integer>54</integer>
+      <integer>63</integer>
       <key>six</key>
       <integer>0</integer>
       <key>six.numr</key>
@@ -7914,13 +7866,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>threequarters</key>
-      <integer>19</integer>
+      <integer>21</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -8190,10 +8142,6 @@
       <integer>-100</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>-100</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>-100</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>-100</integer>
       <key>jdotless</key>
       <integer>0</integer>
       <key>k_macroncomb</key>
@@ -8282,10 +8230,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>-100</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>-100</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>-100</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>-100</integer>
       <key>jdotless</key>
       <integer>0</integer>
@@ -8687,7 +8631,7 @@
       <key>eight</key>
       <integer>0</integer>
       <key>eight.numr</key>
-      <integer>38</integer>
+      <integer>40</integer>
       <key>eight.tf</key>
       <integer>0</integer>
       <key>einvertedbreve</key>
@@ -9071,13 +9015,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>49</integer>
+      <integer>53</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>49</integer>
+      <integer>53</integer>
       <key>threequarters</key>
-      <integer>49</integer>
+      <integer>53</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -9275,6 +9219,8 @@
       <integer>33</integer>
       <key>iinvertedbreve</key>
       <integer>33</integer>
+      <key>istroke_tildecomb</key>
+      <integer>33</integer>
       <key>public.kern2.idblgrave</key>
       <integer>33</integer>
       <key>public.kern2.idotaccent</key>
@@ -9320,6 +9266,8 @@
       <integer>3</integer>
       <key>iinvertedbreve</key>
       <integer>3</integer>
+      <key>istroke_tildecomb</key>
+      <integer>2</integer>
       <key>public.kern2.idblgrave</key>
       <integer>3</integer>
       <key>public.kern2.idotaccent</key>
@@ -10363,7 +10311,11 @@
       <integer>-50</integer>
       <key>thorn</key>
       <integer>-90</integer>
+      <key>won</key>
+      <integer>-68</integer>
       <key>yen</key>
+      <integer>-68</integer>
+      <key>yen.tf</key>
       <integer>-68</integer>
       <key>zcaron</key>
       <integer>-50</integer>
@@ -11574,8 +11526,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_circumflexcomb</key>
       <integer>0</integer>
       <key>k_macroncomb</key>
@@ -11846,10 +11796,6 @@
       <integer>45</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>45</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__iinvertedbreve</key>
@@ -11992,7 +11938,7 @@
       <key>iogonek_macroncomb</key>
       <integer>38</integer>
       <key>iogonek_tildecomb</key>
-      <integer>0</integer>
+      <integer>38</integer>
       <key>public.kern2.AE</key>
       <integer>0</integer>
     </dict>
@@ -12140,8 +12086,6 @@
       <integer>85</integer>
       <key>jdotlesscaron</key>
       <integer>85</integer>
-      <key>llinebelow</key>
-      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>25</integer>
       <key>public.kern2.idblgrave</key>
@@ -12281,8 +12225,6 @@
       <integer>0</integer>
       <key>ldotbelowmacron.ss03</key>
       <integer>0</integer>
-      <key>llinebelow</key>
-      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>22</integer>
       <key>public.kern2.idblgrave</key>
@@ -12390,8 +12332,6 @@
       <integer>83</integer>
       <key>jdotlesscaron</key>
       <integer>83</integer>
-      <key>llinebelow</key>
-      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>23</integer>
       <key>public.kern2.idblgrave</key>
@@ -12540,8 +12480,6 @@
       <key>ldotbelowmacron.ss02.ss03</key>
       <integer>0</integer>
       <key>ldotbelowmacron.ss03</key>
-      <integer>0</integer>
-      <key>llinebelow</key>
       <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
@@ -12883,44 +12821,6 @@
     </dict>
     <key>cacute</key>
     <dict>
-      <key>Tbar</key>
-      <integer>-120</integer>
-      <key>Tbar.tk01</key>
-      <integer>-120</integer>
-      <key>Tbar.tk02</key>
-      <integer>-120</integer>
-      <key>Tbar.tk03</key>
-      <integer>-120</integer>
-      <key>Tcaron</key>
-      <integer>-120</integer>
-      <key>Tcaron.tk03</key>
-      <integer>-120</integer>
-      <key>Tcedilla</key>
-      <integer>-120</integer>
-      <key>Tcedilla.tk03</key>
-      <integer>-120</integer>
-      <key>Tcommaaccent</key>
-      <integer>-120</integer>
-      <key>Tcommaaccent.ss03</key>
-      <integer>-120</integer>
-      <key>Tcommaaccent.tk03</key>
-      <integer>-120</integer>
-      <key>Tdotaccent</key>
-      <integer>-120</integer>
-      <key>Tdotaccent.ss03</key>
-      <integer>-120</integer>
-      <key>Tdotaccent.tk03</key>
-      <integer>-120</integer>
-      <key>Tdotbelow</key>
-      <integer>-120</integer>
-      <key>Tdotbelow.ss03</key>
-      <integer>-120</integer>
-      <key>Tdotbelow.tk03</key>
-      <integer>-120</integer>
-      <key>Tlinebelow</key>
-      <integer>-120</integer>
-      <key>Tlinebelow.tk03</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>0</integer>
     </dict>
@@ -13343,11 +13243,6 @@
       <key>v</key>
       <integer>-1</integer>
     </dict>
-    <key>ccedillaacute</key>
-    <dict>
-      <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-120</integer>
-    </dict>
     <key>ccircumflex</key>
     <dict>
       <key>idotlessdieresisacute.ss03</key>
@@ -13633,9 +13528,9 @@
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>3</integer>
+      <integer>17</integer>
       <key>threequarters</key>
-      <integer>3</integer>
+      <integer>17</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -13704,10 +13599,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -13922,8 +13813,6 @@
       <integer>0</integer>
       <key>jdotlesscaron</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -13946,10 +13835,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>d_circumflexcomb</key>
     <dict>
@@ -14080,7 +13965,7 @@
       <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
+      <integer>-8</integer>
       <key>ring</key>
       <integer>0</integer>
       <key>sevensuperior</key>
@@ -14276,8 +14161,6 @@
       <integer>0</integer>
       <key>odblgrave</key>
       <integer>-50</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -14307,10 +14190,6 @@
       <key>public.kern2.o__odieresismacron_ss03</key>
       <integer>-50</integer>
       <key>public.kern2.o__otildedieresis_ss03</key>
-      <integer>-50</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
       <integer>-50</integer>
     </dict>
     <key>ddotaccent</key>
@@ -14467,7 +14346,7 @@
       <key>hbar</key>
       <integer>23</integer>
       <key>seveneighths</key>
-      <integer>2</integer>
+      <integer>14</integer>
       <key>threeeighths</key>
       <integer>0</integer>
       <key>threequarters</key>
@@ -14609,10 +14488,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>idotlessdieresisacute</key>
       <integer>0</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -14664,10 +14539,6 @@
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>rmod_ringbelowcomb_macroncomb</key>
       <integer>0</integer>
@@ -14737,7 +14608,7 @@
       <key>h</key>
       <integer>0</integer>
       <key>hbar</key>
-      <integer>25</integer>
+      <integer>37</integer>
       <key>hcircumflex</key>
       <integer>0</integer>
       <key>hdieresis.ss03</key>
@@ -14748,14 +14619,20 @@
       <integer>0</integer>
       <key>idotbelow</key>
       <integer>0</integer>
+      <key>idotbelow_dblgravecomb.ss03</key>
+      <integer>95</integer>
       <key>ihookabove</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>ij</key>
       <integer>0</integer>
       <key>ij.ss03</key>
       <integer>0</integer>
       <key>iogonek</key>
       <integer>0</integer>
+      <key>iogonek_caroncomb</key>
+      <integer>145</integer>
+      <key>iogonek_dieresiscomb</key>
+      <integer>75</integer>
       <key>istroke</key>
       <integer>0</integer>
       <key>istroke.ss03</key>
@@ -14806,6 +14683,14 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.cv06.numr</key>
+      <integer>44</integer>
+      <key>oneeighth.cv06</key>
+      <integer>44</integer>
+      <key>onequarter.cv06</key>
+      <integer>44</integer>
+      <key>onethird.cv06</key>
+      <integer>44</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>parenright.case</key>
@@ -14953,7 +14838,7 @@
       <key>hbar</key>
       <integer>20</integer>
       <key>seveneighths</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>threeeighths</key>
       <integer>0</integer>
       <key>threequarters</key>
@@ -15675,10 +15560,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -15898,10 +15779,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -15961,10 +15838,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -15987,10 +15860,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -16021,10 +15890,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__iinvertedbreve</key>
@@ -16051,10 +15916,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
       <integer>0</integer>
@@ -16505,10 +16366,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_macroncomb</key>
       <integer>0</integer>
       <key>kcaron</key>
@@ -16580,10 +16437,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_circumflexcomb</key>
       <integer>0</integer>
       <key>k_macroncomb</key>
@@ -16611,8 +16464,6 @@
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -16633,10 +16484,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>fi.ss03</key>
     <dict>
@@ -16652,8 +16499,6 @@
       <integer>0</integer>
       <key>jdotlesscaron</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -16676,10 +16521,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>five</key>
     <dict>
@@ -16897,8 +16738,6 @@
       <integer>20</integer>
       <key>istroke_circumflexcomb</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__icaron</key>
       <integer>20</integer>
       <key>public.kern2.n__icircumflex</key>
@@ -16907,10 +16746,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>florin</key>
     <dict>
@@ -17244,7 +17079,7 @@
       <key>jdotlesscaron</key>
       <integer>270</integer>
       <key>minussuperior</key>
-      <integer>155</integer>
+      <integer>168</integer>
       <key>ncaron</key>
       <integer>0</integer>
       <key>ngrave</key>
@@ -17290,7 +17125,7 @@
       <key>one.numr</key>
       <integer>260</integer>
       <key>onesuperior</key>
-      <integer>306</integer>
+      <integer>319</integer>
       <key>onesuperior.cv06</key>
       <integer>306</integer>
       <key>oogonekmacron</key>
@@ -17316,9 +17151,9 @@
       <key>parenright.case</key>
       <integer>252</integer>
       <key>parenrightsuperior</key>
-      <integer>202</integer>
+      <integer>219</integer>
       <key>plussuperior</key>
-      <integer>155</integer>
+      <integer>168</integer>
       <key>public.kern2.a__adieresismacron_cv04_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__adieresismacron_ss03</key>
@@ -17681,10 +17516,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
     </dict>
     <key>grave</key>
     <dict>
@@ -17707,10 +17538,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -17772,10 +17599,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -17861,8 +17684,6 @@
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -17883,10 +17704,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>i.ss03</key>
     <dict>
@@ -17902,8 +17719,6 @@
       <integer>0</integer>
       <key>jdotlesscaron</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -17926,10 +17741,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>ibreve</key>
     <dict>
@@ -17947,8 +17758,6 @@
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -17969,10 +17778,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>idotaccent.ss03</key>
     <dict>
@@ -17993,8 +17798,6 @@
       <integer>20</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -18015,10 +17818,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -18032,12 +17831,6 @@
       <integer>20</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -18082,6 +17875,14 @@
     </dict>
     <key>idotbelow_acutecomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18112,10 +17913,46 @@
       <integer>20</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_brevecomb</key>
     <dict>
@@ -18132,6 +17969,14 @@
     </dict>
     <key>idotbelow_brevecomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18162,10 +18007,46 @@
       <integer>20</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_caroncomb</key>
     <dict>
@@ -18182,6 +18063,14 @@
     </dict>
     <key>idotbelow_caroncomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18210,10 +18099,44 @@
       <integer>20</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_circumflexcomb</key>
     <dict>
@@ -18230,6 +18153,14 @@
     </dict>
     <key>idotbelow_circumflexcomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18262,12 +18193,48 @@
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
       <integer>20</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
       <key>rdblgrave</key>
       <integer>20</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_dblgravecomb</key>
     <dict>
@@ -18495,6 +18462,8 @@
       <integer>0</integer>
       <key>six.numr</key>
       <integer>0</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
       <key>thorn</key>
       <integer>20</integer>
       <key>three</key>
@@ -18545,16 +18514,10 @@
       <integer>20</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -18562,8 +18525,52 @@
     </dict>
     <key>idotbelow_gravecomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>fraction</key>
       <integer>170</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_macroncomb</key>
     <dict>
@@ -18580,6 +18587,14 @@
     </dict>
     <key>idotbelow_macroncomb.ss03</key>
     <dict>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18608,10 +18623,46 @@
       <integer>20</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
+      <key>t</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb</key>
+      <integer>-50</integer>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
+      <integer>-50</integer>
     </dict>
     <key>idotbelow_tildecomb</key>
     <dict>
@@ -18628,6 +18679,16 @@
     </dict>
     <key>idotbelow_tildecomb.ss03</key>
     <dict>
+      <key>Istroke_dblgravecomb.cv05</key>
+      <integer>80</integer>
+      <key>fi</key>
+      <integer>-50</integer>
+      <key>fi.ss03</key>
+      <integer>-50</integer>
+      <key>fl</key>
+      <integer>-50</integer>
+      <key>fl.ss02</key>
+      <integer>-50</integer>
       <key>florin</key>
       <integer>114</integer>
       <key>g.ss01</key>
@@ -18654,20 +18715,47 @@
       <integer>0</integer>
       <key>llinebelow</key>
       <integer>20</integer>
+      <key>llinebelow.ss02</key>
+      <integer>20</integer>
+      <key>public.kern2.Icv05</key>
+      <integer>80</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>20</integer>
-    </dict>
-    <key>idotless</key>
-    <dict>
-      <key>public.kern2.f</key>
+      <key>t</key>
       <integer>-50</integer>
-      <key>public.kern2.t</key>
+      <key>t_commaaboverightcomb</key>
       <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
+      <key>t_commaaboverightcomb.ss03</key>
+      <integer>-50</integer>
+      <key>t_gravecomb</key>
+      <integer>-50</integer>
+      <key>t_horncomb</key>
+      <integer>-50</integer>
+      <key>tbar</key>
+      <integer>-50</integer>
+      <key>tcaron</key>
+      <integer>-50</integer>
+      <key>tcedilla</key>
+      <integer>-50</integer>
+      <key>tcommaaccent</key>
+      <integer>-50</integer>
+      <key>tcommaaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdieresis</key>
+      <integer>-50</integer>
+      <key>tdotaccent</key>
+      <integer>-50</integer>
+      <key>tdotaccent.ss03</key>
+      <integer>-50</integer>
+      <key>tdotbelow</key>
+      <integer>-50</integer>
+      <key>tdotbelow.ss03</key>
+      <integer>-50</integer>
+      <key>tlinebelow</key>
       <integer>-50</integer>
     </dict>
     <key>idotless_dotaccentcomb_acutecomb</key>
@@ -18918,6 +19006,8 @@
       <integer>80</integer>
       <key>Idotbelow_dblgravecomb.cv05.ss03</key>
       <integer>80</integer>
+      <key>Idotbelow_dblgravecomb.ss03</key>
+      <integer>0</integer>
       <key>Igrave</key>
       <integer>0</integer>
       <key>Iinvertedbreve</key>
@@ -18940,12 +19030,6 @@
       <integer>80</integer>
       <key>Itilde</key>
       <integer>85</integer>
-      <key>L_ringbelowcomb_macroncomb</key>
-      <integer>72</integer>
-      <key>Ldotbelowmacron</key>
-      <integer>72</integer>
-      <key>Ldotbelowmacron.ss03</key>
-      <integer>72</integer>
       <key>Rdblgrave</key>
       <integer>0</integer>
       <key>bdotaccent</key>
@@ -19031,7 +19115,7 @@
       <key>parenrightsuperior</key>
       <integer>26</integer>
       <key>public.kern2.N__Idieresisacute_ss03</key>
-      <integer>0</integer>
+      <integer>72</integer>
       <key>public.kern2.t__t_macroncomb</key>
       <integer>0</integer>
       <key>sevensuperior</key>
@@ -20934,20 +21018,12 @@
     </dict>
     <key>idotless_dotaccentcomb_tildecomb</key>
     <dict>
-      <key>Edblgrave</key>
-      <integer>0</integer>
       <key>Ibreve</key>
       <integer>0</integer>
-      <key>Ibreve.cv05</key>
-      <integer>80</integer>
       <key>Icaron</key>
       <integer>0</integer>
-      <key>Icaron.cv05</key>
-      <integer>80</integer>
       <key>Icircumflex</key>
       <integer>24</integer>
-      <key>Idblgrave.cv05</key>
-      <integer>80</integer>
       <key>Idieresis</key>
       <integer>0</integer>
       <key>Idieresis.cv05</key>
@@ -20964,54 +21040,30 @@
       <integer>80</integer>
       <key>Idieresisacute.ss03</key>
       <integer>0</integer>
-      <key>Idotaccent</key>
-      <integer>0</integer>
-      <key>Idotaccent_dblgravecomb</key>
-      <integer>0</integer>
-      <key>Idotaccent_dblgravecomb.ss03</key>
-      <integer>0</integer>
-      <key>Idotbelow_dblgravecomb.cv05</key>
-      <integer>80</integer>
-      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
-      <integer>80</integer>
       <key>Igrave</key>
       <integer>0</integer>
       <key>Iinvertedbreve</key>
       <integer>41</integer>
       <key>Imacron</key>
       <integer>25</integer>
-      <key>Imacron.cv05</key>
-      <integer>80</integer>
       <key>Imacron_acutecomb</key>
       <integer>25</integer>
-      <key>Imacron_acutecomb.cv05</key>
-      <integer>80</integer>
       <key>Iogonek_dblgravecomb</key>
       <integer>0</integer>
-      <key>Iogonek_dblgravecomb.cv05</key>
-      <integer>80</integer>
       <key>Istroke_dblgravecomb</key>
       <integer>0</integer>
-      <key>Istroke_dblgravecomb.cv05</key>
-      <integer>80</integer>
       <key>Itilde</key>
       <integer>18</integer>
-      <key>Itilde.cv05</key>
-      <integer>80</integer>
       <key>L_ringbelowcomb_macroncomb</key>
       <integer>19</integer>
       <key>Ldotbelowmacron</key>
       <integer>19</integer>
       <key>Ldotbelowmacron.ss03</key>
       <integer>19</integer>
-      <key>Rdblgrave</key>
-      <integer>0</integer>
       <key>bdotaccent</key>
       <integer>20</integer>
       <key>bdotaccent.ss03</key>
       <integer>20</integer>
-      <key>braceright.case</key>
-      <integer>0</integer>
       <key>bracketright.case</key>
       <integer>6</integer>
       <key>f_macroncomb</key>
@@ -21028,8 +21080,6 @@
       <integer>20</integer>
       <key>hdotaccent.ss03</key>
       <integer>20</integer>
-      <key>hmod</key>
-      <integer>0</integer>
       <key>idotless_dotaccentcomb_brevecomb</key>
       <integer>53</integer>
       <key>idotless_dotaccentcomb_brevecomb.ss03</key>
@@ -21037,7 +21087,7 @@
       <key>idotless_dotaccentcomb_caroncomb</key>
       <integer>27</integer>
       <key>idotless_dotaccentcomb_caroncomb.ss03</key>
-      <integer>28</integer>
+      <integer>29</integer>
       <key>idotless_dotaccentcomb_circumflexcomb</key>
       <integer>20</integer>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
@@ -21064,10 +21114,6 @@
       <integer>37</integer>
       <key>k_circumflexcomb</key>
       <integer>62</integer>
-      <key>k_dotaccentcomb</key>
-      <integer>20</integer>
-      <key>k_dotaccentcomb.ss03</key>
-      <integer>20</integer>
       <key>k_gravecomb</key>
       <integer>20</integer>
       <key>k_macroncomb</key>
@@ -21090,8 +21136,6 @@
       <integer>35</integer>
       <key>ldotbelowmacron.ss03</key>
       <integer>73</integer>
-      <key>parenright.case</key>
-      <integer>0</integer>
       <key>parenrightsuperior</key>
       <integer>0</integer>
       <key>public.kern2.N__Idieresisacute_ss03</key>
@@ -21111,74 +21155,40 @@
     </dict>
     <key>idotless_dotaccentcomb_tildecomb.ss03</key>
     <dict>
-      <key>Edblgrave</key>
-      <integer>0</integer>
       <key>Ibreve</key>
       <integer>0</integer>
-      <key>Ibreve.cv05</key>
-      <integer>80</integer>
       <key>Icaron</key>
       <integer>0</integer>
-      <key>Icaron.cv05</key>
-      <integer>80</integer>
       <key>Icircumflex</key>
       <integer>25</integer>
-      <key>Idblgrave.cv05</key>
-      <integer>80</integer>
       <key>Idieresis</key>
       <integer>0</integer>
-      <key>Idieresis.cv05</key>
-      <integer>80</integer>
       <key>Idieresis.cv05.ss03</key>
       <integer>80</integer>
       <key>Idieresis.ss03</key>
       <integer>0</integer>
       <key>Idieresisacute</key>
       <integer>0</integer>
-      <key>Idieresisacute.cv05</key>
-      <integer>80</integer>
       <key>Idieresisacute.cv05.ss03</key>
       <integer>80</integer>
       <key>Idieresisacute.ss03</key>
       <integer>0</integer>
-      <key>Idotaccent</key>
-      <integer>0</integer>
-      <key>Idotaccent_dblgravecomb</key>
-      <integer>0</integer>
-      <key>Idotbelow_dblgravecomb.cv05</key>
-      <integer>80</integer>
-      <key>Idotbelow_dblgravecomb.cv05.ss03</key>
-      <integer>80</integer>
       <key>Igrave</key>
       <integer>0</integer>
       <key>Iinvertedbreve</key>
       <integer>42</integer>
-      <key>Iinvertedbreve.cv05</key>
-      <integer>80</integer>
       <key>Imacron</key>
       <integer>24</integer>
-      <key>Imacron.cv05</key>
-      <integer>80</integer>
       <key>Imacron_acutecomb</key>
       <integer>24</integer>
-      <key>Imacron_acutecomb.cv05</key>
-      <integer>80</integer>
-      <key>Iogonek_dblgravecomb.cv05</key>
-      <integer>80</integer>
-      <key>Istroke_dblgravecomb.cv05</key>
-      <integer>80</integer>
       <key>Itilde</key>
       <integer>17</integer>
-      <key>Itilde.cv05</key>
-      <integer>80</integer>
       <key>L_ringbelowcomb_macroncomb</key>
       <integer>18</integer>
       <key>Ldotbelowmacron</key>
       <integer>18</integer>
       <key>Ldotbelowmacron.ss03</key>
       <integer>18</integer>
-      <key>Rdblgrave</key>
-      <integer>0</integer>
       <key>bdotaccent</key>
       <integer>20</integer>
       <key>bdotaccent.ss03</key>
@@ -21237,10 +21247,6 @@
       <integer>37</integer>
       <key>k_circumflexcomb</key>
       <integer>63</integer>
-      <key>k_dotaccentcomb</key>
-      <integer>20</integer>
-      <key>k_dotaccentcomb.ss03</key>
-      <integer>20</integer>
       <key>k_gravecomb</key>
       <integer>20</integer>
       <key>k_macroncomb</key>
@@ -21263,8 +21269,6 @@
       <integer>34</integer>
       <key>ldotbelowmacron.ss03</key>
       <integer>72</integer>
-      <key>otildedieresis.ss03</key>
-      <integer>0</integer>
       <key>parenright.case</key>
       <integer>0</integer>
       <key>parenrightsuperior</key>
@@ -21398,10 +21402,6 @@
       <integer>20</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>20</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>20</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>20</integer>
       <key>ij</key>
       <integer>20</integer>
       <key>ij.ss03</key>
@@ -21482,6 +21482,8 @@
       <integer>0</integer>
       <key>six.numr</key>
       <integer>0</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
       <key>thorn</key>
       <integer>20</integer>
       <key>three.numr</key>
@@ -21735,8 +21737,6 @@
       <integer>20</integer>
       <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>20</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>20</integer>
       <key>ihookabove</key>
       <integer>20</integer>
       <key>ij</key>
@@ -21863,6 +21863,18 @@
       <integer>0</integer>
       <key>six.tf</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tdieresis</key>
       <integer>-50</integer>
       <key>tdieresis.ss03</key>
@@ -21938,16 +21950,10 @@
       <integer>20</integer>
       <key>istroke_circumflexcomb</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>ihookabove</key>
     <dict>
@@ -22108,6 +22114,14 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.numr</key>
+      <integer>11</integer>
+      <key>oneeighth</key>
+      <integer>11</integer>
+      <key>onequarter</key>
+      <integer>11</integer>
+      <key>onethird</key>
+      <integer>11</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>question</key>
@@ -22167,8 +22181,6 @@
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -22189,10 +22201,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>ij.ss03</key>
     <dict>
@@ -22206,8 +22214,6 @@
       <integer>20</integer>
       <key>istroke_circumflexcomb</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -22230,10 +22236,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>imacron_acutecomb</key>
     <dict>
@@ -22385,8 +22387,6 @@
       <integer>0</integer>
       <key>hdieresis.ss03</key>
       <integer>0</integer>
-      <key>idotbelow_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>idotless_dotaccentcomb_brevecomb</key>
       <integer>48</integer>
       <key>idotless_dotaccentcomb_brevecomb.ss03</key>
@@ -22413,8 +22413,6 @@
       <integer>0</integer>
       <key>iogonek_caroncomb</key>
       <integer>1</integer>
-      <key>istroke_tildecomb</key>
-      <integer>0</integer>
       <key>jdotlesscaron</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
@@ -22457,8 +22455,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
       <key>rmod_ringbelowcomb_macroncomb</key>
       <integer>30</integer>
       <key>smod_horncomb_macroncomb</key>
@@ -22482,8 +22478,6 @@
       <integer>20</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -22504,10 +22498,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -22519,12 +22509,6 @@
       <integer>132</integer>
       <key>llinebelow</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -22638,16 +22622,10 @@
       <integer>20</integer>
       <key>llinebelow</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -22683,6 +22661,12 @@
       <integer>0</integer>
       <key>euro</key>
       <integer>52</integer>
+      <key>idotbelow_dblgravecomb.ss03</key>
+      <integer>20</integer>
+      <key>idotbelow_macroncomb.ss03</key>
+      <integer>20</integer>
+      <key>idotbelow_tildecomb.ss03</key>
+      <integer>20</integer>
       <key>idotlessdieresisacute</key>
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -22715,11 +22699,7 @@
       <integer>20</integer>
       <key>naira</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
-      <integer>20</integer>
-      <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
       <integer>20</integer>
       <key>public.kern2.n__ibreve</key>
       <integer>20</integer>
@@ -22731,18 +22711,8 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>20</integer>
-      <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
       <integer>20</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>20</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
-      <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>istroke.dotless</key>
     <dict>
@@ -22800,14 +22770,6 @@
       <integer>20</integer>
       <key>naira</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
-      <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>istroke.ss03</key>
     <dict>
@@ -22817,6 +22779,12 @@
       <integer>0</integer>
       <key>euro</key>
       <integer>52</integer>
+      <key>idotbelow_dblgravecomb.ss03</key>
+      <integer>20</integer>
+      <key>idotbelow_macroncomb.ss03</key>
+      <integer>20</integer>
+      <key>idotbelow_tildecomb.ss03</key>
+      <integer>20</integer>
       <key>idotlessdieresisacute</key>
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -22855,11 +22823,7 @@
       <integer>0</integer>
       <key>naira</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
-      <integer>20</integer>
-      <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
       <integer>20</integer>
       <key>public.kern2.n__ibreve</key>
       <integer>20</integer>
@@ -22873,18 +22837,8 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>20</integer>
-      <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
       <integer>20</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>20</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
-      <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>istroke_acutecomb</key>
     <dict>
@@ -22920,6 +22874,22 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>88</integer>
+      <key>istroke_caroncomb</key>
+      <integer>106</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>53</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>20</integer>
+      <key>istroke_gravecomb</key>
+      <integer>60</integer>
+      <key>istroke_macroncomb</key>
+      <integer>20</integer>
+      <key>istroke_tildecomb</key>
+      <integer>20</integer>
       <key>numero</key>
       <integer>0</integer>
       <key>oogonek</key>
@@ -22938,6 +22908,18 @@
       <integer>20</integer>
       <key>seveneighths</key>
       <integer>14</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>w</key>
@@ -23025,6 +23007,22 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>121</integer>
+      <key>istroke_caroncomb</key>
+      <integer>131</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>78</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>62</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>61</integer>
+      <key>istroke_gravecomb</key>
+      <integer>85</integer>
+      <key>istroke_macroncomb</key>
+      <integer>94</integer>
+      <key>istroke_tildecomb</key>
+      <integer>51</integer>
       <key>j.ss03</key>
       <integer>0</integer>
       <key>k</key>
@@ -23067,6 +23065,18 @@
       <integer>0</integer>
       <key>seveneighths</key>
       <integer>43</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>thorn</key>
@@ -23158,6 +23168,22 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>130</integer>
+      <key>istroke_caroncomb</key>
+      <integer>148</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>95</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>34</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>53</integer>
+      <key>istroke_gravecomb</key>
+      <integer>102</integer>
+      <key>istroke_macroncomb</key>
+      <integer>57</integer>
+      <key>istroke_tildecomb</key>
+      <integer>20</integer>
       <key>j.ss03</key>
       <integer>0</integer>
       <key>k</key>
@@ -23200,6 +23226,18 @@
       <integer>0</integer>
       <key>seveneighths</key>
       <integer>56</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>tdieresis.ss03</key>
@@ -23297,8 +23335,6 @@
       <integer>20</integer>
       <key>idotbelow_acutecomb.ss03</key>
       <integer>20</integer>
-      <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
       <key>ihookabove</key>
       <integer>20</integer>
       <key>ij.ss03</key>
@@ -23312,6 +23348,22 @@
       <key>istroke.ss03</key>
       <integer>20</integer>
       <key>istroke_acutecomb</key>
+      <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>20</integer>
+      <key>istroke_caroncomb</key>
+      <integer>20</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>20</integer>
+      <key>istroke_gravecomb</key>
+      <integer>20</integer>
+      <key>istroke_macroncomb</key>
+      <integer>54</integer>
+      <key>istroke_tildecomb</key>
       <integer>20</integer>
       <key>j.ss03</key>
       <integer>0</integer>
@@ -23343,6 +23395,14 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.numr</key>
+      <integer>0</integer>
+      <key>oneeighth</key>
+      <integer>0</integer>
+      <key>onequarter</key>
+      <integer>0</integer>
+      <key>onethird</key>
+      <integer>0</integer>
       <key>oogonek</key>
       <integer>0</integer>
       <key>oogonekmacron</key>
@@ -23371,6 +23431,18 @@
       <integer>0</integer>
       <key>six.numr</key>
       <integer>33</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>thorn</key>
@@ -23378,13 +23450,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>threequarters</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -23424,6 +23496,8 @@
       <integer>20</integer>
       <key>istroke_caroncomb</key>
       <integer>20</integer>
+      <key>istroke_circumflexcomb</key>
+      <integer>95</integer>
       <key>istroke_dblgravecomb</key>
       <integer>20</integer>
       <key>istroke_dieresiscomb</key>
@@ -23438,8 +23512,6 @@
       <integer>20</integer>
       <key>naira</key>
       <integer>0</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
-      <integer>95</integer>
     </dict>
     <key>istroke_dieresiscomb</key>
     <dict>
@@ -23523,6 +23595,22 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>64</integer>
+      <key>istroke_caroncomb</key>
+      <integer>35</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>38</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>20</integer>
+      <key>istroke_gravecomb</key>
+      <integer>20</integer>
+      <key>istroke_macroncomb</key>
+      <integer>70</integer>
+      <key>istroke_tildecomb</key>
+      <integer>35</integer>
       <key>j</key>
       <integer>0</integer>
       <key>j.ss03</key>
@@ -23577,6 +23665,18 @@
       <integer>0</integer>
       <key>six.numr</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>tdieresis.ss03</key>
@@ -23820,8 +23920,26 @@
       <integer>20</integer>
       <key>istroke.dotless</key>
       <integer>20</integer>
+      <key>istroke.ss03</key>
+      <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>62</integer>
+      <key>istroke_caroncomb</key>
+      <integer>55</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>20</integer>
+      <key>istroke_gravecomb</key>
+      <integer>20</integer>
+      <key>istroke_macroncomb</key>
+      <integer>56</integer>
+      <key>istroke_tildecomb</key>
+      <integer>22</integer>
       <key>j</key>
       <integer>0</integer>
       <key>j.ss03</key>
@@ -23922,6 +24040,18 @@
       <integer>0</integer>
       <key>six.tf</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>three</key>
@@ -24025,12 +24155,6 @@
       <integer>0</integer>
       <key>at.case</key>
       <integer>0</integer>
-      <key>idotbelow_gravecomb.ss03</key>
-      <integer>20</integer>
-      <key>idotbelow_macroncomb.ss03</key>
-      <integer>20</integer>
-      <key>idotbelow_tildecomb.ss03</key>
-      <integer>20</integer>
       <key>iogonek_brevecomb</key>
       <integer>20</integer>
       <key>iogonek_caroncomb</key>
@@ -24045,7 +24169,21 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>20</integer>
+      <key>istroke_caroncomb</key>
+      <integer>20</integer>
       <key>istroke_dblgravecomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>20</integer>
+      <key>istroke_gravecomb</key>
+      <integer>20</integer>
+      <key>istroke_macroncomb</key>
+      <integer>20</integer>
+      <key>istroke_tildecomb</key>
       <integer>20</integer>
       <key>numero</key>
       <integer>0</integer>
@@ -24057,6 +24195,18 @@
       <integer>0</integer>
       <key>quotesinglbase.ss03</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>w</key>
@@ -24160,6 +24310,22 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
+      <key>istroke_brevecomb</key>
+      <integer>94</integer>
+      <key>istroke_caroncomb</key>
+      <integer>56</integer>
+      <key>istroke_dblgravecomb</key>
+      <integer>20</integer>
+      <key>istroke_dieresiscomb</key>
+      <integer>68</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>54</integer>
+      <key>istroke_gravecomb</key>
+      <integer>20</integer>
+      <key>istroke_macroncomb</key>
+      <integer>100</integer>
+      <key>istroke_tildecomb</key>
+      <integer>66</integer>
       <key>j</key>
       <integer>0</integer>
       <key>j.ss03</key>
@@ -24217,9 +24383,21 @@
       <key>seven.tf</key>
       <integer>0</integer>
       <key>seveneighths</key>
-      <integer>13</integer>
+      <integer>25</integer>
       <key>six.numr</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>tbar</key>
       <integer>-50</integer>
       <key>thorn</key>
@@ -24255,12 +24433,6 @@
     </dict>
     <key>istroke_tildecomb</key>
     <dict>
-      <key>Dcroat</key>
-      <integer>0</integer>
-      <key>Eth</key>
-      <integer>0</integer>
-      <key>Germandbls</key>
-      <integer>0</integer>
       <key>Hbar</key>
       <integer>0</integer>
       <key>Istroke.cv05</key>
@@ -24283,49 +24455,17 @@
       <integer>0</integer>
       <key>at.case</key>
       <integer>0</integer>
-      <key>b</key>
-      <integer>20</integer>
       <key>braceright</key>
       <integer>0</integer>
       <key>braceright.case</key>
       <integer>0</integer>
       <key>bracketright</key>
       <integer>0</integer>
-      <key>bracketright.case</key>
-      <integer>0</integer>
-      <key>colon.ss03.case</key>
-      <integer>0</integer>
       <key>dieresis.ss03</key>
       <integer>41</integer>
-      <key>eight.numr</key>
-      <integer>0</integer>
-      <key>five.numr</key>
-      <integer>0</integer>
       <key>fiveeighths</key>
       <integer>0</integer>
-      <key>franc</key>
-      <integer>0</integer>
-      <key>greaterequal</key>
-      <integer>0</integer>
-      <key>h</key>
-      <integer>20</integer>
       <key>hbar</key>
-      <integer>20</integer>
-      <key>i</key>
-      <integer>20</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
-      <key>idotaccent</key>
-      <integer>20</integer>
-      <key>idotaccent.ss03</key>
-      <integer>20</integer>
-      <key>idotbelow</key>
-      <integer>20</integer>
-      <key>ij</key>
-      <integer>20</integer>
-      <key>ij.ss03</key>
-      <integer>20</integer>
-      <key>iogonek</key>
       <integer>20</integer>
       <key>istroke</key>
       <integer>20</integer>
@@ -24335,31 +24475,27 @@
       <integer>20</integer>
       <key>istroke_acutecomb</key>
       <integer>20</integer>
-      <key>j</key>
-      <integer>0</integer>
-      <key>k</key>
+      <key>istroke_brevecomb</key>
+      <integer>53</integer>
+      <key>istroke_caroncomb</key>
+      <integer>27</integer>
+      <key>istroke_dblgravecomb</key>
       <integer>20</integer>
-      <key>l</key>
+      <key>istroke_dieresiscomb</key>
+      <integer>36</integer>
+      <key>istroke_dieresiscomb.ss03</key>
+      <integer>24</integer>
+      <key>istroke_gravecomb</key>
       <integer>20</integer>
-      <key>l.ss02</key>
+      <key>istroke_macroncomb</key>
+      <integer>70</integer>
+      <key>istroke_tildecomb</key>
+      <integer>37</integer>
+      <key>l_horncomb.ss02</key>
       <integer>20</integer>
-      <key>ldot</key>
-      <integer>20</integer>
-      <key>ldot.ss02</key>
-      <integer>20</integer>
-      <key>ldot.ss02.ss03</key>
-      <integer>20</integer>
-      <key>ldot.ss03</key>
-      <integer>20</integer>
-      <key>napostrophe</key>
-      <integer>0</integer>
       <key>nine.numr</key>
       <integer>0</integer>
       <key>numero</key>
-      <integer>0</integer>
-      <key>one</key>
-      <integer>0</integer>
-      <key>one.cv06</key>
       <integer>0</integer>
       <key>oogonek</key>
       <integer>0</integer>
@@ -24367,34 +24503,28 @@
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
-      <key>parenright.case</key>
-      <integer>0</integer>
       <key>quotedblbase.ss03</key>
-      <integer>0</integer>
-      <key>quotedblright</key>
-      <integer>0</integer>
-      <key>quoteright</key>
       <integer>0</integer>
       <key>quotesinglbase.ss03</key>
       <integer>0</integer>
-      <key>rcaron</key>
-      <integer>20</integer>
-      <key>rinvertedbreve</key>
-      <integer>20</integer>
-      <key>seven.tf</key>
-      <integer>0</integer>
       <key>seveneighths</key>
       <integer>0</integer>
-      <key>six.numr</key>
-      <integer>0</integer>
-      <key>tbar</key>
+      <key>t_f</key>
       <integer>-50</integer>
-      <key>tdieresis</key>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
+      <key>tbar</key>
       <integer>-50</integer>
       <key>tdieresis.ss03</key>
       <integer>-50</integer>
-      <key>thorn</key>
-      <integer>20</integer>
       <key>three.numr</key>
       <integer>0</integer>
       <key>threeeighths</key>
@@ -24413,8 +24543,6 @@
       <integer>0</integer>
       <key>yen.tf</key>
       <integer>0</integer>
-      <key>zcaron</key>
-      <integer>0</integer>
     </dict>
     <key>j</key>
     <dict>
@@ -24424,8 +24552,6 @@
       <integer>20</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -24446,10 +24572,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>j.ss03</key>
     <dict>
@@ -24463,8 +24585,6 @@
       <integer>20</integer>
       <key>istroke_circumflexcomb</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -24487,10 +24607,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>jcircumflex</key>
     <dict>
@@ -24564,6 +24680,14 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.numr</key>
+      <integer>0</integer>
+      <key>oneeighth</key>
+      <integer>0</integer>
+      <key>onequarter</key>
+      <integer>0</integer>
+      <key>onethird</key>
+      <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>question</key>
@@ -24591,13 +24715,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>threequarters</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -24613,12 +24737,6 @@
     <dict>
       <key>florin</key>
       <integer>67</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>jdotlesscaron</key>
     <dict>
@@ -24948,7 +25066,7 @@
       <key>eight</key>
       <integer>-24</integer>
       <key>eight.numr</key>
-      <integer>4</integer>
+      <integer>5</integer>
       <key>eight.tf</key>
       <integer>-30</integer>
       <key>einvertedbreve</key>
@@ -25043,8 +25161,6 @@
       <integer>-30</integer>
       <key>idotbelow_acutecomb.ss03</key>
       <integer>-30</integer>
-      <key>idotbelow_tildecomb.ss03</key>
-      <integer>71</integer>
       <key>idotless</key>
       <integer>-30</integer>
       <key>ij</key>
@@ -25057,6 +25173,8 @@
       <integer>-30</integer>
       <key>istroke_acutecomb</key>
       <integer>-30</integer>
+      <key>istroke_tildecomb</key>
+      <integer>75</integer>
       <key>j</key>
       <integer>-30</integer>
       <key>j.ss03</key>
@@ -25104,7 +25222,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>43</integer>
+      <integer>45</integer>
       <key>nine.tf</key>
       <integer>-30</integer>
       <key>notequal</key>
@@ -25141,8 +25259,16 @@
       <integer>12</integer>
       <key>one.cv06</key>
       <integer>12</integer>
+      <key>one.numr</key>
+      <integer>57</integer>
       <key>one.tf</key>
       <integer>-30</integer>
+      <key>oneeighth</key>
+      <integer>57</integer>
+      <key>onequarter</key>
+      <integer>57</integer>
+      <key>onethird</key>
+      <integer>57</integer>
       <key>oslash</key>
       <integer>-70</integer>
       <key>oslashacute</key>
@@ -25218,13 +25344,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>26</integer>
+      <integer>29</integer>
       <key>three.tf</key>
       <integer>-30</integer>
       <key>threeeighths</key>
-      <integer>26</integer>
+      <integer>29</integer>
       <key>threequarters</key>
-      <integer>26</integer>
+      <integer>29</integer>
       <key>two</key>
       <integer>0</integer>
       <key>two.numr</key>
@@ -25263,8 +25389,6 @@
       <integer>20</integer>
       <key>istroke_circumflexcomb</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__icaron</key>
       <integer>20</integer>
       <key>public.kern2.n__icircumflex</key>
@@ -25273,10 +25397,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>l_horncomb</key>
     <dict>
@@ -25390,7 +25510,7 @@
       <key>hbar</key>
       <integer>20</integer>
       <key>nine.numr</key>
-      <integer>41</integer>
+      <integer>43</integer>
       <key>question</key>
       <integer>0</integer>
       <key>question.ss03</key>
@@ -25412,9 +25532,9 @@
       <key>two</key>
       <integer>5</integer>
       <key>two.numr</key>
-      <integer>31</integer>
+      <integer>38</integer>
       <key>twothirds</key>
-      <integer>31</integer>
+      <integer>38</integer>
       <key>w</key>
       <integer>28</integer>
       <key>won</key>
@@ -25767,8 +25887,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>-10</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>-10</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
       <integer>-10</integer>
       <key>k_gravecomb</key>
       <integer>-10</integer>
@@ -27908,7 +28026,7 @@
       <key>iogonek_macroncomb</key>
       <integer>79</integer>
       <key>iogonek_tildecomb</key>
-      <integer>35</integer>
+      <integer>79</integer>
       <key>jcircumflex</key>
       <integer>124</integer>
       <key>jdotlesscaron</key>
@@ -28124,8 +28242,6 @@
       <integer>0</integer>
       <key>parenright.subs</key>
       <integer>0</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
       <key>public.kern2.j</key>
@@ -28142,10 +28258,6 @@
       <integer>20</integer>
       <key>public.kern2.n__idotbelow</key>
       <integer>72</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>85</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -28200,12 +28312,6 @@
       <integer>-40</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-40</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
     </dict>
     <key>macron</key>
     <dict>
@@ -28266,7 +28372,7 @@
       <key>tilde</key>
       <integer>31</integer>
       <key>trademark</key>
-      <integer>10</integer>
+      <integer>22</integer>
     </dict>
     <key>micro</key>
     <dict>
@@ -28292,12 +28398,12 @@
       <key>franc</key>
       <integer>0</integer>
       <key>public.kern2.fraction</key>
-      <integer>219</integer>
+      <integer>232</integer>
     </dict>
     <key>minussuperior</key>
     <dict>
       <key>public.kern2.j__jcircumflex</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>public.kern2.n__ibreve</key>
       <integer>0</integer>
       <key>public.kern2.n__icircumflex</key>
@@ -28309,10 +28415,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -28367,8 +28469,6 @@
       <key>idotbelow_gravecomb.ss03</key>
       <integer>0</integer>
       <key>idotbelow_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotbelow_tildecomb.ss03</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_circumflexcomb</key>
       <integer>0</integer>
@@ -28427,8 +28527,6 @@
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
       <integer>0</integer>
       <key>public.kern2.v</key>
       <integer>0</integer>
@@ -28585,10 +28683,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -28616,10 +28710,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -29332,7 +29422,7 @@
       <key>public.kern2.florin</key>
       <integer>234</integer>
       <key>public.kern2.fraction</key>
-      <integer>84</integer>
+      <integer>97</integer>
       <key>public.kern2.j</key>
       <integer>74</integer>
       <key>public.kern2.j__jcircumflex</key>
@@ -29376,10 +29466,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
     </dict>
     <key>one.osf</key>
@@ -29516,10 +29602,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>rmod_ringbelowcomb_macroncomb</key>
       <integer>0</integer>
     </dict>
@@ -29567,10 +29649,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -29593,10 +29671,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -29774,13 +29848,6 @@
       <key>v</key>
       <integer>-10</integer>
     </dict>
-    <key>p_macroncomb</key>
-    <dict>
-      <key>public.kern2.T</key>
-      <integer>-120</integer>
-      <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-120</integer>
-    </dict>
     <key>pacute</key>
     <dict>
       <key>public.kern2.Y</key>
@@ -29810,10 +29877,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -29841,10 +29904,6 @@
       <integer>26</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>27</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>idotlessdieresisacute</key>
       <integer>0</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -29878,10 +29937,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>rlinebelow</key>
       <integer>19</integer>
@@ -29920,10 +29975,6 @@
       <integer>34</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>34</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>k_circumflexcomb</key>
       <integer>49</integer>
       <key>k_macroncomb</key>
@@ -29982,7 +30033,7 @@
       <key>public.kern2.florin</key>
       <integer>176</integer>
       <key>public.kern2.fraction</key>
-      <integer>152</integer>
+      <integer>178</integer>
       <key>public.kern2.j</key>
       <integer>12</integer>
       <key>public.kern2.j__jcircumflex</key>
@@ -30041,10 +30092,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
       <integer>0</integer>
@@ -30139,10 +30186,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -30250,12 +30293,12 @@
       <key>franc</key>
       <integer>0</integer>
       <key>public.kern2.fraction</key>
-      <integer>219</integer>
+      <integer>232</integer>
     </dict>
     <key>plussuperior</key>
     <dict>
       <key>public.kern2.j__jcircumflex</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>public.kern2.n__ibreve</key>
       <integer>0</integer>
       <key>public.kern2.n__icircumflex</key>
@@ -30267,10 +30310,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -31410,10 +31449,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -32239,9 +32274,9 @@
       <key>dotaccent</key>
       <integer>62</integer>
       <key>eightsuperior</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>equalsuperior</key>
-      <integer>0</integer>
+      <integer>2</integer>
       <key>exclam</key>
       <integer>0</integer>
       <key>exclam.ss03</key>
@@ -32263,7 +32298,7 @@
       <key>minute</key>
       <integer>22</integer>
       <key>ninesuperior</key>
-      <integer>43</integer>
+      <integer>46</integer>
       <key>nsuperior</key>
       <integer>0</integer>
       <key>onehalf</key>
@@ -32279,9 +32314,9 @@
       <key>ordmasculine</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>18</integer>
+      <integer>25</integer>
       <key>parenrightsuperior</key>
-      <integer>50</integer>
+      <integer>54</integer>
       <key>partialdiff</key>
       <integer>0</integer>
       <key>plussuperior</key>
@@ -32389,9 +32424,9 @@
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>42</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -32471,7 +32506,7 @@
       <key>seven.numr</key>
       <integer>67</integer>
       <key>sevensuperior</key>
-      <integer>98</integer>
+      <integer>100</integer>
       <key>sixsuperior</key>
       <integer>20</integer>
       <key>smod</key>
@@ -32481,7 +32516,7 @@
       <key>summation</key>
       <integer>36</integer>
       <key>threesuperior</key>
-      <integer>31</integer>
+      <integer>34</integer>
       <key>tilde</key>
       <integer>0</integer>
       <key>tmod</key>
@@ -33906,7 +33941,7 @@
       <key>four.subs</key>
       <integer>0</integer>
       <key>foursuperior</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>grave</key>
       <integer>11</integer>
       <key>guilsinglleft</key>
@@ -33948,7 +33983,7 @@
       <key>minus.subs</key>
       <integer>0</integer>
       <key>minussuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>minute</key>
       <integer>24</integer>
       <key>naira</key>
@@ -33956,7 +33991,7 @@
       <key>nine.subs</key>
       <integer>0</integer>
       <key>ninesuperior</key>
-      <integer>46</integer>
+      <integer>49</integer>
       <key>northEastArrow</key>
       <integer>0</integer>
       <key>northWestArrow</key>
@@ -33972,9 +34007,9 @@
       <key>one.subs</key>
       <integer>0</integer>
       <key>onehalf</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>onehalf.cv06</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>onesuperior</key>
       <integer>0</integer>
       <key>onesuperior.cv06</key>
@@ -34008,7 +34043,7 @@
       <key>plus.subs</key>
       <integer>0</integer>
       <key>plussuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>primemod</key>
       <integer>24</integer>
       <key>product</key>
@@ -34198,7 +34233,7 @@
       <key>public.kern2.one</key>
       <integer>0</integer>
       <key>public.kern2.onehalf</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>public.kern2.parenright</key>
       <integer>35</integer>
       <key>public.kern2.period</key>
@@ -34290,7 +34325,7 @@
       <key>servicemark</key>
       <integer>13</integer>
       <key>seven.numr</key>
-      <integer>54</integer>
+      <integer>63</integer>
       <key>seven.subs</key>
       <integer>0</integer>
       <key>sevensuperior</key>
@@ -34322,7 +34357,7 @@
       <key>three.subs</key>
       <integer>0</integer>
       <key>threesuperior</key>
-      <integer>0</integer>
+      <integer>6</integer>
       <key>tilde</key>
       <integer>97</integer>
       <key>tmod</key>
@@ -34330,13 +34365,13 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>89</integer>
+      <integer>94</integer>
       <key>tripleprime</key>
       <integer>24</integer>
       <key>two.subs</key>
       <integer>0</integer>
       <key>twosuperior</key>
-      <integer>40</integer>
+      <integer>48</integer>
       <key>upArrow</key>
       <integer>0</integer>
       <key>verticallinelowmod</key>
@@ -34477,7 +34512,7 @@
       <key>four.subs</key>
       <integer>0</integer>
       <key>foursuperior</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>grave</key>
       <integer>11</integer>
       <key>guilsinglleft</key>
@@ -34519,7 +34554,7 @@
       <key>minus.subs</key>
       <integer>0</integer>
       <key>minussuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>minute</key>
       <integer>24</integer>
       <key>naira</key>
@@ -34527,7 +34562,7 @@
       <key>nine.subs</key>
       <integer>0</integer>
       <key>ninesuperior</key>
-      <integer>46</integer>
+      <integer>49</integer>
       <key>northEastArrow</key>
       <integer>0</integer>
       <key>northWestArrow</key>
@@ -34543,9 +34578,9 @@
       <key>one.subs</key>
       <integer>0</integer>
       <key>onehalf</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>onehalf.cv06</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>onesuperior</key>
       <integer>0</integer>
       <key>onesuperior.cv06</key>
@@ -34579,7 +34614,7 @@
       <key>plus.subs</key>
       <integer>0</integer>
       <key>plussuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>primemod</key>
       <integer>24</integer>
       <key>product</key>
@@ -34769,7 +34804,7 @@
       <key>public.kern2.one</key>
       <integer>0</integer>
       <key>public.kern2.onehalf</key>
-      <integer>64</integer>
+      <integer>66</integer>
       <key>public.kern2.parenright</key>
       <integer>35</integer>
       <key>public.kern2.period</key>
@@ -34861,7 +34896,7 @@
       <key>servicemark</key>
       <integer>13</integer>
       <key>seven.numr</key>
-      <integer>54</integer>
+      <integer>63</integer>
       <key>seven.subs</key>
       <integer>0</integer>
       <key>sevensuperior</key>
@@ -34893,7 +34928,7 @@
       <key>three.subs</key>
       <integer>0</integer>
       <key>threesuperior</key>
-      <integer>0</integer>
+      <integer>6</integer>
       <key>tilde</key>
       <integer>97</integer>
       <key>tmod</key>
@@ -34901,13 +34936,13 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>89</integer>
+      <integer>94</integer>
       <key>tripleprime</key>
       <integer>24</integer>
       <key>two.subs</key>
       <integer>0</integer>
       <key>twosuperior</key>
-      <integer>40</integer>
+      <integer>48</integer>
       <key>upArrow</key>
       <integer>0</integer>
       <key>verticallinelowmod</key>
@@ -35227,9 +35262,9 @@
       <key>eight.tf.osf</key>
       <integer>0</integer>
       <key>eightsuperior</key>
-      <integer>145</integer>
+      <integer>146</integer>
       <key>equalsuperior</key>
-      <integer>125</integer>
+      <integer>134</integer>
       <key>exclam</key>
       <integer>77</integer>
       <key>exclam.ss03</key>
@@ -35273,11 +35308,11 @@
       <key>naira</key>
       <integer>30</integer>
       <key>ninesuperior</key>
-      <integer>174</integer>
+      <integer>177</integer>
       <key>northWestArrow</key>
       <integer>0</integer>
       <key>nsuperior</key>
-      <integer>101</integer>
+      <integer>102</integer>
       <key>onehalf</key>
       <integer>133</integer>
       <key>onehalf.cv06</key>
@@ -35297,9 +35332,9 @@
       <key>parenleft.case</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>149</integer>
+      <integer>156</integer>
       <key>parenrightsuperior</key>
-      <integer>183</integer>
+      <integer>186</integer>
       <key>partialdiff</key>
       <integer>0</integer>
       <key>percent</key>
@@ -35445,9 +35480,9 @@
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>81</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>73</integer>
+      <integer>81</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>73</integer>
+      <integer>81</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>118</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -35557,7 +35592,7 @@
       <key>seven.numr</key>
       <integer>192</integer>
       <key>sevensuperior</key>
-      <integer>229</integer>
+      <integer>231</integer>
       <key>six.tf.osf</key>
       <integer>0</integer>
       <key>sixsuperior</key>
@@ -35577,7 +35612,7 @@
       <key>summation</key>
       <integer>167</integer>
       <key>threesuperior</key>
-      <integer>162</integer>
+      <integer>166</integer>
       <key>tilde</key>
       <integer>98</integer>
       <key>tmod</key>
@@ -35633,10 +35668,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -35689,10 +35720,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -36116,7 +36143,11 @@
       <integer>-50</integer>
       <key>thorn</key>
       <integer>-90</integer>
+      <key>won</key>
+      <integer>-68</integer>
       <key>yen</key>
+      <integer>-68</integer>
+      <key>yen.tf</key>
       <integer>-68</integer>
       <key>zcaron</key>
       <integer>-50</integer>
@@ -37362,7 +37393,7 @@
       <key>eight.tf.osf</key>
       <integer>0</integer>
       <key>eightsuperior</key>
-      <integer>26</integer>
+      <integer>37</integer>
       <key>equalsuperior</key>
       <integer>78</integer>
       <key>exclam</key>
@@ -37394,7 +37425,7 @@
       <key>naira</key>
       <integer>0</integer>
       <key>ninesuperior</key>
-      <integer>67</integer>
+      <integer>79</integer>
       <key>nsuperior</key>
       <integer>17</integer>
       <key>onehalf</key>
@@ -37402,9 +37433,9 @@
       <key>onehalf.cv06</key>
       <integer>85</integer>
       <key>onesuperior</key>
-      <integer>0</integer>
+      <integer>82</integer>
       <key>onesuperior.cv06</key>
-      <integer>0</integer>
+      <integer>67</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
@@ -37646,7 +37677,7 @@
       <key>summation</key>
       <integer>54</integer>
       <key>threesuperior</key>
-      <integer>49</integer>
+      <integer>62</integer>
       <key>tilde</key>
       <integer>108</integer>
       <key>tmod</key>
@@ -37792,7 +37823,7 @@
       <key>ring</key>
       <integer>49</integer>
       <key>seven.numr</key>
-      <integer>2</integer>
+      <integer>14</integer>
       <key>tilde</key>
       <integer>52</integer>
       <key>trademark</key>
@@ -37892,7 +37923,7 @@
       <key>asterisk</key>
       <integer>0</integer>
       <key>backslash</key>
-      <integer>72</integer>
+      <integer>74</integer>
       <key>bitcoin</key>
       <integer>0</integer>
       <key>bracketleft</key>
@@ -37908,7 +37939,7 @@
       <key>currency</key>
       <integer>0</integer>
       <key>dblprimemod</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>degree</key>
       <integer>0</integer>
       <key>dieresis</key>
@@ -37922,7 +37953,7 @@
       <key>eightsuperior</key>
       <integer>0</integer>
       <key>equalsuperior</key>
-      <integer>26</integer>
+      <integer>37</integer>
       <key>exclam</key>
       <integer>0</integer>
       <key>fivesuperior</key>
@@ -37930,7 +37961,7 @@
       <key>foursuperior</key>
       <integer>0</integer>
       <key>grave</key>
-      <integer>58</integer>
+      <integer>59</integer>
       <key>hmod</key>
       <integer>0</integer>
       <key>hungarumlaut</key>
@@ -37940,7 +37971,7 @@
       <key>minussuperior</key>
       <integer>0</integer>
       <key>minute</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>ninesuperior</key>
       <integer>32</integer>
       <key>nsuperior</key>
@@ -37948,7 +37979,7 @@
       <key>onehalf</key>
       <integer>43</integer>
       <key>onesuperior</key>
-      <integer>0</integer>
+      <integer>52</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
@@ -37956,7 +37987,7 @@
       <key>paragraph</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>16</integer>
+      <integer>28</integer>
       <key>parenrightsuperior</key>
       <integer>0</integer>
       <key>partialdiff</key>
@@ -37968,7 +37999,7 @@
       <key>plussuperior</key>
       <integer>0</integer>
       <key>primemod</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>product</key>
       <integer>72</integer>
       <key>public.kern2.N</key>
@@ -37996,7 +38027,7 @@
       <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
-      <integer>92</integer>
+      <integer>95</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
       <integer>92</integer>
       <key>public.kern2.idotaccent</key>
@@ -38014,7 +38045,7 @@
       <key>public.kern2.n__ibreve</key>
       <integer>131</integer>
       <key>public.kern2.n__icaron</key>
-      <integer>145</integer>
+      <integer>147</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>0</integer>
       <key>public.kern2.n__idieresis</key>
@@ -38026,19 +38057,19 @@
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
       <integer>99</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>107</integer>
+      <integer>108</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>107</integer>
+      <integer>108</integer>
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>62</integer>
+      <integer>65</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>62</integer>
+      <integer>65</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>75</integer>
       <key>public.kern2.n__iinvertedbreve</key>
-      <integer>58</integer>
+      <integer>70</integer>
       <key>public.kern2.n__istroke_circumflexcomb</key>
       <integer>0</integer>
       <key>public.kern2.n__r_ringbelowcomb_macroncomb</key>
@@ -38066,7 +38097,7 @@
       <key>public.kern2.s__scaron</key>
       <integer>0</integer>
       <key>public.kern2.seven</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>public.kern2.u__udblgrave</key>
       <integer>0</integer>
       <key>registered</key>
@@ -38080,7 +38111,7 @@
       <key>rmod</key>
       <integer>0</integer>
       <key>second</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>section</key>
       <integer>0</integer>
       <key>servicemark</key>
@@ -38100,15 +38131,15 @@
       <key>threesuperior</key>
       <integer>16</integer>
       <key>tilde</key>
-      <integer>61</integer>
+      <integer>64</integer>
       <key>tmod</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>tmod_horncomb</key>
-      <integer>18</integer>
+      <integer>20</integer>
       <key>trademark</key>
       <integer>84</integer>
       <key>tripleprime</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>twosuperior</key>
       <integer>52</integer>
       <key>verticallinemod</key>
@@ -38179,7 +38210,7 @@
       <key>ring</key>
       <integer>47</integer>
       <key>seven.numr</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>tilde</key>
       <integer>50</integer>
       <key>trademark</key>
@@ -39452,13 +39483,13 @@
       <key>seven.numr</key>
       <integer>46</integer>
       <key>sevensuperior</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>smod_horncomb_macroncomb</key>
       <integer>0</integer>
       <key>summation</key>
       <integer>15</integer>
       <key>threesuperior</key>
-      <integer>1</integer>
+      <integer>13</integer>
       <key>trademark</key>
       <integer>77</integer>
       <key>twosuperior</key>
@@ -39492,6 +39523,8 @@
       <integer>53</integer>
       <key>onesuperior.cv06</key>
       <integer>53</integer>
+      <key>parenleftsuperior</key>
+      <integer>0</integer>
       <key>parenrightsuperior</key>
       <integer>0</integer>
       <key>product</key>
@@ -39609,7 +39642,7 @@
       <key>summation</key>
       <integer>15</integer>
       <key>threesuperior</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>trademark</key>
       <integer>100</integer>
       <key>twosuperior</key>
@@ -40043,13 +40076,13 @@
       <key>eight.subs</key>
       <integer>-30</integer>
       <key>eightsuperior</key>
-      <integer>10</integer>
+      <integer>11</integer>
       <key>emptyset</key>
       <integer>-30</integer>
       <key>equal.subs</key>
       <integer>-30</integer>
       <key>equalsuperior</key>
-      <integer>30</integer>
+      <integer>32</integer>
       <key>euro.tf</key>
       <integer>-30</integer>
       <key>exclam</key>
@@ -40079,7 +40112,7 @@
       <key>four.subs</key>
       <integer>-30</integer>
       <key>foursuperior</key>
-      <integer>44</integer>
+      <integer>46</integer>
       <key>grave</key>
       <integer>-28</integer>
       <key>guilsinglleft</key>
@@ -40129,7 +40162,7 @@
       <key>nine.subs</key>
       <integer>-30</integer>
       <key>ninesuperior</key>
-      <integer>28</integer>
+      <integer>29</integer>
       <key>northEastArrow</key>
       <integer>-30</integer>
       <key>northWestArrow</key>
@@ -40145,9 +40178,9 @@
       <key>one.subs</key>
       <integer>-30</integer>
       <key>onehalf</key>
-      <integer>35</integer>
+      <integer>57</integer>
       <key>onehalf.cv06</key>
-      <integer>35</integer>
+      <integer>50</integer>
       <key>onesuperior</key>
       <integer>-30</integer>
       <key>onesuperior.cv06</key>
@@ -40331,9 +40364,9 @@
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>-13</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>71</integer>
+      <integer>74</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>71</integer>
+      <integer>74</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>59</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -40371,7 +40404,7 @@
       <key>public.kern2.one</key>
       <integer>-30</integer>
       <key>public.kern2.onehalf</key>
-      <integer>35</integer>
+      <integer>50</integer>
       <key>public.kern2.parenright</key>
       <integer>42</integer>
       <key>public.kern2.period</key>
@@ -40457,7 +40490,7 @@
       <key>section</key>
       <integer>0</integer>
       <key>servicemark</key>
-      <integer>16</integer>
+      <integer>17</integer>
       <key>seven.numr</key>
       <integer>0</integer>
       <key>seven.subs</key>
@@ -41077,6 +41110,8 @@
       <integer>0</integer>
       <key>sixsuperior</key>
       <integer>0</integer>
+      <key>smod</key>
+      <integer>0</integer>
       <key>threesuperior</key>
       <integer>0</integer>
       <key>verticallinemod</key>
@@ -41111,9 +41146,9 @@
       <key>equalsuperior</key>
       <integer>42</integer>
       <key>fivesuperior</key>
-      <integer>38</integer>
+      <integer>40</integer>
       <key>foursuperior</key>
-      <integer>57</integer>
+      <integer>60</integer>
       <key>guilsinglright.case</key>
       <integer>17</integer>
       <key>hungarumlaut</key>
@@ -41123,19 +41158,19 @@
       <key>liraTurkish.tf</key>
       <integer>0</integer>
       <key>minussuperior</key>
-      <integer>23</integer>
+      <integer>28</integer>
       <key>minute</key>
       <integer>24</integer>
       <key>naira</key>
       <integer>0</integer>
       <key>ninesuperior</key>
-      <integer>30</integer>
+      <integer>33</integer>
       <key>parenleftsuperior</key>
-      <integer>48</integer>
+      <integer>49</integer>
       <key>pi</key>
       <integer>43</integer>
       <key>plussuperior</key>
-      <integer>23</integer>
+      <integer>28</integer>
       <key>primemod</key>
       <integer>24</integer>
       <key>public.kern2.Icv05</key>
@@ -41254,14 +41289,16 @@
       <integer>27</integer>
       <key>second</key>
       <integer>24</integer>
+      <key>servicemark</key>
+      <integer>1</integer>
       <key>seven.dnom</key>
-      <integer>19</integer>
+      <integer>20</integer>
       <key>sixsuperior</key>
       <integer>47</integer>
       <key>smod</key>
-      <integer>2</integer>
+      <integer>5</integer>
       <key>threesuperior</key>
-      <integer>30</integer>
+      <integer>31</integer>
       <key>tripleprime</key>
       <integer>24</integer>
       <key>verticallinemod</key>
@@ -41408,9 +41445,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-80</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-80</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41477,9 +41514,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-84</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-84</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41546,9 +41583,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-67</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-67</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41621,9 +41658,9 @@
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>-39</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-39</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41716,9 +41753,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-5</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-5</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41769,10 +41806,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -41815,9 +41848,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-75</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-75</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -41896,9 +41929,9 @@
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
       <key>public.kern2.T</key>
-      <integer>-47</integer>
+      <integer>-90</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-47</integer>
+      <integer>-90</integer>
       <key>public.kern2.V</key>
       <integer>-60</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -42286,10 +42319,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__iinvertedbreve</key>
@@ -42458,9 +42487,9 @@
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>-19</integer>
+      <integer>-94</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-19</integer>
+      <integer>-94</integer>
       <key>public.kern2.V</key>
       <integer>-70</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -42671,9 +42700,9 @@
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>-26</integer>
+      <integer>-101</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-26</integer>
+      <integer>-101</integer>
       <key>public.kern2.V</key>
       <integer>-70</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -44315,10 +44344,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -45242,10 +45267,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -45399,9 +45420,9 @@
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>-54</integer>
+      <integer>-120</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-54</integer>
+      <integer>-120</integer>
       <key>public.kern2.V</key>
       <integer>-70</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -45508,9 +45529,9 @@
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>-61</integer>
+      <integer>-120</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>-61</integer>
+      <integer>-120</integer>
       <key>public.kern2.V</key>
       <integer>-70</integer>
       <key>public.kern2.V__Wdotbelow</key>
@@ -46508,10 +46529,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -47182,7 +47199,7 @@
       <key>nine.subs</key>
       <integer>-34</integer>
       <key>ninesuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>northEastArrow</key>
       <integer>-34</integer>
       <key>northWestArrow</key>
@@ -47208,7 +47225,7 @@
       <key>onesuperior</key>
       <integer>-34</integer>
       <key>onesuperior.cv06</key>
-      <integer>8</integer>
+      <integer>17</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
@@ -47430,7 +47447,7 @@
       <key>public.kern2.one</key>
       <integer>-34</integer>
       <key>public.kern2.one.numr</key>
-      <integer>31</integer>
+      <integer>33</integer>
       <key>public.kern2.onehalf</key>
       <integer>-34</integer>
       <key>public.kern2.parenright</key>
@@ -47536,7 +47553,7 @@
       <key>slash.case</key>
       <integer>-34</integer>
       <key>smod</key>
-      <integer>22</integer>
+      <integer>23</integer>
       <key>smod_horncomb</key>
       <integer>0</integer>
       <key>smod_horncomb_macroncomb</key>
@@ -47554,7 +47571,7 @@
       <key>three.subs</key>
       <integer>-34</integer>
       <key>threesuperior</key>
-      <integer>36</integer>
+      <integer>37</integer>
       <key>tilde</key>
       <integer>-34</integer>
       <key>tmod</key>
@@ -47566,7 +47583,7 @@
       <key>two.subs</key>
       <integer>-34</integer>
       <key>twosuperior</key>
-      <integer>12</integer>
+      <integer>17</integer>
       <key>upArrow</key>
       <integer>-34</integer>
       <key>verticallinelowmod</key>
@@ -47751,7 +47768,7 @@
       <key>nine.subs</key>
       <integer>-34</integer>
       <key>ninesuperior</key>
-      <integer>42</integer>
+      <integer>43</integer>
       <key>northEastArrow</key>
       <integer>-34</integer>
       <key>northWestArrow</key>
@@ -47777,7 +47794,7 @@
       <key>onesuperior</key>
       <integer>-34</integer>
       <key>onesuperior.cv06</key>
-      <integer>8</integer>
+      <integer>17</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
@@ -47999,7 +48016,7 @@
       <key>public.kern2.one</key>
       <integer>-34</integer>
       <key>public.kern2.one.numr</key>
-      <integer>31</integer>
+      <integer>33</integer>
       <key>public.kern2.onehalf</key>
       <integer>-34</integer>
       <key>public.kern2.parenright</key>
@@ -48105,7 +48122,7 @@
       <key>slash.case</key>
       <integer>-34</integer>
       <key>smod</key>
-      <integer>22</integer>
+      <integer>23</integer>
       <key>smod_horncomb</key>
       <integer>0</integer>
       <key>smod_horncomb_macroncomb</key>
@@ -48123,7 +48140,7 @@
       <key>three.subs</key>
       <integer>-34</integer>
       <key>threesuperior</key>
-      <integer>36</integer>
+      <integer>37</integer>
       <key>tilde</key>
       <integer>-34</integer>
       <key>tmod</key>
@@ -48135,7 +48152,7 @@
       <key>two.subs</key>
       <integer>-34</integer>
       <key>twosuperior</key>
-      <integer>12</integer>
+      <integer>17</integer>
       <key>upArrow</key>
       <integer>-34</integer>
       <key>verticallinelowmod</key>
@@ -48311,41 +48328,43 @@
       <key>Germandbls</key>
       <integer>0</integer>
       <key>Hbar</key>
-      <integer>0</integer>
+      <integer>24</integer>
       <key>Lslash</key>
       <integer>0</integer>
       <key>W</key>
-      <integer>21</integer>
+      <integer>35</integer>
       <key>W.tk01</key>
-      <integer>21</integer>
+      <integer>35</integer>
       <key>W.tk02</key>
-      <integer>21</integer>
+      <integer>35</integer>
       <key>W.tk03</key>
-      <integer>21</integer>
+      <integer>35</integer>
       <key>acute</key>
       <integer>0</integer>
       <key>apostrophemod</key>
       <integer>0</integer>
+      <key>asterisk</key>
+      <integer>3</integer>
       <key>b</key>
       <integer>0</integer>
       <key>backslash</key>
-      <integer>45</integer>
+      <integer>59</integer>
       <key>bitcoin</key>
       <integer>0</integer>
       <key>braceright</key>
-      <integer>41</integer>
+      <integer>52</integer>
       <key>braceright.case</key>
       <integer>0</integer>
       <key>bracketleft</key>
       <integer>0</integer>
       <key>bracketright</key>
-      <integer>49</integer>
+      <integer>60</integer>
       <key>bracketright.case</key>
       <integer>0</integer>
       <key>breve</key>
-      <integer>74</integer>
+      <integer>87</integer>
       <key>caron</key>
-      <integer>62</integer>
+      <integer>82</integer>
       <key>circumflex</key>
       <integer>0</integer>
       <key>commaturnedmod</key>
@@ -48365,7 +48384,7 @@
       <key>eightsuperior</key>
       <integer>0</integer>
       <key>equalsuperior</key>
-      <integer>22</integer>
+      <integer>33</integer>
       <key>exclam</key>
       <integer>0</integer>
       <key>fiveeighths</key>
@@ -48375,7 +48394,7 @@
       <key>franc</key>
       <integer>0</integer>
       <key>grave</key>
-      <integer>21</integer>
+      <integer>39</integer>
       <key>greaterequal</key>
       <integer>0</integer>
       <key>h</key>
@@ -48398,6 +48417,8 @@
       <integer>0</integer>
       <key>iogonek</key>
       <integer>0</integer>
+      <key>iogonek_dieresiscomb</key>
+      <integer>73</integer>
       <key>istroke</key>
       <integer>0</integer>
       <key>istroke.ss03</key>
@@ -48429,17 +48450,25 @@
       <key>napostrophe</key>
       <integer>0</integer>
       <key>ninesuperior</key>
-      <integer>22</integer>
+      <integer>35</integer>
       <key>nsuperior</key>
       <integer>0</integer>
       <key>one</key>
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.numr</key>
+      <integer>40</integer>
+      <key>oneeighth</key>
+      <integer>40</integer>
       <key>onehalf</key>
-      <integer>39</integer>
+      <integer>40</integer>
+      <key>onequarter</key>
+      <integer>40</integer>
       <key>onesuperior</key>
       <integer>0</integer>
+      <key>onethird</key>
+      <integer>40</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
@@ -48447,7 +48476,7 @@
       <key>paragraph</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>13</integer>
+      <integer>26</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>parenright.case</key>
@@ -48461,25 +48490,25 @@
       <key>primemod</key>
       <integer>0</integer>
       <key>product</key>
-      <integer>59</integer>
+      <integer>70</integer>
       <key>public.kern2.N</key>
       <integer>0</integer>
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
       <key>public.kern2.T</key>
-      <integer>34</integer>
+      <integer>45</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>34</integer>
+      <integer>45</integer>
       <key>public.kern2.U</key>
       <integer>0</integer>
       <key>public.kern2.V</key>
-      <integer>18</integer>
+      <integer>33</integer>
       <key>public.kern2.V__Wdotbelow</key>
-      <integer>21</integer>
+      <integer>35</integer>
       <key>public.kern2.X</key>
       <integer>0</integer>
       <key>public.kern2.Y</key>
-      <integer>38</integer>
+      <integer>56</integer>
       <key>public.kern2.Z</key>
       <integer>0</integer>
       <key>public.kern2.a__adblgrave</key>
@@ -48489,25 +48518,25 @@
       <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
-      <integer>58</integer>
+      <integer>74</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
-      <integer>58</integer>
+      <integer>74</integer>
       <key>public.kern2.idotaccent</key>
       <integer>0</integer>
       <key>public.kern2.idotaccent__idotless_dotaccentcomb_circumflexcomb</key>
       <integer>0</integer>
       <key>public.kern2.j__jcircumflex</key>
-      <integer>0</integer>
+      <integer>25</integer>
       <key>public.kern2.j__jdotlesscaron</key>
-      <integer>87</integer>
+      <integer>107</integer>
       <key>public.kern2.n__bdotbelow</key>
       <integer>0</integer>
       <key>public.kern2.n__blinebelow</key>
       <integer>0</integer>
       <key>public.kern2.n__ibreve</key>
-      <integer>114</integer>
+      <integer>127</integer>
       <key>public.kern2.n__icaron</key>
-      <integer>105</integer>
+      <integer>125</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>31</integer>
       <key>public.kern2.n__idieresis</key>
@@ -48515,9 +48544,9 @@
       <key>public.kern2.n__idotbelow</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_gravecomb</key>
-      <integer>62</integer>
+      <integer>80</integer>
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
-      <integer>62</integer>
+      <integer>80</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>106</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
@@ -48551,7 +48580,7 @@
       <key>public.kern2.rdblgrave</key>
       <integer>0</integer>
       <key>public.kern2.rupeeIndian</key>
-      <integer>89</integer>
+      <integer>100</integer>
       <key>public.kern2.s__scaron</key>
       <integer>0</integer>
       <key>public.kern2.seven</key>
@@ -48565,11 +48594,11 @@
       <key>rcaron</key>
       <integer>0</integer>
       <key>ring</key>
-      <integer>71</integer>
+      <integer>82</integer>
       <key>ringhalfleft</key>
       <integer>0</integer>
       <key>ringhalfright</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>rinvertedbreve</key>
       <integer>0</integer>
       <key>rmod</key>
@@ -48581,7 +48610,7 @@
       <key>servicemark</key>
       <integer>0</integer>
       <key>seveneighths</key>
-      <integer>40</integer>
+      <integer>51</integer>
       <key>sevensuperior</key>
       <integer>0</integer>
       <key>sixsuperior</key>
@@ -48593,7 +48622,7 @@
       <key>smod_horncomb_macroncomb</key>
       <integer>0</integer>
       <key>summation</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>tdieresis.ss03</key>
       <integer>0</integer>
       <key>thorn</key>
@@ -48603,29 +48632,29 @@
       <key>threequarters</key>
       <integer>0</integer>
       <key>threesuperior</key>
-      <integer>0</integer>
+      <integer>18</integer>
       <key>tilde</key>
       <integer>66</integer>
       <key>tmod</key>
-      <integer>0</integer>
+      <integer>19</integer>
       <key>tmod_horncomb</key>
-      <integer>0</integer>
+      <integer>19</integer>
       <key>trademark</key>
-      <integer>71</integer>
+      <integer>82</integer>
       <key>tripleprime</key>
       <integer>0</integer>
       <key>twosuperior</key>
-      <integer>40</integer>
+      <integer>51</integer>
       <key>twothirds</key>
-      <integer>0</integer>
+      <integer>17</integer>
       <key>v_macroncomb</key>
       <integer>0</integer>
       <key>verticallinemod</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>won</key>
-      <integer>27</integer>
+      <integer>41</integer>
       <key>yen</key>
-      <integer>36</integer>
+      <integer>54</integer>
       <key>yen.tf</key>
       <integer>0</integer>
       <key>zcaron</key>
@@ -48955,13 +48984,13 @@
       <key>eight.subs</key>
       <integer>-109</integer>
       <key>eightsuperior</key>
-      <integer>15</integer>
+      <integer>16</integer>
       <key>emptyset</key>
       <integer>-109</integer>
       <key>equal.subs</key>
       <integer>-109</integer>
       <key>equalsuperior</key>
-      <integer>36</integer>
+      <integer>38</integer>
       <key>euro.tf</key>
       <integer>-43</integer>
       <key>exclam</key>
@@ -48989,7 +49018,7 @@
       <key>four.subs</key>
       <integer>-109</integer>
       <key>foursuperior</key>
-      <integer>50</integer>
+      <integer>51</integer>
       <key>grave</key>
       <integer>-30</integer>
       <key>guilsinglleft</key>
@@ -49039,7 +49068,7 @@
       <key>nine.subs</key>
       <integer>-109</integer>
       <key>ninesuperior</key>
-      <integer>35</integer>
+      <integer>37</integer>
       <key>northEastArrow</key>
       <integer>-109</integer>
       <key>northWestArrow</key>
@@ -49055,9 +49084,9 @@
       <key>one.subs</key>
       <integer>-109</integer>
       <key>onehalf</key>
-      <integer>44</integer>
+      <integer>62</integer>
       <key>onehalf.cv06</key>
-      <integer>44</integer>
+      <integer>55</integer>
       <key>onesuperior</key>
       <integer>-68</integer>
       <key>onesuperior.cv06</key>
@@ -49239,9 +49268,9 @@
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>79</integer>
+      <integer>83</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>79</integer>
+      <integer>83</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>68</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -49279,7 +49308,7 @@
       <key>public.kern2.one</key>
       <integer>-26</integer>
       <key>public.kern2.onehalf</key>
-      <integer>44</integer>
+      <integer>55</integer>
       <key>public.kern2.parenright</key>
       <integer>49</integer>
       <key>public.kern2.period</key>
@@ -49369,7 +49398,7 @@
       <key>section</key>
       <integer>1</integer>
       <key>servicemark</key>
-      <integer>23</integer>
+      <integer>24</integer>
       <key>seven.numr</key>
       <integer>0</integer>
       <key>seven.subs</key>
@@ -49403,7 +49432,7 @@
       <key>three.subs</key>
       <integer>-109</integer>
       <key>threesuperior</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>tilde</key>
       <integer>78</integer>
       <key>tmod</key>
@@ -49492,10 +49521,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -50374,8 +50399,6 @@
       <integer>59</integer>
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>59</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>15</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -50800,7 +50823,7 @@
       <key>degree</key>
       <integer>0</integer>
       <key>dieresis</key>
-      <integer>110</integer>
+      <integer>111</integer>
       <key>dmod</key>
       <integer>0</integer>
       <key>dmod_horncomb</key>
@@ -50810,7 +50833,7 @@
       <key>eightsuperior</key>
       <integer>36</integer>
       <key>equalsuperior</key>
-      <integer>43</integer>
+      <integer>60</integer>
       <key>exclam</key>
       <integer>0</integer>
       <key>fivesuperior</key>
@@ -50824,7 +50847,7 @@
       <key>hungarumlaut</key>
       <integer>0</integer>
       <key>macron</key>
-      <integer>82</integer>
+      <integer>95</integer>
       <key>minussuperior</key>
       <integer>0</integer>
       <key>minute</key>
@@ -50844,9 +50867,9 @@
       <key>paragraph</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>45</integer>
+      <integer>58</integer>
       <key>parenrightsuperior</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>partialdiff</key>
       <integer>0</integer>
       <key>percent</key>
@@ -50882,7 +50905,7 @@
       <key>public.kern2.a__adblgrave</key>
       <integer>0</integer>
       <key>public.kern2.euro</key>
-      <integer>29</integer>
+      <integer>32</integer>
       <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
@@ -50908,7 +50931,7 @@
       <key>public.kern2.n__icircumflex</key>
       <integer>0</integer>
       <key>public.kern2.n__idieresis</key>
-      <integer>93</integer>
+      <integer>94</integer>
       <key>public.kern2.n__idotbelow</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_gravecomb</key>
@@ -50916,19 +50939,19 @@
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
       <integer>141</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>119</integer>
+      <integer>132</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>119</integer>
+      <integer>132</integer>
       <key>public.kern2.n__idotbelow_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>58</integer>
+      <integer>77</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>58</integer>
+      <integer>77</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
-      <integer>93</integer>
+      <integer>94</integer>
       <key>public.kern2.n__iinvertedbreve</key>
-      <integer>60</integer>
+      <integer>74</integer>
       <key>public.kern2.n__istroke_circumflexcomb</key>
       <integer>0</integer>
       <key>public.kern2.n__r_ringbelowcomb_macroncomb</key>
@@ -50968,7 +50991,7 @@
       <key>ringhalfright</key>
       <integer>64</integer>
       <key>rmod</key>
-      <integer>12</integer>
+      <integer>13</integer>
       <key>second</key>
       <integer>50</integer>
       <key>section</key>
@@ -50976,7 +50999,7 @@
       <key>servicemark</key>
       <integer>0</integer>
       <key>sevensuperior</key>
-      <integer>0</integer>
+      <integer>37</integer>
       <key>sixsuperior</key>
       <integer>52</integer>
       <key>smod</key>
@@ -50990,7 +51013,7 @@
       <key>threesuperior</key>
       <integer>55</integer>
       <key>tilde</key>
-      <integer>57</integer>
+      <integer>75</integer>
       <key>tmod</key>
       <integer>48</integer>
       <key>tmod_horncomb</key>
@@ -51029,6 +51052,8 @@
       <integer>80</integer>
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
+      <key>public.kern2.f</key>
+      <integer>-50</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
@@ -51103,6 +51128,10 @@
       <integer>-20</integer>
       <key>public.kern2.rdblgrave</key>
       <integer>20</integer>
+      <key>public.kern2.t</key>
+      <integer>-50</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-50</integer>
     </dict>
     <key>public.kern1.u__d_circumflexcomb</key>
     <dict>
@@ -51734,7 +51763,7 @@
       <key>onehalf.cv06</key>
       <integer>30</integer>
       <key>onesuperior</key>
-      <integer>0</integer>
+      <integer>8</integer>
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ordfeminine</key>
@@ -52079,11 +52108,11 @@
       <key>nsuperior</key>
       <integer>0</integer>
       <key>onesuperior</key>
-      <integer>12</integer>
+      <integer>51</integer>
       <key>onesuperior.cv06</key>
-      <integer>12</integer>
+      <integer>41</integer>
       <key>parenleftsuperior</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>parenright.case</key>
@@ -52384,7 +52413,7 @@
       <key>fivesuperior</key>
       <integer>0</integer>
       <key>foursuperior</key>
-      <integer>0</integer>
+      <integer>15</integer>
       <key>franc</key>
       <integer>0</integer>
       <key>germandbls</key>
@@ -52457,9 +52486,17 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.numr</key>
+      <integer>0</integer>
+      <key>oneeighth</key>
+      <integer>0</integer>
       <key>onehalf</key>
       <integer>0</integer>
       <key>onehalf.cv06</key>
+      <integer>0</integer>
+      <key>onequarter</key>
+      <integer>0</integer>
+      <key>onethird</key>
       <integer>0</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
@@ -52666,13 +52703,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>three.tf</key>
       <integer>0</integer>
       <key>threeeighths</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>threequarters</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>tilde</key>
       <integer>0</integer>
       <key>tmod</key>
@@ -53162,6 +53199,8 @@
       <integer>0</integer>
       <key>summation</key>
       <integer>0</integer>
+      <key>tdieresis.ss03</key>
+      <integer>-50</integer>
       <key>thorn</key>
       <integer>20</integer>
       <key>three</key>
@@ -53821,6 +53860,18 @@
       <integer>0</integer>
       <key>summation</key>
       <integer>0</integer>
+      <key>t_f</key>
+      <integer>-50</integer>
+      <key>t_f_f</key>
+      <integer>-50</integer>
+      <key>t_f_t</key>
+      <integer>-50</integer>
+      <key>t_t</key>
+      <integer>-50</integer>
+      <key>t_t_f</key>
+      <integer>-50</integer>
+      <key>t_t_t</key>
+      <integer>-50</integer>
       <key>three</key>
       <integer>0</integer>
       <key>three.tf</key>
@@ -54790,11 +54841,11 @@
       <key>servicemark</key>
       <integer>0</integer>
       <key>seven.numr</key>
-      <integer>13</integer>
+      <integer>25</integer>
       <key>seven.tf</key>
       <integer>0</integer>
       <key>seveneighths</key>
-      <integer>13</integer>
+      <integer>25</integer>
       <key>six.numr</key>
       <integer>0</integer>
       <key>sixsuperior</key>
@@ -54828,7 +54879,7 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>46</integer>
+      <integer>50</integer>
       <key>tripleprime</key>
       <integer>0</integer>
       <key>two</key>
@@ -54858,65 +54909,21 @@
     </dict>
     <key>public.kern1.u__idotbelow_tildecomb</key>
     <dict>
-      <key>Dcroat</key>
-      <integer>0</integer>
-      <key>Eth</key>
-      <integer>0</integer>
-      <key>Germandbls</key>
-      <integer>0</integer>
       <key>Hbar</key>
       <integer>0</integer>
-      <key>Lslash</key>
-      <integer>0</integer>
-      <key>W</key>
-      <integer>0</integer>
-      <key>W.tk01</key>
-      <integer>0</integer>
-      <key>W.tk02</key>
-      <integer>0</integer>
-      <key>W.tk03</key>
-      <integer>0</integer>
-      <key>acute</key>
-      <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>0</integer>
-      <key>asterisk</key>
-      <integer>0</integer>
-      <key>b</key>
-      <integer>20</integer>
       <key>backslash</key>
       <integer>0</integer>
       <key>backslash.case</key>
-      <integer>0</integer>
-      <key>bitcoin</key>
-      <integer>0</integer>
-      <key>bitcoin.tf</key>
       <integer>0</integer>
       <key>braceright</key>
       <integer>0</integer>
       <key>braceright.case</key>
       <integer>0</integer>
-      <key>bracketleft</key>
-      <integer>0</integer>
-      <key>bracketleft.case</key>
-      <integer>0</integer>
       <key>bracketright</key>
-      <integer>0</integer>
-      <key>bracketright.case</key>
       <integer>0</integer>
       <key>breve</key>
       <integer>12</integer>
       <key>caron</key>
-      <integer>0</integer>
-      <key>circumflex</key>
-      <integer>0</integer>
-      <key>colon.ss03.case</key>
-      <integer>0</integer>
-      <key>commaturnedmod</key>
-      <integer>0</integer>
-      <key>dblprimemod</key>
-      <integer>0</integer>
-      <key>degree</key>
       <integer>0</integer>
       <key>dieresis</key>
       <integer>53</integer>
@@ -54928,93 +54935,47 @@
       <integer>0</integer>
       <key>dotaccent</key>
       <integer>51</integer>
-      <key>eight.numr</key>
-      <integer>0</integer>
-      <key>eightsuperior</key>
-      <integer>0</integer>
+      <key>eng</key>
+      <integer>20</integer>
       <key>equalsuperior</key>
-      <integer>0</integer>
-      <key>exclam</key>
-      <integer>0</integer>
-      <key>exclam.ss03</key>
-      <integer>0</integer>
-      <key>exclamdown.case</key>
-      <integer>0</integer>
-      <key>exclamdown.ss03.case</key>
-      <integer>0</integer>
-      <key>five.numr</key>
       <integer>0</integer>
       <key>fiveeighths</key>
       <integer>0</integer>
-      <key>fivesuperior</key>
-      <integer>0</integer>
-      <key>franc</key>
-      <integer>0</integer>
-      <key>grave</key>
-      <integer>0</integer>
-      <key>greaterequal</key>
-      <integer>0</integer>
-      <key>h</key>
+      <key>germandbls</key>
       <integer>20</integer>
       <key>hbar</key>
       <integer>20</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>hungarumlaut</key>
-      <integer>0</integer>
-      <key>i</key>
-      <integer>20</integer>
-      <key>i.ss03</key>
-      <integer>20</integer>
-      <key>idotaccent</key>
-      <integer>20</integer>
       <key>idotaccent.ss03</key>
       <integer>20</integer>
-      <key>idotbelow</key>
+      <key>idotbelow_acutecomb.ss03</key>
       <integer>20</integer>
-      <key>ij</key>
+      <key>idotless</key>
       <integer>20</integer>
-      <key>ij.ss03</key>
+      <key>istroke.dotless</key>
       <integer>20</integer>
-      <key>iogonek</key>
+      <key>istroke_acutecomb</key>
       <integer>20</integer>
-      <key>istroke</key>
+      <key>kgreenlandic</key>
       <integer>20</integer>
-      <key>istroke.ss03</key>
+      <key>lslash</key>
       <integer>20</integer>
-      <key>j</key>
-      <integer>0</integer>
-      <key>k</key>
+      <key>lslash.ss02</key>
       <integer>20</integer>
-      <key>l</key>
-      <integer>20</integer>
-      <key>l.ss02</key>
-      <integer>20</integer>
-      <key>ldot</key>
-      <integer>20</integer>
-      <key>ldot.ss02</key>
-      <integer>20</integer>
-      <key>ldot.ss02.ss03</key>
-      <integer>20</integer>
-      <key>ldot.ss03</key>
+      <key>m</key>
       <integer>20</integer>
       <key>macron</key>
       <integer>33</integer>
       <key>minussuperior</key>
       <integer>0</integer>
-      <key>minute</key>
-      <integer>0</integer>
-      <key>napostrophe</key>
-      <integer>0</integer>
+      <key>n</key>
+      <integer>20</integer>
       <key>nine.numr</key>
       <integer>0</integer>
       <key>ninesuperior</key>
       <integer>0</integer>
       <key>nsuperior</key>
-      <integer>0</integer>
-      <key>one</key>
-      <integer>0</integer>
-      <key>one.cv06</key>
       <integer>0</integer>
       <key>onehalf</key>
       <integer>2</integer>
@@ -55026,25 +54987,13 @@
       <integer>0</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
-      <key>ordmasculine</key>
-      <integer>0</integer>
-      <key>paragraph</key>
-      <integer>0</integer>
+      <key>p</key>
+      <integer>20</integer>
       <key>parenleftsuperior</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
-      <key>parenright.case</key>
-      <integer>0</integer>
-      <key>partialdiff</key>
-      <integer>0</integer>
-      <key>percent</key>
-      <integer>0</integer>
-      <key>perthousand</key>
-      <integer>0</integer>
       <key>plussuperior</key>
-      <integer>0</integer>
-      <key>primemod</key>
       <integer>0</integer>
       <key>product</key>
       <integer>2</integer>
@@ -55052,15 +55001,9 @@
       <integer>80</integer>
       <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
       <integer>80</integer>
-      <key>public.kern2.N</key>
-      <integer>0</integer>
-      <key>public.kern2.N__Idieresisacute_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.T</key>
       <integer>0</integer>
       <key>public.kern2.T__Tcaron_tk01</key>
-      <integer>0</integer>
-      <key>public.kern2.U</key>
       <integer>0</integer>
       <key>public.kern2.V</key>
       <integer>0</integer>
@@ -55079,10 +55022,8 @@
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.fraction</key>
-      <integer>126</integer>
+      <integer>170</integer>
       <key>public.kern2.g</key>
-      <integer>0</integer>
-      <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
@@ -55160,14 +55101,8 @@
       <integer>0</integer>
       <key>public.kern2.o__odblgrave</key>
       <integer>0</integer>
-      <key>public.kern2.o__odieresismacron_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.onehalf</key>
       <integer>2</integer>
-      <key>public.kern2.parenright</key>
-      <integer>0</integer>
-      <key>public.kern2.quoteright</key>
-      <integer>0</integer>
       <key>public.kern2.quotesingle</key>
       <integer>-20</integer>
       <key>public.kern2.rdblgrave</key>
@@ -55182,22 +55117,14 @@
       <integer>-50</integer>
       <key>public.kern2.u__udblgrave</key>
       <integer>0</integer>
-      <key>public.kern2.v__ydieresis_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.zero.numr</key>
-      <integer>0</integer>
-      <key>quotedblright</key>
-      <integer>0</integer>
-      <key>quoteright</key>
-      <integer>0</integer>
+      <key>r</key>
+      <integer>20</integer>
       <key>r_ringbelowcomb_macroncomb</key>
       <integer>20</integer>
       <key>rcaron</key>
       <integer>20</integer>
       <key>ring</key>
       <integer>26</integer>
-      <key>ringhalfleft</key>
-      <integer>0</integer>
       <key>ringhalfright</key>
       <integer>0</integer>
       <key>rinvertedbreve</key>
@@ -55206,21 +55133,11 @@
       <integer>0</integer>
       <key>rupeeIndian.tf</key>
       <integer>0</integer>
-      <key>second</key>
-      <integer>0</integer>
-      <key>section</key>
-      <integer>0</integer>
-      <key>servicemark</key>
-      <integer>0</integer>
       <key>seven.numr</key>
-      <integer>0</integer>
-      <key>seven.tf</key>
       <integer>0</integer>
       <key>seveneighths</key>
       <integer>0</integer>
       <key>sevensuperior</key>
-      <integer>0</integer>
-      <key>six.numr</key>
       <integer>0</integer>
       <key>sixsuperior</key>
       <integer>0</integer>
@@ -55232,12 +55149,8 @@
       <integer>0</integer>
       <key>summation</key>
       <integer>0</integer>
-      <key>tdieresis</key>
-      <integer>-50</integer>
       <key>tdieresis.ss03</key>
       <integer>-50</integer>
-      <key>thorn</key>
-      <integer>20</integer>
       <key>three.numr</key>
       <integer>0</integer>
       <key>threeeighths</key>
@@ -55253,9 +55166,7 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>6</integer>
-      <key>tripleprime</key>
-      <integer>0</integer>
+      <integer>11</integer>
       <key>two.numr</key>
       <integer>0</integer>
       <key>twosuperior</key>
@@ -55269,8 +55180,6 @@
       <key>yen</key>
       <integer>0</integer>
       <key>yen.tf</key>
-      <integer>0</integer>
-      <key>zcaron</key>
       <integer>0</integer>
       <key>zerosuperior</key>
       <integer>0</integer>
@@ -55972,7 +55881,7 @@
       <key>nsuperior</key>
       <integer>0</integer>
       <key>onehalf</key>
-      <integer>0</integer>
+      <integer>11</integer>
       <key>onehalf.cv06</key>
       <integer>0</integer>
       <key>ordfeminine</key>
@@ -56204,30 +56113,6 @@
       <integer>19</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>88</integer>
-      <key>istroke_caroncomb</key>
-      <integer>106</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>53</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>20</integer>
-      <key>istroke_gravecomb</key>
-      <integer>60</integer>
-      <key>istroke_macroncomb</key>
-      <integer>20</integer>
-      <key>istroke_tildecomb</key>
-      <integer>20</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -56497,30 +56382,6 @@
       <integer>44</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>121</integer>
-      <key>istroke_caroncomb</key>
-      <integer>131</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>78</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>62</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>61</integer>
-      <key>istroke_gravecomb</key>
-      <integer>85</integer>
-      <key>istroke_macroncomb</key>
-      <integer>94</integer>
-      <key>istroke_tildecomb</key>
-      <integer>51</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -56540,7 +56401,7 @@
       <key>onehalf.cv06</key>
       <integer>30</integer>
       <key>onesuperior</key>
-      <integer>0</integer>
+      <integer>9</integer>
       <key>onesuperior.cv06</key>
       <integer>0</integer>
       <key>ordfeminine</key>
@@ -56820,30 +56681,6 @@
       <integer>61</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>130</integer>
-      <key>istroke_caroncomb</key>
-      <integer>148</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>95</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>34</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>53</integer>
-      <key>istroke_gravecomb</key>
-      <integer>102</integer>
-      <key>istroke_macroncomb</key>
-      <integer>57</integer>
-      <key>istroke_tildecomb</key>
-      <integer>20</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -56857,11 +56694,11 @@
       <key>nsuperior</key>
       <integer>0</integer>
       <key>onesuperior</key>
-      <integer>13</integer>
+      <integer>51</integer>
       <key>onesuperior.cv06</key>
-      <integer>13</integer>
+      <integer>41</integer>
       <key>parenleftsuperior</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>parenrightsuperior</key>
       <integer>0</integer>
       <key>primemod</key>
@@ -57140,35 +56977,11 @@
       <key>fivesuperior</key>
       <integer>0</integer>
       <key>foursuperior</key>
-      <integer>0</integer>
+      <integer>15</integer>
       <key>hmod</key>
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>56</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>20</integer>
-      <key>istroke_caroncomb</key>
-      <integer>20</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>20</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>54</integer>
-      <key>istroke_tildecomb</key>
-      <integer>20</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -57496,30 +57309,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>64</integer>
-      <key>istroke_caroncomb</key>
-      <integer>35</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>38</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>20</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>70</integer>
-      <key>istroke_tildecomb</key>
-      <integer>35</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -57853,30 +57642,6 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>62</integer>
-      <key>istroke_caroncomb</key>
-      <integer>55</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>20</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>56</integer>
-      <key>istroke_tildecomb</key>
-      <integer>22</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
@@ -58170,30 +57935,6 @@
       <integer>0</integer>
       <key>braceleft</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>20</integer>
-      <key>istroke_caroncomb</key>
-      <integer>20</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>20</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>20</integer>
-      <key>istroke_tildecomb</key>
-      <integer>20</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>naira</key>
@@ -58421,36 +58162,12 @@
       <integer>0</integer>
       <key>hungarumlaut</key>
       <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>94</integer>
-      <key>istroke_caroncomb</key>
-      <integer>56</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>68</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>54</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>100</integer>
-      <key>istroke_tildecomb</key>
-      <integer>66</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
       <integer>63</integer>
       <key>minussuperior</key>
-      <integer>0</integer>
+      <integer>2</integer>
       <key>minute</key>
       <integer>0</integer>
       <key>naira</key>
@@ -58484,7 +58201,7 @@
       <key>perthousand</key>
       <integer>0</integer>
       <key>plussuperior</key>
-      <integer>0</integer>
+      <integer>2</integer>
       <key>primemod</key>
       <integer>0</integer>
       <key>product</key>
@@ -58694,7 +58411,7 @@
       <key>servicemark</key>
       <integer>0</integer>
       <key>seven.numr</key>
-      <integer>13</integer>
+      <integer>25</integer>
       <key>sixsuperior</key>
       <integer>21</integer>
       <key>smod</key>
@@ -58714,7 +58431,7 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>46</integer>
+      <integer>52</integer>
       <key>tripleprime</key>
       <integer>0</integer>
       <key>twosuperior</key>
@@ -58734,37 +58451,15 @@
       <integer>0</integer>
       <key>Ohm</key>
       <integer>0</integer>
-      <key>acute</key>
-      <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>0</integer>
-      <key>asterisk</key>
-      <integer>0</integer>
       <key>backslash</key>
       <integer>0</integer>
       <key>backslash.case</key>
       <integer>0</integer>
-      <key>bitcoin</key>
-      <integer>0</integer>
-      <key>bitcoin.tf</key>
-      <integer>0</integer>
       <key>braceleft</key>
-      <integer>0</integer>
-      <key>bracketleft</key>
-      <integer>0</integer>
-      <key>bracketleft.case</key>
       <integer>0</integer>
       <key>breve</key>
       <integer>12</integer>
       <key>caron</key>
-      <integer>0</integer>
-      <key>circumflex</key>
-      <integer>0</integer>
-      <key>commaturnedmod</key>
-      <integer>0</integer>
-      <key>dblprimemod</key>
-      <integer>0</integer>
-      <key>degree</key>
       <integer>0</integer>
       <key>dieresis</key>
       <integer>53</integer>
@@ -58774,57 +58469,15 @@
       <integer>0</integer>
       <key>dotaccent</key>
       <integer>51</integer>
-      <key>eightsuperior</key>
-      <integer>0</integer>
       <key>equalsuperior</key>
-      <integer>0</integer>
-      <key>exclam</key>
-      <integer>0</integer>
-      <key>exclam.ss03</key>
-      <integer>0</integer>
-      <key>exclamdown.case</key>
-      <integer>0</integer>
-      <key>exclamdown.ss03.case</key>
-      <integer>0</integer>
-      <key>fivesuperior</key>
-      <integer>0</integer>
-      <key>grave</key>
       <integer>0</integer>
       <key>hmod</key>
       <integer>0</integer>
-      <key>hungarumlaut</key>
-      <integer>0</integer>
-      <key>istroke</key>
-      <integer>20</integer>
-      <key>istroke.dotless</key>
-      <integer>20</integer>
-      <key>istroke.ss03</key>
-      <integer>20</integer>
-      <key>istroke_acutecomb</key>
-      <integer>20</integer>
-      <key>istroke_brevecomb</key>
-      <integer>53</integer>
-      <key>istroke_caroncomb</key>
-      <integer>27</integer>
-      <key>istroke_dblgravecomb</key>
-      <integer>20</integer>
-      <key>istroke_dieresiscomb</key>
-      <integer>36</integer>
-      <key>istroke_dieresiscomb.ss03</key>
-      <integer>24</integer>
-      <key>istroke_gravecomb</key>
-      <integer>20</integer>
-      <key>istroke_macroncomb</key>
-      <integer>70</integer>
-      <key>istroke_tildecomb</key>
-      <integer>37</integer>
       <key>literSign</key>
       <integer>0</integer>
       <key>macron</key>
       <integer>33</integer>
       <key>minussuperior</key>
-      <integer>0</integer>
-      <key>minute</key>
       <integer>0</integer>
       <key>naira</key>
       <integer>0</integer>
@@ -58842,21 +58495,9 @@
       <integer>0</integer>
       <key>ordfeminine</key>
       <integer>0</integer>
-      <key>ordmasculine</key>
-      <integer>0</integer>
-      <key>paragraph</key>
-      <integer>0</integer>
       <key>parenleftsuperior</key>
       <integer>0</integer>
-      <key>partialdiff</key>
-      <integer>0</integer>
-      <key>percent</key>
-      <integer>0</integer>
-      <key>perthousand</key>
-      <integer>0</integer>
       <key>plussuperior</key>
-      <integer>0</integer>
-      <key>primemod</key>
       <integer>0</integer>
       <key>product</key>
       <integer>2</integer>
@@ -58911,10 +58552,8 @@
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.fraction</key>
-      <integer>126</integer>
+      <integer>170</integer>
       <key>public.kern2.g</key>
-      <integer>0</integer>
-      <key>public.kern2.i</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>20</integer>
@@ -59006,10 +58645,6 @@
       <integer>0</integer>
       <key>public.kern2.onehalf</key>
       <integer>2</integer>
-      <key>public.kern2.parenright</key>
-      <integer>0</integer>
-      <key>public.kern2.quoteright</key>
-      <integer>0</integer>
       <key>public.kern2.quotesingle</key>
       <integer>-20</integer>
       <key>public.kern2.rdblgrave</key>
@@ -59034,25 +58669,13 @@
       <integer>0</integer>
       <key>public.kern2.v__wdotbelow</key>
       <integer>0</integer>
-      <key>public.kern2.v__ydieresis_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.zero.numr</key>
-      <integer>0</integer>
       <key>ring</key>
       <integer>26</integer>
-      <key>ringhalfleft</key>
-      <integer>0</integer>
       <key>ringhalfright</key>
       <integer>0</integer>
       <key>rmod</key>
       <integer>0</integer>
       <key>rupeeIndian.tf</key>
-      <integer>0</integer>
-      <key>second</key>
-      <integer>0</integer>
-      <key>section</key>
-      <integer>0</integer>
-      <key>servicemark</key>
       <integer>0</integer>
       <key>seven.numr</key>
       <integer>0</integer>
@@ -59077,9 +58700,7 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>6</integer>
-      <key>tripleprime</key>
-      <integer>0</integer>
+      <integer>11</integer>
       <key>twosuperior</key>
       <integer>0</integer>
       <key>verticallinemod</key>
@@ -59134,7 +58755,7 @@
       <key>fivesuperior</key>
       <integer>0</integer>
       <key>foursuperior</key>
-      <integer>0</integer>
+      <integer>15</integer>
       <key>hmod</key>
       <integer>0</integer>
       <key>hungarumlaut</key>
@@ -59379,11 +59000,11 @@
       <key>nsuperior</key>
       <integer>0</integer>
       <key>onesuperior</key>
-      <integer>13</integer>
+      <integer>51</integer>
       <key>onesuperior.cv06</key>
-      <integer>13</integer>
+      <integer>41</integer>
       <key>parenleftsuperior</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>parenrightsuperior</key>
       <integer>0</integer>
       <key>primemod</key>
@@ -60697,16 +60318,10 @@
       <integer>20</integer>
       <key>llinebelow.ss02</key>
       <integer>20</integer>
-      <key>public.kern2.f</key>
-      <integer>-50</integer>
       <key>public.kern2.n__idieresis</key>
       <integer>20</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>20</integer>
-      <key>public.kern2.t</key>
-      <integer>-50</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>-50</integer>
       <key>rlinebelow</key>
       <integer>20</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -60723,10 +60338,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>-9</integer>
@@ -60746,10 +60357,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
       <integer>0</integer>
@@ -60868,10 +60475,6 @@
       <integer>-14</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>-14</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>-40</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>-40</integer>
     </dict>
     <key>quotedblright.ss03</key>
     <dict>
@@ -60930,10 +60533,6 @@
       <integer>-14</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>-14</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>-40</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>-40</integer>
     </dict>
     <key>quoteright.ss03</key>
     <dict>
@@ -61132,10 +60731,6 @@
       <integer>15</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>15</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>rmod_ringbelowcomb_macroncomb</key>
       <integer>50</integer>
       <key>rupeeIndian</key>
@@ -61364,10 +60959,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -61390,10 +60981,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -61590,10 +61177,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -61955,7 +61538,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>27</integer>
+      <integer>29</integer>
       <key>nine.tf</key>
       <integer>-34</integer>
       <key>notequal</key>
@@ -62422,7 +62005,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>27</integer>
+      <integer>29</integer>
       <key>nine.tf</key>
       <integer>-34</integer>
       <key>notequal</key>
@@ -62723,10 +62306,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -62774,10 +62353,6 @@
       <integer>-26</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>-26</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>-30</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>-30</integer>
       <key>seven</key>
       <integer>40</integer>
       <key>two.osf</key>
@@ -62792,13 +62367,13 @@
       <key>daggerdbl</key>
       <integer>36</integer>
       <key>naira</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>public.kern2.euro</key>
       <integer>76</integer>
       <key>public.kern2.fraction</key>
       <integer>0</integer>
       <key>public.kern2.rupeeIndian</key>
-      <integer>8</integer>
+      <integer>21</integer>
       <key>public.kern2.zero.dnom</key>
       <integer>-10</integer>
     </dict>
@@ -62827,7 +62402,7 @@
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
       <integer>78</integer>
       <key>idotlessdieresisacute</key>
-      <integer>2</integer>
+      <integer>16</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>0</integer>
       <key>iinvertedbreve</key>
@@ -62838,6 +62413,8 @@
       <integer>0</integer>
       <key>jdotlesscaron</key>
       <integer>61</integer>
+      <key>macron</key>
+      <integer>7</integer>
       <key>odblgrave</key>
       <integer>0</integer>
       <key>parenright</key>
@@ -62853,7 +62430,7 @@
       <key>public.kern2.n__icircumflex</key>
       <integer>0</integer>
       <key>public.kern2.n__idieresis</key>
-      <integer>1</integer>
+      <integer>16</integer>
       <key>public.kern2.n__idieresis_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_gravecomb</key>
@@ -62861,9 +62438,9 @@
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
       <integer>33</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>35</integer>
+      <integer>42</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>35</integer>
+      <integer>42</integer>
       <key>public.kern2.n__idotbelow_tildecomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
@@ -62939,7 +62516,7 @@
       <key>public.kern2.euro</key>
       <integer>76</integer>
       <key>public.kern2.fraction</key>
-      <integer>64</integer>
+      <integer>76</integer>
     </dict>
     <key>seven.tf</key>
     <dict>
@@ -62972,10 +62549,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
     </dict>
     <key>seveneighths</key>
@@ -63028,7 +62601,7 @@
       <key>idotless_dotaccentcomb_brevecomb.ss03</key>
       <integer>46</integer>
       <key>idotless_dotaccentcomb_circumflexcomb</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
       <integer>14</integer>
       <key>idotless_dotaccentcomb_dblgravecomb.ss03</key>
@@ -63093,10 +62666,6 @@
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>rmod_ringbelowcomb_macroncomb</key>
       <integer>11</integer>
       <key>smod_horncomb_macroncomb</key>
@@ -63148,10 +62717,6 @@
       <integer>19</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>19</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
     </dict>
     <key>six.osf</key>
     <dict>
@@ -63217,6 +62782,8 @@
       <integer>16</integer>
       <key>hdieresis.ss03</key>
       <integer>0</integer>
+      <key>idotbelow_macroncomb.ss03</key>
+      <integer>0</integer>
       <key>idotless_dotaccentcomb_dieresiscomb.ss03</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
@@ -63252,10 +62819,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -63304,10 +62867,6 @@
       <integer>24</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>24</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -63359,10 +62918,6 @@
       <integer>22</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>22</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute_ss03</key>
@@ -63395,10 +62950,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -63542,10 +63093,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -64378,7 +63925,7 @@
       <key>eight</key>
       <integer>-12</integer>
       <key>eight.numr</key>
-      <integer>11</integer>
+      <integer>12</integer>
       <key>eight.tf</key>
       <integer>-71</integer>
       <key>einvertedbreve</key>
@@ -64566,7 +64113,7 @@
       <key>nine</key>
       <integer>0</integer>
       <key>nine.numr</key>
-      <integer>50</integer>
+      <integer>52</integer>
       <key>nine.tf</key>
       <integer>-64</integer>
       <key>notequal</key>
@@ -64603,8 +64150,16 @@
       <integer>19</integer>
       <key>one.cv06</key>
       <integer>19</integer>
+      <key>one.numr</key>
+      <integer>62</integer>
       <key>one.tf</key>
       <integer>-73</integer>
+      <key>oneeighth</key>
+      <integer>62</integer>
+      <key>onequarter</key>
+      <integer>62</integer>
+      <key>onethird</key>
+      <integer>62</integer>
       <key>oslash</key>
       <integer>-129</integer>
       <key>oslashacute</key>
@@ -64704,13 +64259,13 @@
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
-      <integer>33</integer>
+      <integer>36</integer>
       <key>three.tf</key>
       <integer>-65</integer>
       <key>threeeighths</key>
-      <integer>33</integer>
+      <integer>36</integer>
       <key>threequarters</key>
-      <integer>33</integer>
+      <integer>36</integer>
       <key>two</key>
       <integer>3</integer>
       <key>two.numr</key>
@@ -64783,10 +64338,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>0</integer>
       <key>idotlessdieresisacute</key>
       <integer>0</integer>
@@ -64893,8 +64444,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>jdotless</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
@@ -64994,10 +64543,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
       <integer>0</integer>
@@ -65219,10 +64764,6 @@
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
       <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
-      <integer>0</integer>
       <key>idotlessdieresisacute</key>
       <integer>0</integer>
       <key>k_circumflexcomb</key>
@@ -65301,10 +64842,6 @@
       <key>idotless_dotaccentcomb_macroncomb</key>
       <integer>0</integer>
       <key>idotless_dotaccentcomb_macroncomb.ss03</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb</key>
-      <integer>0</integer>
-      <key>idotless_dotaccentcomb_tildecomb.ss03</key>
       <integer>0</integer>
       <key>idotlessdieresisacute</key>
       <integer>0</integer>
@@ -65385,10 +64922,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
     </dict>
     <key>three.subs</key>
@@ -65490,10 +65023,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -65627,7 +65156,7 @@
     <key>tmod</key>
     <dict>
       <key>public.kern2.euro</key>
-      <integer>29</integer>
+      <integer>32</integer>
       <key>public.kern2.idblgrave</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -65769,7 +65298,7 @@
       <key>emacrongrave</key>
       <integer>0</integer>
       <key>fiveeighths</key>
-      <integer>0</integer>
+      <integer>12</integer>
       <key>franc</key>
       <integer>0</integer>
       <key>gcaron</key>
@@ -65779,7 +65308,7 @@
       <key>h</key>
       <integer>0</integer>
       <key>hbar</key>
-      <integer>0</integer>
+      <integer>24</integer>
       <key>hcircumflex</key>
       <integer>0</integer>
       <key>hdieresis</key>
@@ -65797,15 +65326,17 @@
       <key>idotless_dotaccentcomb_brevecomb</key>
       <integer>74</integer>
       <key>idotless_dotaccentcomb_dblgravecomb</key>
-      <integer>0</integer>
+      <integer>13</integer>
       <key>ihookabove</key>
       <integer>44</integer>
       <key>ij</key>
       <integer>0</integer>
       <key>ij.ss03</key>
       <integer>0</integer>
-      <key>iogonek.ss03</key>
+      <key>iogonek</key>
       <integer>0</integer>
+      <key>iogonek_dieresiscomb</key>
+      <integer>94</integer>
       <key>istroke</key>
       <integer>0</integer>
       <key>istroke.ss03</key>
@@ -65835,7 +65366,7 @@
       <key>lslash.ss02</key>
       <integer>0</integer>
       <key>napostrophe.ss03</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>ncaron</key>
       <integer>0</integer>
       <key>obreve</key>
@@ -65852,14 +65383,22 @@
       <integer>0</integer>
       <key>one.cv06</key>
       <integer>0</integer>
+      <key>one.cv06.numr</key>
+      <integer>61</integer>
+      <key>oneeighth.cv06</key>
+      <integer>61</integer>
+      <key>onequarter.cv06</key>
+      <integer>61</integer>
+      <key>onethird.cv06</key>
+      <integer>61</integer>
       <key>parenright</key>
       <integer>76</integer>
       <key>parenright.case</key>
       <integer>53</integer>
       <key>quotedblright.ss03</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>quoteright.ss03</key>
-      <integer>0</integer>
+      <integer>14</integer>
       <key>rcaron</key>
       <integer>17</integer>
       <key>rinvertedbreve</key>
@@ -65879,7 +65418,7 @@
       <key>threequarters</key>
       <integer>0</integer>
       <key>twothirds</key>
-      <integer>0</integer>
+      <integer>16</integer>
       <key>ubreve</key>
       <integer>0</integer>
       <key>ucaron</key>
@@ -65947,10 +65486,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -66032,10 +65567,6 @@
       <integer>12</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>12</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
       <key>public.kern2.n__iinvertedbreve</key>
@@ -66052,6 +65583,30 @@
     <dict>
       <key>franc</key>
       <integer>0</integer>
+      <key>iogonek</key>
+      <integer>15</integer>
+      <key>iogonek.ss03</key>
+      <integer>15</integer>
+      <key>iogonek_acutecomb</key>
+      <integer>15</integer>
+      <key>iogonek_brevecomb</key>
+      <integer>15</integer>
+      <key>iogonek_caroncomb</key>
+      <integer>15</integer>
+      <key>iogonek_circumflexcomb</key>
+      <integer>15</integer>
+      <key>iogonek_dblgravecomb</key>
+      <integer>15</integer>
+      <key>iogonek_dieresiscomb</key>
+      <integer>15</integer>
+      <key>iogonek_dieresiscomb.ss03</key>
+      <integer>15</integer>
+      <key>iogonek_gravecomb</key>
+      <integer>15</integer>
+      <key>iogonek_macroncomb</key>
+      <integer>15</integer>
+      <key>iogonek_tildecomb</key>
+      <integer>15</integer>
       <key>llinebelow</key>
       <integer>0</integer>
       <key>llinebelow.ss02</key>
@@ -66557,10 +66112,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -67095,10 +66646,6 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>yen</key>
       <integer>0</integer>
