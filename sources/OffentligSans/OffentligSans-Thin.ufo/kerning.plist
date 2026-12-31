@@ -12141,7 +12141,7 @@
       <key>jdotlesscaron</key>
       <integer>85</integer>
       <key>llinebelow</key>
-      <integer>11</integer>
+      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>25</integer>
       <key>public.kern2.idblgrave</key>
@@ -12284,7 +12284,7 @@
       <key>llinebelow</key>
       <integer>0</integer>
       <key>llinebelow.ss02</key>
-      <integer>23</integer>
+      <integer>22</integer>
       <key>public.kern2.idblgrave</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -12544,7 +12544,7 @@
       <key>llinebelow</key>
       <integer>0</integer>
       <key>llinebelow.ss02</key>
-      <integer>21</integer>
+      <integer>20</integer>
       <key>public.kern2.idblgrave</key>
       <integer>0</integer>
       <key>public.kern2.j</key>
@@ -17162,12 +17162,14 @@
       <key>gbreve</key>
       <integer>0</integer>
       <key>gbreve.ss01</key>
-      <integer>0</integer>
+      <integer>32</integer>
       <key>gcaron</key>
       <integer>0</integer>
       <key>gcaron.ss01</key>
-      <integer>0</integer>
+      <integer>40</integer>
       <key>gmacron</key>
+      <integer>0</integer>
+      <key>gmacron.ss01</key>
       <integer>0</integer>
       <key>iacute</key>
       <integer>34</integer>
@@ -62857,6 +62859,8 @@
     </dict>
     <key>smod_macronbelowcomb</key>
     <dict>
+      <key>parenright.subs</key>
+      <integer>0</integer>
       <key>public.kern2.euro</key>
       <integer>47</integer>
     </dict>

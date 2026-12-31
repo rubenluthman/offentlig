@@ -13398,7 +13398,7 @@
       <key>jdotlesscaron</key>
       <integer>44</integer>
       <key>llinebelow</key>
-      <integer>25</integer>
+      <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>47</integer>
       <key>public.kern2.j</key>
@@ -13527,7 +13527,7 @@
       <key>ldotbelowmacron.ss03</key>
       <integer>18</integer>
       <key>llinebelow</key>
-      <integer>32</integer>
+      <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>33</integer>
       <key>public.kern2.j</key>
@@ -13630,7 +13630,7 @@
       <key>jdotlesscaron</key>
       <integer>43</integer>
       <key>llinebelow</key>
-      <integer>25</integer>
+      <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>47</integer>
       <key>public.kern2.j</key>
@@ -13761,7 +13761,7 @@
       <key>ldotbelowmacron.ss03</key>
       <integer>18</integer>
       <key>llinebelow</key>
-      <integer>35</integer>
+      <integer>0</integer>
       <key>public.kern2.idblgrave</key>
       <integer>33</integer>
       <key>public.kern2.j</key>
@@ -18187,23 +18187,23 @@
       <key>Istroke_dblgravecomb.cv05</key>
       <integer>290</integer>
       <key>abreve</key>
-      <integer>73</integer>
+      <integer>79</integer>
       <key>abreve.cv04</key>
       <integer>69</integer>
       <key>abreveacute</key>
-      <integer>33</integer>
+      <integer>39</integer>
       <key>abreveacute.cv04</key>
       <integer>30</integer>
       <key>abrevedotbelow</key>
-      <integer>69</integer>
+      <integer>79</integer>
       <key>abrevedotbelow.cv04</key>
       <integer>69</integer>
       <key>abrevedotbelow.cv04.ss03</key>
       <integer>69</integer>
       <key>abrevedotbelow.ss03</key>
-      <integer>69</integer>
+      <integer>79</integer>
       <key>abrevegrave</key>
-      <integer>30</integer>
+      <integer>39</integer>
       <key>abrevegrave.cv04</key>
       <integer>30</integer>
       <key>abrevehookabove</key>
@@ -18211,7 +18211,7 @@
       <key>abrevehookabove.cv04</key>
       <integer>48</integer>
       <key>abrevetilde</key>
-      <integer>35</integer>
+      <integer>39</integer>
       <key>abrevetilde.cv04</key>
       <integer>30</integer>
       <key>acaron</key>
@@ -18251,7 +18251,7 @@
       <key>aringacute.cv04</key>
       <integer>11</integer>
       <key>atilde</key>
-      <integer>0</integer>
+      <integer>5</integer>
       <key>atilde.cv04</key>
       <integer>0</integer>
       <key>ccaron</key>
@@ -18301,15 +18301,21 @@
       <key>gbreve</key>
       <integer>40</integer>
       <key>gbreve.ss01</key>
-      <integer>5</integer>
+      <integer>88</integer>
       <key>gcaron</key>
       <integer>67</integer>
       <key>gcaron.ss01</key>
-      <integer>31</integer>
+      <integer>117</integer>
+      <key>gcircumflex.ss01</key>
+      <integer>0</integer>
+      <key>gdotaccent.ss01</key>
+      <integer>0</integer>
+      <key>gdotaccent.ss01.ss03</key>
+      <integer>0</integer>
       <key>gmacron</key>
       <integer>0</integer>
       <key>gmacron.ss01</key>
-      <integer>0</integer>
+      <integer>64</integer>
       <key>idotbelow_acutecomb.ss03</key>
       <integer>67</integer>
       <key>idotless_dotaccentcomb_brevecomb</key>
@@ -18329,7 +18335,7 @@
       <key>idotlessdieresisacute.ss03</key>
       <integer>180</integer>
       <key>ihookabove</key>
-      <integer>47</integer>
+      <integer>63</integer>
       <key>iinvertedbreve</key>
       <integer>68</integer>
       <key>istroke_acutecomb</key>
@@ -29532,7 +29538,7 @@
       <key>k_circumflexcomb</key>
       <integer>16</integer>
       <key>llinebelow</key>
-      <integer>12</integer>
+      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>0</integer>
       <key>odblgrave</key>
@@ -29621,7 +29627,7 @@
       <key>ldotbelowmacron.ss03</key>
       <integer>18</integer>
       <key>llinebelow</key>
-      <integer>131</integer>
+      <integer>0</integer>
       <key>llinebelow.ss02</key>
       <integer>0</integer>
       <key>public.kern2.florin</key>
@@ -29648,6 +29654,8 @@
       <integer>39</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>39</integer>
+      <key>rmod_ringbelowcomb_macroncomb</key>
+      <integer>1</integer>
     </dict>
     <key>parenleft.subs</key>
     <dict>
@@ -34570,6 +34578,8 @@
       <integer>-138</integer>
       <key>gcircumflex.ss01</key>
       <integer>-138</integer>
+      <key>gmacron.ss01</key>
+      <integer>-139</integer>
       <key>h</key>
       <integer>0</integer>
       <key>hbar</key>

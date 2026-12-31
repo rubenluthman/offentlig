@@ -18187,31 +18187,31 @@
       <key>Istroke_dblgravecomb.cv05</key>
       <integer>268</integer>
       <key>abreve</key>
-      <integer>27</integer>
+      <integer>43</integer>
       <key>abreve.cv04</key>
       <integer>27</integer>
       <key>abreveacute</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>abreveacute.cv04</key>
       <integer>0</integer>
       <key>abrevedotbelow</key>
-      <integer>25</integer>
+      <integer>43</integer>
       <key>abrevedotbelow.cv04</key>
       <integer>27</integer>
       <key>abrevedotbelow.cv04.ss03</key>
       <integer>27</integer>
       <key>abrevedotbelow.ss03</key>
-      <integer>25</integer>
+      <integer>43</integer>
       <key>abrevegrave</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>abrevegrave.cv04</key>
       <integer>0</integer>
       <key>abrevehookabove</key>
-      <integer>0</integer>
+      <integer>7</integer>
       <key>abrevehookabove.cv04</key>
       <integer>0</integer>
       <key>abrevetilde</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>abrevetilde.cv04</key>
       <integer>0</integer>
       <key>acaron</key>
@@ -18223,11 +18223,11 @@
       <key>adblgrave.cv04</key>
       <integer>202</integer>
       <key>adieresis</key>
-      <integer>0</integer>
+      <integer>1</integer>
       <key>adieresis.cv04</key>
       <integer>0</integer>
       <key>adieresis.ss03</key>
-      <integer>1</integer>
+      <integer>2</integer>
       <key>adieresismacron</key>
       <integer>0</integer>
       <key>adieresismacron.cv04</key>
@@ -18239,7 +18239,7 @@
       <key>agrave.cv04</key>
       <integer>75</integer>
       <key>amacron</key>
-      <integer>0</integer>
+      <integer>6</integer>
       <key>amacron.cv04</key>
       <integer>0</integer>
       <key>aring</key>
@@ -18251,7 +18251,7 @@
       <key>aringacute.cv04</key>
       <integer>0</integer>
       <key>atilde</key>
-      <integer>0</integer>
+      <integer>4</integer>
       <key>atilde.cv04</key>
       <integer>0</integer>
       <key>ccaron</key>
@@ -18301,10 +18301,16 @@
       <key>gbreve</key>
       <integer>0</integer>
       <key>gbreve.ss01</key>
-      <integer>0</integer>
+      <integer>40</integer>
       <key>gcaron</key>
       <integer>21</integer>
       <key>gcaron.ss01</key>
+      <integer>52</integer>
+      <key>gcircumflex.ss01</key>
+      <integer>0</integer>
+      <key>gdotaccent.ss01</key>
+      <integer>0</integer>
+      <key>gdotaccent.ss01.ss03</key>
       <integer>0</integer>
       <key>gmacron</key>
       <integer>0</integer>
@@ -18329,7 +18335,7 @@
       <key>idotlessdieresisacute.ss03</key>
       <integer>157</integer>
       <key>ihookabove</key>
-      <integer>86</integer>
+      <integer>102</integer>
       <key>iinvertedbreve</key>
       <integer>105</integer>
       <key>istroke_acutecomb</key>
@@ -29648,6 +29654,8 @@
       <integer>15</integer>
       <key>rlinebelow_dblgravecomb</key>
       <integer>15</integer>
+      <key>rmod_ringbelowcomb_macroncomb</key>
+      <integer>0</integer>
     </dict>
     <key>parenleft.subs</key>
     <dict>
@@ -34569,6 +34577,8 @@
       <key>gcaron.ss01</key>
       <integer>-125</integer>
       <key>gcircumflex.ss01</key>
+      <integer>-125</integer>
+      <key>gmacron.ss01</key>
       <integer>-125</integer>
       <key>h</key>
       <integer>0</integer>
