@@ -1,11 +1,12 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="aringacute.cv04" format="2">
   <advance width="1237.0"/>
-  <anchor x="553" y="0" name="bottom"/>
+  <anchor x="468" y="0" name="bottom"/>
   <anchor x="1013.0" y="20" name="ogonek"/>
-  <anchor x="671.1675281498797" y="1034" name="top"/>
+  <anchor x="794.025" y="1908" name="top"/>
   <outline>
     <component base="a.cv04"/>
-    <component base="_ringacute" xOffset="-148.832" yOffset="52"/>
+    <component base="ringcomb" xOffset="337.16752814987956" yOffset="22"/>
+    <component base="acutecomb.viet" xOffset="529.12" yOffset="526"/>
   </outline>
 </glyph>

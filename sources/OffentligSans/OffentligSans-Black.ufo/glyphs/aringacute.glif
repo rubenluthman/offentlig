@@ -4,10 +4,11 @@
   <unicode hex="01FB"/>
   <anchor x="597" y="0" name="bottom"/>
   <anchor x="1011" y="20" name="ogonek"/>
-  <anchor x="604" y="1034" name="top"/>
+  <anchor x="604" y="1928" name="top"/>
   <outline>
     <component base="a"/>
-    <component base="_ringacute" xOffset="-138" yOffset="-382"/>
+    <component base="ringcomb" xOffset="334" yOffset="22"/>
+    <component base="acutecomb.viet" xOffset="461" yOffset="526"/>
   </outline>
   <lib>
     <dict>
