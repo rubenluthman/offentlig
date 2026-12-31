@@ -299,6 +299,8 @@
       <integer>224</integer>
       <key>Lslash</key>
       <integer>224</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>41</integer>
       <key>b</key>
       <integer>45</integer>
       <key>bdotaccent</key>
@@ -5493,6 +5495,8 @@
       <integer>1</integer>
       <key>adotaccentmacron.ss03</key>
       <integer>-4</integer>
+      <key>apostrophemod</key>
+      <integer>34</integer>
       <key>b</key>
       <integer>85</integer>
       <key>bdotaccent</key>
@@ -5828,6 +5832,8 @@
     </dict>
     <key>Lcaron</key>
     <dict>
+      <key>apostrophemod</key>
+      <integer>-188</integer>
       <key>franc</key>
       <integer>46</integer>
       <key>napostrophe</key>
@@ -5861,6 +5867,8 @@
     </dict>
     <key>Ldot</key>
     <dict>
+      <key>apostrophemod.ss03</key>
+      <integer>-86</integer>
       <key>liraTurkish.tf</key>
       <integer>12</integer>
       <key>napostrophe.ss03</key>
@@ -5906,6 +5914,8 @@
     </dict>
     <key>Ldot.ss03</key>
     <dict>
+      <key>apostrophemod</key>
+      <integer>-107</integer>
       <key>napostrophe</key>
       <integer>-107</integer>
       <key>public.kern2.quoteright</key>
@@ -7070,6 +7080,8 @@
       <integer>-5</integer>
       <key>amacron.cv04</key>
       <integer>0</integer>
+      <key>apostrophemod</key>
+      <integer>101</integer>
       <key>at.case</key>
       <integer>-24</integer>
       <key>atilde</key>
@@ -7551,6 +7563,8 @@
       <integer>-5</integer>
       <key>amacron.cv04</key>
       <integer>0</integer>
+      <key>apostrophemod</key>
+      <integer>101</integer>
       <key>at.case</key>
       <integer>-24</integer>
       <key>atilde</key>
@@ -8536,6 +8550,8 @@
       <integer>188</integer>
       <key>amacron.cv04</key>
       <integer>192</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>292</integer>
       <key>aring</key>
       <integer>54</integer>
       <key>aring.cv04</key>
@@ -11742,32 +11758,55 @@
     </dict>
     <key>apostrophemod</key>
     <dict>
+      <key>adblgrave</key>
+      <integer>-150</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-145</integer>
+      <key>edblgrave</key>
+      <integer>-140</integer>
+      <key>idotlessdieresisacute</key>
+      <integer>44</integer>
+      <key>idotlessdieresisacute.ss03</key>
+      <integer>84</integer>
+      <key>iinvertedbreve</key>
+      <integer>5</integer>
+      <key>istroke_circumflexcomb</key>
+      <integer>11</integer>
+      <key>odblgrave</key>
+      <integer>-132</integer>
       <key>public.kern2.idblgrave</key>
-      <integer>20</integer>
+      <integer>-22</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
-      <integer>20</integer>
+      <integer>-22</integer>
       <key>public.kern2.n__ibreve</key>
-      <integer>22</integer>
+      <integer>-9</integer>
       <key>public.kern2.n__icaron</key>
-      <integer>36</integer>
+      <integer>-27</integer>
       <key>public.kern2.n__icircumflex</key>
-      <integer>36</integer>
+      <integer>11</integer>
       <key>public.kern2.n__idieresis</key>
-      <integer>33</integer>
+      <integer>39</integer>
       <key>public.kern2.n__idieresis_ss03</key>
-      <integer>72</integer>
+      <integer>79</integer>
       <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>28</integer>
-      <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>28</integer>
-      <key>public.kern2.n__idotlessdieresisacute</key>
-      <integer>38</integer>
-      <key>public.kern2.n__idotlessdieresisacute_ss03</key>
-      <integer>77</integer>
-      <key>public.kern2.n__iinvertedbreve</key>
-      <integer>22</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
       <integer>36</integer>
+      <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
+      <integer>36</integer>
+      <key>public.kern2.n__idotbelow_tildecomb</key>
+      <integer>10</integer>
+      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
+      <integer>10</integer>
+    </dict>
+    <key>apostrophemod.ss03</key>
+    <dict>
+      <key>idotless_dotaccentcomb_circumflexcomb</key>
+      <integer>-50</integer>
+      <key>idotless_dotaccentcomb_circumflexcomb.ss03</key>
+      <integer>-50</integer>
+      <key>public.kern2.n__idotbelow_gravecomb</key>
+      <integer>-16</integer>
+      <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
+      <integer>-16</integer>
     </dict>
     <key>asciicircum</key>
     <dict>
@@ -12722,6 +12761,8 @@
       <integer>25</integer>
       <key>W.tk03</key>
       <integer>25</integer>
+      <key>apostrophemod</key>
+      <integer>-31</integer>
       <key>braceright</key>
       <integer>52</integer>
       <key>braceright.case</key>
@@ -12765,6 +12806,8 @@
       <integer>9</integer>
       <key>Lslash</key>
       <integer>-26</integer>
+      <key>apostrophemod</key>
+      <integer>-23</integer>
       <key>braceright</key>
       <integer>55</integer>
       <key>braceright.case</key>
@@ -13375,6 +13418,8 @@
       <integer>141</integer>
       <key>Tcedilla.tk03</key>
       <integer>141</integer>
+      <key>apostrophemod</key>
+      <integer>71</integer>
       <key>braceright</key>
       <integer>144</integer>
       <key>braceright.case</key>
@@ -13613,6 +13658,8 @@
     </dict>
     <key>colon</key>
     <dict>
+      <key>apostrophemod</key>
+      <integer>-164</integer>
       <key>public.kern2.quoteright</key>
       <integer>-163</integer>
       <key>quotedblright</key>
@@ -13628,6 +13675,8 @@
     </dict>
     <key>colon.case</key>
     <dict>
+      <key>apostrophemod</key>
+      <integer>-172</integer>
       <key>comma</key>
       <integer>0</integer>
       <key>comma.ss03</key>
@@ -13680,6 +13729,8 @@
     </dict>
     <key>colon.ss03.case</key>
     <dict>
+      <key>apostrophemod</key>
+      <integer>-177</integer>
       <key>comma</key>
       <integer>40</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -13754,32 +13805,13 @@
     </dict>
     <key>commaturnedmod</key>
     <dict>
-      <key>public.kern2.idblgrave</key>
-      <integer>20</integer>
-      <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
-      <integer>20</integer>
-      <key>public.kern2.n__ibreve</key>
-      <integer>22</integer>
-      <key>public.kern2.n__icaron</key>
-      <integer>36</integer>
-      <key>public.kern2.n__icircumflex</key>
-      <integer>36</integer>
-      <key>public.kern2.n__idieresis</key>
-      <integer>33</integer>
-      <key>public.kern2.n__idieresis_ss03</key>
-      <integer>72</integer>
-      <key>public.kern2.n__idotbelow_macroncomb</key>
-      <integer>28</integer>
-      <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
-      <integer>28</integer>
-      <key>public.kern2.n__idotlessdieresisacute</key>
-      <integer>38</integer>
-      <key>public.kern2.n__idotlessdieresisacute_ss03</key>
-      <integer>77</integer>
-      <key>public.kern2.n__iinvertedbreve</key>
-      <integer>22</integer>
-      <key>public.kern2.n__istroke_circumflexcomb</key>
-      <integer>36</integer>
+      <key>adblgrave.cv04</key>
+      <integer>-70</integer>
+    </dict>
+    <key>commaturnedmod.ss03</key>
+    <dict>
+      <key>adblgrave.cv04</key>
+      <integer>-70</integer>
     </dict>
     <key>copyright</key>
     <dict>
@@ -14569,6 +14601,8 @@
       <integer>11</integer>
       <key>adieresismacron.cv04</key>
       <integer>16</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>108</integer>
       <key>b</key>
       <integer>112</integer>
       <key>braceright</key>
@@ -18360,6 +18394,8 @@
       <integer>130</integer>
       <key>Y.tk03</key>
       <integer>130</integer>
+      <key>apostrophemod</key>
+      <integer>81</integer>
       <key>b</key>
       <integer>77</integer>
       <key>braceright</key>
@@ -21336,6 +21372,8 @@
       <integer>118</integer>
       <key>W.tk03</key>
       <integer>118</integer>
+      <key>apostrophemod</key>
+      <integer>76</integer>
       <key>b</key>
       <integer>72</integer>
       <key>braceright</key>
@@ -21603,6 +21641,8 @@
       <integer>21</integer>
       <key>amacron.cv04</key>
       <integer>12</integer>
+      <key>apostrophemod</key>
+      <integer>116</integer>
       <key>at.case</key>
       <integer>15</integer>
       <key>braceright</key>
@@ -22030,6 +22070,8 @@
       <integer>43</integer>
       <key>W.tk03</key>
       <integer>43</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>52</integer>
       <key>b</key>
       <integer>56</integer>
       <key>braceright</key>
@@ -22957,6 +22999,8 @@
       <integer>126</integer>
       <key>W.tk03</key>
       <integer>126</integer>
+      <key>apostrophemod</key>
+      <integer>21</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -23118,6 +23162,8 @@
       <integer>0</integer>
       <key>Lslash</key>
       <integer>24</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>58</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -23291,6 +23337,8 @@
       <integer>47</integer>
       <key>W.tk03</key>
       <integer>47</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>58</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -23539,6 +23587,8 @@
       <integer>123</integer>
       <key>W.tk03</key>
       <integer>123</integer>
+      <key>apostrophemod</key>
+      <integer>81</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -23806,6 +23856,8 @@
       <integer>12</integer>
       <key>amacron.cv04</key>
       <integer>17</integer>
+      <key>apostrophemod</key>
+      <integer>121</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -24244,6 +24296,8 @@
       <integer>114</integer>
       <key>W.tk03</key>
       <integer>114</integer>
+      <key>apostrophemod</key>
+      <integer>69</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -24451,6 +24505,8 @@
       <integer>28</integer>
       <key>W.tk03</key>
       <integer>28</integer>
+      <key>apostrophemod</key>
+      <integer>61</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -24620,6 +24676,8 @@
       <integer>30</integer>
       <key>W.tk03</key>
       <integer>30</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>41</integer>
       <key>b</key>
       <integer>45</integer>
       <key>braceright</key>
@@ -24740,6 +24798,8 @@
     </dict>
     <key>jdotlesscaron</key>
     <dict>
+      <key>apostrophemod.ss03</key>
+      <integer>41</integer>
       <key>b</key>
       <integer>45</integer>
       <key>braceright</key>
@@ -24939,6 +24999,8 @@
       <integer>-100</integer>
       <key>amacron.cv04</key>
       <integer>-95</integer>
+      <key>apostrophemod</key>
+      <integer>7</integer>
       <key>approxequal</key>
       <integer>-131</integer>
       <key>aringacute</key>
@@ -29270,6 +29332,8 @@
     </dict>
     <key>ohorndotbelow.ss03</key>
     <dict>
+      <key>commaturnedmod</key>
+      <integer>28</integer>
       <key>periodcentered</key>
       <integer>-67</integer>
       <key>quotedblleft</key>
@@ -30245,6 +30309,8 @@
       <integer>0</integer>
       <key>Jcircumflex.cv01</key>
       <integer>0</integer>
+      <key>apostrophemod</key>
+      <integer>-155</integer>
       <key>napostrophe</key>
       <integer>-155</integer>
       <key>public.kern2.quoteright</key>
@@ -30266,6 +30332,8 @@
       <integer>44</integer>
       <key>Jcircumflex</key>
       <integer>44</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>-165</integer>
       <key>napostrophe.ss03</key>
       <integer>-165</integer>
       <key>public.kern2.J</key>
@@ -30739,8 +30807,6 @@
     </dict>
     <key>public.kern1.Chook</key>
     <dict>
-      <key>apostrophemod</key>
-      <integer>47</integer>
       <key>backslash</key>
       <integer>125</integer>
       <key>backslash.case</key>
@@ -32245,8 +32311,6 @@
       <integer>24</integer>
       <key>Ezhcaron</key>
       <integer>24</integer>
-      <key>apostrophemod</key>
-      <integer>81</integer>
       <key>backslash</key>
       <integer>158</integer>
       <key>backslash.case</key>
@@ -33828,8 +33892,6 @@
       <integer>106</integer>
       <key>ampersand</key>
       <integer>-89</integer>
-      <key>apostrophemod</key>
-      <integer>100</integer>
       <key>asciicircum</key>
       <integer>-89</integer>
       <key>asterisk</key>
@@ -33869,7 +33931,9 @@
       <key>comma.tf</key>
       <integer>-89</integer>
       <key>commaturnedmod</key>
-      <integer>70</integer>
+      <integer>54</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>89</integer>
       <key>copyright</key>
       <integer>-50</integer>
       <key>currency</key>
@@ -34399,8 +34463,6 @@
       <integer>106</integer>
       <key>ampersand</key>
       <integer>-89</integer>
-      <key>apostrophemod</key>
-      <integer>100</integer>
       <key>asciicircum</key>
       <integer>-89</integer>
       <key>asterisk</key>
@@ -34440,7 +34502,9 @@
       <key>comma.tf</key>
       <integer>-89</integer>
       <key>commaturnedmod</key>
-      <integer>70</integer>
+      <integer>54</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>89</integer>
       <key>copyright</key>
       <integer>-50</integer>
       <key>currency</key>
@@ -35203,8 +35267,6 @@
       <integer>251</integer>
       <key>ampersand</key>
       <integer>1</integer>
-      <key>apostrophemod</key>
-      <integer>298</integer>
       <key>asciicircum</key>
       <integer>30</integer>
       <key>asterisk</key>
@@ -35234,7 +35296,9 @@
       <key>circumflex</key>
       <integer>257</integer>
       <key>commaturnedmod</key>
-      <integer>231</integer>
+      <integer>182</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>207</integer>
       <key>copyright</key>
       <integer>63</integer>
       <key>currency</key>
@@ -37346,8 +37410,6 @@
       <integer>21</integer>
       <key>acute</key>
       <integer>160</integer>
-      <key>apostrophemod</key>
-      <integer>64</integer>
       <key>asterisk</key>
       <integer>65</integer>
       <key>backslash</key>
@@ -37369,7 +37431,9 @@
       <key>circumflex</key>
       <integer>147</integer>
       <key>commaturnedmod</key>
-      <integer>64</integer>
+      <integer>91</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>114</integer>
       <key>currency</key>
       <integer>106</integer>
       <key>dblprimemod</key>
@@ -37918,8 +37982,6 @@
       <integer>59</integer>
       <key>acute</key>
       <integer>78</integer>
-      <key>apostrophemod</key>
-      <integer>112</integer>
       <key>asterisk</key>
       <integer>37</integer>
       <key>backslash</key>
@@ -37934,8 +37996,6 @@
       <integer>187</integer>
       <key>circumflex</key>
       <integer>77</integer>
-      <key>commaturnedmod</key>
-      <integer>57</integer>
       <key>currency</key>
       <integer>19</integer>
       <key>dblprimemod</key>
@@ -38759,8 +38819,8 @@
       <integer>39</integer>
       <key>acute</key>
       <integer>94</integer>
-      <key>apostrophemod</key>
-      <integer>54</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>50</integer>
       <key>asterisk</key>
       <integer>51</integer>
       <key>b</key>
@@ -38796,7 +38856,9 @@
       <key>colonsign.tf</key>
       <integer>26</integer>
       <key>commaturnedmod</key>
-      <integer>54</integer>
+      <integer>44</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>77</integer>
       <key>currency</key>
       <integer>88</integer>
       <key>dblprimemod</key>
@@ -39999,8 +40061,6 @@
       <integer>37</integer>
       <key>ampersand</key>
       <integer>-174</integer>
-      <key>apostrophemod</key>
-      <integer>1</integer>
       <key>asciicircum</key>
       <integer>-138</integer>
       <key>asterisk</key>
@@ -40040,7 +40100,9 @@
       <key>comma.tf</key>
       <integer>-174</integer>
       <key>commaturnedmod</key>
-      <integer>0</integer>
+      <integer>24</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>40</integer>
       <key>copyright</key>
       <integer>-72</integer>
       <key>currency</key>
@@ -41125,14 +41187,10 @@
     <dict>
       <key>acute</key>
       <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>0</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>circumflex</key>
       <integer>3</integer>
-      <key>commaturnedmod</key>
-      <integer>0</integer>
       <key>dagger</key>
       <integer>0</integer>
       <key>daggerdbl</key>
@@ -45633,6 +45691,10 @@
       <integer>32</integer>
       <key>at.case</key>
       <integer>-37</integer>
+      <key>commaturnedmod</key>
+      <integer>29</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>20</integer>
       <key>currency</key>
       <integer>19</integer>
       <key>dmod</key>
@@ -47040,8 +47102,6 @@
       <integer>14</integer>
       <key>ampersand</key>
       <integer>-196</integer>
-      <key>apostrophemod</key>
-      <integer>-7</integer>
       <key>asciicircum</key>
       <integer>-89</integer>
       <key>asterisk</key>
@@ -47081,7 +47141,9 @@
       <key>comma.tf</key>
       <integer>-196</integer>
       <key>commaturnedmod</key>
-      <integer>-7</integer>
+      <integer>39</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>40</integer>
       <key>copyright</key>
       <integer>-40</integer>
       <key>currency</key>
@@ -47609,8 +47671,6 @@
       <integer>14</integer>
       <key>ampersand</key>
       <integer>-196</integer>
-      <key>apostrophemod</key>
-      <integer>-7</integer>
       <key>asciicircum</key>
       <integer>-89</integer>
       <key>asterisk</key>
@@ -47650,7 +47710,9 @@
       <key>comma.tf</key>
       <integer>-196</integer>
       <key>commaturnedmod</key>
-      <integer>-7</integer>
+      <integer>39</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>40</integer>
       <key>copyright</key>
       <integer>-41</integer>
       <key>currency</key>
@@ -48342,7 +48404,7 @@
       <key>acute</key>
       <integer>32</integer>
       <key>apostrophemod</key>
-      <integer>68</integer>
+      <integer>58</integer>
       <key>asterisk</key>
       <integer>0</integer>
       <key>b</key>
@@ -48367,8 +48429,6 @@
       <integer>144</integer>
       <key>circumflex</key>
       <integer>28</integer>
-      <key>commaturnedmod</key>
-      <integer>12</integer>
       <key>dblprimemod</key>
       <integer>74</integer>
       <key>degree</key>
@@ -48907,8 +48967,6 @@
       <integer>26</integer>
       <key>ampersand</key>
       <integer>-224</integer>
-      <key>apostrophemod</key>
-      <integer>-7</integer>
       <key>asciicircum</key>
       <integer>-115</integer>
       <key>asterisk</key>
@@ -48948,7 +49006,9 @@
       <key>comma.tf</key>
       <integer>-293</integer>
       <key>commaturnedmod</key>
-      <integer>-7</integer>
+      <integer>21</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>31</integer>
       <key>copyright</key>
       <integer>-58</integer>
       <key>currency</key>
@@ -50802,8 +50862,6 @@
       <integer>71</integer>
       <key>acute</key>
       <integer>65</integer>
-      <key>apostrophemod</key>
-      <integer>124</integer>
       <key>backslash</key>
       <integer>204</integer>
       <key>bitcoin</key>
@@ -50816,8 +50874,6 @@
       <integer>200</integer>
       <key>circumflex</key>
       <integer>31</integer>
-      <key>commaturnedmod</key>
-      <integer>40</integer>
       <key>dblprimemod</key>
       <integer>130</integer>
       <key>degree</key>
@@ -51647,7 +51703,7 @@
       <key>W.tk03</key>
       <integer>126</integer>
       <key>apostrophemod</key>
-      <integer>56</integer>
+      <integer>21</integer>
       <key>b</key>
       <integer>56</integer>
       <key>backslash</key>
@@ -51999,8 +52055,8 @@
       <integer>0</integer>
       <key>Lslash</key>
       <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>62</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>58</integer>
       <key>b</key>
       <integer>62</integer>
       <key>backslash</key>
@@ -52338,8 +52394,8 @@
       <integer>47</integer>
       <key>acute</key>
       <integer>102</integer>
-      <key>apostrophemod</key>
-      <integer>66</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>58</integer>
       <key>asterisk</key>
       <integer>59</integer>
       <key>b</key>
@@ -52369,7 +52425,9 @@
       <key>colonsign.tf</key>
       <integer>34</integer>
       <key>commaturnedmod</key>
-      <integer>62</integer>
+      <integer>52</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>84</integer>
       <key>currency</key>
       <integer>96</integer>
       <key>dblprimemod</key>
@@ -52842,7 +52900,7 @@
       <key>acute</key>
       <integer>62</integer>
       <key>apostrophemod</key>
-      <integer>77</integer>
+      <integer>81</integer>
       <key>asterisk</key>
       <integer>22</integer>
       <key>b</key>
@@ -52873,8 +52931,6 @@
       <integer>120</integer>
       <key>circumflex</key>
       <integer>68</integer>
-      <key>commaturnedmod</key>
-      <integer>41</integer>
       <key>dblprimemod</key>
       <integer>74</integer>
       <key>degree</key>
@@ -53347,7 +53403,7 @@
       <key>amacron.cv04</key>
       <integer>17</integer>
       <key>apostrophemod</key>
-      <integer>116</integer>
+      <integer>121</integer>
       <key>asterisk</key>
       <integer>109</integer>
       <key>at.case</key>
@@ -53390,8 +53446,8 @@
       <integer>124</integer>
       <key>colonsign.tf</key>
       <integer>84</integer>
-      <key>commaturnedmod</key>
-      <integer>112</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>134</integer>
       <key>currency</key>
       <integer>146</integer>
       <key>dblprimemod</key>
@@ -54058,8 +54114,6 @@
       <integer>24</integer>
       <key>acute</key>
       <integer>62</integer>
-      <key>apostrophemod</key>
-      <integer>77</integer>
       <key>asterisk</key>
       <integer>22</integer>
       <key>backslash</key>
@@ -54080,8 +54134,6 @@
       <integer>120</integer>
       <key>circumflex</key>
       <integer>68</integer>
-      <key>commaturnedmod</key>
-      <integer>41</integer>
       <key>dblprimemod</key>
       <integer>74</integer>
       <key>degree</key>
@@ -54471,7 +54523,7 @@
       <key>acute</key>
       <integer>97</integer>
       <key>apostrophemod</key>
-      <integer>62</integer>
+      <integer>69</integer>
       <key>asterisk</key>
       <integer>51</integer>
       <key>b</key>
@@ -54509,7 +54561,9 @@
       <key>colonsign.tf</key>
       <integer>21</integer>
       <key>commaturnedmod</key>
-      <integer>60</integer>
+      <integer>39</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>69</integer>
       <key>currency</key>
       <integer>74</integer>
       <key>dblprimemod</key>
@@ -54911,6 +54965,8 @@
     <dict>
       <key>Hbar</key>
       <integer>53</integer>
+      <key>apostrophemod</key>
+      <integer>61</integer>
       <key>backslash</key>
       <integer>38</integer>
       <key>backslash.case</key>
@@ -55194,8 +55250,6 @@
       <integer>19</integer>
       <key>acute</key>
       <integer>57</integer>
-      <key>apostrophemod</key>
-      <integer>72</integer>
       <key>asterisk</key>
       <integer>17</integer>
       <key>backslash</key>
@@ -55216,8 +55270,6 @@
       <integer>115</integer>
       <key>circumflex</key>
       <integer>63</integer>
-      <key>commaturnedmod</key>
-      <integer>36</integer>
       <key>dblprimemod</key>
       <integer>69</integer>
       <key>degree</key>
@@ -55487,8 +55539,6 @@
       <integer>59</integer>
       <key>acute</key>
       <integer>148</integer>
-      <key>apostrophemod</key>
-      <integer>111</integer>
       <key>asterisk</key>
       <integer>104</integer>
       <key>backslash</key>
@@ -55509,8 +55559,8 @@
       <integer>187</integer>
       <key>circumflex</key>
       <integer>184</integer>
-      <key>commaturnedmod</key>
-      <integer>107</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>129</integer>
       <key>currency</key>
       <integer>141</integer>
       <key>dblprimemod</key>
@@ -55812,8 +55862,6 @@
     <dict>
       <key>acute</key>
       <integer>96</integer>
-      <key>apostrophemod</key>
-      <integer>56</integer>
       <key>asterisk</key>
       <integer>53</integer>
       <key>backslash</key>
@@ -55831,7 +55879,9 @@
       <key>circumflex</key>
       <integer>132</integer>
       <key>commaturnedmod</key>
-      <integer>56</integer>
+      <integer>45</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>79</integer>
       <key>currency</key>
       <integer>89</integer>
       <key>dblprimemod</key>
@@ -56338,8 +56388,6 @@
       <integer>0</integer>
       <key>Ohm</key>
       <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>56</integer>
       <key>backslash</key>
       <integer>136</integer>
       <key>backslash.case</key>
@@ -56639,8 +56687,6 @@
       <integer>0</integer>
       <key>Ohm</key>
       <integer>0</integer>
-      <key>apostrophemod</key>
-      <integer>62</integer>
       <key>backslash</key>
       <integer>142</integer>
       <key>backslash.case</key>
@@ -56922,8 +56968,6 @@
       <integer>14</integer>
       <key>acute</key>
       <integer>102</integer>
-      <key>apostrophemod</key>
-      <integer>66</integer>
       <key>asterisk</key>
       <integer>59</integer>
       <key>backslash</key>
@@ -56943,7 +56987,9 @@
       <key>circumflex</key>
       <integer>138</integer>
       <key>commaturnedmod</key>
-      <integer>62</integer>
+      <integer>52</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>84</integer>
       <key>currency</key>
       <integer>96</integer>
       <key>dblprimemod</key>
@@ -57253,8 +57299,6 @@
       <integer>0</integer>
       <key>acute</key>
       <integer>62</integer>
-      <key>apostrophemod</key>
-      <integer>77</integer>
       <key>asterisk</key>
       <integer>22</integer>
       <key>backslash</key>
@@ -57277,8 +57321,6 @@
       <integer>120</integer>
       <key>circumflex</key>
       <integer>68</integer>
-      <key>commaturnedmod</key>
-      <integer>41</integer>
       <key>dblprimemod</key>
       <integer>74</integer>
       <key>degree</key>
@@ -57584,8 +57626,6 @@
       <integer>64</integer>
       <key>acute</key>
       <integer>153</integer>
-      <key>apostrophemod</key>
-      <integer>116</integer>
       <key>asterisk</key>
       <integer>109</integer>
       <key>backslash</key>
@@ -57608,8 +57648,8 @@
       <integer>192</integer>
       <key>circumflex</key>
       <integer>189</integer>
-      <key>commaturnedmod</key>
-      <integer>112</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>134</integer>
       <key>currency</key>
       <integer>146</integer>
       <key>dblprimemod</key>
@@ -58100,8 +58140,6 @@
       <integer>0</integer>
       <key>acute</key>
       <integer>97</integer>
-      <key>apostrophemod</key>
-      <integer>62</integer>
       <key>asterisk</key>
       <integer>51</integer>
       <key>backslash</key>
@@ -58125,7 +58163,9 @@
       <key>circumflex</key>
       <integer>131</integer>
       <key>commaturnedmod</key>
-      <integer>60</integer>
+      <integer>39</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>69</integer>
       <key>currency</key>
       <integer>74</integer>
       <key>dblprimemod</key>
@@ -58714,8 +58754,6 @@
     <dict>
       <key>acute</key>
       <integer>85</integer>
-      <key>apostrophemod</key>
-      <integer>45</integer>
       <key>asterisk</key>
       <integer>42</integer>
       <key>backslash</key>
@@ -58729,7 +58767,9 @@
       <key>circumflex</key>
       <integer>121</integer>
       <key>commaturnedmod</key>
-      <integer>45</integer>
+      <integer>35</integer>
+      <key>commaturnedmod.ss03</key>
+      <integer>67</integer>
       <key>currency</key>
       <integer>79</integer>
       <key>dblprimemod</key>
@@ -58957,8 +58997,6 @@
     </dict>
     <key>public.kern1.u__jdotlesscaron</key>
     <dict>
-      <key>apostrophemod</key>
-      <integer>45</integer>
       <key>backslash</key>
       <integer>125</integer>
       <key>backslash.case</key>
@@ -61273,6 +61311,8 @@
       <integer>-73</integer>
       <key>ainvertedbreve.cv04</key>
       <integer>-71</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>-11</integer>
       <key>approxequal</key>
       <integer>-52</integer>
       <key>aringacute</key>
@@ -61742,6 +61782,8 @@
       <integer>-73</integer>
       <key>ainvertedbreve.cv04</key>
       <integer>-71</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>-11</integer>
       <key>approxequal</key>
       <integer>-52</integer>
       <key>asciitilde</key>
@@ -63794,6 +63836,8 @@
       <integer>-104</integer>
       <key>amacron</key>
       <integer>-111</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>-14</integer>
       <key>approxequal</key>
       <integer>-82</integer>
       <key>aringacute</key>
@@ -65269,6 +65313,8 @@
       <integer>19</integer>
       <key>amacron</key>
       <integer>11</integer>
+      <key>apostrophemod.ss03</key>
+      <integer>120</integer>
       <key>b</key>
       <integer>126</integer>
       <key>braceright</key>
