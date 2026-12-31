@@ -3,6 +3,10 @@
 ## [1.0.0] - Unreleased
 
 - Smoothed small kinks, steps and uneven joins in the outlines of about 60 glyphs, such as `þ j £ @ ¤ ß ∂`, by about 2 units at most. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
+- Gave the italic `ŋ` the stems and width of the italic `n`, as in the upright: in Black its stems grow from 360 to 388 units and the letter gets 84 wider, in Regular 29. `ŋ́ ŋ̂ ŋ̃ ŋ̄` follow.
+- Stood the left stem of the upright `ŋ` straight over its foot: its top left corner was 6 units too far to the right in Black and 2 in Regular.
+- Set the round dots of the italic `. : ; ! ? ¡ ¿ ÷ · …` as high as the upright ones: they stood 7 to 15 units higher. The dot of the italic `ŀ`, round or square, comes down 14 units more in Regular and 40 in Black.
+- Drew the letters `ʻ` and `ʼ` (`Hawaiʻi`) as the quotation marks `‘ ’`, with their width and kerning, and square with `ss03`. They had the heads of an older comma, and the italic `ʼ` leaned twice as far as `ʻ`.
 - Opened or closed the pairs whose marks moved: about 3 200, most by less than 40 units.
 - Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` stood 36 units too far to the left in Black and 110 in Black Italic.
 - Centered the marks below `ŋ j ƒ` under the hook of the letter, and moved those of `Ŋ` from the baseline, where they ran into its hook, to under it.
