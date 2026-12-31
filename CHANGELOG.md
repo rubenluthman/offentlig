@@ -5,6 +5,7 @@
 - Set the marks above and below the italic letters where the upright letters have them, read along the slant (`ř ŕ ď Ḋ É Ö Ḃ Ṗ Ẋ Ṿ ẓ ḅ` and the others, their alternates and typed marks). The largest moves are those over `D` and under `V`, by about 100 units to the left, and under `b`, by 52 to 142 to the right; over `r` the caron moves 39 units to the right in Thin Italic and 20 in Italic.
 - Set a mark typed below `æ` under the middle of the letter, and a typed ogonek at the foot of its `e`, upright and italic.
 - Centered the italic marks themselves over their letters: the grave of `à` moves up to 40 units to the left, the double grave of `ȁ` up to 44, the inverted breve of `ȃ` 21 to the right in Black Italic, and the cedilla of `Ḑ` about 105 to the right.
+- Set a mark typed over a candrabindu, as over `m̐`, on the middle of its dot: it lands up to 21 units further left in the italics and up to 18 higher in Black.
 - Gave `ǻ` the ring of `å` and a whole acute over it, in place of a short stroke that grew out of a ring on the letter; the letter is 325 to 370 units taller. The acute of `Ǻ` reaches as high as the ring of `Å`.
 - Drew `Ǫ Ų` as one outline, so the hook runs out of the bowl without a corner, and built `Ǭ ǭ` on `Ǫ ǫ`.
 - Gave the cedilla one plain corner where its neck meets the hook, and let `ţ Ţ` end as low as `Ç`; `ţ` hangs 18 units lower in Black.
