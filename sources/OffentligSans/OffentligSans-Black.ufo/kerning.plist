@@ -11792,10 +11792,6 @@
       <integer>36</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
       <integer>36</integer>
-      <key>public.kern2.n__idotbelow_tildecomb</key>
-      <integer>10</integer>
-      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
-      <integer>10</integer>
     </dict>
     <key>apostrophemod.ss03</key>
     <dict>
@@ -13802,16 +13798,6 @@
       <integer>0</integer>
       <key>yen.tf</key>
       <integer>0</integer>
-    </dict>
-    <key>commaturnedmod</key>
-    <dict>
-      <key>adblgrave.cv04</key>
-      <integer>-70</integer>
-    </dict>
-    <key>commaturnedmod.ss03</key>
-    <dict>
-      <key>adblgrave.cv04</key>
-      <integer>-70</integer>
     </dict>
     <key>copyright</key>
     <dict>
@@ -24505,8 +24491,6 @@
       <integer>28</integer>
       <key>W.tk03</key>
       <integer>28</integer>
-      <key>apostrophemod</key>
-      <integer>61</integer>
       <key>at</key>
       <integer>0</integer>
       <key>at.case</key>
@@ -49294,7 +49278,7 @@
       <key>public.kern2.j__jdotlesscaron</key>
       <integer>19</integer>
       <key>public.kern2.n</key>
-      <integer>-7</integer>
+      <integer>-16</integer>
       <key>public.kern2.n__bdotbelow</key>
       <integer>-7</integer>
       <key>public.kern2.n__blinebelow</key>
@@ -54965,8 +54949,6 @@
     <dict>
       <key>Hbar</key>
       <integer>53</integer>
-      <key>apostrophemod</key>
-      <integer>61</integer>
       <key>backslash</key>
       <integer>38</integer>
       <key>backslash.case</key>
@@ -60477,6 +60459,16 @@
       <key>won</key>
       <integer>0</integer>
     </dict>
+    <key>quotedblleft</key>
+    <dict>
+      <key>adblgrave.cv04</key>
+      <integer>-70</integer>
+    </dict>
+    <key>quotedblleft.ss03</key>
+    <dict>
+      <key>adblgrave.cv04</key>
+      <integer>-70</integer>
+    </dict>
     <key>quotedblright</key>
     <dict>
       <key>adblgrave</key>
@@ -60524,16 +60516,6 @@
       <integer>-16</integer>
       <key>public.kern2.n__idotbelow_gravecomb_ss03</key>
       <integer>-16</integer>
-    </dict>
-    <key>quoteleft</key>
-    <dict>
-      <key>adblgrave.cv04</key>
-      <integer>-70</integer>
-    </dict>
-    <key>quoteleft.ss03</key>
-    <dict>
-      <key>adblgrave.cv04</key>
-      <integer>-70</integer>
     </dict>
     <key>quoteright</key>
     <dict>
@@ -63850,6 +63832,8 @@
       <integer>-109</integer>
       <key>at.case</key>
       <integer>-40</integer>
+      <key>b</key>
+      <integer>-7</integer>
       <key>bdotaccent.ss03</key>
       <integer>-10</integer>
       <key>bdotbelow</key>
@@ -63984,8 +63968,6 @@
       <integer>-88</integer>
       <key>endash.case</key>
       <integer>-88</integer>
-      <key>eng</key>
-      <integer>-16</integer>
       <key>eogonek</key>
       <integer>-149</integer>
       <key>equal</key>
@@ -64048,6 +64030,8 @@
       <integer>-168</integer>
       <key>guillemetright.case</key>
       <integer>-32</integer>
+      <key>h</key>
+      <integer>-7</integer>
       <key>hbar</key>
       <integer>49</integer>
       <key>hdieresis.ss03</key>
@@ -64094,20 +64078,24 @@
       <integer>-51</integer>
       <key>j.ss03</key>
       <integer>-55</integer>
+      <key>k</key>
+      <integer>-7</integer>
       <key>kcommaaccent.ss03</key>
       <integer>-10</integer>
       <key>kdotbelow.ss03</key>
       <integer>-10</integer>
       <key>kdotbelow_macroncomb.ss03</key>
       <integer>-10</integer>
-      <key>kgreenlandic</key>
-      <integer>-16</integer>
+      <key>l</key>
+      <integer>-7</integer>
       <key>l.ss02</key>
       <integer>-50</integer>
       <key>lcommaaccent.ss02</key>
       <integer>-51</integer>
       <key>lcommaaccent.ss03</key>
       <integer>-11</integer>
+      <key>ldot</key>
+      <integer>-7</integer>
       <key>ldot.ss02</key>
       <integer>-51</integer>
       <key>ldot.ss02.ss03</key>
@@ -64134,8 +64122,6 @@
       <integer>-77</integer>
       <key>lslash.ss02</key>
       <integer>-76</integer>
-      <key>m</key>
-      <integer>-16</integer>
       <key>m_candrabinducomb.ss03</key>
       <integer>-20</integer>
       <key>mdotaccent.ss03</key>
@@ -64144,8 +64130,6 @@
       <integer>-20</integer>
       <key>multiply</key>
       <integer>-27</integer>
-      <key>n</key>
-      <integer>-16</integer>
       <key>napostrophe.ss03</key>
       <integer>-14</integer>
       <key>ncommaaccent.ss03</key>
@@ -64218,8 +64202,6 @@
       <integer>-135</integer>
       <key>otildemacron</key>
       <integer>-136</integer>
-      <key>p</key>
-      <integer>-16</integer>
       <key>p_commaaboverightcomb.ss03</key>
       <integer>-20</integer>
       <key>parenright</key>
@@ -64242,8 +64224,6 @@
       <integer>-14</integer>
       <key>quoteright.ss03</key>
       <integer>-14</integer>
-      <key>r</key>
-      <integer>-16</integer>
       <key>r_ringbelowcomb_macroncomb</key>
       <integer>17</integer>
       <key>rcommaaccent.ss03</key>
@@ -64300,6 +64280,8 @@
       <integer>50</integer>
       <key>t_t_t</key>
       <integer>50</integer>
+      <key>thorn</key>
+      <integer>-7</integer>
       <key>three</key>
       <integer>0</integer>
       <key>three.numr</key>
