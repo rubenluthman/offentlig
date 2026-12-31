@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Opened or closed the pairs whose marks moved: about 3 200, most by less than 40 units.
 - Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` stood 36 units too far to the left in Black and 110 in Black Italic.
 - Centered the marks below `ŋ j ƒ` under the hook of the letter, and moved those of `Ŋ` from the baseline, where they ran into its hook, to under it.
 - Set the marks over the single-storey `g` of `ss01` over the middle of its bowl, as over `q`; `ğ` had its breve 40 units too far to the right in Thin and 132 in Black. The dot below the single-storey `a` of `cv04` moves 55 to the right in Black, under the middle.
