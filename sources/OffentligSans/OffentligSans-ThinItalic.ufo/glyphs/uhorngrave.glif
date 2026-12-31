@@ -2,14 +2,13 @@
 <glyph name="uhorngrave" format="2">
   <advance width="1110"/>
   <unicode hex="1EEB"/>
-  <anchor x="602" y="1034" name="_top"/>
-  <anchor x="457" y="0" name="bottom"/>
+  <anchor x="456" y="0" name="bottom"/>
   <anchor x="875" y="856" name="horn"/>
-  <anchor x="769" y="22" name="ogonek"/>
-  <anchor x="655.546" y="1415" name="top"/>
+  <anchor x="811" y="22" name="ogonek"/>
+  <anchor x="654.546" y="1415" name="top"/>
   <anchor x="1050" y="936" name="topright"/>
   <outline>
-    <component base="gravecomb" xOffset="176"/>
     <component base="uhorn"/>
+    <component base="gravecomb" xOffset="175"/>
   </outline>
 </glyph>

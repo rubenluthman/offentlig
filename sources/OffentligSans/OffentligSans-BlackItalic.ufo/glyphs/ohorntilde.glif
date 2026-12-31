@@ -2,14 +2,13 @@
 <glyph name="ohorntilde" format="2">
   <advance width="1352"/>
   <unicode hex="1EE1"/>
-  <anchor x="642" y="1034" name="_top"/>
   <anchor x="498" y="0" name="bottom"/>
   <anchor x="971" y="668" name="horn"/>
-  <anchor x="658" y="20" name="ogonek"/>
-  <anchor x="699.2" y="1441" name="top"/>
+  <anchor x="667" y="20" name="ogonek"/>
+  <anchor x="717.2" y="1441" name="top"/>
   <anchor x="1189" y="848" name="topright"/>
   <outline>
-    <component base="tildecomb" xOffset="106"/>
     <component base="ohorn"/>
+    <component base="tildecomb" xOffset="124"/>
   </outline>
 </glyph>

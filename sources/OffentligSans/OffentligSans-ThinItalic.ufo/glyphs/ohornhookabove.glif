@@ -2,14 +2,13 @@
 <glyph name="ohornhookabove" format="2">
   <advance width="1079"/>
   <unicode hex="1EDF"/>
-  <anchor x="597" y="1034" name="_top"/>
-  <anchor x="426" y="0" name="bottom"/>
+  <anchor x="456" y="0" name="bottom"/>
   <anchor x="842" y="714" name="horn"/>
-  <anchor x="531" y="20" name="ogonek"/>
-  <anchor x="649.307" y="1406.183" name="top"/>
+  <anchor x="596" y="20" name="ogonek"/>
+  <anchor x="648.307" y="1406.183" name="top"/>
   <anchor x="1029" y="794" name="topright"/>
   <outline>
-    <component base="hookabovecomb" xOffset="-80" yOffset="-26"/>
     <component base="ohorn"/>
+    <component base="hookabovecomb" xOffset="-81" yOffset="-26"/>
   </outline>
 </glyph>
