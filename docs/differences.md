@@ -38,7 +38,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Capital `Ǔ` (U+01D3) | Missing | Added |
 | Prime marks `′ ″ ‴` and small letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ` | Missing | Added; the letters have the size and stem weight of `ª º` and stand on the baseline of the superior figures, and `sups` sets typed h r s d t n as them after a superior figure, so `1st 2nd 3rd 4th` becomes ¹ˢᵗ ²ⁿᵈ ³ʳᵈ ⁴ᵗʰ |
 | Arrows `← ↑ → ↓ ↖ ↗ ↘ ↙` | Missing | Added, drawn by Wayne Shih for Public Sans |
-| `™ ℠ ₿ $ ¢` | Marks sit low, `₿` missing, `$` and `¢` heavy in Bold and Black | Marks at cap height and slightly heavier at Thin (strokes of `™` 59, was 50), `₿` added, lighter `$ ¢ ₿` strokes (about 0.56 of the `H` stem at Bold, 0.50 at Black) |
+| `™ ℠ ₿ $ ¢` | Marks sit low, `₿` missing, `$` and `¢` heavy in Bold and Black | Marks at cap height and slightly heavier at Thin (strokes of `™` 61, was 50), `₿` added, lighter `$ ¢ ₿` strokes (about 0.56 of the `H` stem at Bold, 0.50 at Black) |
 | Alternates `cv01` `cv03` `cv04` `cv05` `cv06` `zero` | None | Optional forms, with matching accented letters and figure variants |
 | `{ }` | The white behind the point starts as a slit with nearly parallel sides, which fills in at text sizes | It opens at once, 23° to each side |
 | `π` | A small rounded nick where the legs meet the bar | A plain corner |
