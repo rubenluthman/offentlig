@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Gave every letter one rule for where its marks stand. A mark below stands under the middle of `M N H I b d ḷ ø`, under the stem of `P F T Þ`, and under the mark above on `B D S s`; the marks over `B P` stand toward the stem, as over `D R`, and those over `Z` nearer the middle. In Black the dot of `ḅ` moves 91 units to the left and that of `ḷ` 104 to the right; in Thin the dot of `Ṃ Ṇ` moves 48 to the right.
 - Hung every mark below the letters from one line: the comma of `ț` and the line of `ṯ` stood up to 18 units too high in Black. A ready-made letter now has its marks exactly where the typed letter has them: the caron of `ě` moves 16 units to the right in Black, the circumflex of `ŷ` 12 to the left, and the dot of `ị` with an accent 9 to the left in Thin.
 - Drew the narrow double grave of `ȉ ȑ` with the strokes of the full one of `ȁ ȅ ȍ ȕ`: in Thin Italic it was a fifth heavier.
 - Set the marks above and below the italic letters where the upright letters have them, read along the slant (`ř ŕ ď Ḋ É Ö Ḃ Ṗ Ẋ Ṿ ẓ ḅ` and the others, their alternates and typed marks). The largest moves are those over `D` and under `V`, by about 100 units to the left, and under `b`, by 52 to 142 to the right; over `r` the caron moves 39 units to the right in Thin Italic and 20 in Italic.

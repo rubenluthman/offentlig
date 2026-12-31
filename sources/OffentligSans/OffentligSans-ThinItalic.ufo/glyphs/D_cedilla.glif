@@ -2,11 +2,10 @@
 <glyph name="Dcedilla" format="2">
   <advance width="1266"/>
   <unicode hex="1E10"/>
-  <anchor x="604" y="0" name="bottom"/>
+  <anchor x="540.0" y="0.0" name="bottom"/>
   <anchor x="658" y="724" name="center"/>
   <anchor x="750" y="1446" name="top"/>
   <outline>
-    <component base="D"/>
     <contour>
       <point x="506" y="-398.0" type="curve" smooth="yes"/>
       <point x="602" y="-398.0"/>
@@ -31,5 +30,6 @@
       <point x="408" y="-382.0"/>
       <point x="450" y="-398.0"/>
     </contour>
+    <component base="D"/>
   </outline>
 </glyph>
