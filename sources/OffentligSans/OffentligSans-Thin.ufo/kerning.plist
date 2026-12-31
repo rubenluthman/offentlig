@@ -22665,6 +22665,8 @@
       <integer>0</integer>
       <key>oogonek</key>
       <integer>0</integer>
+      <key>oogonekmacron</key>
+      <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
       <key>parenright.case</key>
@@ -22785,6 +22787,8 @@
       <key>numero</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -22916,6 +22920,8 @@
       <key>numero</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -23079,6 +23085,8 @@
       <key>one.cv06</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -23265,6 +23273,8 @@
       <key>one.cv06</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -23593,6 +23603,8 @@
       <integer>0</integer>
       <key>oogonek</key>
       <integer>0</integer>
+      <key>oogonekmacron</key>
+      <integer>0</integer>
       <key>p</key>
       <integer>20</integer>
       <key>parenright</key>
@@ -23756,6 +23768,8 @@
       <integer>0</integer>
       <key>oogonek</key>
       <integer>0</integer>
+      <key>oogonekmacron</key>
+      <integer>0</integer>
       <key>quotedblbase.ss03</key>
       <integer>0</integer>
       <key>quotesinglbase.ss03</key>
@@ -23896,6 +23910,8 @@
       <key>one.cv06</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -24063,6 +24079,8 @@
       <key>one.cv06</key>
       <integer>0</integer>
       <key>oogonek</key>
+      <integer>0</integer>
+      <key>oogonekmacron</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>0</integer>
@@ -25083,9 +25101,9 @@
       <key>two</key>
       <integer>5</integer>
       <key>two.numr</key>
-      <integer>29</integer>
+      <integer>31</integer>
       <key>twothirds</key>
-      <integer>29</integer>
+      <integer>31</integer>
       <key>w</key>
       <integer>28</integer>
       <key>won</key>
@@ -29018,6 +29036,8 @@
     </dict>
     <key>ordfeminine</key>
     <dict>
+      <key>public.kern2.j__jcircumflex</key>
+      <integer>0</integer>
       <key>public.kern2.n__icircumflex</key>
       <integer>0</integer>
       <key>public.kern2.n__idieresis</key>
@@ -29027,6 +29047,10 @@
       <key>public.kern2.n__idotbelow_macroncomb</key>
       <integer>0</integer>
       <key>public.kern2.n__idotbelow_macroncomb_ss03</key>
+      <integer>0</integer>
+      <key>public.kern2.n__idotbelow_tildecomb</key>
+      <integer>0</integer>
+      <key>public.kern2.n__idotbelow_tildecomb_ss03</key>
       <integer>0</integer>
       <key>public.kern2.n__idotlessdieresisacute</key>
       <integer>0</integer>
@@ -29440,6 +29464,12 @@
       <integer>176</integer>
       <key>public.kern2.fraction</key>
       <integer>152</integer>
+      <key>public.kern2.j</key>
+      <integer>12</integer>
+      <key>public.kern2.j__jcircumflex</key>
+      <integer>12</integer>
+      <key>public.kern2.j__jdotlesscaron</key>
+      <integer>12</integer>
       <key>rlinebelow</key>
       <integer>0</integer>
       <key>rlinebelow_dblgravecomb</key>
@@ -31730,9 +31760,9 @@
       <key>ordmasculine</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>15</integer>
+      <integer>18</integer>
       <key>parenrightsuperior</key>
-      <integer>49</integer>
+      <integer>50</integer>
       <key>partialdiff</key>
       <integer>0</integer>
       <key>plussuperior</key>
@@ -33441,7 +33471,7 @@
       <key>parenleft.subs</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>48</integer>
+      <integer>49</integer>
       <key>parenright.subs</key>
       <integer>0</integer>
       <key>parenrightsuperior</key>
@@ -33781,13 +33811,13 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>87</integer>
+      <integer>89</integer>
       <key>tripleprime</key>
       <integer>24</integer>
       <key>two.subs</key>
       <integer>0</integer>
       <key>twosuperior</key>
-      <integer>38</integer>
+      <integer>40</integer>
       <key>upArrow</key>
       <integer>0</integer>
       <key>verticallinelowmod</key>
@@ -34012,7 +34042,7 @@
       <key>parenleft.subs</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>48</integer>
+      <integer>49</integer>
       <key>parenright.subs</key>
       <integer>0</integer>
       <key>parenrightsuperior</key>
@@ -34352,13 +34382,13 @@
       <key>tmod_horncomb</key>
       <integer>0</integer>
       <key>trademark</key>
-      <integer>87</integer>
+      <integer>89</integer>
       <key>tripleprime</key>
       <integer>24</integer>
       <key>two.subs</key>
       <integer>0</integer>
       <key>twosuperior</key>
-      <integer>38</integer>
+      <integer>40</integer>
       <key>upArrow</key>
       <integer>0</integer>
       <key>verticallinelowmod</key>
@@ -34680,7 +34710,7 @@
       <key>eightsuperior</key>
       <integer>145</integer>
       <key>equalsuperior</key>
-      <integer>124</integer>
+      <integer>125</integer>
       <key>exclam</key>
       <integer>77</integer>
       <key>exclam.ss03</key>
@@ -34740,7 +34770,7 @@
       <key>ordfeminine</key>
       <integer>28</integer>
       <key>ordmasculine</key>
-      <integer>15</integer>
+      <integer>21</integer>
       <key>paragraph</key>
       <integer>0</integer>
       <key>parenleft</key>
@@ -34748,9 +34778,9 @@
       <key>parenleft.case</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>146</integer>
+      <integer>149</integer>
       <key>parenrightsuperior</key>
-      <integer>181</integer>
+      <integer>183</integer>
       <key>partialdiff</key>
       <integer>0</integer>
       <key>percent</key>
@@ -36825,7 +36855,7 @@
       <key>parenleft.case</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
-      <integer>57</integer>
+      <integer>69</integer>
       <key>parenright.subs</key>
       <integer>25</integer>
       <key>parenrightsuperior</key>
@@ -46617,7 +46647,7 @@
       <key>parenleft.subs</key>
       <integer>-34</integer>
       <key>parenleftsuperior</key>
-      <integer>40</integer>
+      <integer>41</integer>
       <key>parenright.subs</key>
       <integer>-34</integer>
       <key>parenrightsuperior</key>
@@ -47186,7 +47216,7 @@
       <key>parenleft.subs</key>
       <integer>-34</integer>
       <key>parenleftsuperior</key>
-      <integer>40</integer>
+      <integer>41</integer>
       <key>parenright.subs</key>
       <integer>-34</integer>
       <key>parenrightsuperior</key>
@@ -47743,6 +47773,8 @@
       <integer>62</integer>
       <key>circumflex</key>
       <integer>0</integer>
+      <key>commaturnedmod</key>
+      <integer>0</integer>
       <key>dblprimemod</key>
       <integer>0</integer>
       <key>degree</key>
@@ -47836,6 +47868,8 @@
       <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
+      <integer>0</integer>
+      <key>paragraph</key>
       <integer>0</integer>
       <key>parenleftsuperior</key>
       <integer>13</integer>
@@ -48352,7 +48386,7 @@
       <key>equal.subs</key>
       <integer>-109</integer>
       <key>equalsuperior</key>
-      <integer>35</integer>
+      <integer>36</integer>
       <key>euro.tf</key>
       <integer>-43</integer>
       <key>exclam</key>
@@ -50204,6 +50238,8 @@
       <integer>0</integer>
       <key>fivesuperior</key>
       <integer>25</integer>
+      <key>foursuperior</key>
+      <integer>0</integer>
       <key>grave</key>
       <integer>100</integer>
       <key>hmod</key>
@@ -51819,6 +51855,8 @@
       <key>onehalf</key>
       <integer>0</integer>
       <key>onehalf.cv06</key>
+      <integer>0</integer>
+      <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
       <integer>0</integer>
@@ -56374,6 +56412,8 @@
       <integer>0</integer>
       <key>onehalf.cv06</key>
       <integer>0</integer>
+      <key>ordfeminine</key>
+      <integer>0</integer>
       <key>ordmasculine</key>
       <integer>0</integer>
       <key>paragraph</key>
@@ -58189,6 +58229,8 @@
       <key>onehalf</key>
       <integer>0</integer>
       <key>onehalf.cv06</key>
+      <integer>0</integer>
+      <key>ordfeminine</key>
       <integer>0</integer>
       <key>ordmasculine</key>
       <integer>0</integer>
@@ -64707,6 +64749,8 @@
       <integer>0</integer>
       <key>adieresismacron.cv04</key>
       <integer>0</integer>
+      <key>amacron</key>
+      <integer>0</integer>
       <key>b</key>
       <integer>0</integer>
       <key>braceright</key>
@@ -64814,6 +64858,10 @@
       <key>odieresismacron</key>
       <integer>0</integer>
       <key>ohorntilde</key>
+      <integer>0</integer>
+      <key>one</key>
+      <integer>0</integer>
+      <key>one.cv06</key>
       <integer>0</integer>
       <key>parenright</key>
       <integer>76</integer>

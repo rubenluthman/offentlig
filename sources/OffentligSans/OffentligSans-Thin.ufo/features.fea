@@ -1184,12 +1184,12 @@ lookup room00 {
   pos bracketright [istroke.dotless istroke_caroncomb] (wght=100:0 wght=400:0 wght=900:30);
   pos [Ecaron Edieresis Itilde iogonek.dotless Ecedilla] [istroke.dotless istroke_caroncomb] (wght=100:0 wght=400:10 wght=900:60);
   pos [I.cv05 Iacute.cv05 Icircumflex.cv05 Idieresis.cv05 Igrave.cv05] [istroke.dotless istroke_caroncomb] (wght=100:0 wght=400:0 wght=900:60);
-  pos [Y Yacute] [istroke.dotless istroke_caroncomb] (wght=100:130 wght=400:130 wght=900:140);
+  pos [Y Yacute] [istroke.dotless istroke_caroncomb] (wght=100:140 wght=400:130 wght=900:140);
   pos [itilde quotedblleft quoteleft] [istroke.dotless istroke_caroncomb] (wght=100:10 wght=400:0 wght=900:0);
   pos [E Eacute Ecircumflex Edieresis.ss03 Egrave F] [istroke.dotless istroke_caroncomb] (wght=100:0 wght=400:30 wght=900:80);
-  pos [Iogonek quotedblright quoteright] [istroke.dotless istroke_caroncomb] (wght=100:30 wght=400:30 wght=900:10);
+  pos [Iogonek quotedblright quoteright] [istroke.dotless istroke_caroncomb] (wght=100:30 wght=400:30 wght=900:20);
   pos K [istroke.dotless istroke_caroncomb] (wght=100:0 wght=400:10 wght=900:50);
-  pos Oslash [istroke.dotless istroke_caroncomb] (wght=100:20 wght=400:10 wght=900:0);
+  pos Oslash [istroke.dotless istroke_caroncomb] (wght=100:20 wght=400:20 wght=900:0);
   pos T [istroke.dotless istroke_caroncomb] (wght=100:150 wght=400:140 wght=900:120);
   pos [V W f] [istroke.dotless istroke_caroncomb] (wght=100:50 wght=400:90 wght=900:160);
   pos [Z quotedbl quotedblright.ss03 quoteright.ss03 quotesingle] [istroke.dotless istroke_caroncomb] (wght=100:60 wght=400:70 wght=900:100);
@@ -1236,8 +1236,8 @@ lookup room00 {
   pos iacute braceright (wght=100:20 wght=400:30 wght=900:40);
   pos Idieresis.ss03 braceright (wght=100:0 wght=400:40 wght=900:110);
   pos idieresis.ss03 braceright (wght=100:30 wght=400:0 wght=900:0);
-  pos [X adieresis.ss03 d exclam exclam.ss03 i i.ss03 istroke.ss03] braceright (wght=100:30 wght=400:60 wght=900:130);
-  pos [Icircumflex istroke] braceright (wght=100:30 wght=400:60 wght=900:130);
+  pos [X adieresis.ss03 d exclam exclam.ss03 i i.ss03 istroke.ss03] braceright (wght=100:30 wght=400:70 wght=900:130);
+  pos [Icircumflex istroke] braceright (wght=100:30 wght=400:70 wght=900:130);
   pos [idieresis idotless_dotaccentcomb_tildecomb.ss03] braceright (wght=100:30 wght=400:0 wght=900:0);
   pos [istroke.dotless istroke_caroncomb idotless_dotaccentcomb_acutecomb.ss03] bracketright (wght=100:60 wght=400:70 wght=900:80);
   pos [Eng Iacute Idieresis icircumflex iogonek_tildecomb j l.ss02 Istroke Icaron] bracketright (wght=100:10 wght=400:20 wght=900:50);
@@ -1577,14 +1577,14 @@ lookup room02 {
   pos [Iacute jdotless] braceright (wght=100:20 wght=400:70 wght=900:110);
   pos [Icircumflex idotless] braceright (wght=100:10 wght=400:40 wght=900:80);
   pos r braceright (wght=100:0 wght=400:0 wght=900:60);
-  pos [Iacute jdotless] idieresis (wght=100:50 wght=400:130 wght=900:240);
+  pos [Iacute jdotless] idieresis (wght=100:60 wght=400:130 wght=900:240);
   pos [Icircumflex idotless] idieresis (wght=100:0 wght=400:60 wght=900:180);
   pos r idieresis (wght=100:0 wght=400:40 wght=900:140);
   pos [Iacute jdotless] idieresis.ss03 (wght=100:40 wght=400:130 wght=900:280);
   pos [Icircumflex idotless] idieresis.ss03 (wght=100:0 wght=400:80 wght=900:250);
   pos r idieresis.ss03 (wght=100:0 wght=400:30 wght=900:190);
   pos [Iacute jdotless] igrave (wght=100:0 wght=400:80 wght=900:160);
-  pos [Icircumflex idotless] igrave (wght=100:30 wght=400:80 wght=900:170);
+  pos [Icircumflex idotless] igrave (wght=100:40 wght=400:80 wght=900:170);
   pos r igrave (wght=100:0 wght=400:0 wght=900:70);
   pos [Iacute jdotless] parenright (wght=100:0 wght=400:0 wght=900:100);
   pos [Icircumflex idotless] parenright (wght=100:0 wght=400:0 wght=900:100);
@@ -1596,7 +1596,7 @@ lookup room02 {
   pos [Icircumflex idotless] bracketright (wght=100:20 wght=400:20 wght=900:20);
   pos [Iacute jdotless] [exclam exclam.ss03 iogonek iogonek.ss03 quotedbl quotesingle idotless_dotaccentcomb_acutecomb idotless_dotaccentcomb_acutecomb.ss03] (wght=100:0 wght=400:0 wght=900:40);
   pos [Icircumflex idotless] [exclam exclam.ss03 iogonek iogonek.ss03 quotedbl quotesingle idotless_dotaccentcomb_acutecomb idotless_dotaccentcomb_acutecomb.ss03] (wght=100:0 wght=400:0 wght=900:30);
-  pos [Iacute jdotless] icircumflex (wght=100:0 wght=400:50 wght=900:140);
+  pos [Iacute jdotless] icircumflex (wght=100:10 wght=400:50 wght=900:140);
   pos r icircumflex (wght=100:0 wght=400:0 wght=900:40);
   pos [icircumflex imacron iogonek_caroncomb iogonek_circumflexcomb iogonek_tildecomb istroke_circumflexcomb itilde icaron] iogonek.dotless (wght=100:0 wght=400:0 wght=900:50);
   pos [idieresis.ss03 istroke_dieresiscomb.ss03] iogonek.dotless (wght=100:0 wght=400:0 wght=900:100);
@@ -1625,7 +1625,7 @@ lookup room03 {
   pos [V W f] [idotless iogonek_tildecomb itilde] (wght=100:0 wght=400:40 wght=900:110);
   pos [Z quotedblright.ss03 quoteright.ss03] [idotless iogonek_tildecomb itilde] (wght=100:0 wght=400:10 wght=900:30);
   pos [braceleft bracketleft] [idotless iogonek_tildecomb itilde] (wght=100:30 wght=400:20 wght=900:20);
-  pos iacute [idotless iogonek_tildecomb itilde] (wght=100:30 wght=400:80 wght=900:170);
+  pos iacute [idotless iogonek_tildecomb itilde] (wght=100:40 wght=400:80 wght=900:170);
   pos parenleft [idotless iogonek_tildecomb itilde] (wght=100:10 wght=400:0 wght=900:40);
   pos [quotedbl quotesingle slash] [idotless iogonek_tildecomb itilde] (wght=100:30 wght=400:40 wght=900:70);
   pos Iacute [l klinebelow] (wght=100:0 wght=400:50 wght=900:110);
@@ -1649,7 +1649,7 @@ lookup room03 {
   pos [Imacron Imacron_acutecomb] [Idotbelow.ss03 Iogonek idotless_dotaccentcomb_tildecomb Istroke Idotbelow] (wght=100:30 wght=400:80 wght=900:180);
   pos Idieresis [Idotbelow.ss03 Iogonek idotless_dotaccentcomb_tildecomb Istroke Idotbelow] (wght=100:0 wght=400:80 wght=900:190);
   pos [Idieresis.ss03 lacute.ss02] [Idotbelow.ss03 Iogonek idotless_dotaccentcomb_tildecomb Istroke Idotbelow] (wght=100:0 wght=400:70 wght=900:220);
-  pos [iogonek.dotless Icaron] [Idotbelow.ss03 Iogonek idotless_dotaccentcomb_tildecomb Istroke Idotbelow] (wght=100:0 wght=400:40 wght=900:120);
+  pos [iogonek.dotless Icaron] [Idotbelow.ss03 Iogonek idotless_dotaccentcomb_tildecomb Istroke Idotbelow] (wght=100:0 wght=400:50 wght=900:120);
   pos Iacute l.ss02 (wght=100:0 wght=400:10 wght=900:60);
   pos Icircumflex l.ss02 (wght=100:0 wght=400:50 wght=900:150);
   pos [Imacron Imacron_acutecomb] l.ss02 (wght=100:40 wght=400:80 wght=900:160);
@@ -1666,7 +1666,7 @@ lookup room03 {
   pos idieresis [s sdotbelow.ss03 sdotbelow] (wght=100:0 wght=400:0 wght=900:10);
   pos idieresis.ss03 [c schwa] (wght=100:0 wght=400:0 wght=900:40);
   pos [Y Yacute Ygrave Ymacron Ytilde] [c schwa] (wght=100:0 wght=400:0 wght=900:60);
-  pos [iogonek.dotless Icaron] idotless_dotaccentcomb_gravecomb (wght=100:30 wght=400:80 wght=900:170);
+  pos [iogonek.dotless Icaron] idotless_dotaccentcomb_gravecomb (wght=100:40 wght=400:80 wght=900:170);
 } room03;
 lookup room04 {
   lookupflag IgnoreMarks;
@@ -1743,7 +1743,7 @@ lookup room05 {
   pos [V W f] istroke.dotless (wght=100:0 wght=400:40 wght=900:110);
   pos [Z quotedblright.ss03 quoteright.ss03] istroke.dotless (wght=100:0 wght=400:10 wght=900:30);
   pos [braceleft bracketleft] istroke.dotless (wght=100:20 wght=400:20 wght=900:20);
-  pos iacute istroke.dotless (wght=100:30 wght=400:80 wght=900:170);
+  pos iacute istroke.dotless (wght=100:40 wght=400:80 wght=900:170);
   pos parenleft istroke.dotless (wght=100:0 wght=400:0 wght=900:40);
   pos [quotedbl quotesingle slash] istroke.dotless (wght=100:30 wght=400:40 wght=900:70);
   pos [istroke.dotless Icaron] [idieresis iogonek_tildecomb itilde] (wght=100:0 wght=400:60 wght=900:180);
@@ -1753,13 +1753,13 @@ lookup room05 {
   pos [Imacron Itilde] [idieresis iogonek_tildecomb itilde] (wght=100:50 wght=400:80 wght=900:130);
   pos [iogonek.dotless Ecedilla jdotless] [idieresis iogonek_tildecomb itilde] (wght=100:0 wght=400:0 wght=900:30);
   pos Idieresis.cv05.ss03 [idieresis iogonek_tildecomb itilde] (wght=100:0 wght=400:0 wght=900:30);
-  pos [istroke.dotless Icaron] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:0 wght=900:70);
-  pos [Iacute lacute.ss02] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:40 wght=400:70 wght=900:120);
-  pos Idieresis [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:50 wght=900:150);
-  pos Idieresis.ss03 [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:70 wght=900:220);
-  pos [Imacron Itilde] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:50 wght=900:130);
-  pos Idieresis.cv05.ss03 [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:0 wght=900:60);
-  pos lacute [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l percent quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:10 wght=900:60);
+  pos [istroke.dotless Icaron] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:0 wght=900:70);
+  pos [Iacute lacute.ss02] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:40 wght=400:70 wght=900:120);
+  pos Idieresis [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:50 wght=900:150);
+  pos Idieresis.ss03 [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:70 wght=900:220);
+  pos [Imacron Itilde] [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:50 wght=900:130);
+  pos Idieresis.cv05.ss03 [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:0 wght=900:60);
+  pos lacute [braceright exclam exclam.ss03 h i.ss03 istroke.ss03 k l quotedblright.ss03 quoteright.ss03 thorn three] (wght=100:0 wght=400:10 wght=900:60);
   pos [istroke.dotless Icaron] [b bracketleft nine quotedbl quotesingle] (wght=100:0 wght=400:0 wght=900:60);
   pos [Iacute lacute.ss02] [b bracketleft nine quotedbl quotesingle] (wght=100:30 wght=400:60 wght=900:120);
   pos Idieresis [b bracketleft nine quotedbl quotesingle] (wght=100:0 wght=400:40 wght=900:140);
@@ -1796,7 +1796,7 @@ lookup room05 {
   pos Istroke [Idieresis idotless_dotaccentcomb_tildecomb.ss03] (wght=100:0 wght=400:0 wght=900:100);
   pos [iogonek.dotless Ecedilla jdotless] [Idieresis idotless_dotaccentcomb_tildecomb.ss03] (wght=100:100 wght=400:140 wght=900:230);
   pos [istroke.dotless Icaron] asterisk (wght=100:30 wght=400:70 wght=900:50);
-  pos [istroke.dotless Icaron] [one quotedblleft.ss03 quoteleft.ss03 section] (wght=100:0 wght=400:30 wght=900:90);
+  pos [istroke.dotless Icaron] [one percent quotedblleft.ss03 quoteleft.ss03 section] (wght=100:0 wght=400:30 wght=900:90);
   pos [istroke.dotless Icaron] [question question.ss03] (wght=100:0 wght=400:80 wght=900:140);
   pos [istroke.dotless Icaron] [quotedblleft quoteleft two] (wght=100:0 wght=400:10 wght=900:40);
   pos idieresis.ss03 s (wght=100:0 wght=400:0 wght=900:10);
@@ -1846,7 +1846,7 @@ lookup room06 {
   pos [Idieresis istroke.dotless] bracketright (wght=100:20 wght=400:20 wght=900:20);
   pos [Idieresis istroke.dotless] [exclam exclam.ss03 quotedbl quotesingle seven] (wght=100:0 wght=400:0 wght=900:30);
   pos [Idieresis istroke.dotless] idieresis.ss03 (wght=100:0 wght=400:80 wght=900:250);
-  pos [Idieresis istroke.dotless] igrave (wght=100:30 wght=400:80 wght=900:170);
+  pos [Idieresis istroke.dotless] igrave (wght=100:40 wght=400:80 wght=900:170);
   pos Idieresis.ss03 [otilde etilde] (wght=100:0 wght=400:0 wght=900:10);
   pos [Idieresis istroke.dotless] parenright (wght=100:0 wght=400:0 wght=900:100);
 } room06;
@@ -1961,10 +1961,10 @@ lookup room13 {
   pos [I Idotbelow.ss03 Iogonek l.ss02 Istroke Idotbelow] [Itilde i iacute] (wght=100:70 wght=400:130 wght=900:260);
   pos [I.cv05 Iacute.cv05 Idieresis.cv05 Idieresis.cv05.ss03] [Itilde i iacute] (wght=100:0 wght=400:0 wght=900:80);
   pos Istroke.cv05 [Itilde i iacute] (wght=100:190 wght=400:200 wght=900:80);
-  pos [idotless i idieresis.ss03 l istroke] [Itilde i iacute] (wght=100:70 wght=400:140 wght=900:270);
+  pos [idotless i idieresis.ss03 l istroke] [Itilde i iacute] (wght=100:80 wght=400:140 wght=900:270);
   pos [Iacute Idieresis Idieresis.ss03] [Itilde i iacute] (wght=100:70 wght=400:130 wght=900:240);
-  pos [i.ss03 iacute istroke.ss03] [Itilde i iacute] (wght=100:70 wght=400:140 wght=900:270);
-  pos idieresis [Itilde i iacute] (wght=100:70 wght=400:140 wght=900:180);
+  pos [i.ss03 iacute istroke.ss03] [Itilde i iacute] (wght=100:80 wght=400:140 wght=900:270);
+  pos idieresis [Itilde i iacute] (wght=100:80 wght=400:140 wght=900:180);
   pos [I Idotbelow.ss03 Iogonek l.ss02 Istroke Idotbelow] i.ss03 (wght=100:70 wght=400:130 wght=900:240);
   pos [I.cv05 Iacute.cv05 Idieresis.cv05 Idieresis.cv05.ss03] i.ss03 (wght=100:0 wght=400:0 wght=900:80);
   pos Istroke.cv05 i.ss03 (wght=100:200 wght=400:210 wght=900:80);
@@ -1973,7 +1973,7 @@ lookup room13 {
   pos [i.ss03 iacute istroke.ss03] i.ss03 (wght=100:70 wght=400:140 wght=900:270);
   pos [I Idotbelow.ss03 Iogonek l.ss02 Istroke Idotbelow] idieresis (wght=100:70 wght=400:130 wght=900:220);
   pos [I.cv05 Iacute.cv05 Idieresis.cv05 Idieresis.cv05.ss03] idieresis (wght=100:0 wght=400:0 wght=900:20);
-  pos [idotless i idieresis.ss03 l istroke] idieresis (wght=100:70 wght=400:140 wght=900:200);
+  pos [idotless i idieresis.ss03 l istroke] idieresis (wght=100:80 wght=400:140 wght=900:200);
   pos [Iacute Idieresis Idieresis.ss03] idieresis (wght=100:70 wght=400:130 wght=900:220);
   pos idieresis idieresis (wght=100:60 wght=400:10 wght=900:0);
   pos [I Idotbelow.ss03 Iogonek l.ss02 Istroke Idotbelow] itilde (wght=100:80 wght=400:170 wght=900:370);
@@ -1990,7 +1990,7 @@ lookup room13 {
   pos [I.cv05 Iacute.cv05 Idieresis.cv05 Idieresis.cv05.ss03] [istroke.ss03 istroke] (wght=100:0 wght=400:0 wght=900:80);
   pos Istroke.cv05 [istroke.ss03 istroke] (wght=100:200 wght=400:110 wght=900:80);
   pos [i.ss03 iacute istroke.ss03] [istroke.ss03 istroke] (wght=100:70 wght=400:140 wght=900:270);
-  pos [idotless i idieresis.ss03 l istroke] [istroke.ss03 istroke] (wght=100:70 wght=400:140 wght=900:270);
+  pos [idotless i idieresis.ss03 l istroke] [istroke.ss03 istroke] (wght=100:80 wght=400:140 wght=900:270);
   pos [idotless i idieresis.ss03 l istroke] [a.cv04 aacute.cv04] (wght=100:0 wght=400:0 wght=900:10);
   pos [i.ss03 iacute istroke.ss03] [a.cv04 aacute.cv04] (wght=100:0 wght=400:0 wght=900:10);
   pos idieresis [a.cv04 aacute.cv04] (wght=100:0 wght=400:0 wght=900:10);
@@ -2162,7 +2162,7 @@ lookup room27 {
   pos [J J.cv01 istroke.dotless] [Idotaccent.ss03 Igrave] (wght=100:100 wght=400:120 wght=900:160);
   pos [iogonek.dotless Istroke jdotless] [Idotaccent.ss03 Igrave] (wght=100:0 wght=400:20 wght=900:80);
   pos [Iogonek Istroke.cv05] [i i.ss03 istroke.ss03 istroke] (wght=100:30 wght=400:0 wght=900:0);
-  pos [J J.cv01 istroke.dotless] igrave (wght=100:30 wght=400:80 wght=900:170);
+  pos [J J.cv01 istroke.dotless] igrave (wght=100:40 wght=400:80 wght=900:170);
   pos [iogonek.dotless Istroke jdotless] l (wght=100:90 wght=400:140 wght=900:220);
 } room27;
 lookup room28 {
@@ -2213,7 +2213,7 @@ lookup room33 {
   pos [Iogonek istroke.dotless] Iogonek (wght=100:60 wght=400:80 wght=900:140);
   pos [J J.cv01 Istroke] Iogonek (wght=100:100 wght=400:120 wght=900:160);
   pos [Istroke.cv05 iogonek.dotless jdotless] istroke.dotless (wght=100:180 wght=400:70 wght=900:10);
-  pos [Iogonek istroke.dotless] istroke.dotless (wght=100:30 wght=400:80 wght=900:160);
+  pos [Iogonek istroke.dotless] istroke.dotless (wght=100:40 wght=400:80 wght=900:160);
   pos [Istroke.cv05 iogonek.dotless jdotless] iogonek.dotless (wght=100:100 wght=400:140 wght=900:230);
   pos [J J.cv01 Istroke] Istroke (wght=100:0 wght=400:20 wght=900:80);
   pos [Istroke.cv05 iogonek.dotless jdotless] jdotless (wght=100:100 wght=400:130 wght=900:190);
