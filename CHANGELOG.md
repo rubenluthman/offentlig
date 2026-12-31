@@ -2,6 +2,7 @@
 
 ## [1.0.0] - Unreleased
 
+- Set the marks over the single-storey `g` of `ss01` over the middle of its bowl, as over `q`; `ğ` had its breve 40 units too far to the right in Thin and 132 in Black. The dot below the single-storey `a` of `cv04` moves 55 to the right in Black, under the middle.
 - Hung the line below (`ḏ`) and the double one 180 units under the letter in Black as in the other weights, 38 higher than before, and drew the double line as thick as the single one.
 - Set a second mark at one distance above a first one: over a tilde (`ṍ ṏ ȭ`) it stands 6 to 22 units higher, over the dots of `ǘ ǟ` in Black 12 lower.
 - Set the italic marks as high as the upright ones: the hook of `ả` and the hook, acute and grave over a circumflex or breve (`ấ ầ ẩ ắ ằ ẳ`), and the dot below (`ạ`). In Thin Italic the acute of `ấ` rises 38 units off its circumflex and the hook of `ẩ` 56; the dot of `ạ` hangs 12 to 20 units lower.
