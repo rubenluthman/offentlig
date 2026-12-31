@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # This script is part of the Font Software and licensed under the SIL Open Font License 1.1, see LICENSE.
-"""Mark the glyphs of the variable fonts whose shapes overlap: python3 scripts/overlap_flag.py fonts
+"""Mark the glyphs whose shapes overlap: python3 scripts/overlap_flag.py fonts
 
-A variable font keeps the shapes of a glyph apart, so that each can move, while a static font has them merged. Where two shapes overlap, some renderers
+A variable font keeps the shapes of a glyph apart, so that each can move, while a static font has them merged, except a glyph made of
+components that overlap, such as `ȩ`. Where two shapes overlap, some renderers
 leave a white hole unless the glyph carries the overlap flag of the `glyf` table: bit 6 of the first point of a simple glyph, and bit 10 of the first
 component of a composite one. The builder has no option for the flag, so the Makefile runs this after it.
 
-It reads every .ttf and .woff2 file with a weight or another axis under the folders it is given. A static font is left as it is. A glyph counts as
+It reads every .ttf and .woff2 file under the folders it is given. A glyph counts as
 overlapping when two of its shapes share ink in the default or in any master that moves it. The flag is set and never cleared.
 """
 
@@ -81,7 +82,7 @@ def main(folders):
         return 2
     for path in sorted(path for folder in folders for ending in ("*.ttf", "*.woff2") for path in Path(folder).rglob(ending)):
         font = TTFont(path, recalcTimestamp=False)
-        if "fvar" in font and "glyf" in font and (marked := mark(font)):
+        if "glyf" in font and (marked := mark(font)):
             font.save(path, reorderTables=None if font.flavor else False)
             print(f"{path}: {len(marked)} glyphs overlap and are marked")
     return 0

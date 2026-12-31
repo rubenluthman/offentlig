@@ -18,7 +18,7 @@ scripts/install-hooks.sh           points Git at the tracked hooks; run once aft
 scripts/commit-checks              loader for the shared commit-checks package: secrets, home paths, emails, private names, conflict markers, relative links, house style (Vale), hooks (pinned in .commit-checks.json)
 scripts/release_notes.sh           CHANGELOG.md section for one version, used as the release notes
 scripts/social_preview.py          build/social-preview.png, the picture of a shared link (make social-preview)
-scripts/overlap_flag.py            marks the glyphs of the variable fonts whose shapes overlap; `make build` runs it last
+scripts/overlap_flag.py            marks the glyphs whose shapes overlap; `make build` runs it last
 scripts/sources_stamp.py           hash of the content of sources/ and of scripts/overlap_flag.py that `make build` stores in build/sources-stamp and verify compares; check also fails while a stopped build's intermediates remain
 scripts/compare_fonts.py           compares two builds of a family font by font: tables, outlines, kerning, words (make diff-public-sans, make diff-main)
 scripts/engine_check.py            draws docs/engines.html in a browser and compares the pictures with the outlines in the built fonts
@@ -48,12 +48,12 @@ flowchart LR
   H --> E
   D -->|OTF| E
   E --> F[WOFF2]
-  E --> G[overlap flag, variable fonts]
+  E --> G[overlap flag]
   F --> G
 ```
 
 - Each style (upright, italic) has three masters on the `wght` axis: Thin (design 100), Regular (design 375) and Black (design 900). The layers `won-medium` (design 450) and `won-extrabold` (design 775) of the Regular master are two partial sources that correct single glyphs between the masters. The axis map sends user weights 100 – 900 to design coordinates 100, 220, 300, 375, 450, 525, 650, 775 and 900.
-- The variable fonts keep the shapes of a glyph apart, so each can move, while the static fonts have them merged. `scripts/overlap_flag.py` sets the overlap flag of the `glyf` table on every glyph whose shapes share ink at the default or in any master. Without it FreeType draws a dark spot where two shapes cross, and other renderers may leave a white hole. The outlines, advances and kerning stay as they are.
+- The variable fonts keep the shapes of a glyph apart, so each can move, while the static fonts have them merged, except the cedilla of `Ȩ ȩ Ḝ ḝ Ḩ ḩ ḑ`, a component that lies over the letter. `scripts/overlap_flag.py` sets the overlap flag of the `glyf` table on every glyph whose shapes share ink at the default or in any master. Without it FreeType draws a dark spot where two shapes cross, and other renderers may leave a white hole. The outlines, advances and kerning stay as they are.
 - The variable default is Regular (400). Static instances are declared in each designspace.
 - The `STAT` table comes from `config-OffentligSans.yaml`. Regular links to Bold.
 - Font version is a release counter, not the SemVer digits. `versionMajor` is the SemVer major; `versionMinor` counts releases within that major (0 for `X.0.0`, then one more for each release). The sources carry both in every master's `fontinfo.plist`. Mapping: `0.9.0` is `0.900` (continuing the earlier `0.(X × 100 + Y)` rule), a `0.9.1` would have been `0.901`, and `1.0.0` is `1.000`. Name ID 5 reads `Version X.NNN; X.Y.Z`, followed in hinted fonts by the tag of Hinting below (`NNN` padded to three digits; installers read the first number, the SemVer after `;` is for people) and `head.fontRevision` is `X.NNN`.

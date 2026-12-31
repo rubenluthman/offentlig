@@ -57,7 +57,7 @@
 - Drew `µ` as tall as `u`, gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.
 - Set the marks over `l ł ŀ` as high as those over `b d h k`, also with the alternate `l`.
 - Removed doubled points and small steps from `Ǻ ¬ c̨̆` and from the hook of `Ą Ę Į į ų`.
-- Marked the overlapping shapes in the variable fonts, so that FreeType, which draws text on Linux and Android, leaves no dark spot where two of them cross, as in `₹ Ƈ Ą`.
+- Marked the overlapping shapes in the variable fonts, and the cedilla of `ȩ ḑ ḩ` in the static ones, so that FreeType, which draws text on Linux and Android, leaves no dark spot where two of them cross, as in `₹ Ƈ Ą`.
 - Set a mark typed with `µ` where `u` has it above and `p` below; it had no place of its own.
 - Drew one hook for `Ą ą Ę Į į ų` and typed `Y̨`: it has one size and height, runs on from the corner of the foot without a step, and starts at the right end of the bar of `Ę`. The spacing `˛` has the same hook.
 - Moved the typed ogonek of `ə̨` from the middle of the letter to the foot of its bowl, as on `Ə̨`.
