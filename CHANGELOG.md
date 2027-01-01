@@ -2,6 +2,12 @@
 
 ## [1.0.0] - Unreleased
 
+- Left the figures of a name as typed under `frac`: `UTF-8/16`, `C++11/14`, `é1/2` and `AES_128/256` no longer turn into fractions. Letters after a fraction are its unit, so `1/4 in-1/2 in` still holds two.
+- Hung the ogonek typed on the italic `Ə ə` where the upright letters have it: it stood 69 to 110 units too far to the right and 16 to 18 too high. The ogonek on the italic `º` moves up to 45 units to the right, and a horn typed on the italic `T s u` up to 50.
+- Ran the cedilla of the italic `Ḑ` into the bowl: its neck ended below the curve with a step of 52 units in Thin and 35 in Regular.
+- Set the slash of the upright `‰` where `%` has it: it stood 18 units too far to the right in Regular and 53 in Black.
+- Drew the square `‚ „` (`ss03`) of Black Italic as the square comma, 32 units narrower.
+- Dropped the dot of `i j į ị ɨ` under a mark above when a comma below (`i̦̊`) or two marks below stand between.
 - Smoothed small kinks, steps and uneven joins in the outlines of about 60 glyphs, such as `þ j £ @ ¤ ß ∂`, by about 2 units at most. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
 - Gave the italic `ŋ` the stems and width of the italic `n`, as in the upright: in Black its stems grow from 360 to 388 units and the letter gets 84 wider, in Regular 29. `ŋ́ ŋ̂ ŋ̃ ŋ̄` follow.
 - Stood the left stem of the upright `ŋ` straight over its foot: its top left corner was 6 units too far to the right in Black and 2 in Regular.

@@ -105,11 +105,13 @@ lookup ccmp_ring_ogonek {
 
 lookup ccmp_Other_1 {
 	@CombiningTopAccents = [acutecomb brevecomb breveinvertedcomb candrabinducomb caroncomb circumflexcomb commaaboverightcomb commaturnedabovecomb dblgravecomb dieresiscomb dotaccentcomb gravecomb hookabovecomb hungarumlautcomb macroncomb ringcomb tildecomb verticallineabovecomb];
-	@CombiningNonTopAccents = [brevebelowcomb cedillacomb dblmacronbelowcomb dotbelowcomb macronbelowcomb ogonekcomb ringbelowcomb horncomb];
+	@CombiningNonTopAccents = [brevebelowcomb cedillacomb commaaccentcomb dblmacronbelowcomb dotbelowcomb macronbelowcomb ogonekcomb ringbelowcomb horncomb];
 	sub [i j iogonek]' @CombiningTopAccents by [idotless jdotless iogonek.dotless];
 	sub [i j iogonek]' @CombiningNonTopAccents @CombiningTopAccents by [idotless jdotless iogonek.dotless];
+	sub [i j iogonek]' @CombiningNonTopAccents @CombiningNonTopAccents @CombiningTopAccents by [idotless jdotless iogonek.dotless];
 	sub [idotbelow istroke]' @CombiningTopAccents by [idotbelow.dotless istroke.dotless];
 	sub [idotbelow istroke]' @CombiningNonTopAccents @CombiningTopAccents by [idotbelow.dotless istroke.dotless];
+	sub [idotbelow istroke]' @CombiningNonTopAccents @CombiningNonTopAccents @CombiningTopAccents by [idotbelow.dotless istroke.dotless];
 } ccmp_Other_1;
 
 # The ogonek typed on `Y` hangs from the foot of a stem, as on `Į`, so it is drawn to that foot. Every other letter takes the plain mark.
@@ -376,6 +378,70 @@ sub @sups_before [h r s d t n d_circumflexcomb t_gravecomb t_macroncomb t_hornco
 } sups_letters;
 } sups;
 
+@fracFigure = [zero one two three four five six seven eight nine];
+@fracNumerator = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
+@fracDenominator = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+@fracSlash = [slash fraction];
+@fracJoin = [period comma colon quotesingle quoteright underscore periodcentered];
+@fracHyphen = [hyphen];
+@fracSpace = [space nbspace figurespace punctuationspace thinspace narrownbspace];
+# Every letter and mark, also the glyphs `ccmp` and `locl` make of them; not ƒ, a currency sign, or Ø, a diameter.
+@fracLetter = [A AE AEacute AEmacron Aacute Abreve Abreveacute Abrevedotbelow Abrevegrave Abrevehookabove Abrevetilde Acaron Acircumflex Acircumflexacute Acircumflexdotbelow Acircumflexgrave Acircumflexhookabove Acircumflextilde Adblgrave Adieresis Adieresismacron Adotaccent Adotaccentmacron Adotbelow Agrave Ahookabove Ainvertedbreve Amacron Aogonek Aring Aringacute Aringbelow Atilde B Bdotaccent Bdotbelow Blinebelow C C_commaaboverightcomb C_ogonekcomb_brevecomb Cacute Ccaron Ccaron_commaaboverightcomb Ccedilla Ccedilla_brevecomb Ccedillaacute Ccircumflex Cdotaccent Chook D Dcaron Dcedilla Dcroat Ddotaccent Ddotbelow Dlinebelow E Eacute Ebreve Ecaron Ecedilla Ecedillabreve Ecircumflex Ecircumflex_caroncomb Ecircumflex_macroncomb Ecircumflexacute Ecircumflexdotbelow Ecircumflexgrave Ecircumflexhookabove Ecircumflextilde Edblgrave Edieresis Edotaccent Edotbelow Egrave Ehookabove Einvertedbreve Emacron Emacronacute Emacrongrave Eng Eogonek Eth Etilde Ezh Ezhcaron F F_gravecomb F_macroncomb Fdotaccent G Gacute Gbreve Gcaron Gcircumflex Gcommaaccent Gdotaccent Germandbls Gmacron Gstroke H H_macronbelowcomb Hbar Hbrevebelow Hcaron Hcedilla Hcircumflex Hdieresis Hdotaccent Hdotbelow I IJ Iacute Ibreve Icaron Icircumflex Idblgrave Idieresis Idieresisacute Idotaccent Idotaccent_dblgravecomb Idotbelow Idotbelow_dblgravecomb Igrave Ihookabove Iinvertedbreve Imacron Imacron_acutecomb Iogonek Iogonek_dblgravecomb Istroke Istroke_dblgravecomb Itilde J Jcircumflex K K_commaaboverightcomb K_horncomb Kacute Kcaron Kcommaaccent Kdotbelow Kdotbelow_macroncomb Klinebelow L L_ringbelowcomb L_ringbelowcomb_macroncomb Lacute Lcaron Lcommaaccent Ldot Ldotbelow Ldotbelowmacron Llinebelow Lslash M M_brevecomb M_candrabinducomb M_circumflexcomb M_gravecomb Macute Mdotaccent Mdotbelow N Nacute Ncaron Ncommaaccent Ndotaccent Ndotbelow Ngrave Nlinebelow Ntilde O OE Oacute Obreve Ocaron Ocircumflex Ocircumflexacute Ocircumflexdotbelow Ocircumflexgrave Ocircumflexhookabove Ocircumflextilde Odblgrave Odieresis Odieresismacron Odotaccent Odotaccentmacron Odotbelow Ograve Ohm Ohookabove Ohorn Ohornacute Ohorndotbelow Ohorngrave Ohornhookabove Ohorntilde Ohungarumlaut Oinvertedbreve Omacron Omacronacute Omacrongrave Oogonek Oogonekmacron Oslashacute Otilde Otildeacute Otildedieresis Otildemacron P P_commaaboverightcomb P_dotbelowcomb P_gravecomb P_macroncomb Pacute Pdotaccent Q R R_ringbelowcomb R_ringbelowcomb_macroncomb Racute Rcaron Rcommaaccent Rdblgrave Rdotaccent Rdotbelow Rdotbelowmacron Rinvertedbreve Rlinebelow S S_horncomb S_horncomb_macroncomb S_macronbelowcomb Sacute Sacutedotaccent Scaron Scarondotaccent Scedilla Schwa Scircumflex Scommaaccent Sdotaccent Sdotbelow Sdotbelowdotaccent T T_commaaboverightcomb T_horncomb Tbar Tcaron Tcedilla Tcommaaccent Tdotaccent Tdotbelow Thorn Tlinebelow U Uacute Ubreve Ucaron Ucircumflex Ucircumflex_macroncomb Udblgrave Udieresis Udieresisacute Udieresiscaron Udieresisgrave Udieresismacron Udotbelow Ugrave Uhookabove Uhorn Uhornacute Uhorndotbelow Uhorngrave Uhornhookabove Uhorntilde Uhungarumlaut Uinvertedbreve Umacron Umacrondieresis Uogonek Uring Utilde Utildeacute V Vdotbelow Vtilde W Wacute Wcircumflex Wdieresis Wdotaccent Wdotbelow Wgrave X Xdieresis Xdotaccent Y Yacute Ycircumflex Ydieresis Ydotaccent Ydotbelow Ygrave Yhookabove Ymacron Ytilde Z Zacute Zcaron Zcircumflex Zdotaccent Zdotbelow Zlinebelow a aacute abreve abreveacute abrevedotbelow abrevegrave abrevehookabove abrevetilde acaron acircumflex acircumflexacute acircumflexdotbelow acircumflexgrave acircumflexhookabove acircumflextilde acutecomb acutecomb.viet adblgrave adieresis adieresismacron adotaccent adotaccentmacron adotbelow ae aeacute aemacron agrave ahookabove ainvertedbreve amacron aogonek apostrophemod aring aringacute aringbelow atilde b bdotaccent bdotbelow blinebelow brevebelowcomb brevecomb brevecomb_acutecomb brevecomb_gravecomb brevecomb_hookabovecomb brevecomb_tildecomb breveinvertedcomb c c_commaaboverightcomb c_ogonekcomb_brevecomb cacute candrabinducomb caron caroncomb caroncomb.case ccaron ccaron_commaaboverightcomb ccedilla ccedilla_brevecomb ccedillaacute ccircumflex cdotaccent cedillacomb chook circumflex circumflexcomb circumflexcomb_acutecomb circumflexcomb_gravecomb circumflexcomb_hookabovecomb circumflexcomb_tildecomb commaaboverightcomb commaaccentcomb commaturnedabovecomb commaturnedmod d d_circumflexcomb dblgravecomb dblgravecomb.narrow dblmacronbelowcomb dblprimemod dcaron dcedilla dcroat ddotaccent ddotbelow dieresiscomb dlinebelow dmod dmod_horncomb dotaccentcomb dotbelowcomb e eacute ebreve ecaron ecedilla ecedillabreve ecircumflex ecircumflex_caroncomb ecircumflex_macroncomb ecircumflexacute ecircumflexdotbelow ecircumflexgrave ecircumflexhookabove ecircumflextilde edblgrave edieresis edotaccent edotbelow egrave ehookabove einvertedbreve emacron emacronacute emacrongrave eng eng_acutecomb eng_circumflexcomb eng_macroncomb eng_tildecomb eogonek eth etilde ezh ezhcaron f f_gravecomb f_macroncomb fdotaccent fi fl g gacute gbreve gcaron gcircumflex gcommaaccent gdotaccent germandbls gmacron gravecomb gstroke h hbar hbrevebelow hcaron hcedilla hcircumflex hdieresis hdotaccent hdotbelow hlinebelow hmod hookabovecomb horncomb hungarumlautcomb i iacute ibreve icaron icircumflex idblgrave idieresis idotaccent idotbelow idotbelow.dotless idotbelow_acutecomb idotbelow_brevecomb idotbelow_caroncomb idotbelow_circumflexcomb idotbelow_dblgravecomb idotbelow_dieresiscomb idotbelow_gravecomb idotbelow_macroncomb idotbelow_tildecomb idotless idotless_dotaccentcomb_acutecomb idotless_dotaccentcomb_brevecomb idotless_dotaccentcomb_caroncomb idotless_dotaccentcomb_circumflexcomb idotless_dotaccentcomb_dblgravecomb idotless_dotaccentcomb_dieresiscomb idotless_dotaccentcomb_gravecomb idotless_dotaccentcomb_macroncomb idotless_dotaccentcomb_tildecomb idotlessdieresisacute igrave ihookabove iinvertedbreve ij imacron imacron_acutecomb iogonek iogonek.dotless iogonek_acutecomb iogonek_brevecomb iogonek_caroncomb iogonek_circumflexcomb iogonek_dblgravecomb iogonek_dieresiscomb iogonek_gravecomb iogonek_macroncomb iogonek_tildecomb istroke istroke.dotless istroke_acutecomb istroke_brevecomb istroke_caroncomb istroke_circumflexcomb istroke_dblgravecomb istroke_dieresiscomb istroke_gravecomb istroke_macroncomb istroke_tildecomb itilde j jcircumflex jdotless jdotlesscaron k k_circumflexcomb k_commaaboverightcomb k_dotaccentcomb k_gravecomb k_horncomb k_macroncomb kacute kcaron kcommaaccent kdotbelow kdotbelow_macroncomb kgreenlandic klinebelow l l_horncomb l_ringbelowcomb l_ringbelowcomb_macroncomb lacute lcaron lcommaaccent ldot ldotbelow ldotbelowmacron literSign llinebelow lslash m m_brevecomb m_candrabinducomb m_circumflexcomb m_gravecomb macronbelowcomb macroncomb macute mdotaccent mdotbelow micro n nacute napostrophe ncaron ncommaaccent ndotaccent ndotbelow ngrave nlinebelow nsuperior ntilde o oacute obreve ocaron ocircumflex ocircumflexacute ocircumflexdotbelow ocircumflexgrave ocircumflexhookabove ocircumflextilde odblgrave odieresis odieresismacron odotaccent odotaccentmacron odotbelow oe ogonekcomb ogonekcomb.Y ograve ohookabove ohorn ohornacute ohorndotbelow ohorngrave ohornhookabove ohorntilde ohungarumlaut oinvertedbreve omacron omacronacute omacrongrave oogonek oogonekmacron ordfeminine ordmasculine oslash oslashacute otilde otildeacute otildedieresis otildemacron p p_commaaboverightcomb p_gravecomb p_macroncomb pacute pdotaccent pi primemod q r r_ringbelowcomb r_ringbelowcomb_macroncomb racute rcaron rcommaaccent rcommaaccent_dblgravecomb rdblgrave rdotaccent rdotbelow rdotbelow_dblgravecomb rdotbelowmacron ringbelowcomb ringcomb ringhalfleft ringhalfright rinvertedbreve rlinebelow rlinebelow_dblgravecomb rmod s s_horncomb s_horncomb_macroncomb s_macronbelowcomb sacute sacutedotaccent scaron scarondotaccent scedilla schwa scircumflex scommaaccent sdotaccent sdotbelow sdotbelowdotaccent smod smod_horncomb smod_horncomb_macroncomb t t_commaaboverightcomb t_gravecomb t_horncomb t_macroncomb tbar tcaron tcedilla tcommaaccent tdieresis tdotaccent tdotbelow tdotbelow_macroncomb thorn tildecomb tildecomb.narrow tlinebelow tmod tmod_horncomb u uacute ubreve ucaron ucircumflex ucircumflex_macroncomb udblgrave udieresis udieresisacute udieresiscaron udieresisgrave udieresismacron udotbelow ugrave uhookabove uhorn uhornacute uhorndotbelow uhorngrave uhornhookabove uhorntilde uhungarumlaut uinvertedbreve umacron umacrondieresis uogonek uring utilde utildeacute v v_circumflexcomb v_macroncomb vdotbelow verticallineabovecomb verticallinelowmod verticallinemod vtilde w wacute wcircumflex wdieresis wdotaccent wdotbelow wgrave wring x xdieresis xdotaccent y yacute ycircumflex ydieresis ydieresis_acutecomb ydotaccent ydotbelow ygrave yhookabove ymacron yring ytilde z zacute zcaron zcircumflex zdotaccent zdotbelow zlinebelow];
+
+feature frac {
+# The slash becomes the fraction slash only between two figures. Figures after a fraction slash become denominators and
+# figures before it numerators; a figure with no fraction slash beside its run keeps its form.
+# The figures of a name stay as typed, and so do those joined to them: a name is a letter with figures after it, or with a hyphen,
+# an underscore or ++ between: é1/2, UTF-8/16, AES_128/256, C++11/14. Up to five letters after a fraction are its unit, so the
+# hyphen in 1/4 in-1/2 in joins two amounts. While the fractions are made, the small figures mark a name.
+# The feature stands before `numr` and `dnom`, because an engine that sets a typed ⁄ with all three would lose its figures to `NAMES_AS_TYPED`.
+lookup NAMES {
+	sub @fracLetter @fracFigure' by @fracDenominator;
+	ignore sub @fracFigure @fracSlash @fracFigure @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracLetter @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracLetter @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracSpace @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracSpace @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracSpace @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracSpace @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	ignore sub @fracFigure @fracSlash @fracFigure @fracFigure @fracSpace @fracLetter @fracLetter @fracLetter @fracLetter @fracLetter @fracHyphen @fracFigure';
+	sub @fracLetter [@fracHyphen underscore] @fracFigure' by @fracDenominator;
+	sub @fracLetter plus plus @fracFigure' by @fracDenominator;
+	sub @fracDenominator @fracFigure' by @fracDenominator;
+	sub @fracDenominator [@fracHyphen @fracJoin @fracSlash] @fracFigure' by @fracDenominator;
+} NAMES;
+lookup NAMES_ASIDE {
+	sub @fracDenominator' by @fracNumerator;
+} NAMES_ASIDE;
+lookup FRAC {
+	sub @fracFigure slash' @fracFigure by fraction;
+} FRAC;
+lookup DOWN {
+	sub fraction @fracFigure' by @fracDenominator;
+	sub @fracDenominator @fracFigure' by @fracDenominator;
+} DOWN;
+lookup NAMES_AS_TYPED {
+	sub @fracNumerator' by @fracFigure;
+} NAMES_AS_TYPED;
+lookup UP {
+	rsub @fracFigure' fraction @fracDenominator by @fracNumerator;
+	rsub @fracFigure' @fracNumerator by @fracNumerator;
+} UP;
+
+} frac;
+
 feature numr {
 # automatic
 sub zero by zero.numr;
@@ -405,27 +471,6 @@ sub eight by eight.dnom;
 sub nine by nine.dnom;
 
 } dnom;
-
-@fracFigure = [zero one two three four five six seven eight nine];
-@fracNumerator = [zero.numr one.numr two.numr three.numr four.numr five.numr six.numr seven.numr eight.numr nine.numr];
-@fracDenominator = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
-
-feature frac {
-# The slash becomes the fraction slash only between two figures. Figures after a fraction slash become denominators and
-# figures before it numerators; a figure with no fraction slash beside its run keeps its form.
-lookup FRAC {
-	sub @fracFigure slash' @fracFigure by fraction;
-} FRAC;
-lookup DOWN {
-	sub fraction @fracFigure' by @fracDenominator;
-	sub @fracDenominator @fracFigure' by @fracDenominator;
-} DOWN;
-lookup UP {
-	rsub @fracFigure' fraction by @fracNumerator;
-	rsub @fracFigure' @fracNumerator by @fracNumerator;
-} UP;
-
-} frac;
 
 feature ordn {
 # automatic

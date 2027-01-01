@@ -62,7 +62,7 @@ Offentlig Sans starts from Public Sans `develop` at `e40fcf567`. Sizes are in fo
 | Stylistic sets | `ss01` switches `g` and `l` | `ss01` switches `g`, `ss02` switches `l`, `salt` both |
 | `ff` in `liga` | Separate letters | Joined crossbars, also in `fff`; the letters keep their spacing |
 | `ft tt tf` in `dlig` | Separate letters | Separate letters; `dlig` joins the crossbars, also in three-letter chains such as `fft` |
-| `frac` | Every figure becomes a numerator and every slash a fraction slash, so `1984` and `and/or` change | Only a slash between two figures becomes a fraction slash, and only the figures beside it change |
+| `frac` | Every figure becomes a numerator and every slash a fraction slash, so `1984` and `and/or` change | Only a slash between two figures becomes a fraction slash, and only the figures beside it change; names such as `UTF-8/16` stay |
 | Hyphen U+2010, non-breaking hyphen U+2011, figure dash U+2012, horizontal bar U+2015 | Missing | Added |
 | Backslash in all-capital text (`case`) | No case form | Case form, kerned wider beside `Æ Ǣ Ǽ £ ₤` |
 | `usWinAscent` | 2315, so Windows clips typed `Ṏ` in Black | 2370 |
