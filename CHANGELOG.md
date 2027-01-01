@@ -9,6 +9,7 @@
 - Drew the square `‚ „` (`ss03`) of Black Italic as the square comma, 32 units narrower.
 - Dropped the dot of `i j į ị ɨ` under a mark above when a comma below (`i̦̊`) or two marks below stand between.
 - Let the italic grave lean with the letters, as the acute does (`à è ù ȁ ằ ầ`): in Black it leaned back 9 degrees too far and in Regular 3. Its corners move up to 46 units in Black and 12 in Regular, and the stroke stays as thick.
+- Gave the narrow double grave of the italic `ȉ ȑ` the stroke of the full one: its foot was 30 units wider in Black and 7 in Regular.
 - Set the straight caron of the italic `ď Ľ` as far from the letter as in the upright: in Thin and Regular that of `ď` moves 34 and 24 units to the right, and that of `Ľ` 30 at every weight.
 - Drew the breve of Thin Italic (`ă ȃ ắ`) as thick as the upright one, 73 units in place of 80.
 - Hung an ogonek typed on the upright `Ȩ` where `Ę` has its hook: it stood 16 units too far to the right in Regular and 45 in Black.
