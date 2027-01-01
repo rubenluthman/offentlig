@@ -13,6 +13,7 @@
 - Set the straight caron of the italic `ď Ľ` as far from the letter as in the upright: in Thin and Regular that of `ď` moves 34 and 24 units to the right, and that of `Ľ` 30 at every weight.
 - Drew the breve of Thin Italic (`ă ȃ ắ`) as thick as the upright one, 73 units in place of 80.
 - Hung an ogonek typed on the upright `Ȩ` where `Ę` has its hook: it stood 16 units too far to the right in Regular and 45 in Black.
+- Fitted the italic kerning to the redrawn marks: the room the old grave needed is gone (in Black `Eì` stands 40 units closer and `dì` 34, and two marked letters such as `ĺi̇̀` up to 104), and `T V Y` stand 31 units further from the wedge of `Ľ`.
 - Smoothed small kinks, steps and uneven joins in the outlines of about 60 glyphs, such as `þ j £ @ ¤ ß ∂`, by about 2 units at most. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
 - Gave the italic `ŋ` the stems and width of the italic `n`, as in the upright: in Black its stems grow from 360 to 388 units and the letter gets 84 wider, in Regular 29. `ŋ́ ŋ̂ ŋ̃ ŋ̄` follow.
 - Stood the left stem of the upright `ŋ` straight over its foot: its top left corner was 6 units too far to the right in Black and 2 in Regular.
