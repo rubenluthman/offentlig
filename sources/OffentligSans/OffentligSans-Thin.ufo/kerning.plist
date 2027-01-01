@@ -18,8 +18,6 @@
       <integer>0</integer>
       <key>public.kern2.AE</key>
       <integer>-70</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-30</integer>
       <key>public.kern2.idblgrave</key>
       <integer>-40</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -496,8 +494,6 @@
     <dict>
       <key>Idblgrave</key>
       <integer>20</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-30</integer>
     </dict>
     <key>Ecircumflexacute</key>
     <dict>
@@ -626,11 +622,6 @@
       <key>bracketright.case</key>
       <integer>0</integer>
     </dict>
-    <key>Einvertedbreve</key>
-    <dict>
-      <key>public.kern2.emdash</key>
-      <integer>-30</integer>
-    </dict>
     <key>Emacron</key>
     <dict>
       <key>bracketright.case</key>
@@ -656,8 +647,6 @@
       <integer>50</integer>
       <key>llinebelow</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
     </dict>
     <key>Eogonek</key>
     <dict>
@@ -850,8 +839,6 @@
     </dict>
     <key>Germandbls</key>
     <dict>
-      <key>emdash.case</key>
-      <integer>0</integer>
       <key>four.numr</key>
       <integer>0</integer>
       <key>idotlessdieresisacute.ss03</key>
@@ -988,8 +975,6 @@
       <integer>68</integer>
       <key>odblgrave</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.idblgrave</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -1029,8 +1014,6 @@
     <dict>
       <key>Istroke.cv05</key>
       <integer>-255</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
     </dict>
     <key>Hcircumflex</key>
     <dict>
@@ -3499,8 +3482,6 @@
       <integer>0</integer>
       <key>public.kern2.N__Idieresisacute_ss03</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.t__t_macroncomb</key>
       <integer>0</integer>
       <key>ring</key>
@@ -4129,10 +4110,6 @@
       <integer>-109</integer>
       <key>Lslash</key>
       <integer>0</integer>
-      <key>emdash</key>
-      <integer>-10</integer>
-      <key>emdash.case</key>
-      <integer>-10</integer>
       <key>euro</key>
       <integer>0</integer>
       <key>liraTurkish.tf</key>
@@ -4661,10 +4638,6 @@
       <integer>-109</integer>
       <key>Lslash</key>
       <integer>0</integer>
-      <key>emdash</key>
-      <integer>-10</integer>
-      <key>emdash.case</key>
-      <integer>-10</integer>
       <key>euro</key>
       <integer>0</integer>
       <key>liraTurkish.tf</key>
@@ -11772,8 +11745,6 @@
       <integer>-60</integer>
       <key>Lslash</key>
       <integer>0</integer>
-      <key>emdash</key>
-      <integer>0</integer>
       <key>idotlessdieresisacute.ss03</key>
       <integer>0</integer>
       <key>iinvertedbreve</key>
@@ -15500,31 +15471,10 @@
       <key>Imacron_acutecomb</key>
       <integer>0</integer>
     </dict>
-    <key>emdash</key>
-    <dict>
-      <key>J.cv01</key>
-      <integer>-60</integer>
-      <key>Jcircumflex.cv01</key>
-      <integer>-60</integer>
-      <key>oslash</key>
-      <integer>-10</integer>
-      <key>oslashacute</key>
-      <integer>-10</integer>
-      <key>tbar</key>
-      <integer>0</integer>
-    </dict>
     <key>emdash.case</key>
     <dict>
-      <key>oslash</key>
-      <integer>-10</integer>
-      <key>oslashacute</key>
-      <integer>-10</integer>
-      <key>public.kern2.t</key>
-      <integer>0</integer>
-      <key>public.kern2.t__t_macroncomb</key>
-      <integer>0</integer>
-      <key>tbar</key>
-      <integer>0</integer>
+      <key>seven.osf</key>
+      <integer>-235</integer>
     </dict>
     <key>emptyset</key>
     <dict>
@@ -17155,6 +17105,8 @@
       <integer>0</integer>
       <key>odblgrave</key>
       <integer>-20</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-20</integer>
       <key>public.kern2.hyphen</key>
       <integer>-20</integer>
       <key>public.kern2.idblgrave</key>
@@ -17205,6 +17157,8 @@
       <key>jdotlesscaron</key>
       <integer>0</integer>
       <key>odblgrave</key>
+      <integer>-20</integer>
+      <key>public.kern2.emdash</key>
       <integer>-20</integer>
       <key>public.kern2.hyphen</key>
       <integer>-20</integer>
@@ -17314,7 +17268,7 @@
     <key>germandbls</key>
     <dict>
       <key>emdash.case</key>
-      <integer>0</integer>
+      <integer>50</integer>
       <key>endash.case</key>
       <integer>50</integer>
       <key>hyphen.case</key>
@@ -24828,7 +24782,7 @@
       <key>emacrongrave</key>
       <integer>-70</integer>
       <key>emdash.case</key>
-      <integer>-30</integer>
+      <integer>-70</integer>
       <key>endash.case</key>
       <integer>-70</integer>
       <key>eng</key>
@@ -29644,6 +29598,8 @@
       <integer>-125</integer>
       <key>public.kern2.Z</key>
       <integer>20</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-60</integer>
       <key>public.kern2.f</key>
       <integer>-120</integer>
       <key>public.kern2.g</key>
@@ -29822,7 +29778,7 @@
       <key>public.kern2.comma</key>
       <integer>-30</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-30</integer>
       <key>public.kern2.g</key>
       <integer>-20</integer>
       <key>public.kern2.hyphen</key>
@@ -29912,8 +29868,6 @@
       <integer>0</integer>
       <key>public.kern2.comma</key>
       <integer>-40</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.g</key>
       <integer>-40</integer>
       <key>public.kern2.n__idieresis_ss03</key>
@@ -30044,8 +29998,6 @@
       <key>public.kern2.comma</key>
       <integer>-40</integer>
       <key>public.kern2.dieresis_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>0</integer>
@@ -30262,7 +30214,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>-30</integer>
+      <integer>-40</integer>
       <key>public.kern2.f</key>
       <integer>-20</integer>
       <key>public.kern2.g</key>
@@ -30443,7 +30395,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>-30</integer>
+      <integer>-40</integer>
       <key>public.kern2.f</key>
       <integer>-20</integer>
       <key>public.kern2.g</key>
@@ -30609,6 +30561,8 @@
       <integer>-20</integer>
       <key>public.kern2.comma</key>
       <integer>-70</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-121</integer>
       <key>public.kern2.g</key>
       <integer>-20</integer>
       <key>public.kern2.guilsinglright</key>
@@ -31026,8 +30980,6 @@
       <integer>6</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>6</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.f</key>
       <integer>-75</integer>
       <key>public.kern2.g</key>
@@ -31201,8 +31153,6 @@
       <integer>6</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>6</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.f</key>
       <integer>-75</integer>
       <key>public.kern2.fraction</key>
@@ -31370,6 +31320,8 @@
       <integer>-10</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-105</integer>
       <key>public.kern2.f</key>
       <integer>-30</integer>
       <key>public.kern2.hyphen</key>
@@ -31565,6 +31517,8 @@
       <integer>-10</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>77</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-105</integer>
       <key>public.kern2.f</key>
       <integer>-30</integer>
       <key>public.kern2.hyphen</key>
@@ -31974,8 +31928,6 @@
       <integer>-10</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.g</key>
       <integer>-20</integer>
       <key>public.kern2.n__icaron</key>
@@ -32149,8 +32101,6 @@
       <integer>-10</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.fraction</key>
       <integer>138</integer>
       <key>public.kern2.g</key>
@@ -32262,8 +32212,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.g</key>
       <integer>-20</integer>
       <key>public.kern2.idblgrave</key>
@@ -32664,7 +32612,7 @@
       <key>public.kern2.comma</key>
       <integer>-165</integer>
       <key>public.kern2.emdash</key>
-      <integer>-60</integer>
+      <integer>-70</integer>
       <key>public.kern2.euro</key>
       <integer>45</integer>
       <key>public.kern2.f</key>
@@ -32788,6 +32736,8 @@
       <integer>-20</integer>
       <key>public.kern2.comma</key>
       <integer>-40</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-90</integer>
       <key>public.kern2.g</key>
       <integer>-40</integer>
       <key>public.kern2.guilsinglright</key>
@@ -32945,6 +32895,8 @@
       <integer>0</integer>
       <key>public.kern2.comma</key>
       <integer>-40</integer>
+      <key>public.kern2.emdash</key>
+      <integer>0</integer>
       <key>public.kern2.g</key>
       <integer>-60</integer>
       <key>public.kern2.guilsinglright</key>
@@ -35797,7 +35749,7 @@
       <key>public.kern2.comma</key>
       <integer>30</integer>
       <key>public.kern2.emdash</key>
-      <integer>-60</integer>
+      <integer>-80</integer>
       <key>public.kern2.hyphen</key>
       <integer>-80</integer>
       <key>public.kern2.i</key>
@@ -36285,7 +36237,7 @@
       <key>public.kern2.comma</key>
       <integer>20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-165</integer>
       <key>public.kern2.hyphen</key>
       <integer>-165</integer>
       <key>public.kern2.idblgrave</key>
@@ -36701,7 +36653,7 @@
       <key>public.kern2.eight</key>
       <integer>0</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -37421,64 +37373,82 @@
     </dict>
     <key>public.kern1.emdash</key>
     <dict>
-      <key>Jcircumflex</key>
-      <integer>-60</integer>
       <key>public.kern2.A</key>
-      <integer>-40</integer>
-      <key>public.kern2.Icv05</key>
-      <integer>-30</integer>
-      <key>public.kern2.Icv05__Istroke_dblgravecomb_cv05</key>
-      <integer>-30</integer>
-      <key>public.kern2.J</key>
-      <integer>-60</integer>
-      <key>public.kern2.N</key>
-      <integer>-30</integer>
-      <key>public.kern2.N__Idieresisacute_ss03</key>
-      <integer>-30</integer>
-      <key>public.kern2.O</key>
-      <integer>0</integer>
-      <key>public.kern2.O__C_ogonekcomb_brevecomb</key>
-      <integer>0</integer>
-      <key>public.kern2.O__Gmacron_cv03</key>
-      <integer>0</integer>
-      <key>public.kern2.V</key>
-      <integer>-70</integer>
-      <key>public.kern2.V__Wdotbelow</key>
-      <integer>-70</integer>
-      <key>public.kern2.X</key>
       <integer>-50</integer>
+      <key>public.kern2.J</key>
+      <integer>-90</integer>
+      <key>public.kern2.S</key>
+      <integer>-50</integer>
+      <key>public.kern2.T</key>
+      <integer>-275</integer>
+      <key>public.kern2.T__Tcaron_tk01</key>
+      <integer>-275</integer>
+      <key>public.kern2.V</key>
+      <integer>-175</integer>
+      <key>public.kern2.V__Wdotbelow</key>
+      <integer>-175</integer>
+      <key>public.kern2.X</key>
+      <integer>-80</integer>
+      <key>public.kern2.Y</key>
+      <integer>-155</integer>
+      <key>public.kern2.Z</key>
+      <integer>-60</integer>
+      <key>public.kern2.a</key>
+      <integer>10</integer>
+      <key>public.kern2.a__adblgrave</key>
+      <integer>10</integer>
+      <key>public.kern2.a__adblgrave_cv04</key>
+      <integer>10</integer>
+      <key>public.kern2.a__adieresismacron_cv04_ss03</key>
+      <integer>10</integer>
+      <key>public.kern2.a__adieresismacron_ss03</key>
+      <integer>10</integer>
+      <key>public.kern2.a__aringbelow_cv04</key>
+      <integer>10</integer>
+      <key>public.kern2.g</key>
+      <integer>0</integer>
       <key>public.kern2.o</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__c_ogonekcomb_brevecomb</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__ccaron</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__edblgrave</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__odblgrave</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__odieresismacron_ss03</key>
-      <integer>-10</integer>
+      <integer>0</integer>
       <key>public.kern2.o__otildedieresis_ss03</key>
-      <integer>-10</integer>
+      <integer>0</integer>
+      <key>public.kern2.one</key>
+      <integer>-165</integer>
       <key>public.kern2.s</key>
       <integer>0</integer>
       <key>public.kern2.s__scaron</key>
       <integer>0</integer>
-      <key>public.kern2.v</key>
-      <integer>0</integer>
-      <key>public.kern2.v__v_circumflexcomb</key>
-      <integer>0</integer>
-      <key>public.kern2.v__vtilde</key>
-      <integer>0</integer>
-      <key>public.kern2.v__wdotbelow</key>
-      <integer>0</integer>
-      <key>public.kern2.v__ydieresis_ss03</key>
-      <integer>0</integer>
-      <key>public.kern2.x</key>
+      <key>public.kern2.seven</key>
+      <integer>-235</integer>
+      <key>public.kern2.sevenosf</key>
+      <integer>-235</integer>
+      <key>public.kern2.t</key>
       <integer>-30</integer>
+      <key>public.kern2.t__t_macroncomb</key>
+      <integer>-30</integer>
+      <key>public.kern2.v</key>
+      <integer>-20</integer>
+      <key>public.kern2.v__v_circumflexcomb</key>
+      <integer>-20</integer>
+      <key>public.kern2.v__vtilde</key>
+      <integer>-20</integer>
+      <key>public.kern2.v__wdotbelow</key>
+      <integer>-20</integer>
+      <key>public.kern2.v__ydieresis_ss03</key>
+      <integer>-20</integer>
+      <key>public.kern2.x</key>
+      <integer>-60</integer>
       <key>public.kern2.z</key>
-      <integer>0</integer>
+      <integer>-30</integer>
     </dict>
     <key>public.kern1.f</key>
     <dict>
@@ -37524,6 +37494,8 @@
       <integer>-50</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-30</integer>
       <key>public.kern2.euro</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
@@ -37686,7 +37658,7 @@
       <key>public.kern2.comma</key>
       <integer>-10</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-90</integer>
       <key>public.kern2.f</key>
       <integer>10</integer>
       <key>public.kern2.g</key>
@@ -39126,6 +39098,8 @@
       <integer>-20</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-40</integer>
       <key>public.kern2.f</key>
       <integer>20</integer>
       <key>public.kern2.g</key>
@@ -39482,7 +39456,7 @@
       <key>public.kern2.eight</key>
       <integer>-24</integer>
       <key>public.kern2.emdash</key>
-      <integer>-30</integer>
+      <integer>-70</integer>
       <key>public.kern2.euro</key>
       <integer>37</integer>
       <key>public.kern2.f</key>
@@ -40524,8 +40498,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -40589,8 +40561,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -40653,8 +40623,6 @@
       <key>public.kern2.a__adieresismacron_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
@@ -40723,8 +40691,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -40791,8 +40757,6 @@
       <key>public.kern2.a__adieresismacron_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
@@ -40866,8 +40830,6 @@
       <key>public.kern2.a__adieresismacron_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
@@ -40962,8 +40924,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -41057,8 +41017,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -41137,8 +41095,6 @@
       <key>public.kern2.a__adieresismacron_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
@@ -41255,8 +41211,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -41347,8 +41301,6 @@
       <key>public.kern2.a__adieresismacron_ss03</key>
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
-      <integer>0</integer>
-      <key>public.kern2.emdash</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
@@ -41481,8 +41433,6 @@
       <integer>0</integer>
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>0</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.i</key>
@@ -41588,7 +41538,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -41697,7 +41647,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -41914,7 +41864,7 @@
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42107,7 +42057,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42276,7 +42226,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42443,7 +42393,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42620,7 +42570,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42791,7 +42741,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -42958,7 +42908,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43125,7 +43075,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43212,7 +43162,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43299,7 +43249,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43390,7 +43340,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43497,7 +43447,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43608,7 +43558,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43705,7 +43655,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43812,7 +43762,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -43903,7 +43853,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44004,7 +43954,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44113,7 +44063,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44208,7 +44158,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44319,7 +44269,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44424,7 +44374,7 @@
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44543,7 +44493,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44630,7 +44580,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -44739,7 +44689,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-20</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>20</integer>
       <key>public.kern2.f</key>
       <integer>-50</integer>
       <key>public.kern2.g</key>
@@ -45433,6 +45383,8 @@
       <integer>-50</integer>
       <key>public.kern2.comma</key>
       <integer>-80</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -45532,6 +45484,8 @@
       <integer>-80</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -45677,6 +45631,8 @@
       <integer>-80</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -45800,6 +45756,8 @@
       <integer>-80</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -45927,6 +45885,8 @@
       <integer>-80</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -46058,6 +46018,8 @@
       <integer>-80</integer>
       <key>public.kern2.dieresis_ss03</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-145</integer>
       <key>public.kern2.euro</key>
       <integer>6</integer>
       <key>public.kern2.f</key>
@@ -46176,7 +46138,7 @@
       <key>public.kern2.comma</key>
       <integer>-10</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>50</integer>
       <key>public.kern2.g</key>
       <integer>0</integer>
       <key>public.kern2.guilsinglright</key>
@@ -46515,7 +46477,7 @@
       <key>public.kern2.eight</key>
       <integer>-19</integer>
       <key>public.kern2.emdash</key>
-      <integer>-34</integer>
+      <integer>16</integer>
       <key>public.kern2.euro</key>
       <integer>120</integer>
       <key>public.kern2.f</key>
@@ -47084,7 +47046,7 @@
       <key>public.kern2.eight</key>
       <integer>-19</integer>
       <key>public.kern2.emdash</key>
-      <integer>-34</integer>
+      <integer>16</integer>
       <key>public.kern2.euro</key>
       <integer>120</integer>
       <key>public.kern2.f</key>
@@ -47902,7 +47864,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-60</integer>
       <key>public.kern2.f</key>
       <integer>-100</integer>
       <key>public.kern2.g</key>
@@ -47993,7 +47955,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-60</integer>
       <key>public.kern2.f</key>
       <integer>-100</integer>
       <key>public.kern2.g</key>
@@ -48374,7 +48336,7 @@
       <key>public.kern2.eight</key>
       <integer>-12</integer>
       <key>public.kern2.emdash</key>
-      <integer>-109</integer>
+      <integer>-169</integer>
       <key>public.kern2.euro</key>
       <integer>0</integer>
       <key>public.kern2.f</key>
@@ -48665,7 +48627,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>-10</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-60</integer>
       <key>public.kern2.f</key>
       <integer>-100</integer>
       <key>public.kern2.g</key>
@@ -59003,7 +58965,7 @@
       <key>public.kern2.comma</key>
       <integer>-100</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-10</integer>
       <key>public.kern2.f</key>
       <integer>0</integer>
       <key>public.kern2.g</key>
@@ -59084,7 +59046,7 @@
       <key>public.kern2.comma</key>
       <integer>-100</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-10</integer>
       <key>public.kern2.f</key>
       <integer>0</integer>
       <key>public.kern2.g</key>
@@ -59184,6 +59146,8 @@
       <integer>-40</integer>
       <key>public.kern2.comma</key>
       <integer>0</integer>
+      <key>public.kern2.emdash</key>
+      <integer>-80</integer>
       <key>public.kern2.f</key>
       <integer>0</integer>
       <key>public.kern2.g</key>
@@ -59252,7 +59216,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-50</integer>
       <key>public.kern2.f</key>
       <integer>-10</integer>
       <key>public.kern2.g</key>
@@ -59329,7 +59293,7 @@
       <key>public.kern2.a__aringbelow_cv04</key>
       <integer>0</integer>
       <key>public.kern2.emdash</key>
-      <integer>0</integer>
+      <integer>-50</integer>
       <key>public.kern2.f</key>
       <integer>-10</integer>
       <key>public.kern2.g</key>
@@ -60546,7 +60510,7 @@
       <key>emacrongrave</key>
       <integer>-34</integer>
       <key>emdash.case</key>
-      <integer>-34</integer>
+      <integer>16</integer>
       <key>endash.case</key>
       <integer>16</integer>
       <key>eng</key>
@@ -60983,7 +60947,7 @@
       <key>emacrongrave</key>
       <integer>-34</integer>
       <key>emdash.case</key>
-      <integer>-34</integer>
+      <integer>16</integer>
       <key>endash.case</key>
       <integer>16</integer>
       <key>eng</key>
@@ -63004,7 +62968,7 @@
       <key>emacrongrave</key>
       <integer>-129</integer>
       <key>emdash.case</key>
-      <integer>-109</integer>
+      <integer>-169</integer>
       <key>endash.case</key>
       <integer>-169</integer>
       <key>eogonek</key>
@@ -63460,8 +63424,6 @@
       <key>Ldotbelowmacron</key>
       <integer>0</integer>
       <key>Ldotbelowmacron.ss03</key>
-      <integer>0</integer>
-      <key>emdash.case</key>
       <integer>0</integer>
       <key>hcircumflex</key>
       <integer>0</integer>
@@ -65316,10 +65278,6 @@
       <integer>30</integer>
       <key>edblgrave</key>
       <integer>0</integer>
-      <key>emdash</key>
-      <integer>-10</integer>
-      <key>emdash.case</key>
-      <integer>-10</integer>
       <key>euro</key>
       <integer>118</integer>
       <key>idotbelow_macroncomb.ss03</key>
@@ -65587,8 +65545,6 @@
       <integer>0</integer>
       <key>public.kern2.Y</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.idblgrave</key>
       <integer>25</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
@@ -65654,8 +65610,6 @@
       <integer>0</integer>
       <key>odblgrave</key>
       <integer>0</integer>
-      <key>public.kern2.emdash</key>
-      <integer>-10</integer>
       <key>public.kern2.idblgrave</key>
       <integer>0</integer>
       <key>public.kern2.idblgrave__idotbelow_dblgravecomb_ss03</key>
