@@ -10,7 +10,7 @@
 - Let the italic grave lean with the letters, as the acute does (`à è ù ȁ ằ ầ`).
 - Set the straight caron of the italic `ď Ľ` as far from the letter as in the upright: in Thin and Regular that of `ď` moves 34 and 24 units to the right, and that of `Ľ` 30 at every weight.
 - Hung an ogonek typed on the upright `Ȩ` where `Ę` has its hook: it stood 16 units too far to the right in Regular and 45 in Black.
-- Kerned the em dash as the en dash, whose height and side bearings it has: in Regular `T—` stands 167 units closer, `V—` 117 and `l—` 36, and in Black `o—` 80.
+- Kerned the em dash as the en dash, whose height and side bearings it has: in Regular it stands 167 units closer after `T`, 117 after `V` and 36 after `l`, and in Black 80 closer after `o`.
 - Closed up `ì` after a letter with a tall right side in Black Italic: `dì` stands 72 units closer, `Eì` 79 and `Vì` 80. `T` stands 27 further from the wedge of `Ľ`.
 - Smoothed small kinks, steps and uneven joins in the outlines, as in `þ j £ @ ¤ ß ∂`. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
 - Gave the italic `ŋ` the stems and width of the italic `n`, as in the upright: in Black its stems grow from 360 to 388 units and the letter gets 84 wider, in Regular 29. `ŋ́ ŋ̂ ŋ̃ ŋ̄` follow.
