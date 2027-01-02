@@ -23,9 +23,14 @@ Offentlig is a planned open-source font superfamily. Offentlig Sans is the first
 
 Every difference from Public Sans, glyph by glyph, is in [docs/differences.md](docs/differences.md).
 
-## Install on macOS
+## Install
 
-Download the zip from the Releases page. Open the `otf` folder, select all files and open them in Font Book, or copy them to `~/Library/Fonts`. Offentlig Sans installs beside Public Sans without conflict because the family names differ.
+Download the zip from the Releases page and unpack it.
+
+- macOS: open the `otf` folder, select all files and open them in Font Book, or copy them to `~/Library/Fonts`.
+- Windows: open the `ttf` folder, select all files, right-click them and choose Install.
+
+Offentlig Sans installs beside Public Sans without conflict because the family names differ.
 
 ## Use on the web
 
