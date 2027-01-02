@@ -2,79 +2,71 @@
 
 ## [1.0.0] - Unreleased
 
-- Left the figures of a name as typed under `frac`: `UTF-8/16`, `C++11/14`, `é1/2` and `AES_128/256` no longer turn into fractions. Letters after a fraction are its unit, so `1/4 in-1/2 in` still holds two.
-- Hung the ogonek typed on the italic `Ə ə` where the upright letters have it: it stood 69 to 110 units too far to the right and 16 to 18 too high. The ogonek on the italic `º` moves up to 45 units to the right, and a horn typed on the italic `T s u` up to 50.
-- Ran the cedilla of the italic `Ḑ` into the bowl: its neck ended below the curve with a step of 52 units in Thin and 35 in Regular.
+- Renamed 190 glyphs so that text copied in Preview from a PDF made on a Mac keeps its marks: `T̛`, `ŋ̂` and `s̛` lost theirs, and `j̃` came back with a `ȷ`. Code that names these glyphs needs the new names.
+- Left the figures of a name as typed under `frac`: `UTF-8/16`, `C++11/14`, `é1/2` and `AES_128/256` no longer turn into fractions. Letters after a fraction are its unit, so `1/4 in-1/2 in` and `1/2x3/4` still hold two.
 - Set the slash of the upright `‰` where `%` has it: it stood 18 units too far to the right in Regular and 53 in Black.
 - Drew the square `‚ „` (`ss03`) of Black Italic as the square comma, 32 units narrower.
 - Dropped the dot of `i j į ị ɨ` under a mark above when a comma below (`i̦̊`) or two marks below stand between.
-- Let the italic grave lean with the letters, as the acute does (`à è ù ȁ ằ ầ`): in Black it leaned back 9 degrees too far and in Regular 3. Its corners move up to 46 units in Black and 12 in Regular, and the stroke stays as thick.
-- Gave the narrow double grave of the italic `ȉ ȑ` the stroke of the full one: its foot was 30 units wider in Black and 7 in Regular.
+- Let the italic grave lean with the letters, as the acute does (`à è ù ȁ ằ ầ`).
 - Set the straight caron of the italic `ď Ľ` as far from the letter as in the upright: in Thin and Regular that of `ď` moves 34 and 24 units to the right, and that of `Ľ` 30 at every weight.
-- Drew the breve of Thin Italic (`ă ȃ ắ`) as thick as the upright one, 73 units in place of 80.
 - Hung an ogonek typed on the upright `Ȩ` where `Ę` has its hook: it stood 16 units too far to the right in Regular and 45 in Black.
-- Kerned the em dash as the en dash, whose height and side bearings it has: in Black it stood 80 units too far from an `o` before it, and in Regular 261 too far from a `T` after it. The values after `V W Y L T` stay, and `l` stays without kerning before it.
-- Fitted the italic kerning to the redrawn marks: the room the old grave needed is gone (in Black `Eì` stands 40 units closer and `dì` 34, and two marked letters such as `ĺi̇̀` up to 104), and `T V Y` stand 31 units further from the wedge of `Ľ`.
-- Smoothed small kinks, steps and uneven joins in the outlines of about 60 glyphs, such as `þ j £ @ ¤ ß ∂`, by about 2 units at most. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
+- Kerned the em dash as the en dash, whose height and side bearings it has: in Regular `T—` stands 167 units closer, `V—` 117 and `l—` 36, and in Black `o—` 80.
+- Closed up `ì` after a letter with a tall right side in Black Italic: `dì` stands 72 units closer, `Eì` 79 and `Vì` 80. `T` stands 27 further from the wedge of `Ľ`.
+- Smoothed small kinks, steps and uneven joins in the outlines, as in `þ j £ @ ¤ ß ∂`. The left side of `L` stands upright, and the bar of `t` is level, so that it runs on into the joined `ff ft tt tf`.
 - Gave the italic `ŋ` the stems and width of the italic `n`, as in the upright: in Black its stems grow from 360 to 388 units and the letter gets 84 wider, in Regular 29. `ŋ́ ŋ̂ ŋ̃ ŋ̄` follow.
 - Stood the left stem of the upright `ŋ` straight over its foot: its top left corner was 6 units too far to the right in Black and 2 in Regular.
-- Set the round dots of the italic `. : ; ! ? ¡ ¿ ÷ · …` as high as the upright ones: they stood 7 to 15 units higher. The dot of the italic `ŀ`, round or square, comes down 14 units more in Regular and 40 in Black.
+- Set the round dots of the italic `. : ; ! ? ¡ ¿ ÷ · …` as high as the upright ones: they stood 7 to 15 units higher. The dot of the italic `ŀ`, round or square, comes down 21 units in Regular and 55 in Black.
 - Drew the letters `ʻ` and `ʼ` (`Hawaiʻi`) as the quotation marks `‘ ’`, with their width and kerning, and square with `ss03`. They had the heads of an older comma, and the italic `ʼ` leaned twice as far as `ʻ`.
-- Opened or closed the pairs whose marks moved: about 3 200, most by less than 40 units.
-- Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` stood 36 units too far to the left in Black and 110 in Black Italic.
+- Set the marks of `ø Ø` over and under the bowl, where `o O` have them: the acute of `ǿ` moves 53 units to the right in Black Italic.
 - Centered the marks below `ŋ j ƒ` under the hook of the letter, and moved those of `Ŋ` from the baseline, where they ran into its hook, to under it.
 - Set the marks over the single-storey `g` of `ss01` over the middle of its bowl, as over `q`: `ğ` had its breve 40 units too far to the right in Thin and 132 in Black. In Black the dot below the single-storey `a` of `cv04` moves 55 to the right.
-- Hung the line below (`ḏ`) and the double one 180 units under the letter in Black as in the other weights, 38 higher than before, and drew the double line as thick as the single one.
+- Drew the double line below a letter as thick as the single one.
 - Set a second mark at one distance above a first one: over a tilde (`ṍ ṏ ȭ`) it stands 6 to 22 units higher, over the dots of `ǘ ǟ` in Black 12 lower.
 - Set the italic marks as high as the upright ones: the hook of `ả`, the second accent of `ấ ầ ẩ ắ ằ ẳ` and the dot below (`ạ`). In Thin Italic the hook of `ẩ` rises 56 units, the acute of `ấ` 38, and the dot of `ạ` hangs up to 20 lower.
 - Gave every letter one rule for its marks: below, they stand under the middle (`M N H I b d ḷ`), the stem (`P F T Þ`) or the mark above (`B D S s`); above, toward the stem of `B P` and nearer the middle of `Z`. The dot of `ḷ` moves most, 104 units in Black.
-- Hung every mark below the letters from one line: the comma of `ț` and the line of `ṯ` stood up to 18 units too high in Black.
+- Hung every mark below the letters from one line: in Black the comma of `ț` comes down 18 units, and the line of `ḏ` goes up 38 and that of `ṯ` 20.
 - Gave ready-made letters their marks exactly where the typed letters have them: in Black the caron of `ě` moves 16 units to the right and the circumflex of `ŷ` 12 to the left; in Thin the dot of `ị` with an accent moves 9 to the left.
-- Drew the narrow double grave of `ȉ ȑ` with the strokes of the full one of `ȁ ȅ ȍ ȕ`: in Thin Italic it was a fifth heavier.
-- Set the marks of the italic letters where the upright letters have them, read along the slant (`ř ď É Ö Ṿ ẓ ḅ` and the rest, alternates and typed marks too): over `D` and under `V` they move about 100 units to the left, under `b` up to 142 to the right.
+- Drew the narrow double grave of `ȉ ȑ` with the strokes of the full one of `ȁ ȅ ȍ ȕ`: cut level, they go from 97 to 81 units in Thin Italic and from 291 to 267 in Black Italic.
+- Set the marks of the italic letters where the upright letters have them, read along the slant (`ř ď É Ö Ṿ ẓ ḅ` and the rest, alternates and typed marks too): over `D` and under `V` they move about 100 units to the left, under `b` about 50 to the right.
 - Set a mark typed below `æ` under the middle of the letter, and a typed ogonek at the foot of its `e`, upright and italic.
-- Centered the italic marks themselves over their letters: the grave of `à` moves up to 40 units to the left, the double grave of `ȁ` up to 44, the inverted breve of `ȃ` 21 to the right in Black Italic, and the cedilla of `Ḑ` about 105 to the right.
-- Set a mark typed over a candrabindu, as over `m̐`, on the middle of its dot: it lands up to 21 units further left in the italics and up to 18 higher in Black.
+- Centered the italic marks themselves over their letters: in Black Italic the grave of `è` moves 105 units to the right and the inverted breve of `ȃ` 21 to the left, and the cedilla of `Ḑ` moves about 105 to the right at every weight.
+- Set a mark typed over a candrabindu, as over `m̐`, on the middle of its dot.
 - Gave `ǻ` the ring of `å` and a whole acute over it, in place of a short stroke that grew out of a ring on the letter; the letter is 345 to 370 units taller. The acute of `Ǻ` reaches as high as the ring of `Å`.
 - Drew `Ǫ Ų` as one outline, so the hook runs out of the bowl without a corner, and built `Ǭ ǭ` on `Ǫ ǫ`.
 - Gave the cedilla one plain corner where its neck meets the hook, and let `ţ Ţ` end as low as `Ç`; `ţ` hangs 18 units lower in Black.
 - Let the italic circumflex lean as far as the letters: over letters other than `Y` its point moves up to 38 units to the right. The italic macron is up to 29 units narrower at its right end.
-- Centered the marks above and below italic `o` along the slant (`ó ö õ ọ` and the others, 28 letters, and typed marks): they stood up to 35 units to the left in Thin Italic and 24 in Italic; Black Italic is unchanged.
+- Centered the marks above and below italic `o` along the slant (`ó ö õ ọ` and the others, 28 letters, and typed marks): they stood up to 35 units to the left in Thin Italic and 22 in Italic; Black Italic is unchanged.
 - Set the marks on `ơ ư` where `o u` have them (`ớ ờ ở ỡ ợ ứ ừ ử ữ ự`): they stood up to 34 units to one side. The italic `Ừ Ử Ữ Ứ Ự` move by up to 7 units.
 - Moved the hook of italic `ę` 64 to 71 units to the left, so that it ends just inside the arm as in the upright, that of italic `ǫ ǭ` up to 65 units to the right, and that of `Ų` 49 units to the right in Black Italic.
 - Moved the ring of `Å Ů` up to 9 units to the left in the heavy italics, onto the middle of the letter.
 - Placed a second mark, or a dot below, typed on `ɨ` with an accent where `ï` and `ɨ` have it.
 - Set `‘ “`, upright and italic, at the height of the capitals: the italic `“` stood 30 to 36 units higher, and `‘` up to 66 units higher than `“`.
 - Drew the small figures, letters and signs (`¹ ₂ ½ ⁿ ª º ™ ⁺ ₍`) heavier in every weight below Black, so they look as dark as the text beside them: the stem of `¹` grows from 64 to 83 units in Thin and from 127 to 150 in Regular.
-- Gave `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º ™ ℠` and the raised and lowered `+ − = ( )` the weight of the small figures beside them, and all of these the same weight in upright and italic: `ⁿ` in Black Italic grows from 209 to 241 units.
-- Gave the small italic letters `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º` and `№` the width of the upright ones, up to 66 units more in Black Italic. The italic `¹` with a base (`cv06`) is up to 42 units wider in Thin Italic.
-- Opened the pairs in which the accent of a letter typed in parts ran into its neighbor, for 170 letters that languages write but Unicode has no single character for, such as Lithuanian `į̇̃ j̃` and Igbo `Ị́`. A web font grows by 4 to 7 KB.
-- Closed up the letters typed with a horn (`K̛ T̛ k̛ t̛ S̛ s̛ l̛`) in more than 5,500 pairs a slant: `S̛H` stands as near as `SH` in Regular, and `s̛î` opens only as far as the horn and the accent need.
+- Gave `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º ™ ℠` and the raised and lowered `+ − = ( )` the weight of the small figures beside them, and all of these the same weight in upright and italic: the stem of `ⁿ` in Black Italic grows from 212 to 244 units.
+- Gave the small italic letters `ⁿ ʰ ʳ ˢ ᵈ ᵗ ª º` and `№` the width of the upright ones, up to 71 units more in Black Italic. The italic `¹` with a base (`cv06`) is up to 42 units wider in Thin Italic.
+- Opened the pairs in which the accent of a letter typed in parts ran into its neighbor, for 170 letters that languages write but Unicode has no single character for, such as Lithuanian `į̇̃ j̃` and Igbo `Ị́`.
 - Redrew `∞` as one loop turned half round, so that both loops are equal; its width, height and strokes are unchanged.
-- Raised `∞` by 191 units, to the height of `+ − =`, and kerned the typed `k̛ t̛ s̛ s̛̄` before it.
-- Drew both arms of `¥` equally heavy; the left one was 14 to 25 % heavier. The tabular form follows.
+- Raised `∞` by 191 units, to the height of `+ − =`.
+- Drew both arms of `¥` equally heavy; the left one was 16 to 28 % heavier. The tabular form follows.
 - Gave `π` a sharp corner where its legs meet the bar, in place of a small rounded nick.
 - Opened the inner corner of `{ }` and of their capital forms, so the slit behind the point no longer fills in at text sizes.
 - Added the 40 letters that could be typed in parts but not as one character: `Ǡǡ Ḁḁ Ḅḅ Ḉḉ Ḕḕ Ḹḹ Ṍṍ Ṏṏ Ṑṑ Ṝṝ Ṥṥ Ṧṧ Ṩṩ Ṹṹ Ṻṻ Ṽṽ Ṿṿ Ẉẉ Ẋẋ ẘ ẙ`. Each looks and spaces like its typed form.
 - Gave italic `ĵ` the width of `ȷ`, which the typed form already has.
 - Raised the bar of italic `ŧ` to the height of the upright one in the lighter styles and gave the letter the width of `t`.
 - Centered the ring of `Ǻ` on the top of the `A` in the heaviest styles, where a flat step showed on its left.
-- Centered the marks over `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem: they stood up to 52 units to the right in Black, and that of `Ŷ` 20 to the left in Black Italic. The hook of `Ỷ` stands as high as on the other capitals.
+- Centered the marks over `Y` (`Ý Ŷ Ÿ Ȳ Ẏ Ỳ Ỷ Ỹ`) on its stem: they stood up to 52 units to the right in Black. The hook of `Ỷ` stands as high as on the other capitals.
 - Drew `µ` as tall as `u`, with its bowl on the baseline where that of `u` stands, at its old width; a mark typed with it stands where `u` has it above and `p` below.
 - Kerned the square-dot `i` (`ss03`) like the round one: `Ti Vi Wi` and their accented forms close up as in the default style.
 - Kerned `ľ.` and `ľ…` in Black like `ľ,`: they stood 129 units further apart. With `ss03`, `!` stands beside `) ] } ?` as the round one does, 60 units closer in Thin.
 - Kerned `fi` and `fl` on the left like `f`, not like `t`: `rfi kfi Tfi` stood 46 to 53 units closer than `rf kf Tf` in Regular.
-- Closed up `l`, `ł` and `fl` before an em dash, by 36 units in Regular and 105 in Black.
-- Closed up `ì` after a letter with a tall right side (`dì Vì Eì`) in Black Italic, by about 40 units.
 - Kerned the italic `ŀ Ŀ` like `l L`, as in the upright: `ŀl` stood 30 units wider in Thin and Regular.
 - Made typed `Ş ş ţ` take the comma form in Romanian and Moldavian text, and typed `Ą̊ ą̊` keep the ring over the letter, in Apple's apps too.
-- Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y`, `Ə` and `y` (`Y̨ Ə̨ y̨`): before, these hooks stood loose from the letter.
+- Joined the cedilla to the left stem of `Ḩ ḩ` and to the bowl of `Ḑ ḑ`, and the typed ogonek to `Y Ə ə y` (`Y̨ Ə̨ ə̨ y̨`): before, these hooks stood loose from the letter.
 - Gave `ȷ` the outline and the width of `j`, made the bar of `ŧ` heavier in Bold to Black, and drew `^` as a small raised arrowhead.
 - Set the marks over `l ł ŀ` as high as those over `b d h k`, also with the alternate `l`.
 - Removed doubled points and small steps from `Ǻ ¬ c̨̆`.
 - Marked the overlapping shapes in the variable fonts, and the cedilla of `ȩ ḑ ḩ` in the static ones, so that FreeType, which draws text on Linux and Android, leaves no dark spot where two of them cross, as in `₹ Ƈ Ą`.
 - Drew one hook for `Ą ą Ę Į į ų` and typed `Y̨`: it has one size and height, runs on from the corner of the foot without a step, and starts at the right end of the bar of `Ę`. The spacing `˛` has the same hook.
-- Moved the typed ogonek of `ə̨` from the middle of the letter to the foot of its bowl, as on `Ə̨`.
 - Cut the lower end of `5` level, as on `3` and `S`, in every form of the figure.
 - Gave the slashes of `Ł ł` one slope and a stroke close to the bars of `Ħ đ`.
 - Made the bars of `Đ Ð Ŧ` as thin as those of `Ħ đ ħ`, and the slash of `Ø` in Thin as thin as that of `ø`. In Thin Italic these and the slash of `Ł` are 68 to 71 units, from 78 to 82, against a stem of 72.
@@ -88,26 +80,26 @@
 - Lengthened the bars of `Ɨ ɨ` in the light weights to reach as far out of the stem as those of `Đ đ`.
 - Gave every accented italic letter the width of its plain letter, so `när` is spaced like `nar`: `å ä` were up to 44 units wider in Thin Italic. Upright `ï ĩ ī ȋ ě Ữ` and the typed forms on `i` take the width of `i e Ư`; `ď ľ ť ŀ` keep room for their mark.
 - Fitted the kerning of all styles again. A letter with an accent now has the kerning of its plain letter, opened only where the accent needs room; every pair keeps the minimum gap of its weight; and pairs that kerning had pushed far apart close up.
-- Closed up loose pairs of ordinary text: `i d j q u` before `t` and `f` (`it if ut`), `KO KC`, `F-`, `s-` from Regular up, `T-` in the heavy styles, `A"`, `L'` and the em dash after `V W Y L T`; and gave `JA`, and `T-` in Thin, more room.
+- Closed up loose pairs of ordinary text: `i d j q u` before `t` and `f` (`it if ut`), `KO KC`, `F-`, `s-` from Regular up, `T-` in the heavy styles, `A"` and `L'`; and gave `JA`, and `T-` in Thin, more room.
 - Set `n u o` and the letters shaped like them (`a h m b c e p`) as far from a following `T` as most fonts do, as in `OpenType` and `YouTube`: `nT` and `oT` open, `uT` closes.
 - Closed up the capital after `Ư`, as in `ĐƯỜNG`, where the horn left a hole.
 - Opened `ɨɨ` from Regular to Black, so that the two bars no longer nearly touch.
 - Narrowed the tilde on the small `i` (`ĩ`, and typed on `ị į ɨ`) to 83 % of its width, so that two such letters stand closer, as in Mossi `zĩĩg`.
 - Widened the middle dot `·` by up to 52 units in the heavy styles, so its larger dot has the room the smaller one had; Regular and lighter are unchanged.
 - Made the typed sequences of DIN 91379, `ṛ̏ ṟ̏ ŗ̏` and `v̂ v̄ ŋ́ ŋ̂ ŋ̃ ŋ̄` one glyph each (`ccmp`), kerned like their letter: a following `T`, `Y` or `?` no longer slides under the accent.
-- Made the kerning table a fifth to two fifths smaller, so the web fonts are about 11 % smaller.
+- Made the web fonts larger, the static WOFF2 files by 31 to 56 %, such as Regular from 71 to 110 kB, and the variable ones by 23 % upright and 9 % italic.
 - Joined the typed horn U+031B to `K T k t S s l` and the raised `ˢ ᵗ ᵈ` (`K̛ t̛ s̛ l̛`): the hook grows out of the stroke, with room before the next letter. Before, it stood loose or lay over the next letter. `fl̛` sets `f` and `l̛` without the ligature.
 - Gave the ligatures `ff ft tf tt` and the letters `ʰ ʳ ˢ ᵈ ᵗ ⁿ ª º ß ĳ ŉ Æ Ø Ĳ Œ Ǣ Ǽ Ǿ œ ǥ` a place for marks, so an accent typed after them sits on the letter.
 - Put every dot over a letter at the height of the diaeresis, so `i j` and the dot accents move down in the light and regular styles, and gave `j` and the dot accents the size of the `i` dot. The dots of `; : ṭ` line up, and `˙` is up to 29 units wider.
-- Closed `T` up to `ř ǐ` in the Thin, ExtraLight and Light styles and their italics, where the caron now passes over the arm of `T`; a typed caron after a capital takes the capital form.
+- Closed `T` up to `ř ǐ` by up to 28 units in the italics, where the caron now passes over the arm of `T`; a typed caron after a capital takes the capital form.
 - Added ligatures that join crossbars: `ff` and `fff` in `liga`, on by default, and `ft tt tf` and the three-letter chains with a `t` in `dlig`, for those who turn it on. The letters keep their spacing.
 - Narrowed the arms of the tabular yen sign `¥` (`tnum`) at their tips in ExtraBold and Black, upright and italic, so that `¥¥` no longer touches and `₣¥` has room. The width stays 1400, and the other weights change slightly.
 - Changed `frac` to make a fraction slash only between two figures and to raise or lower only the figures beside it, so `1984` and `and/or` stay as typed.
 - Kept a mark typed on `f` on the `f`, where it moved under the `i` of the `fi` ligature, and placed typed accents in text that starts with a Greek letter such as `Ω`.
 - Added the hyphen U+2010, the non-breaking hyphen U+2011, the figure dash U+2012, the horizontal bar U+2015, a raised backslash beside capitals (`case`) and PANOSE values.
 - Raised `usWinAscent` from 2315 to 2370 and `usWinDescent` from 495 to 638, so that Windows clips neither the typed Lithuanian `J̇̃` nor the hook of the typed Elfdalian `y̨`.
-- Redrew the comma so that its head and tail join with one smooth node at each extreme (as in IBM Plex Sans Bold) instead of a cluster of nodes, and the same for `; ' " ‘ ’ “ ” „ ‚` and the comma accents; the outline moves by less than 1 unit.
-- Turned the hook of `Ƈ ƈ` to the right, as in Inter, Noto Sans and Tahoma, kept the widths of `C` and `c`, drew its arm as thick as the top arc of `C` and `c`, and kerned each pair of `Ƈ ƈ` to the minimum gap in their own kern groups.
+- Redrew the comma so that its head and tail join with one smooth node at each extreme (as in IBM Plex Sans Bold) instead of a cluster of nodes, and the same for `; ' " ‘ ’ “ ” „ ‚` and the comma accents; the outline moves by 4 units at most.
+- Turned the hook of `Ƈ ƈ` to the right, as in Inter and Noto Sans, kept the widths of `C` and `c`, drew its arm as thick as the top arc of `C` and `c`, and kerned each pair of `Ƈ ƈ` to the minimum gap in their own kern groups.
 - Restored the vertical hinting of Public Sans to the static TTF and static WOFF2 files, with ttfautohint: in programs that run it, such as those on Windows, strokes and letter heights land on whole pixels. The variable fonts and OTFs are unchanged.
 - Gave the italic `i`, `ɨ` and the letters built on them (`ị į ĳ`, the `fi` ligature) the stem of `ı`, so `i` beside `í` has the same weight: 181 units in Italic, from 176.
 - Removed stubs and corners of 1 to 3 units where a bar crosses a curve in the static fonts of `€ ₹ ₡ ø Ǥ ǥ`, `@` in capital settings and the slashed zeros (`zero`, `.numr`, `.dnom`, `.osf`); the outlines move by less than 1 unit.
